@@ -1,6 +1,6 @@
 import { decodeProgram, type Program } from './program.js';
 import { HEADER, liveChanges, parseReply, requestLive, requestMode, requestSlot, writeLive, writeSlot, type LiveChange, type Reply } from './messages.js';
-import type { Slot } from './spec.js';
+import { AMP_FIELDS, type Slot } from './spec.js';
 import type { Transport } from './transport.js';
 
 export interface LiveState { mode: string; data: Uint8Array; program: Program }
@@ -9,12 +9,23 @@ export interface ApplyResult {
   method: 'whole' | 'parameters';
   /** What the amp reports after applying. */
   program: Program;
+  /** The volume the amp had, and still has: this program never changes it. */
+  volume: number;
   /** Fields where the amp's report differs from what was asked. */
   mismatches: { path: string; wanted: unknown }[];
   rejected: string[];
 }
 
 class Rejected extends Error {}
+
+const VOLUME = AMP_FIELDS.volume!.offset;
+
+/** `data` with the volume byte of `reference`. */
+export function withVolumeOf(data: Uint8Array, reference: Uint8Array): Uint8Array {
+  const out = Uint8Array.from(data);
+  out[VOLUME] = reference[VOLUME]!;
+  return out;
+}
 
 const READ_COMMANDS = new Set([0x10, 0x12, 0x1c]);
 
@@ -83,11 +94,16 @@ export class Amp {
   private async report(method: ApplyResult['method'], goal: Program, rejected: string[], relevant: (path: string) => boolean = () => true): Promise<ApplyResult> {
     const { program } = await this.readLive();
     const wrong = new Map(liveChanges(program, goal).filter((c) => relevant(c.path)).map((c) => [c.path, c.value]));
-    return { method, program, mismatches: [...wrong].map(([path, wanted]) => ({ path, wanted })), rejected };
+    return { method, program, volume: program.amp.volume as number, mismatches: [...wrong].map(([path, wanted]) => ({ path, wanted })), rejected };
   }
 
-  /** Makes the amp sound like `data` without storing it, then reads back what it reports. */
+  /**
+   * Makes the amp sound like `data` without storing it, then reads back what it reports.
+   * The volume in `data` is ignored: the one read from the amp just before is sent instead.
+   */
   async applyLive(data: Uint8Array): Promise<ApplyResult> {
+    const now = await this.readLive();
+    data = withVolumeOf(data, now.data);
     const goal = decodeProgram(data);
     try {
       await this.exchange(writeLive(data), 'ack');
@@ -95,15 +111,19 @@ export class Amp {
     } catch (e) {
       if (!(e instanceof Rejected)) throw e;
     }
-    // The amp refused the whole program: send it value by value.
-    const rejected = await this.send(liveChanges((await this.readLive()).program, goal));
+    // The amp refused the whole program. Sending only a new model could load that model's own volume.
+    if (now.program.amp.model !== goal.amp.model) {
+      throw new Error('El ampli rechazó el tono completo. No se cambió el modelo por separado, porque el volumen podría saltar.');
+    }
+    const rejected = await this.send(liveChanges(now.program, goal));
     return this.report('parameters', goal, rejected);
   }
 
-  /** Changes one parameter. With a new model or pedal type, the amp picks the other values of that device. */
+  /** Changes one parameter, never the volume or the model. With a new pedal type, the amp picks the other values of that pedal. */
   async adjust(path: string, data: Uint8Array): Promise<ApplyResult> {
     const goal = decodeProgram(data);
-    const relevant = (p: string) => p === path || (path === 'amp.model' && p === 'amp.volume');
+    if (path === 'amp.volume' || path === 'amp.model') throw new Error(`${path} no se cambia por separado.`);
+    const relevant = (p: string) => p === path;
     const rejected = await this.send(liveChanges((await this.readLive()).program, goal).filter((c) => relevant(c.path)));
     return this.report('parameters', goal, rejected, relevant);
   }

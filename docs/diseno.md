@@ -20,7 +20,11 @@
 Todas tienen pruebas contra un ampli simulado. En un VT40X se comprobaron la copia previa, los cambios en vivo y la restauración. **[VT40X]** Guardar en un espacio sigue **[Sin probar]** en uno real.
 
 1. **Copia antes de cambiar.** `try_tone`, `adjust_parameter` y `restore_live` guardan primero el sonido actual.
-2. **El volumen no sube solo.** `try_tone` conserva el volumen actual. Subirlo más de 1 punto exige `allowLouder`.
+2. **El volumen está bloqueado.** Solo lo cambia la persona, con la perilla. Ninguna herramienta tiene opción para moverlo.
+   - Antes de cada cambio se lee el volumen del ampli y se envía ese mismo dentro del tono. Si un tono o una copia trae otro, se ignora y se informa (`ignoredVolume`). `amp.volume` se rechaza en `adjust_parameter`.
+   - Cambiar solo el modelo hace que el ampli cargue valores propios. No comprobamos si eso incluye el volumen, porque probarlo podría causar el salto que se quiere evitar. **[Sin probar]** Por eso el modelo se cambia enviando el tono completo en un mensaje, y si el ampli lo rechaza no se cambia nada.
+   - Un espacio nunca se guarda con más volumen que el actual.
+   - **Límites:** otros ajustes pueden sonar más fuerte con el mismo volumen (modelo, ganancia, niveles, ecualización). `mayBeLouder` los avisa, pero el programa no mide el sonido. Tampoco puede evitar que elegir un programa en el panel, o encender el ampli, cargue el volumen guardado en ese programa.
 3. **Guardar en el ampli exige confirmación.** La primera llamada solo muestra qué se reemplazaría. Para escribir hay que repetirla con una frase exacta que incluye el espacio.
 4. **Respaldo del espacio y relectura.** Antes de escribir se copia lo que había; después se lee y se compara byte a byte.
 5. **Validar antes de enviar.** Un valor fuera de rango no llega al ampli.
@@ -33,7 +37,7 @@ La frase de confirmación protege contra errores, pero quien llama a la herramie
 
 - **El documento oficial manda** cuando las fuentes no coinciden. Las diferencias están en [protocolo.md](protocolo.md#diferencias-entre-las-fuentes).
 - **Conservar los bytes que no entendemos.** Cada tono guarda sus 62 bytes además de los valores legibles, y al editar solo cambia lo editado.
-- **Enviar el tono completo en un mensaje.** Evita estados intermedios y la ráfaga de los pedales. Un VT40X lo aceptó. **[VT40X]** Si un ampli lo rechaza, se envía valor por valor. **[Sin probar]**
+- **Enviar el tono completo en un mensaje.** Evita estados intermedios y la ráfaga de los pedales. Un VT40X lo aceptó. **[VT40X]** Si un ampli lo rechaza, se envía valor por valor, salvo que cambie el modelo. **[Sin probar]**
 - **Guardar sin cambiar de programa.** `4C` no selecciona el espacio, así que no debería alterar lo que suena. Después se compara y se informa si cambió.
 - **Al cambiar un solo tipo de pedal, el ampli elige los demás valores.** Así se respetan los que la persona haya personalizado.
 - **Datos personales fuera de Git.** La biblioteca, las copias y los respaldos quedan en `data/` y `personal/`. Las pruebas usan tonos inventados y un mensaje de referencia escrito desde el documento oficial.

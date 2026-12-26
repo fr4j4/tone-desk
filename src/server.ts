@@ -15,7 +15,8 @@ const program = z.strictObject({
   pedal1: pedal.optional(), pedal2: pedal.optional(), reverb: pedal.optional(),
 }).describe('Tono descrito a mano. Consulta list_options para nombres y rangos. Lo que falte toma un valor por defecto.');
 const slot = z.enum(SLOTS);
-const allowLouder = z.boolean().default(false).describe('Permite subir el volumen más de 1 punto. Solo si la persona lo aceptó.');
+const LOCKED = 'El volumen nunca cambia: se conserva el que tiene el ampli, y solo la persona lo mueve con la perilla. '
+  + 'mayBeLouder lista los cambios que podrían sonar más fuerte aun así; avísalos. ';
 
 export function createServer(service: Service): McpServer {
   const server = new McpServer({ name: 'vox-ai', version: '0.1.0' });
@@ -67,43 +68,40 @@ export function createServer(service: Service): McpServer {
 
   server.registerTool('try_tone', {
     description: 'Hace sonar un tono en el ampli AHORA, sin guardarlo en ningún espacio. Indica toneId o program. Antes guarda una copia del sonido actual; '
-      + 'deshaz con restore_live y el snapshotId devuelto. Conserva el volumen actual salvo que se pida otra cosa. Si mismatches no está vacío, dilo.',
+      + 'deshaz con restore_live y el snapshotId devuelto. ' + LOCKED + 'Si mismatches no está vacío, dilo.',
     annotations: live,
     inputSchema: {
       toneId: z.string().optional(), program: program.optional(),
-      volume: z.union([z.literal('keep'), z.literal('tone'), z.number().min(0).max(10)]).default('keep').describe("'keep' conserva el actual, 'tone' usa el del tono"),
-      allowLouder,
     },
-  }, (a) => reply(() => service.tryTone(sourceOf(a), a.volume, a.allowLouder)));
+  }, (a) => reply(() => service.tryTone(sourceOf(a))));
 
   server.registerTool('adjust_parameter', {
-    description: 'Cambia un solo parámetro del sonido actual, sin guardarlo. Ejemplos de path: amp.gain, amp.model, pedal1.enabled, pedal1.type, pedal2.timeMs, reverb.mix. Al cambiar un modelo o tipo, el ampli pone sus propios valores en ese equipo. Antes guarda una copia del sonido actual.',
-    annotations: live, inputSchema: { path: z.string(), value, allowLouder },
-  }, (a) => reply(() => service.adjust(a.path, a.value, a.allowLouder)));
+    description: 'Cambia un solo parámetro del sonido actual, sin guardarlo. Ejemplos de path: amp.gain, amp.model, pedal1.enabled, pedal1.type, pedal2.timeMs, reverb.mix. Al cambiar un tipo de pedal, el ampli pone sus propios valores en ese pedal. Antes guarda una copia del sonido actual. ' + LOCKED,
+    annotations: live, inputSchema: { path: z.string(), value },
+  }, (a) => reply(() => service.adjust(a.path, a.value)));
 
   server.registerTool('list_snapshots', {
     description: 'Lista las copias de seguridad hechas antes de cada cambio, de la más antigua a la más nueva.', annotations: read,
   }, () => reply(() => service.store.listSnapshots()));
 
   server.registerTool('restore_live', {
-    description: 'Devuelve al ampli el sonido de una copia de seguridad, sin escribir en ningún espacio. Incluye el volumen de esa copia.',
-    annotations: live, inputSchema: { snapshotId: z.string(), allowLouder },
-  }, (a) => reply(() => service.tryTone({ snapshotId: a.snapshotId }, 'tone', a.allowLouder)));
+    description: 'Devuelve al ampli el sonido de una copia de seguridad, sin escribir en ningún espacio. ' + LOCKED,
+    annotations: live, inputSchema: { snapshotId: z.string() },
+  }, (a) => reply(() => service.tryTone({ snapshotId: a.snapshotId })));
 
   server.registerTool('save_to_slot', {
     description: 'SOBRESCRIBE un espacio del ampli (A1 a B4) de forma permanente. Úsala solo si la persona confirmó, en esta conversación, qué tono guardar y en qué espacio. '
       + 'Llámala primero sin confirm: no escribe nada y muestra qué se reemplazaría. Muéstraselo a la persona, espera su sí y repite con la frase de confirm indicada. '
-      + 'Respalda antes el espacio y el sonido actual, y verifica después. No cambia de programa. Avisa a la persona qué volumen queda guardado: sonará así al elegir ese espacio.',
+      + 'Respalda antes el espacio y el sonido actual, y verifica después. No cambia de programa. El volumen guardado nunca supera el que tiene el ampli ahora. Dile a la persona cuál queda.',
     annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
     inputSchema: {
       slot, toneId: z.string().optional(), program: program.optional(), snapshotId: z.string().optional(), live: z.boolean().optional(),
-      name: z.string().max(16).optional().describe('Nombre en el ampli, ASCII'), volume: z.number().min(0).max(10).optional(),
+      name: z.string().max(16).optional().describe('Nombre en el ampli, ASCII'),
       confirm: z.string().optional().describe('Frase exacta que devuelve la primera llamada. Solo tras el sí de la persona.'),
     },
   }, (a) => reply(() => service.saveToSlot(a.slot, sourceOf(a), {
     ...(a.confirm !== undefined ? { confirm: a.confirm } : {}),
     ...(a.name !== undefined ? { name: a.name } : {}),
-    ...(a.volume !== undefined ? { volume: a.volume } : {}),
   })));
 
   return server;

@@ -1,11 +1,8 @@
-import { Amp, type ApplyResult } from './amp.js';
+import { Amp, withVolumeOf, type ApplyResult, type LiveState } from './amp.js';
 import { completeProgram, decodeProgram, encodeProgram, type PartialProgram, type Program } from './program.js';
 import { PEDAL_SLOTS, type PedalSlot, type Slot, type Value } from './spec.js';
 import { Store, toneBytes } from './store.js';
 import type { Transport } from './transport.js';
-
-/** Raising the volume by more than this needs allowLouder. */
-export const MAX_VOLUME_STEP = 1;
 
 /** Where a tone comes from: the library, an inline description, a safety copy, or the amp itself. */
 export interface Source { toneId?: string; program?: PartialProgram; snapshotId?: string; live?: boolean }
@@ -39,14 +36,6 @@ export class Service {
     return (await amp.readLive()).data;
   }
 
-  private checkVolume(now: Program, next: Program, allowLouder: boolean): void {
-    const from = now.amp.volume as number;
-    const to = next.amp.volume as number;
-    if (to > from + MAX_VOLUME_STEP && !allowLouder) {
-      throw new Error(`El volumen subiría de ${from} a ${to}. No se cambió nada. Confírmalo con la persona y usa allowLouder: true, o sube de a ${MAX_VOLUME_STEP}.`);
-    }
-  }
-
   private guardWrite(): void {
     if (this.readOnly) throw new Error('Modo solo lectura (VOX_READ_ONLY=1): no se envió nada al ampli.');
   }
@@ -54,30 +43,40 @@ export class Service {
   readLive() { return this.withAmp((amp) => amp.readLive()); }
   readSlot(slot: Slot) { return this.withAmp(async (amp) => decodeProgram(await amp.readSlot(slot))); }
 
-  /** volume 'keep' leaves the amp's volume alone, 'tone' uses the tone's own. */
-  tryTone(source: Source, volume: 'keep' | 'tone' | number = 'keep', allowLouder = false) {
+  /** The amp keeps its current volume: only the person changes it, with the knob. */
+  tryTone(source: Source) {
     this.guardWrite();
     return this.withAmp(async (amp) => {
       const base = await this.resolve(source, amp);
-      const target = decodeProgram(base);
       const now = await amp.readLive();
-      if (volume !== 'tone') target.amp.volume = volume === 'keep' ? now.program.amp.volume! : volume;
-      this.checkVolume(now.program, target, allowLouder);
-      const data = encodeProgram(target, base); // validates before anything is sent
-      const snapshot = this.store.saveSnapshot('antes-de-probar', now.mode, now.data);
-      return { snapshotId: snapshot.id, ...(await amp.applyLive(data)) };
+      return this.apply(amp, 'antes-de-probar', now, base);
     });
   }
 
-  adjust(path: string, value: Value, allowLouder = false): Promise<{ snapshotId: string } & ApplyResult> {
+  private async apply(amp: Amp, reason: string, now: LiveState, wanted: Uint8Array) {
+    const data = withVolumeOf(wanted, now.data);
+    const asked = decodeProgram(wanted).amp.volume;
+    const mayBeLouder = louderSettings(now.program, decodeProgram(data));
+    const snapshot = this.store.saveSnapshot(reason, now.mode, now.data);
+    return {
+      snapshotId: snapshot.id, ...(await amp.applyLive(data)),
+      ...(asked !== now.program.amp.volume ? { ignoredVolume: asked } : {}), mayBeLouder,
+    };
+  }
+
+  adjust(path: string, value: Value): Promise<{ snapshotId: string; mayBeLouder: string[] } & ApplyResult> {
     this.guardWrite();
+    if (path === 'amp.volume') {
+      return Promise.reject(new Error('El volumen está bloqueado: solo lo cambia la persona, con la perilla del ampli. No se envió nada.'));
+    }
     return this.withAmp(async (amp) => {
       const now = await amp.readLive();
       const target = completeProgram(changeFor(path, value), now.program);
-      this.checkVolume(now.program, target, allowLouder);
       const data = encodeProgram(target, now.data);
+      // A model on its own would load its own values, volume included. The whole tone goes in one message instead.
+      if (path === 'amp.model') return this.apply(amp, 'antes-de-ajustar', now, data);
       const snapshot = this.store.saveSnapshot('antes-de-ajustar', now.mode, now.data);
-      return { snapshotId: snapshot.id, ...(await amp.adjust(path, data)) };
+      return { snapshotId: snapshot.id, ...(await amp.adjust(path, data)), mayBeLouder: louderSettings(now.program, decodeProgram(data)) };
     });
   }
 
@@ -87,14 +86,18 @@ export class Service {
     return this.resolve(source, undefined as never).then(save);
   }
 
-  /** Without the exact confirmation phrase it only reports what would be replaced. */
-  saveToSlot(slot: Slot, source: Source, opts: { confirm?: string; name?: string; volume?: number } = {}) {
+  /**
+   * Without the exact confirmation phrase it only reports what would be replaced.
+   * The slot never gets a higher volume than the amp has now.
+   */
+  saveToSlot(slot: Slot, source: Source, opts: { confirm?: string; name?: string } = {}) {
     this.guardWrite();
     return this.withAmp(async (amp) => {
       const base = await this.resolve(source, amp);
       const next = decodeProgram(base);
       if (opts.name !== undefined) next.name = opts.name;
-      if (opts.volume !== undefined) next.amp.volume = opts.volume;
+      const live = await amp.readLive();
+      next.amp.volume = Math.min(next.amp.volume as number, live.program.amp.volume as number);
       const data = encodeProgram(next, base);
       const old = await amp.readSlot(slot);
       const phrase = `GUARDAR EN ${slot}`;
@@ -102,7 +105,6 @@ export class Service {
       if (opts.confirm !== phrase) {
         return { saved: false as const, ...summary, next: `No se escribió nada. Muéstrale esto a la persona y, si acepta, repite con confirm: "${phrase}".` };
       }
-      const live = await amp.readLive();
       const slotBackup = this.store.saveSnapshot(`respaldo-${slot}`, `slot ${slot}`, old);
       const liveBackup = this.store.saveSnapshot('antes-de-guardar', live.mode, live.data);
       const { verified } = await amp.writeSlot(slot, data);
@@ -113,6 +115,26 @@ export class Service {
       };
     });
   }
+}
+
+const LOUDNESS: [PedalSlot | 'amp', string][] = [
+  ['amp', 'gain'], ['amp', 'treble'], ['amp', 'middle'], ['amp', 'bass'], ['amp', 'presence'], ['amp', 'resonance'], ['amp', 'midBoost'],
+  ['pedal1', 'drive'], ['pedal1', 'level'], ['pedal2', 'level'], ['pedal2', 'feedback'], ['reverb', 'mix'],
+];
+
+/** Changes that can sound louder at the same volume. A hint only: nothing here measures loudness. */
+function louderSettings(from: Program, to: Program): string[] {
+  const out: string[] = from.amp.model !== to.amp.model ? ['amp.model'] : [];
+  for (const slot of PEDAL_SLOTS) {
+    if (to[slot].enabled && (!from[slot].enabled || from[slot].type !== to[slot].type)) out.push(`${slot}.type`);
+  }
+  for (const [device, key] of LOUDNESS) {
+    if (device !== 'amp' && (!to[device].enabled || out.includes(`${device}.type`))) continue;
+    const a = device === 'amp' ? from.amp[key] : from[device].params[key];
+    const b = device === 'amp' ? to.amp[key] : to[device].params[key];
+    if (Number(b) > Number(a)) out.push(`${device}.${key}`);
+  }
+  return out;
 }
 
 function changeFor(path: string, value: Value): PartialProgram {

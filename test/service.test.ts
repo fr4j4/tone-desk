@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { Amp } from '../src/amp.js';
-import { decodeProgram, encodeProgram } from '../src/program.js';
+import { decodeProgram, encodeProgram, unpack7 } from '../src/program.js';
 import { createServer } from '../src/server.js';
 import { Service } from '../src/service.js';
 import { SLOTS } from '../src/spec.js';
@@ -32,19 +32,65 @@ test('probar un tono: copia antes, conserva el volumen, no toca espacios y se pu
   assert.deepEqual(amp.live, edited(bytes('A2'), (p) => { p.amp.volume = 0; }));
   assert.deepEqual(toneBytes(store.getSnapshot(r.snapshotId)), before);
   assert.deepEqual(amp.slots, SLOTS.map((s) => bytes(s)));
-  await service.tryTone({ snapshotId: r.snapshotId }, 'tone');
+  await service.tryTone({ snapshotId: r.snapshotId });
   assert.deepEqual(amp.live, before);
   assert.equal(amp.open, 0);
 });
 
-test('subir el volumen de golpe exige allowLouder', async () => {
+/** Every volume sent to the amp, whole tones included. */
+const sentVolumes = (amp: FakeAmp) => amp.writes.flatMap((m) => {
+  if (m[6] === 0x40) return [unpack7(m.subarray(7, -1))[0x17]! / 10];
+  if (m[6] === 0x4c) return [unpack7(m.subarray(9, -1))[0x17]! / 10];
+  return m[6] === 0x41 && m[7] === 4 && m[8] === 4 ? [m[9]! / 10] : [];
+});
+
+test('el volumen queda fijo: tonos, copias y ajustes conservan el del ampli', async () => {
+  const { amp, store, service } = setup();
+  amp.live = edited(amp.live, (p) => { p.amp.volume = 1.8; });
+  const loud = store.saveSnapshot('fuerte', 'slot B1', bytes('B1')); // volume 10
+  for (const source of [{ toneId: 'b1' }, { snapshotId: loud.id }, { program: { amp: { volume: 9, model: 'BRIT_800' } } }]) {
+    const r = await service.tryTone(source);
+    assert.equal(r.volume, 1.8);
+    assert.ok(r.ignoredVolume! as number > 8);
+    assert.deepEqual(r.mismatches, []);
+  }
+  for (const volume of [0, 1.7, 1.9, 10]) await assert.rejects(service.adjust('amp.volume', volume), /bloqueado/);
+  const model = await service.adjust('amp.model', 'DOUBLE_REC');
+  assert.equal(model.method, 'whole'); // one message, volume included
+  assert.ok(model.mayBeLouder.includes('amp.model'));
+  await service.adjust('pedal2.type', 'FLANGER');
+  assert.equal((await service.adjust('amp.gain', 0)).mayBeLouder.length, 0);
+  assert.deepEqual([...new Set(sentVolumes(amp))], [1.8]);
+  assert.equal(decodeProgram(amp.live).amp.volume, 1.8);
+});
+
+test('el volumen queda fijo aunque la perilla se mueva justo antes, o se use Amp directamente', async () => {
+  const { amp } = setup();
+  amp.live = edited(amp.live, (p) => { p.amp.volume = 0.5; });
+  assert.equal((await new Amp(amp).applyLive(bytes('B1'))).volume, 0.5);
+  await assert.rejects(new Amp(amp).adjust('amp.volume', bytes('B1')), /por separado/);
+  await assert.rejects(new Amp(amp).adjust('amp.model', bytes('A2')), /por separado/);
+  assert.deepEqual(sentVolumes(amp), [0.5]);
+});
+
+test('si el ampli rechaza el tono completo, no cambia el modelo por separado', async () => {
   const { amp, service } = setup();
-  await assert.rejects(service.tryTone({ toneId: 'b1' }, 'tone'), /de 0 a 10/);
-  await assert.rejects(service.adjust('amp.volume', 5), /allowLouder/);
-  assert.equal(amp.writes.length, 0);
-  await service.adjust('amp.volume', 1);
-  await service.tryTone({ toneId: 'b1' }, 'tone', true);
-  assert.equal(decodeProgram(amp.live).amp.volume, 10);
+  amp.refuseWhole = true;
+  const before = amp.live;
+  await assert.rejects(service.tryTone({ toneId: 'a2' }), /podría saltar/);
+  await assert.rejects(service.adjust('amp.model', 'BRIT_800'), /podría saltar/);
+  assert.deepEqual(amp.live, before);
+  assert.ok(amp.writes.every((m) => m[6] === 0x40));
+});
+
+test('guardar en un espacio nunca lleva más volumen que el actual', async () => {
+  const { amp, service } = setup();
+  const confirm = 'GUARDAR EN B3';
+  amp.live = edited(amp.live, (p) => { p.amp.volume = 2; });
+  await service.saveToSlot('B3', { toneId: 'b1' }, { confirm });
+  assert.equal(decodeProgram(amp.slots[6]!).amp.volume, 2);
+  await service.saveToSlot('B3', { program: { amp: { volume: 1 } } }, { confirm });
+  assert.equal(decodeProgram(amp.slots[6]!).amp.volume, 1);
 });
 
 test('un tono no válido no envía nada', async () => {
@@ -59,8 +105,10 @@ test('un tono no válido no envía nada', async () => {
 
 test('si el ampli rechaza el tono completo, lo envía por parámetros y espera la ráfaga de cada pedal', async () => {
   const { amp, service } = setup();
+  amp.live = edited(bytes('live'), (p) => { p.amp.model = decodeProgram(bytes('A2')).amp.model!; });
   amp.refuseWhole = true;
   const r = await service.tryTone({ toneId: 'a2' });
+  assert.deepEqual(sentVolumes(amp).slice(1), []); // only the refused whole tone carried a volume
   assert.equal(r.method, 'parameters');
   assert.deepEqual(r.rejected, []);
   assert.deepEqual(r.mismatches, []);
@@ -70,6 +118,7 @@ test('si el ampli rechaza el tono completo, lo envía por parámetros y espera l
 
 test('sin esperar la ráfaga, los valores del ampli pisarían los nuestros', async () => {
   const { amp } = setup();
+  amp.live = edited(bytes('live'), (p) => { p.amp.model = decodeProgram(bytes('A2')).amp.model!; });
   amp.refuseWhole = true;
   const r = await new Amp(amp, { quietMs: 0 }).applyLive(bytes('A2'));
   await new Promise((done) => setTimeout(done, 60));
@@ -103,7 +152,7 @@ test('guardar en un espacio exige la frase exacta, respalda antes y no cambia de
   const r = await service.saveToSlot('B3', { toneId: 'a2' }, { confirm: 'GUARDAR EN B3', name: 'Prueba' });
   assert.ok(r.saved && r.verified && !r.currentSoundChanged);
   assert.equal(amp.writes.length, 1);
-  assert.deepEqual(amp.slots[6], edited(bytes('A2'), (p) => { p.name = 'Prueba'; }));
+  assert.deepEqual(amp.slots[6], edited(bytes('A2'), (p) => { p.name = 'Prueba'; p.amp.volume = 0; }));
   assert.deepEqual(toneBytes(store.getSnapshot(r.slotBackupId)), bytes('B3'));
   assert.deepEqual(toneBytes(store.getSnapshot(r.liveSnapshotId)), bytes('live'));
   assert.deepEqual(amp.live, bytes('live'));
