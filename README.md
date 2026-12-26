@@ -2,7 +2,7 @@
 
 Maneja un VOX VT20X, VT40X o VT100X desde Linux por USB: lee sus tonos, prueba otros, los ajusta y guarda una biblioteca en el PC. Incluye un servidor MCP para pedirle los cambios a una IA.
 
-> **Estado:** las lecturas están comprobadas en un VT40X. **Los cambios de sonido y el guardado en el ampli solo se han probado contra un simulador.** Haz la primera prueba con POWER LEVEL al mínimo. Los pasos están en [docs/diseno.md](docs/diseno.md#primera-prueba-con-sonido).
+> **Estado:** las lecturas están comprobadas en un VT40X. También lo están un cambio de reverb y la restauración del sonido anterior. **El resto de los cambios y el guardado en el ampli solo se han probado contra un simulador.** Haz la primera prueba con POWER LEVEL al mínimo. Los pasos están en [docs/diseno.md](docs/diseno.md#primera-prueba-con-sonido).
 
 ## Instalar
 

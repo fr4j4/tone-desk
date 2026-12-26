@@ -17,7 +17,7 @@
 
 ## Reglas de seguridad
 
-Todas tienen pruebas contra un ampli simulado. **[Sin probar]** en uno real, salvo las lecturas.
+Todas tienen pruebas contra un ampli simulado. En un VT40X se comprobó la base que usan: leer, copiar, cambiar un parámetro, restaurar y releer. **[VT40X]** Las reglas en sí, a través de las herramientas MCP, siguen **[Sin probar]** en uno real.
 
 1. **Copia antes de cambiar.** `try_tone`, `adjust_parameter` y `restore_live` guardan primero el sonido actual.
 2. **El volumen no sube solo.** `try_tone` conserva el volumen actual. Subirlo más de 1 punto exige `allowLouder`.
@@ -33,7 +33,7 @@ La frase de confirmación protege contra errores, pero quien llama a la herramie
 
 - **El documento oficial manda** cuando las fuentes no coinciden. Las diferencias están en [protocolo.md](protocolo.md#diferencias-entre-las-fuentes).
 - **Conservar los bytes que no entendemos.** Cada tono guarda sus 62 bytes además de los valores legibles, y al editar solo cambia lo editado.
-- **Enviar el tono completo en un mensaje.** Evita estados intermedios y la ráfaga de los pedales. Si el ampli lo rechaza, se envía valor por valor.
+- **Enviar el tono completo en un mensaje.** Evita estados intermedios y la ráfaga de los pedales. Un VT40X lo aceptó. **[VT40X]** Si un ampli lo rechaza, se envía valor por valor. **[Sin probar]**
 - **Guardar sin cambiar de programa.** `4C` no selecciona el espacio, así que no debería alterar lo que suena. Después se compara y se informa si cambió.
 - **Al cambiar un solo tipo de pedal, el ampli elige los demás valores.** Así se respetan los que la persona haya personalizado.
 - **Datos personales fuera de Git.** La biblioteca, las copias y los respaldos quedan en `data/` y `personal/`. Las pruebas usan tonos inventados y un mensaje de referencia escrito desde el documento oficial.
@@ -41,7 +41,7 @@ La frase de confirmación protege contra errores, pero quien llama a la herramie
 
 ## Orden de trabajo, pensando en practicar
 
-1. Primera prueba con sonido y restauración.
+1. Primera prueba con sonido y restauración. Hecha la parte silenciosa (pasos 1 a 3 de más abajo); falta escuchar.
 2. Tonos conversados, con notas sobre qué gustó y con qué guitarra.
 3. Tonos por canción, y delay según el tempo.
 4. Lista de práctica para avanzar con una tecla o un pedal MIDI.
@@ -50,7 +50,7 @@ La frase de confirmación protege contra errores, pero quien llama a la herramie
 
 ## Primera prueba con sonido
 
-Con POWER LEVEL al mínimo y sin otro editor abierto:
+Los pasos 1 a 3 ya se hicieron en un VT40X, con resultado correcto ([detalle](protocolo.md#primera-prueba-de-cambio-en-un-vt40x)). Con POWER LEVEL al mínimo y sin otro editor abierto:
 
 1. Leer el sonido actual y comprobar que coincide con lo esperado.
 2. Cambiar un valor pequeño que no suba el volumen: `reverb.mix`, 0.5 menos.

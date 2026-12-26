@@ -15,13 +15,14 @@ Todos son SysEx: `F0 42 30 00 01 34 <función> <datos> F7`.
 | `1C 00 pp` | PC → ampli | Pide un programa del usuario. Responde `4C 00 pp` + programa | [VT40X] |
 | `1C 01 pp` | PC → ampli | Pide un programa de fábrica | [Sin probar] |
 | `31 00 pp` | PC → ampli | Pide datos personalizados (0 a 3). Responde `65 00 pp` + datos | [VT40X] |
-| `40` + programa | PC → ampli | Carga un programa completo en el sonido actual, sin guardarlo | [Sin probar] |
+| `40` + programa | PC → ampli | Carga un programa completo en el sonido actual, sin guardarlo | [VT40X] |
 | `4C 00 pp` + programa | PC → ampli | Guarda un programa en la memoria interna | [Sin probar] |
 | `65 00 pp` + datos | PC → ampli | Guarda datos personalizados | [Sin probar], sin implementar |
 | `11 00 pp` | PC → ampli | Guarda el sonido actual en un espacio. Responde `21` o `22` | [Sin probar], sin implementar |
-| `41 id sub lo hi` | Ambos | Cambia un parámetro, o avisa que cambió | [Sin probar] |
+| `41 id sub lo hi` | Ambos | Cambia un parámetro, o avisa que cambió | [VT40X] solo `reverb.mix` desde el PC; el resto, [Sin probar] |
 | `4E mm pp` | Ambos | Cambia de modo o programa, o avisa que cambió | [Sin probar], sin implementar |
-| `23` / `24` / `26` | Ampli → PC | Recibido / error en los datos / error de formato | [Sin probar] |
+| `23` | Ampli → PC | Recibido | [VT40X] |
+| `24` / `26` | Ampli → PC | Error en los datos / error de formato | [Sin probar] |
 
 - `pp` va de 0 a 7 para los espacios A1 a B4. `mm` es 0 usuario, 1 fábrica, 2 manual.
 - En `41`, el valor usa 14 bits: `lo` lleva los 7 bajos y `hi` los 7 altos. Por ejemplo, 10 Hz son 10000 mHz, que se envían como `10 4E`.
@@ -93,6 +94,20 @@ La lista de modelos y tipos, en el orden de sus números, está en [`src/spec.ts
 | `40` hacia el ampli | El documento de vox-amp-librarian no lo describe como envío | Carga el sonido actual | Se envía. OsciTronix también lo hace en su código |
 
 Dos observaciones en un VT40X apoyan los índices oficiales del Phaser: el ampli nunca aceptó el 04, y «manual» no quedaba como se enviaba. **[Terceros: vox-preset-cli]**
+
+## Primera prueba de cambio en un VT40X
+
+26 de diciembre de 2026, con POWER LEVEL al mínimo. Todo lo de esta sección es **[VT40X]**, en una sola prueba.
+
+| Paso | Mensaje | Respuesta | Resultado al releer |
+|---|---|---|---|
+| Bajar `reverb.mix` de 3.6 a 3.1 | `41 08 00 1F 00` | `23`, en unos 2 ms | Solo cambió ese byte (posición `38`, de 36 a 31) |
+| Restaurar el sonido anterior | `40` + programa completo, un solo mensaje | `23`, en unos 58 ms | Los 62 bytes idénticos a la copia |
+
+- El modo y el programa seleccionado no cambiaron, y los 8 programas guardados siguieron iguales.
+- No llegaron avisos intercalados durante la prueba.
+- Se comprobó lo que el ampli informa, no cómo suena.
+- El programa restaurado solo difería en la reverb. Falta probar `40` con otro modelo de ampli u otros pedales. **[Sin probar]**
 
 ## Comportamientos que hay que cuidar
 
