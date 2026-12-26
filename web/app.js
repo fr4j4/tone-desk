@@ -1,3 +1,4 @@
+import { iniciarTamanos, reajustar } from '/tamanos.js';
 import { crearPerilla, numero } from '/perilla.js';
 import { GRUPOS, PEDALES, ampli, crearDibujo, icono, ui, vestirAmpli, vestirPedal } from '/equipo.js';
 
@@ -637,7 +638,7 @@ function pintar() {
 
 function conectar() {
   const s = new EventSource('/api/eventos');
-  s.addEventListener('estado', (e) => { estado = JSON.parse(e.data); pintar(); });
+  s.addEventListener('estado', (e) => { const primera = !estado?.programa; estado = JSON.parse(e.data); pintar(); if (primera) reajustar(); });
   s.addEventListener('texto', (e) => {
     const { id, texto: t } = JSON.parse(e.data);
     const p = document.querySelector(`[data-m="${id}"]`);
@@ -658,4 +659,4 @@ function conectar() {
 }
 
 opciones = await pedir('opciones');
-if (opciones) { armar(); conectar(); }
+if (opciones) { armar(); iniciarTamanos(); conectar(); }

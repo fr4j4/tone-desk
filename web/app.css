@@ -42,7 +42,7 @@ input, textarea { width: 100%; min-height: 40px; border: 1px solid var(--borde);
 ::placeholder { color: var(--tenue); opacity: 1; }
 
 /* Estructura: PC en tres columnas, sin desplazar la página. */
-body { display: grid; height: var(--alto); overflow: hidden; grid-template: "cab cab cab" auto "bib cen cha" minmax(0, 1fr) "bib cen ped" auto / 272px minmax(0, 1fr) 336px; }
+body { display: grid; height: var(--alto); overflow: hidden; grid-template: "cab cab cab" auto "bib cen cha" minmax(0, 1fr) "bib cen ped" auto / var(--izq, 272px) minmax(0, 1fr) var(--der, 336px); }
 .cabecera { grid-area: cab; } .biblioteca { grid-area: bib; } .centro { grid-area: cen; } .charla-caja { grid-area: cha; } .pedir { grid-area: ped; }
 .pestanas { display: none; }
 
@@ -62,6 +62,27 @@ body { display: grid; height: var(--alto); overflow: hidden; grid-template: "cab
 .chip-volumen b { min-width: 1.7em; text-align: right; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .chip-volumen .ui { display: block; width: 18px; height: 18px; }
 .chip-volumen.abierto { border-color: var(--ojo); color: var(--ojo); }
+
+/* Tamaños: --zl agranda cabecera y costados; --za y --ze, el ampli y los efectos (tamanos.js). */
+@media (min-width: 1240px) {
+  .cabecera, .biblioteca, .charla-caja, .pedir, .linea, dialog, .avisos p { zoom: var(--zl, 1); }
+  .amp { zoom: var(--za, 1); }
+  .efectos { zoom: var(--ze, 1); }
+  .centro > .linea { max-width: calc(1080px * var(--za, 1) / var(--zl, 1)); }
+}
+.borde { display: none; }
+@media (min-width: 1240px) {
+  .borde { display: block; position: relative; z-index: 4; touch-action: none; }
+  .borde::after { content: ""; position: absolute; border-radius: 2px; background: var(--borde-2); opacity: 0; transition: opacity .12s; }
+  .borde:hover::after, .borde:focus-visible::after, .borde.moviendo::after { opacity: 1; background: var(--claro); }
+  .borde-izq, .borde-der { grid-row: 2 / 4; width: 12px; cursor: col-resize; }
+  .borde-izq { grid-column: 2; justify-self: start; margin-left: -6px; }
+  .borde-der { grid-column: 2; justify-self: end; margin-right: -6px; }
+  .borde-izq::after, .borde-der::after { inset: 0 4px; }
+  .borde-medio { flex: none; height: 12px; margin-block: -12px; cursor: row-resize; }
+  .borde-medio::after { inset: 4px 0; }
+  .borde-medio::before { content: ""; position: absolute; inset: 4px calc(50% - 22px); border-radius: 2px; background: var(--borde-2); }
+}
 
 /* Biblioteca */
 .biblioteca { display: flex; flex-direction: column; min-height: 0; background: var(--panel); border-right: 1px solid #000; }
@@ -207,9 +228,9 @@ body { display: grid; height: var(--alto); overflow: hidden; grid-template: "cab
 .ia-mini { display: none; }
 
 /* Ventanas */
-.velo { position: fixed; inset: 60px 0 0; z-index: 6; background: #000a; }
-dialog { position: fixed; z-index: 7; inset: 76px 0 auto; margin: 0 auto; width: min(30rem, calc(100vw - 2rem)); max-height: calc(var(--alto) - 92px); overflow-y: auto; border: 1px solid var(--borde-2); border-radius: 14px; padding: 1.1rem; background: var(--panel); color: var(--claro); box-shadow: 0 12px 50px #000c; }
-dialog.ancho { width: min(52rem, calc(100vw - 2rem)); }
+.velo { position: fixed; inset: calc(60px * var(--zl, 1)) 0 0; z-index: 6; background: #000a; }
+dialog { position: fixed; z-index: 7; inset: 76px 0 auto; margin: 0 auto; width: min(30rem, calc(100vw - 2rem)); max-height: calc(var(--alto) / var(--zl, 1) - 92px); overflow-y: auto; border: 1px solid var(--borde-2); border-radius: 14px; padding: 1.1rem; background: var(--panel); color: var(--claro); box-shadow: 0 12px 50px #000c; }
+dialog.ancho { width: min(52rem, calc(100vw / var(--zl, 1) - 2rem)); }
 dialog > h2 { padding-right: 2.5rem; overflow-wrap: anywhere; }
 dialog > h2:focus { outline: 0; box-shadow: none; }
 dialog .cerrar { position: absolute; top: .6rem; right: .6rem; }
@@ -246,7 +267,7 @@ dialog li + li { margin-top: .35rem; }
 .lista-historial span { color: var(--tenue); }
 .lista-copias { list-style: none; padding: 0; margin-top: .8rem; display: grid; gap: .4rem; }
 .lista-copias button { width: 100%; justify-content: space-between; gap: 1rem; text-align: left; }
-.avisos { position: fixed; z-index: 9; inset: 70px 1rem auto; display: grid; justify-items: center; gap: .5rem; pointer-events: none; }
+.avisos { position: fixed; z-index: 9; inset: calc(70px * var(--zl, 1)) 1rem auto; display: grid; justify-items: center; gap: .5rem; pointer-events: none; }
 .avisos p { display: flex; align-items: center; gap: 1rem; max-width: 34rem; padding: .6rem 1rem; border-radius: 8px; background: var(--claro); color: #17181a; box-shadow: 0 4px 18px #000a; font-weight: 500; pointer-events: auto; }
 .avisos button { min-height: 32px; padding: 0 .7rem; border: 0; border-radius: 6px; background: #17181a; color: #fff; font: 600 .95rem/1 var(--rotulo); }
 
@@ -275,7 +296,6 @@ dialog li + li { margin-top: .35rem; }
   .pisar { margin-top: 4px; min-height: 40px; }
 }
 @media (min-width: 1240px) and (max-width: 1399px) {
-  body { grid-template-columns: 212px minmax(0, 1fr) 262px; }
   .centro { padding-inline: 10px; }
   .amp { padding-inline: 14px; }
   .amp .ajustes { gap: 6px 8px; }

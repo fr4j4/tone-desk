@@ -21,6 +21,7 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 ## Interfaz
 
 - **PC** (desde 1240 px de ancho): biblioteca, ampli con sus tres efectos y asistente, todo en una pantalla y sin desplazar la página.
+- En el PC todo crece hasta llenar la ventana (`web/tamanos.js`). Los bordes de la biblioteca, del asistente y entre el ampli y los efectos se arrastran; doble clic los devuelve a su lugar. Cada navegador recuerda los suyos.
 - **Teléfono y tableta:** una franja muestra el camino completo del sonido y se toca lo que se quiere ajustar. El cuadro para pedir cambios está siempre abajo, y la respuesta aparece ahí mismo.
 - Cada uno de los 21 efectos tiene su color, su forma y un dibujo que sigue a sus perillas (`web/equipo.js`). Los amplis también cambian de color. Los dibujos son una ayuda visual: no miden el sonido.
 - Nada cambia de alto cuando cambia un efecto o aparece un mensaje. La explicación de cada control sale en la línea fija de arriba.
