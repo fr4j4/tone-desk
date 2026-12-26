@@ -31,6 +31,7 @@
 - USER A, B y C del selector de amplis guardan modelos personalizados. De fábrica traen BOUTIQUE CL, BRIT 1959 y BOUTIQUE METAL. **[Oficial]**
 - El protocolo permite personalizar también los valores iniciales de los pedales y la reverb. Hay 4 bloques de datos para eso (0 a 3). **[Oficial]** Los 4 responden a la petición de lectura. **[VT40X]**
 - Por USB hay parámetros que el panel no tiene, como el tono del delay o el pre-delay de la reverb. **[Oficial]**
+- El documento MIDI de VOX no tiene ningún parámetro de gabinete o parlante: no aparece separado del modelo de ampli. **[Oficial: ausencia comprobada en el documento v1.0]** No consta si cada modelo incluye internamente su propio gabinete.
 
 ## Útil para practicar
 
