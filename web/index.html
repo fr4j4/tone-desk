@@ -19,6 +19,7 @@
     <div class="cabecera-botones">
       <button type="button" id="guardar" class="boton">Guardar tono</button>
       <button type="button" id="copias" class="boton">Copias</button>
+      <button type="button" id="ver-avisos" class="boton">Avisos</button>
     </div>
   </header>
 
@@ -42,7 +43,7 @@
       <label class="modelo">Tipo de ampli <select id="modelo"></select></label>
       <div id="perillas" class="perillas"></div>
       <div class="bloqueo">
-        <button type="button" id="bloqueo" class="interruptor" role="switch" aria-checked="true"><span><b>Bloquear volumen</b><small>Mientras está puesto, nadie puede subirlo desde la app. «Bajar volumen» funciona siempre. El asistente nunca puede mover el volumen ni este bloqueo.</small></span><i></i></button>
+        <button type="button" id="bloqueo" class="interruptor" role="switch" aria-checked="true"><span><b>Bloquear volumen</b><small>Mientras está puesto, la app nunca cambia el volumen, ni para subirlo ni para bajarlo. Muévelo en el ampli. El asistente nunca puede moverlo ni quitar este bloqueo.</small></span><i></i></button>
       </div>
       <div id="interruptores" class="interruptores"></div>
     </section>
@@ -81,7 +82,7 @@
   </main>
 
   <section class="volumen" aria-label="Volumen">
-    <button type="button" id="bajar" class="bajar">Bajar volumen</button>
+    <button type="button" id="bajar" class="bajar" disabled><b>Volumen bloqueado</b><small>Muévelo en el ampli</small></button>
     <div class="medidor">
       <p><span class="medidor-nombre">Volumen</span> <output id="vol">–</output> <span id="tope">tope –</span></p>
       <div class="barra" aria-hidden="true"><span id="vol-barra"></span><i id="tope-marca"></i></div>
@@ -100,14 +101,21 @@
       <li>Toca la guitarra y sube Power Level de a poco.</li>
     </ol>
     <p>El volumen del programa está en <strong id="d-activar-vol"></strong>. La app no lo cambia, y queda bloqueado.</p>
+    <label class="casilla"><input type="checkbox" id="activar-no"> No volver a mostrar: activar los cambios al abrir la app</label>
     <div class="dialogo-botones"><button type="button" class="boton fuerte" id="activar-si">Power Level está al mínimo: activar</button><button type="button" class="boton" data-cerrar>Seguir sin cambiar nada</button></div>
   </dialog>
   <dialog id="d-confirmar" aria-labelledby="d-confirmar-t">
     <h2 id="d-confirmar-t">Puede sonar más fuerte</h2>
     <p id="d-confirmar-que"></p>
     <p>Baja Power Level en el ampli y súbelo de a poco. El volumen del programa no cambia.</p>
-    <label id="d-confirmar-no" class="casilla"><input type="checkbox" id="no-preguntar"> No volver a preguntar por controles sueltos en esta sesión</label>
+    <label class="casilla"><input type="checkbox" id="no-preguntar"> <span id="d-confirmar-no"></span></label>
     <div class="dialogo-botones"><button type="button" class="boton fuerte" id="confirmar-si">Hacer el cambio</button><button type="button" class="boton" data-cerrar>Cancelar</button></div>
+  </dialog>
+  <dialog id="d-avisos" aria-labelledby="d-avisos-t">
+    <h2 id="d-avisos-t">Avisos antes de un cambio</h2>
+    <p>Un aviso apagado deja pasar el cambio sin preguntar. Se recuerda al cerrar la app.</p>
+    <div id="lista-avisos"></div>
+    <div class="dialogo-botones"><button type="button" class="boton" data-cerrar>Cerrar</button></div>
   </dialog>
   <dialog id="d-historial" aria-labelledby="d-historial-t">
     <h2 id="d-historial-t">Qué cambió</h2>

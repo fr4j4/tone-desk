@@ -5,21 +5,22 @@ import { Amp, type LiveState } from '../amp.js';
 import { completeProgram, decodeProgram, encodeProgram, type PartialProgram, type Program } from '../program.js';
 import { changeFor, louderSettings, Service } from '../service.js';
 import { AMP_FIELDS, PEDALS, PEDAL_SLOTS, type FieldSpec, type PedalSlot, type Value } from '../spec.js';
-import { toHex, type Store, type Tone } from '../store.js';
+import { toHex, toneBytes, type Store, type Tone } from '../store.js';
 import type { Transport } from '../transport.js';
+import { Avisos, type NombreAviso } from './avisos.js';
 import { Cola } from './cola.js';
 import { diferencias, nombreDe, textoValor, type Cambio } from './etiquetas.js';
-import { Guardia, type Registro } from './guardia.js';
+import { Guardia, LecturaVieja, type Registro } from './guardia.js';
 import { PASO, PASO_TOPE, Volumen } from './volumen.js';
 
 /** Error con un mensaje pensado para la persona. */
 export class Aviso extends Error {}
 /** En el ampli real, la persona confirma antes de algo que puede sonar más fuerte. */
 export class PideConfirmar extends Error {
-  constructor(readonly motivos: string[], /** No se puede pedir que deje de preguntar. */ readonly siempre: boolean) { super('Puede sonar más fuerte. Confirma antes de seguir.'); }
+  constructor(readonly motivos: string[], /** El aviso que se puede apagar. */ readonly aviso: NombreAviso) { super('Puede sonar más fuerte. Confirma antes de seguir.'); }
 }
 const SOLO_LECTURA = 'La app está en solo lectura: no cambia nada en el ampli. La persona puede tocar «Activar cambios» en la página.';
-export interface OpcionesEstudio { real?: boolean; registro?: Registro; /** Motivo para no usar el ampli, como otro programa abierto. */ impedimento?: () => string | null }
+export interface OpcionesEstudio { real?: boolean; avisos?: Avisos; registro?: Registro; /** Motivo para no usar el ampli, como otro programa abierto. */ impedimento?: () => string | null }
 
 export type Quien = 'persona' | 'ia' | 'ampli';
 export interface Entrada {
@@ -35,6 +36,8 @@ export interface ResultadoIA { aplicado: boolean; esperandoPersona: boolean; cam
 /** Escalón de las perillas que pueden sonar más fuerte. */
 const ESCALON = 0.3;
 const GESTO_MS = 1500;
+/** Hasta aquí, los cambios van de a uno y el volumen ni siquiera viaja. */
+const POCOS = 8;
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function valorEn(p: Program, ruta: string): Value | undefined {
@@ -95,6 +98,7 @@ export class Estudio extends EventEmitter {
   readonly cola = new Cola();
   readonly volumen: Volumen;
   readonly guardia: Guardia;
+  readonly avisos: Avisos;
   private soloLectura: boolean;
   private motivo: string | null = null;
   private relectura: NodeJS.Timeout | undefined;
@@ -115,6 +119,9 @@ export class Estudio extends EventEmitter {
     super();
     this.guardia = new Guardia(abrir, opciones.registro);
     this.guardia.soloLectura = this.soloLectura = opciones.real === true;
+    this.avisos = opciones.avisos ?? new Avisos();
+    this.guardia.bloqueado = () => this.volumen.bloqueado;
+    this.guardia.alVolumen = (v) => { if (this.vivo) { this.vivo.volumen = v; this.vivo.program.amp.volume = v; this.avisar(); } };
     this.guardia.puedeSubir = (v) => !this.volumen.bloqueado && this.volumen.tope !== null && v <= this.volumen.tope;
     this.guardia.alAviso = () => { clearTimeout(this.relectura); this.relectura = setTimeout(() => void this.leer().catch(() => undefined), 200); };
     this.service = new Service(store, () => this.guardia.abrir('sonido'));
@@ -151,6 +158,8 @@ export class Estudio extends EventEmitter {
         this.fijar(live);
         this.error = null;
         if (volvio || otro) this.pausar(volvio ? 'El ampli se volvió a conectar.' : 'El ampli cambió de programa.', this.vivo!.volumen);
+        // Sin ese aviso, los cambios se activan solos tras cada lectura nueva.
+        if (this.soloLectura && !traba && !this.avisos.mostrar('activar')) this.habilitar();
         if (!igual) this.avisar();
         return live;
       } catch (e) {
@@ -171,7 +180,7 @@ export class Estudio extends EventEmitter {
       historial: this.historial.slice(-12).reverse().map(publica),
       puedeDeshacer: this.historial.some((e) => !e.deshecho),
       propuestas: this.propuestas.filter((p) => p.estado === 'pendiente').map(({ id, titulo, cambios, motivos, estado }): Propuesta => ({ id, titulo, cambios, motivos, estado })),
-      tonos: this.tonos,
+      tonos: this.tonos, avisos: this.avisos.todos(),
     };
   }
 
@@ -189,9 +198,12 @@ export class Estudio extends EventEmitter {
     await this.leer();
     const traba = this.opciones.impedimento?.();
     if (traba) throw new Aviso(traba);
-    this.guardia.soloLectura = this.soloLectura = false;
-    this.motivo = null;
+    this.habilitar();
+  }
+  ponerAviso(aviso: NombreAviso, mostrar: boolean): void {
+    this.avisos.poner(aviso, mostrar);
     this.avisar();
+    if (aviso === 'activar' && this.soloLectura) void this.leer().catch(() => undefined);
   }
   bloquearVolumen(si: boolean): void {
     if (!si) this.escribible();
@@ -206,26 +218,25 @@ export class Estudio extends EventEmitter {
     const f = campo(p, ruta);
     if (f && typeof valor === 'number' && f.kind !== 'bool' && f.kind !== 'choice') {
       const meta = this.normal(ruta, valor);
-      this.confirmar(confirmado, motivosDe(p, completeProgram(changeFor(ruta, meta), p)), false);
+      this.confirmar(confirmado, motivosDe(p, completeProgram(changeFor(ruta, meta), p)), 'sueltos');
       this.objetivos.set(ruta, { valor: meta, quien: 'persona', clave: ruta, titulo: nombreDe(ruta) });
       this.avisar();
       void this.bombear();
       return;
     }
     if (!f && !['type', 'enabled'].includes(ruta.split('.')[1] ?? '') && ruta !== 'amp.model') throw new Aviso(`No existe el control "${ruta.slice(0, 40)}".`);
-    this.confirmar(confirmado, motivosDe(p, completeProgram(changeFor(ruta, valor), p)), ruta === 'amp.model');
+    this.confirmar(confirmado, motivosDe(p, completeProgram(changeFor(ruta, valor), p)), ruta === 'amp.model' ? 'tonos' : 'sueltos');
     this.objetivos.clear();
     await this.enviar(() => this.aplicar(changeFor(ruta, valor), 'persona', nombreDe(ruta)));
   }
 
   async cargarTono(id: string, confirmado = false): Promise<void> {
     this.escribible();
-    this.confirmar(confirmado, motivosDe(this.listo().program, this.store.getTone(id).program), true, true);
+    this.confirmar(confirmado, motivosDe(this.listo().program, this.store.getTone(id).program), 'tonos', true);
     this.objetivos.clear();
     await this.enviar(async () => {
-      await this.releer();
       const tono = this.store.getTone(id);
-      const r = await this.service.tryTone({ toneId: id });
+      const r = await this.poner(toneBytes(tono), 'antes-de-probar');
       this.anotar('persona', `tono «${tono.name}»`, r.snapshotId, r.program, `tono-${randomUUID()}`);
       this.fijarPrograma(r.program);
       this.tono = { id, name: tono.name, program: r.program };
@@ -237,13 +248,12 @@ export class Estudio extends EventEmitter {
 
   async deshacer(confirmado = false): Promise<void> {
     this.escribible();
-    this.confirmar(confirmado, motivosDe(this.listo().program, this.ultima().antes), false);
+    this.confirmar(confirmado, motivosDe(this.listo().program, this.ultima().antes), 'sueltos');
     this.objetivos.clear();
     await this.enviar(async () => {
-      await this.releer();
       const e = this.ultima();
-      const r = await this.service.tryTone({ snapshotId: e.copia });
-      for (const c of diferencias(this.listo().program, r.program)) this.anotarMovido(c.ruta, c.de, c.a);
+      const r = await this.poner(toneBytes(this.store.getSnapshot(e.copia)), 'antes-de-probar');
+      for (const c of diferencias(r.antes, r.program)) this.anotarMovido(c.ruta, c.de, c.a);
       this.fijarPrograma(r.program);
       e.deshecho = true;
       this.tono = e.tonoAntes;
@@ -254,11 +264,10 @@ export class Estudio extends EventEmitter {
 
   async restaurar(copia: string, confirmado = false): Promise<void> {
     this.escribible();
-    this.confirmar(confirmado, motivosDe(this.listo().program, this.store.getSnapshot(copia).program), true, true);
+    this.confirmar(confirmado, motivosDe(this.listo().program, this.store.getSnapshot(copia).program), 'tonos', true);
     this.objetivos.clear();
     await this.enviar(async () => {
-      await this.releer();
-      const r = await this.service.tryTone({ snapshotId: copia });
+      const r = await this.poner(toneBytes(this.store.getSnapshot(copia)), 'antes-de-probar');
       this.anotar('persona', 'Volver a una copia', r.snapshotId, r.program, `copia-${randomUUID()}`);
       this.fijarPrograma(r.program);
       this.tono = { id: null, name: r.program.name || 'Copia anterior', program: r.program };
@@ -289,10 +298,10 @@ export class Estudio extends EventEmitter {
   async subirVolumen(): Promise<number> { this.escribible(); return this.vigilado(this.volumen.subir()); }
   fijarTope(a: number, desde: number, confirmado: boolean): void { this.volumen.fijarTope(a, desde, confirmado); this.avisar(); }
 
-  async aceptarPropuesta(id: string, confirmado = false): Promise<void> {
+  /** La tarjeta de la propuesta ya es el aviso: tocar «Probar» lo confirma. */
+  async aceptarPropuesta(id: string): Promise<void> {
     this.escribible();
     const prop = this.pendiente(id);
-    this.confirmar(confirmado, prop.motivos, !!prop.tono || prop.cambios.some((c) => c.ruta === 'amp.model'), !!prop.tono);
     prop.estado = 'probada';
     this.objetivos.clear();
     try {
@@ -316,7 +325,17 @@ export class Estudio extends EventEmitter {
   // ---- Lo que puede hacer la IA -----------------------------------------------------------
 
   /** Aplica el cambio, salvo que pueda sonar más fuerte: entonces queda como propuesta para la persona. */
-  iaCambiar(turno: string, parche: PartialProgram, titulo: string, tono: { id: string; name: string } | null = null): Promise<ResultadoIA> {
+  async iaCambiar(turno: string, parche: PartialProgram, titulo: string, tono: { id: string; name: string } | null = null): Promise<ResultadoIA> {
+    const r = await this.iaPreparar(turno, parche, titulo, tono);
+    if (!r.esperandoPersona || this.avisos.mostrar('ia')) return r;
+    // La persona apagó ese aviso: se aplica de una vez, y se espera a que las perillas lleguen.
+    const p = this.propuestas.find((x) => x.turno === turno && x.estado === 'pendiente');
+    if (!p) return r;
+    await this.aceptarPropuesta(p.id);
+    for (let i = 0; i < 200 && this.objetivos.size; i++) await espera(this.ritmoMs);
+    return { ...r, aplicado: true, esperandoPersona: false };
+  }
+  private iaPreparar(turno: string, parche: PartialProgram, titulo: string, tono: { id: string; name: string } | null): Promise<ResultadoIA> {
     const traeVolumen = parche.amp?.volume !== undefined;
     parche = sinVolumen(parche);
     return this.enviar(async () => {
@@ -380,14 +399,20 @@ export class Estudio extends EventEmitter {
 
   private escribible(): void { if (this.soloLectura) throw new Aviso(SOLO_LECTURA); }
   /** `entero` pregunta aunque no haya motivos a la vista: es un sonido completo. */
-  private confirmar(confirmado: boolean, motivos: string[], siempre: boolean, entero = false): void {
-    if (this.opciones.real && !confirmado && (entero || motivos.length)) throw new PideConfirmar(motivos, siempre);
+  private confirmar(confirmado: boolean, motivos: string[], aviso: NombreAviso, entero = false): void {
+    if (this.opciones.real && !confirmado && this.avisos.mostrar(aviso) && (entero || motivos.length)) throw new PideConfirmar(motivos, aviso);
+  }
+  private habilitar(): void {
+    this.guardia.soloLectura = this.soloLectura = false;
+    this.motivo = null;
+    this.avisar();
   }
   /** Nada de lo que estaba en camino se envía después. */
   private pausar(motivo: string, volumen: number | null = null): void {
     this.objetivos.clear();
     this.volumen.reiniciar(volumen);
     if (this.opciones.real) { this.guardia.soloLectura = this.soloLectura = true; this.motivo = motivo; this.cola.vaciar(new Aviso(`${motivo} Se detuvo lo que estaba pendiente.`)); }
+    if (!this.error && !this.avisos.mostrar('activar')) this.guardia.alAviso();
     this.avisar();
   }
   private desconectar(mensaje: string): void {
@@ -410,7 +435,33 @@ export class Estudio extends EventEmitter {
     this.pausar('El ampli cambió de programa.', this.vivo.volumen);
     throw new Aviso('El ampli cambió de programa. No se envió nada.');
   }
-  private async releer(): Promise<void> { const live = await this.conAmp((amp) => amp.readLive()); this.mismoPrograma(live); this.fijar(live); }
+  /**
+   * Todo sonido completo pasa por aquí. Lleva el volumen recién leído; si alguien mueve algo en el ampli
+   * después de esa lectura, no se envía: se espera y se lee otra vez. Al final se comprueba, sin corregir.
+   */
+  private async poner(meta: Uint8Array | ((live: LiveState) => Uint8Array), razon: string) {
+    let copia: string | null = null;
+    for (let intento = 0; ; intento++) {
+      await this.guardia.calma();
+      this.escribible();
+      try {
+        return await this.conAmp(async (amp) => {
+          const live = await amp.readLive();
+          this.mismoPrograma(live);
+          this.fijar(live);
+          const datos = typeof meta === 'function' ? meta(live) : meta;
+          const antes = live.program;
+          copia ??= this.store.saveSnapshot(razon, live.mode, live.data).id;
+          const desde = Date.now();
+          const r = await amp.applyLive(datos);
+          const { valor, cuando } = this.guardia.volumenAvisado;
+          const esperado = cuando >= desde ? valor : antes.amp.volume;
+          if (r.volume !== esperado) this.emit('aviso', `Revisa el volumen en el ampli: quedó en ${textoValor('amp.volume', r.volume)}. La app no lo corrige.`);
+          return { ...r, antes, snapshotId: copia };
+        });
+      } catch (e) { if (!(e instanceof LecturaVieja) || intento >= 5) throw e; }
+    }
+  }
 
   private listo() {
     if (!this.vivo) throw new Aviso('Todavía no hay conexión con el ampli.');
@@ -428,7 +479,7 @@ export class Estudio extends EventEmitter {
   }
   private recargarTonos(): void { this.tonos = this.store.listTones().map(resumen); }
   private async conAmp<T>(trabajo: (amp: Amp) => Promise<T>): Promise<T> {
-    const amp = new Amp(this.guardia.abrir('sonido'));
+    const amp = new Amp(this.guardia.abrir('sonido'), { few: POCOS });
     try { return await trabajo(amp); } finally { amp.close(); }
   }
   private fijar(live: LiveState): void {
@@ -444,20 +495,17 @@ export class Estudio extends EventEmitter {
 
   /** Dentro de la cola: copia, envía el sonido completo en un mensaje y anota. Amp conserva el volumen. */
   private async aplicar(parche: PartialProgram, quien: Quien, titulo: string, clave = `${quien}-${randomUUID()}`): Promise<void> {
-    await this.conAmp(async (amp) => {
-      const live = await amp.readLive();
-      this.mismoPrograma(live);
-      const meta = completeProgram(sinVolumen(parche), live.program);
-      const datos = encodeProgram(meta, live.data);
-      if (toHex(datos) === toHex(live.data)) return this.fijar(live);
-      const copia = this.store.saveSnapshot('antes-de-ajustar', live.mode, live.data);
-      const r = await amp.applyLive(datos);
-      this.fijar(live);
-      this.anotar(quien, titulo, copia.id, r.program, clave);
-      if (quien === 'persona') for (const c of diferencias(live.program, r.program)) this.anotarMovido(c.ruta, c.de, c.a);
-      this.fijarPrograma(r.program);
-      this.fallos(r);
-    });
+    await this.guardia.calma();
+    const live = await this.conAmp((amp) => amp.readLive());
+    this.mismoPrograma(live);
+    this.fijar(live);
+    const datos = (l: LiveState) => encodeProgram(completeProgram(sinVolumen(parche), l.program), l.data);
+    if (toHex(datos(live)) === toHex(live.data)) return;
+    const r = await this.poner(datos, 'antes-de-ajustar');
+    this.anotar(quien, titulo, r.snapshotId, r.program, clave);
+    if (quien === 'persona') for (const c of diferencias(r.antes, r.program)) this.anotarMovido(c.ruta, c.de, c.a);
+    this.fijarPrograma(r.program);
+    this.fallos(r);
     this.avisar();
   }
 

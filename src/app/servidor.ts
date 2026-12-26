@@ -6,6 +6,7 @@ import type { AddressInfo } from 'node:net';
 import path from 'node:path';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { PROJECT_DIR } from '../store.js';
+import { esAviso } from './avisos.js';
 import type { Asistente } from './asistente.js';
 import { catalogo } from './etiquetas.js';
 import { Aviso, PideConfirmar, type Estudio } from './estudio.js';
@@ -158,7 +159,7 @@ export class ServidorApp {
       return this.archivo(res, u.pathname);
     } catch (e) {
       const conocido = e instanceof Rechazo ? e.codigo : e instanceof Aviso || e instanceof PideConfirmar || e instanceof ErrorVolumen ? 409 : 400;
-      if (!res.headersSent) this.json(res, conocido, { error: (e as Error).message, ...(e instanceof PideConfirmar ? { confirmar: { motivos: e.motivos, siempre: e.siempre } } : {}) });
+      if (!res.headersSent) this.json(res, conocido, { error: (e as Error).message, ...(e instanceof PideConfirmar ? { confirmar: { motivos: e.motivos, aviso: e.aviso } } : {}) });
       else res.end();
     }
   }
@@ -208,9 +209,10 @@ export class ServidorApp {
       guardar: () => e.guardarTono({ nombre: texto(b.nombre, 'el nombre'), cancion: String(b.cancion ?? ''), comentarios: String(b.comentarios ?? '') }),
       deshacer: () => e.deshacer(si),
       restaurar: () => e.restaurar(texto(b.id, 'la copia'), si),
-      'propuesta/probar': () => e.aceptarPropuesta(texto(b.id, 'la propuesta'), si),
+      'propuesta/probar': () => e.aceptarPropuesta(texto(b.id, 'la propuesta')),
       'propuesta/descartar': () => e.descartarPropuesta(texto(b.id, 'la propuesta')),
       activar: () => { if (!si) throw new Aviso('Confirma primero que Power Level está al mínimo.'); return e.activarCambios(); },
+      avisos: () => { if (!esAviso(b.aviso) || typeof b.mostrar !== 'boolean') throw new Rechazo(400, 'Falta el aviso.'); return e.ponerAviso(b.aviso, b.mostrar); },
       'volumen/bloquear': () => { if (typeof b.bloqueado !== 'boolean') throw new Rechazo(400, 'Falta el bloqueo.'); return e.bloquearVolumen(b.bloqueado); },
       // Subir no acepta un valor: siempre es un paso.
       'volumen/bajar': () => e.bajarVolumen(numero(b.cuanto, 'cuánto bajar')),

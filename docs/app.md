@@ -1,6 +1,6 @@
 # La app gráfica y su asistente
 
-> **Estado:** funciona con un simulador y se conecta a un ampli real con `--ampli`. **Los cambios desde la página todavía no se han probado en un ampli real.**
+> **Estado:** funciona con un simulador y se conecta a un ampli real con `--ampli`. En un ampli real se probaron la ganancia y cargar sonidos completos; el resto, solo con el simulador.
 
 ```sh
 npm install
@@ -37,18 +37,17 @@ Hay un solo proceso dueño del ampli. Las pantallas y la IA pasan por él.
 
 - La IA no puede moverlo, ni hacia arriba ni hacia abajo. No existe una herramienta para eso, `amp.volume` se rechaza y un volumen dentro de un tono se descarta. Además, `Amp` reenvía siempre el que leyó del ampli.
 - Tonos, copias y deshacer tampoco lo mueven.
-- **Bloquear volumen**, bajo las perillas, viene puesto en cada arranque. Mientras está, nadie puede subir el volumen ni el tope, y una subida en curso se detiene. Bajar siempre funciona. La IA ve si está puesto, pero no puede ponerlo ni quitarlo, y que esté quitado no le permite nada.
-- **Bajar** es inmediato: interrumpe una subida en curso y también detiene las perillas que venían subiendo.
+- **Bloquear volumen**, bajo las perillas, viene puesto en cada arranque. Mientras está, **la app no cambia el volumen de ninguna forma, ni para subirlo ni para bajarlo**, y no sube el tope. Se mueve en el ampli, y la app muestra el valor nuevo. La IA ve si está puesto, pero no puede ponerlo ni quitarlo, y que esté quitado no le permite nada.
+- **Bajar**, sin el bloqueo, es inmediato: interrumpe una subida en curso y también detiene las perillas que venían subiendo.
 - **Subir** avanza 0,5 por toque, en escalones de 0,1. La orden no acepta un valor, y no se puede pedir otra subida hasta que termine.
 - **El tope** parte en el volumen leído del ampli. Subirlo exige confirmar aparte y avanza de a 1 punto. Se reinicia al cerrar la app.
-- Los diálogos de la página no bloquean el botón «Bajar volumen».
 - **Límites:** la app no mide el sonido, no controla Power Level y no impide que alguien suba el volumen con la perilla del ampli.
 
 El candado de `Service` y del servidor MCP no cambió. `volumen.ts` es un camino aparte que solo usan los botones de la página.
 
 ## Cambios que pueden sonar más fuerte
 
-- Si los pide la IA, no se aplican: quedan como propuesta con un botón «Probar». Deshacer también pasa por ahí si vuelve a algo que podría sonar más fuerte. Un turno junta todo en una sola tarjeta.
+- Si los pide la IA, no se aplican: quedan como propuesta con un botón «Probar», salvo que la persona elija aplicarlos directamente. Deshacer también pasa por ahí si vuelve a algo que podría sonar más fuerte. Un turno junta todo en una sola tarjeta.
 - Si la persona mueve una perilla, sube de a 0,3 hasta llegar.
 - Cambiar de tono, de ampli o de pedal, o tocar «Probar» en una propuesta con esos cambios, se aplica de una vez, con el mismo volumen.
 - La detección amplía `louderSettings` con brillo extra, válvulas, clase, ecualización del pedal 1 y otros casos. Es una regla escrita a mano: puede equivocarse.
@@ -96,14 +95,26 @@ npm run app -- --ampli
 
 - **Antes de abrir**, se niega a arrancar si otro programa tiene el ampli (`src/candado.ts`) o si hay un servidor MCP `vox-ai` anterior al candado. También hace una copia de `data/` en `~/.local/state/vox-ai/respaldos/`.
 - Usa la biblioteca real, `data/`. En una copia de trabajo de Git, usa la de la carpeta principal. Agrega copias y tonos nuevos; nunca reemplaza un tono.
-- **Parte en solo lectura.** Solo lee el modo y el sonido. Para cambiar algo, la persona toca «Activar cambios» y confirma que Power Level está al mínimo. Hay que hacerlo en cada arranque, y la IA no puede.
+- **Parte en solo lectura.** Solo lee el modo y el sonido. Para cambiar algo, la persona toca «Activar cambios» y confirma que Power Level está al mínimo. Hay que hacerlo en cada arranque, salvo que apague ese aviso. La IA no puede.
 - Si se corta la conexión, vuelve la conexión o alguien cambia de programa en el ampli, descarta lo pendiente, vuelve a solo lectura y bloquea el volumen. El tope queda en el más bajo entre el anterior y el volumen leído.
-- Lo que puede sonar más fuerte pide confirmación. Para controles sueltos se puede dejar de preguntar hasta volver a solo lectura; para sonidos completos y tipos de ampli, no.
 - Usa una sola conexión MIDI. `src/app/guardia.ts` revisa cada mensaje justo antes de enviarlo: rechaza escrituras en A1–B4, un sonido con un volumen distinto del último leído, un volumen que no venga de sus botones y un cambio de tipo de ampli por separado.
-- **Bajar volumen** es lo único que también escribe en solo lectura: es la salida de emergencia.
 - Todo lo que sale y llega queda en `~/.local/state/vox-ai/midi-<fecha>.jsonl`, solo en este PC.
 
 Si alguien mueve el volumen en el ampli, la app lo muestra y no lo corrige, aunque pase el tope. Volver a elegir el mismo programa en el ampli se ve igual que mover sus perillas, así que no vuelve a solo lectura.
+
+### El volumen al cargar un sonido completo
+
+El mensaje de sonido completo siempre incluye un volumen, así que la app hace esto:
+
+1. Si cambian hasta 8 controles, y no el tipo de ampli ni de efecto, los envía sueltos. El volumen no viaja.
+2. Si no, espera a que nadie haya movido una perilla del ampli en 300 ms, lee el volumen y envía ese mismo valor de inmediato. Si el ampli avisa cualquier movimiento después de la lectura, no envía: vuelve a leer.
+3. Al terminar, lee otra vez. Si el volumen no es el esperado, avisa y no lo corrige.
+
+**Lo que no se puede evitar:** el ampli tarda unos 60 ms en confirmar un sonido completo. Si alguien empieza a girar VOLUME justo en ese momento, el ampli podría quedarse con el valor anterior al giro. La perilla física manda de nuevo en cuanto se vuelve a mover.
+
+### Avisos
+
+Cada aviso tiene «No volver a mostrar»: activar cambios, controles sueltos que pueden sonar más fuerte, tonos completos y tipo de ampli, y propuestas del asistente. Se recuerda en `~/.local/state/vox-ai/avisos.json` (el simulador usa el suyo) y se vuelve a encender en «Avisos». Sin el de activar, la app permite cambios sola tras leer el ampli, al abrir y al reconectar; abrir sigue sin escribir nada. Subir el tope siempre confirma. La IA no puede tocar esto.
 
 ### Candado en la copia principal
 

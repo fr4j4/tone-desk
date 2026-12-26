@@ -12,6 +12,7 @@ import { openMidi } from '../transport.js';
 import { Asistente } from './asistente.js';
 import { Claude } from './claude.js';
 import { bytesEjemplo, sembrar } from './ejemplos.js';
+import { Avisos } from './avisos.js';
 import { Estudio } from './estudio.js';
 import type { Registro } from './guardia.js';
 import { ServidorApp } from './servidor.js';
@@ -56,7 +57,7 @@ function simulador(): Estudio {
   }
   sembrar(store);
   const ampli = new FakeAmp(bytesEjemplo(0), SLOTS.map((_, i) => bytesEjemplo(i)));
-  return new Estudio(store, () => { ampli.open++; return ampli; });
+  return new Estudio(store, () => { ampli.open++; return ampli; }, 60, { avisos: new Avisos(path.join(datos, 'avisos.json')) });
 }
 
 /** Todo lo que sale y llega, para poder revisarlo después. Las respuestas repetidas se resumen. */
@@ -91,7 +92,7 @@ async function ampliReal(): Promise<Estudio> {
   mkdirSync(path.dirname(respaldo), { recursive: true, mode: 0o700 });
   cpSync(datos, respaldo, { recursive: true, errorOnExist: true, force: false });
   console.log(`Biblioteca: ${datos}\nRespaldo de la biblioteca: ${respaldo}`);
-  return new Estudio(new Store(path.join(datos, 'library'), datos), () => openMidi(), 60, { real: true, registro: registroMidi(), impedimento });
+  return new Estudio(new Store(path.join(datos, 'library'), datos), () => openMidi(), 60, { real: true, avisos: new Avisos(path.join(estadoLocal, 'avisos.json')), registro: registroMidi(), impedimento });
 }
 
 const estudio = o.ampli ? await ampliReal() : simulador();
@@ -110,7 +111,7 @@ try { await servidor.abrir({ puerto, ...(red ? { red } : {}) }); } catch (e) {
 }
 void asistente.comprobar();
 
-console.log(`${o.ampli ? '\nAMPLI REAL, en solo lectura hasta que actives los cambios en la página.' : '\nSIMULADOR: no hay ningún ampli conectado.'}\n\nAbre en este PC:  ${servidor.url}`);
+console.log(`${o.ampli ? `\nAMPLI REAL. ${estudio.estado().conexion.soloLectura ? 'En solo lectura hasta que actives los cambios en la página.' : 'Los cambios están activados, porque apagaste ese aviso. El volumen parte bloqueado.'}` : '\nSIMULADOR: no hay ningún ampli conectado.'}\n\nAbre en este PC:  ${servidor.url}`);
 if (servidor.urlRed) {
   const enlace = `${servidor.urlRed}/entrar?codigo=${servidor.codigo}`;
   const qr = qrcode(0, 'M');

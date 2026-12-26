@@ -13,7 +13,7 @@ export const PASO_TOPE = 1;
 const ESCALON = 0.1;
 
 export class ErrorVolumen extends Error {}
-const BLOQUEADO = 'El volumen está bloqueado. Quita el bloqueo, bajo las perillas, para poder subirlo.';
+const BLOQUEADO = 'El volumen está bloqueado. Muévelo en el ampli, o quita el bloqueo bajo las perillas.';
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const redondo = (n: number) => Math.round(n * 10) / 10;
 
@@ -21,7 +21,7 @@ export class Volumen {
   /** Vacío hasta leer el ampli por primera vez: sin tope conocido no se puede subir. */
   tope: number | null = null;
   subiendo = false;
-  /** Puesto en cada arranque. Mientras está, nada sube el volumen ni el tope. Bajar siempre funciona. */
+  /** Puesto en cada arranque. Mientras está, la app no mueve el volumen, ni para bajarlo, y no sube el tope. */
   bloqueado = true;
   private orden = 0;
 
@@ -49,6 +49,7 @@ export class Volumen {
 
   /** Baja de inmediato: interrumpe una subida en curso y pasa delante de todo lo que espera. */
   bajar(cuanto: number): Promise<number> {
+    if (this.bloqueado) return Promise.reject(new ErrorVolumen(BLOQUEADO));
     if (!Number.isFinite(cuanto) || cuanto <= 0) return Promise.reject(new ErrorVolumen('Indica cuánto bajar.'));
     this.orden++;
     return this.cola.hacer(() => this.conPuerto(async (puerto, amp) => {

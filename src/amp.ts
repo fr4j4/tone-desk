@@ -32,7 +32,7 @@ const READ_COMMANDS = new Set([0x10, 0x12, 0x1c]);
 export class Amp {
   constructor(
     private readonly transport: Transport,
-    private readonly options: { readOnly?: boolean; timeoutMs?: number; quietMs?: number } = {},
+    private readonly options: { readOnly?: boolean; timeoutMs?: number; quietMs?: number; /** Up to this many changes go one by one, without resending the volume. */ few?: number } = {},
   ) {}
 
   close(): void { this.transport.close(); }
@@ -105,6 +105,10 @@ export class Amp {
     const now = await this.readLive();
     data = withVolumeOf(data, now.data);
     const goal = decodeProgram(data);
+    const changes = liveChanges(now.program, goal);
+    if (changes.length <= (this.options.few ?? -1) && !changes.some((c) => c.path === 'amp.model' || c.path === 'amp.volume' || c.path.endsWith('.type'))) {
+      return this.report('parameters', goal, await this.send(changes));
+    }
     try {
       await this.exchange(writeLive(data), 'ack');
       // The amp may still announce its own values for a new model or pedal type.
@@ -117,8 +121,7 @@ export class Amp {
     if (now.program.amp.model !== goal.amp.model) {
       throw new Error('El ampli rechazó el tono completo. No se cambió el modelo por separado, porque el volumen podría saltar.');
     }
-    const rejected = await this.send(liveChanges(now.program, goal));
-    return this.report('parameters', goal, rejected);
+    return this.report('parameters', goal, await this.send(changes));
   }
 
   /** Changes one parameter, never the volume or the model. With a new pedal type, the amp picks the other values of that pedal. */

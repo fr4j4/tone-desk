@@ -42,7 +42,7 @@ npm run app              # con un simulador
 npm run app -- --ampli   # con el ampli real; parte en solo lectura
 ```
 
-Perillas, tonos y un asistente que usa tu sesión de Claude Code, sin API keys. Los cambios desde la página todavía no se han probado en un ampli real. Ver [la app](docs/app.md).
+Perillas, tonos y un asistente que usa tu sesión de Claude Code, sin API keys. Ver [la app](docs/app.md).
 
 ## Otros comandos
 

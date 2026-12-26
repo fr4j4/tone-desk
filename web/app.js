@@ -27,18 +27,19 @@ function avisar(texto) {
 }
 
 // Antes de algo que puede sonar más fuerte en el ampli real. Una pregunta a la vez.
-let responder = null, sinPreguntar = false;
-function confirmar({ motivos, siempre }) {
-  if (!siempre && sinPreguntar) return true;
+const NO_MOSTRAR = { sueltos: 'No volver a mostrar para controles sueltos', tonos: 'No volver a mostrar para tonos completos y tipo de ampli' };
+let responder = null;
+function confirmar({ motivos, aviso }) {
   responder?.(false);
   texto($('d-confirmar-que'), motivos.length ? `Cambia: ${motivos.join(', ')}.` : 'Es un sonido completo, y puede oírse a otro nivel.');
-  $('d-confirmar-no').hidden = siempre;
+  texto($('d-confirmar-no'), NO_MOSTRAR[aviso]);
   $('no-preguntar').checked = false;
   return new Promise((ok) => {
-    responder = (si) => { responder = null; if (si && !siempre && $('no-preguntar').checked) sinPreguntar = true; ok(si); };
+    responder = (si) => { responder = null; if (si && $('no-preguntar').checked) noMostrar(aviso); ok(si); };
     abrir('d-confirmar');
   });
 }
+const noMostrar = (aviso) => pedir('avisos', { aviso, mostrar: false });
 $('confirmar-si').addEventListener('click', () => { responder?.(true); $('d-confirmar').close(); });
 $('d-confirmar').addEventListener('close', () => { if (!$('d-confirmar').open) responder?.(false); });
 
@@ -159,6 +160,9 @@ function pintarVolumen() {
   document.querySelector('.barra').style.setProperty('--t', (v.tope ?? 0) / 10);
   if ($('bloqueo').getAttribute('aria-checked') !== String(v.bloqueado)) $('bloqueo').setAttribute('aria-checked', v.bloqueado);
   texto($('subir'), v.bloqueado ? 'Bloqueado' : 'Subir 0,5');
+  $('bajar').disabled = $('cero').disabled = v.bloqueado || estado.conexion.soloLectura;
+  texto($('bajar').children[0], v.bloqueado ? 'Volumen bloqueado' : 'Bajar volumen');
+  texto($('bajar').children[1], v.bloqueado ? 'Muévelo en el ampli' : 'un punto menos');
   $('subir').disabled = v.bloqueado || estado.conexion.soloLectura || v.subiendo || v.actual === null || v.actual >= v.tope;
   $('cambiar-tope').disabled = v.tope === null;
   texto($('d-tope-actual'), numero(v.tope ?? 0));
@@ -191,7 +195,6 @@ function pintarUltimo() {
   $('activar').hidden = !c.soloLectura;
   $('activar').disabled = !c.ok;
   $('deshacer').disabled = !estado.puedeDeshacer;
-  if (c.soloLectura) sinPreguntar = false;
   if ($('d-historial').open) pintarHistorial();
 }
 function pintarHistorial() {
@@ -261,10 +264,11 @@ function pintarAsistente() {
   $('propuestas').replaceChildren(...propuestas.map((p) => {
     const probar = el('button', { type: 'button', className: 'boton fuerte', textContent: 'Probar' });
     const no = el('button', { type: 'button', className: 'boton', textContent: 'Ahora no' });
-    probar.addEventListener('click', () => pedir('propuesta/probar', { id: p.id }));
+    const directo = el('input', { type: 'checkbox' });
+    probar.addEventListener('click', async () => { if (await pedir('propuesta/probar', { id: p.id }) && directo.checked) noMostrar('ia'); });
     no.addEventListener('click', () => pedir('propuesta/descartar', { id: p.id }));
     return el('article', { className: 'propuesta' }, el('h3', { textContent: p.titulo }), el('ul', {}, ...p.cambios.map((c) => el('li', { textContent: c.texto }))),
-      el('p', { textContent: 'Puede sonar más fuerte. El volumen no cambia; ten a mano Power Level.' }), el('div', {}, probar, no));
+      el('p', { textContent: 'Puede sonar más fuerte. El volumen no cambia; ten a mano Power Level.' }), el('label', { className: 'casilla' }, directo, 'No volver a mostrar: aplicar directamente'), el('div', {}, probar, no));
   }));
   if (propuestas.length) alFinal();
 }
@@ -277,6 +281,7 @@ function pintar() {
   texto($('insignia'), real ? 'AMPLI REAL' : 'SIMULADOR');
   $('conexion').classList.toggle('ok', estado.conexion.ok);
   texto($('conexion-texto'), !c.ok ? 'Sin conexión' : !real ? 'Sin ampli real' : c.programa?.startsWith('slot ') ? `Programa ${c.programa.slice(5)}` : 'Conectado');
+  for (const [k, c] of interruptoresAviso) c(estado.avisos[k]);
   pintarControles(); pintarVolumen(); pintarUltimo(); pintarTonos(); pintarAsistente();
 }
 
@@ -316,8 +321,8 @@ $('tope-subir').addEventListener('click', tope(1));
 $('tope-bajar').addEventListener('click', tope(-1));
 
 // Resto
-$('activar').addEventListener('click', () => abrir('d-activar'));
-$('activar-si').addEventListener('click', async () => { if (await pedir('activar', { confirmado: true })) $('d-activar').close(); });
+$('activar').addEventListener('click', () => { $('activar-no').checked = false; abrir('d-activar'); });
+$('activar-si').addEventListener('click', async () => { if (!await pedir('activar', { confirmado: true })) return; if ($('activar-no').checked) await noMostrar('activar'); $('d-activar').close(); });
 $('ultimo').addEventListener('click', () => { if (!estado) return; if (estado.conexion.soloLectura && estado.conexion.ok) return abrir('d-activar'); pintarHistorial(); abrir('d-historial'); });
 $('deshacer').addEventListener('click', () => pedir('deshacer', {}));
 $('buscar').addEventListener('input', () => estado && pintarTonos());
@@ -347,6 +352,21 @@ document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click'
   scrollTo(0, 0);
   if (b.dataset.ir === 'asistente') alFinal();
 }));
+
+// Avisos
+const interruptoresAviso = new Map([
+  ['activar', 'Activar cambios', 'pregunta al abrir la app y al reconectar'],
+  ['sueltos', 'Controles sueltos', 'cuando uno puede sonar más fuerte'],
+  ['tonos', 'Tonos completos y tipo de ampli', 'cada vez que cargas uno'],
+  ['ia', 'Propuestas del asistente', 'espera tu permiso si puede sonar más fuerte'],
+].map(([k, nombre, ayuda]) => {
+  const b = el('button', { type: 'button', className: 'interruptor' }, el('span', {}, el('b', { textContent: nombre }), el('small', { textContent: ayuda })), el('i'));
+  b.setAttribute('role', 'switch');
+  b.addEventListener('click', () => pedir('avisos', { aviso: k, mostrar: !estado.avisos[k] }));
+  $('lista-avisos').append(b);
+  return [k, (si) => b.setAttribute('aria-checked', si)];
+}));
+$('ver-avisos').addEventListener('click', () => abrir('d-avisos'));
 
 // Asistente
 $('sugerencias').append(...['Dame más brillo', 'Algo limpio y suave', 'Un solo neoclásico'].map((t) => {
