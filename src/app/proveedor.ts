@@ -1,5 +1,5 @@
 /** Lo mínimo que debe cumplir un programa de IA para usarse en la app. */
-export type Fallo = 'sin-programa' | 'sin-sesion' | 'limite' | 'tiempo' | 'cancelado' | 'otro';
+export type Fallo = 'sin-programa' | 'sin-sesion' | 'limite' | 'tiempo' | 'cancelado' | 'sin-conversacion' | 'otro';
 
 export interface Pedido {
   mensaje: string;
@@ -9,9 +9,16 @@ export interface Pedido {
   /** Puerta privada a las herramientas. El secreto solo vale durante este turno. */
   mcp: { url: string; secreto: string };
   herramientas: readonly string[];
+  /** Buscar y leer páginas de internet. */
+  web: boolean;
+  /** Topes del turno. Sin ellos, los del programa. */
+  pasos?: number;
+  limiteMs?: number;
   signal: AbortSignal;
 }
-export type Suceso = { tipo: 'texto'; texto: string } | { tipo: 'herramienta'; nombre: string };
+/** Una página de internet. `leida`: se abrió; si no, solo apareció en la búsqueda. */
+export interface Fuente { url: string; titulo: string; leida: boolean }
+export type Suceso = { tipo: 'texto'; texto: string } | { tipo: 'herramienta'; nombre: string; detalle?: string } | { tipo: 'fuente'; fuente: Fuente };
 export interface Resultado { sesion: string | null; texto: string; fallo?: Fallo; detalle?: string }
 export interface Disponible { ok: boolean; fallo?: Fallo; mensaje?: string }
 

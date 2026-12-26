@@ -44,7 +44,8 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 | `src/app/guardia.ts` | Dueña de la conexión; revisa cada mensaje antes de enviarlo |
 | `src/candado.ts` | Un solo programa usa el ampli a la vez |
 | `src/app/cola.ts` | Una operación a la vez; bajar el volumen pasa primero |
-| `src/app/asistente.ts` | Conversación, instrucciones para la IA, detener |
+| `src/app/asistente.ts` | Conversación principal, hilos, cola de mensajes, detener, memoria |
+| `src/app/instrucciones.ts` | Lo que se le dice a la IA, incluido cuándo usar hilos |
 | `src/app/herramientas-ia.ts` | Lo único que la IA puede hacer |
 | `src/app/proveedor.ts`, `claude.ts`, `proveedor-falso.ts` | Interfaz para programas de IA, Claude Code y uno de prueba |
 | `src/fake-amp.ts` | Simulador, compartido con las pruebas |
@@ -80,10 +81,12 @@ Usa el programa **Claude Code** instalado en el PC, con la sesión que la person
 
 ```text
 claude -p --output-format stream-json --verbose --include-partial-messages
-  --tools "" --strict-mcp-config --mcp-config <archivo privado>
-  --allowedTools <las 11 herramientas> --permission-mode dontAsk --permission-prompts none
+  --tools WebSearch,WebFetch --strict-mcp-config --mcp-config <archivo privado>
+  --allowedTools <las del ampli, las de hilos y las dos de internet>
+  --disallowedTools WebFetch(domain:localhost),WebFetch(domain:127.0.0.1)
+  --permission-mode dontAsk --permission-prompts none
   --restricted --setting-sources "" --disable-slash-commands --no-chrome
-  --system-prompt <instrucciones> --max-turns 16 --model sonnet [--resume <sesión>]
+  --system-prompt <instrucciones> --max-turns 30 --model sonnet [--resume <sesión>]
 ```
 
 - Se ejecuta por su ruta completa y sin shell. El mensaje va por la entrada estándar.
@@ -91,12 +94,28 @@ claude -p --output-format stream-json --verbose --include-partial-messages
 - Si el programa ofrece cualquier herramienta fuera de la lista, también se detiene.
 - Trabaja en una carpeta propia y vacía, `~/.local/state/vox-ai/asistente`. Claude Code guarda ahí asociadas sus conversaciones, dentro de su carpeta habitual.
 - Las herramientas llegan por un puerto aparte, solo para este PC, con un secreto distinto en cada turno. El secreto va en un archivo temporal privado que se borra al terminar.
-- Hay un turno a la vez, un límite de 150 segundos y un botón para detener.
+- Cada conversación hace un turno a la vez: 4 minutos la principal, 10 un hilo. Lo que se escribe mientras responde espera su turno. Detener para todo, también los hilos.
 - `VOX_IA_MODELO` cambia el modelo.
 
 Puede: ver el estado y lo que movió la persona, ver opciones y tonos, ajustar, probar un tono o un efecto guardado, guardar ambos con un nombre nuevo (hasta 3 por turno) y deshacer. **No puede:** mover el volumen, guardar en A1–B4, borrar, cambiar nombres ni reemplazar.
 
 Los nombres y comentarios de los tonos se tratan como datos. Las instrucciones ayudan, pero la protección real son las herramientas: aunque un comentario engañe a la IA, no hay ninguna que mueva el volumen.
+
+### Internet
+
+Usa la búsqueda y la lectura de páginas de Claude Code, sin API key. La página muestra debajo de cada respuesta qué páginas abrió y cuáles solo aparecieron en la búsqueda. Una página puede traer instrucciones engañosas: por eso lo que importa no depende del texto que se le da a la IA, sino de lo que las herramientas permiten.
+
+### Hilos
+
+La IA decide cuándo abrir un hilo: una conversación aparte, con su propia memoria, para una canción, un guitarrista o cualquier tema. Un hilo puede abrir subhilos. La persona solo habla con la conversación principal.
+
+- Un hilo devuelve un informe a quien lo abrió. Cuando le llega a la principal, ella sigue sola y se lo cuenta a la persona.
+- **Solo la conversación principal cambia el ampli.** Los hilos pueden mirar, no cambiar ni guardar, así que nunca hay dos cambiándolo a la vez.
+- Si la principal sigue sola, sus cambios siempre esperan «Probar», aunque ese aviso esté apagado: el sonido no cambia por sorpresa mientras alguien toca.
+- Cada hilo solo alcanza a los que él abrió, y no ve la conversación de la persona.
+- Topes contra un bucle que gaste el plan: 3 trabajando a la vez, 3 niveles y 12 hilos abiertos o seguidos por mensaje de la persona. Si se acaba el plan, se detiene todo y se avisa.
+- La conversación y los hilos se recuerdan en `<datos>/asistente.json`, solo en este PC. Si Claude Code ya olvidó la suya, la app sigue con un repaso.
+- «Más opciones → Lo que investigó el asistente» muestra los informes y sus fuentes.
 
 Para agregar otro programa, como `agy` o `codex`, hay que implementar `Proveedor`. Debe permitir lo mismo: quitar las herramientas propias, usar solo las nuestras y funcionar sin API keys. No se ha comprobado que esos programas lo permitan.
 

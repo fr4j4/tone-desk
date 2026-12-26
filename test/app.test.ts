@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, test, type TestContext } from 'node:test';
 import { Asistente } from '../src/app/asistente.js';
-import { argumentos, Claude, clasificar, entornoLimpio } from '../src/app/claude.js';
+import { argumentos, Claude, enlacesDe, clasificar, entornoLimpio } from '../src/app/claude.js';
 import { bytesEjemplo, sembrar } from '../src/app/ejemplos.js';
 import { Estudio, puedeSonarMasFuerte } from '../src/app/estudio.js';
 import { NOMBRES_IA } from '../src/app/herramientas-ia.js';
@@ -262,12 +262,13 @@ test('asistente: un turno a la vez, detener, y el secreto muere con el turno', a
     tarde = llamar('ajustar', { ruta: 'amp.gain', valor: 1 }).catch((e) => e);
   });
   assert.equal((await post('ia/enviar', { texto: 'hola' })).codigo, 200);
-  assert.match((await post('ia/enviar', { texto: 'otra' })).error!, /todavía/);
+  assert.equal((await post('ia/enviar', { texto: 'otra' })).codigo, 200);
+  assert.equal(asistente.estado().mensajes.at(-1)!.estado, 'cola');
   await hasta(() => !!pedido, 'empieza');
   await post('ia/detener');
   await hasta(() => !asistente.estado().ocupado, 'se detiene');
   await tarde;
-  assert.equal(asistente.estado().mensajes.at(-1)!.estado, 'cancelado');
+  assert.deepEqual(asistente.estado().mensajes.slice(1).map((x) => x.estado), ['cancelado', 'cancelado']);
   assert.equal(decodeProgram(amp.live).amp.gain, 3, 'después de detener no cambia nada');
   const r = await fetch(pedido!.mcp.url, { method: 'POST', headers: { Authorization: `Bearer ${pedido!.mcp.secreto}`, 'Content-Type': 'application/json' }, body: '{}' });
   assert.equal(r.status, 401);
@@ -664,7 +665,7 @@ test('candado: reconoce un servidor vox-ai anterior, y no uno nuevo ni otro prog
 
 // ---- El proveedor de Claude, con un programa de mentira -----------------------------------------
 
-const pedidoDe = (signal = new AbortController().signal): Pedido => ({ mensaje: 'hola; rm -rf $HOME', instrucciones: 'x', sesion: null, mcp: { url: 'http://127.0.0.1:1/mcp', secreto: 'S3CRETO' }, herramientas: NOMBRES_IA, signal });
+const pedidoDe = (signal = new AbortController().signal): Pedido => ({ mensaje: 'hola; rm -rf $HOME', instrucciones: 'x', sesion: null, mcp: { url: 'http://127.0.0.1:1/mcp', secreto: 'S3CRETO' }, herramientas: NOMBRES_IA, web: false, signal });
 const LIMPIAR: string[] = [];
 after(() => LIMPIAR.forEach((p) => { try { process.kill(Number(p), 'SIGKILL'); } catch { /* ya terminó */ } }));
 
@@ -821,4 +822,185 @@ test('efectos: la IA los usa y guarda, pero no los borra, renombra ni reemplaza,
   assert.deepEqual(volumenes(m.amp), []);
   assert.equal(vol(m.amp), 3);
   assert.ok(!NOMBRES_IA.some((n) => /borrar|renombrar|actualizar|favorito|traer/.test(n)));
+});
+
+// ---- Hilos: la IA los abre, la persona habla solo con la conversación principal ----------------------
+
+/** Guion según quién habla: la conversación principal o un hilo. */
+const esHilo = (p: Pedido) => !p.herramientas.includes('ajustar');
+const abrirHilo = async (llamar: Parameters<Guion>[1], titulo: string, encargo = titulo) => JSON.parse((await llamar('abrir_hilo', { titulo, encargo })).texto).id as string;
+
+test('hilos: trabajan aparte, con subhilos, y el informe vuelve solo a la conversación principal', async (t) => {
+  const vistos: string[] = [];
+  const m = await montar(t, async (p, llamar, decir) => {
+    vistos.push(`${esHilo(p) ? 'hilo' : 'principal'}: ${p.mensaje.split('\n')[0]}`);
+    if (!esHilo(p)) {
+      if (p.mensaje.includes('<informe')) return decir(`Encontré: ${/TODO JUNTO/.test(p.mensaje) ? 'todo junto' : 'nada'}`);
+      await abrirHilo(llamar, 'Sonido del disco');
+      return decir('Estoy averiguando.');
+    }
+    if (p.mensaje === 'Sonido del disco') { await abrirHilo(llamar, 'Guitarra'); await abrirHilo(llamar, 'Eco'); return decir('Espero.'); }
+    if (p.mensaje.includes('<informe')) return decir(m.asistente.estado().investigando.length > 1 ? 'Falta uno.' : 'TODO JUNTO');
+    decir(`dato de ${p.mensaje}`);
+  });
+  await m.post('ia/enviar', { texto: '¿cómo sonaba?' });
+  await hasta(() => m.asistente.estado().mensajes.at(-1)?.texto === 'Encontré: todo junto', 'llega el resultado');
+  await hasta(() => !m.asistente.estado().ocupado, 'termina');
+  assert.deepEqual(m.asistente.estado().mensajes.map((x) => x.texto), ['¿cómo sonaba?', 'Estoy averiguando.', 'Encontré: todo junto'], 'la persona no ve los informes');
+  assert.deepEqual(m.asistente.investigaciones().map((h) => [h.titulo, h.estado]).sort(), [['Eco', 'listo'], ['Guitarra', 'listo'], ['Sonido del disco', 'listo']]);
+  assert.equal(vistos.filter((v) => v.startsWith('principal')).length, 2, 'los subhilos informan a su hilo, no a la principal');
+  assert.deepEqual(m.asistente.estado().investigando, []);
+});
+
+test('hilos: no pueden tocar el ampli, el volumen ni la biblioteca, ni alcanzar hilos ajenos', async (t) => {
+  const prohibidos: string[] = [];
+  let ajeno = '';
+  const m = await montar(t, async (p, llamar, decir) => {
+    if (!esHilo(p)) { if (!p.mensaje.includes('<informe')) { ajeno = await abrirHilo(llamar, 'A'); await abrirHilo(llamar, 'B'); } return; }
+    if (p.mensaje === 'A') return decir('listo');
+    for (const [n, a] of [['ajustar', { ruta: 'amp.bass', valor: 1 }], ['ajustar', { ruta: 'amp.volume', valor: 10 }], ['probar_tono', { sonido: { amp: { bass: 1 } } }], ['deshacer', {}], ['guardar_tono', { nombre: 'x' }], ['guardar_efecto', { slot: 'pedal1', nombre: 'x' }], ['probar_efecto', { id: 'x' }], ['volumen', { valor: 10 }], ['escribir_hilo', { id: ajeno, mensaje: 'x' }], ['leer_hilo', { id: ajeno }], ['detener_hilo', { id: ajeno }]] as const) {
+      const r = await llamar(n, a).catch((e: Error) => ({ error: true, texto: e.message }));
+      if (!r.error) prohibidos.push(n);
+    }
+  });
+  const tonos = m.store.listTones().length, vivo = Buffer.from(m.amp.live).toString('hex');
+  await m.pedirIA('investiga');
+  await hasta(() => !m.asistente.estado().investigando.length && !m.asistente.estado().ocupado, 'terminan');
+  assert.deepEqual(prohibidos, []);
+  assert.equal(Buffer.from(m.amp.live).toString('hex'), vivo);
+  assert.equal(m.store.listTones().length, tonos);
+});
+
+test('hilos: cuando la IA sigue sola, un cambio nunca se aplica: queda para tocar Probar, aunque ese aviso esté apagado', async (t) => {
+  const m = await montar(t, async (p, llamar) => {
+    if (esHilo(p)) return;
+    if (p.mensaje.includes('<informe')) { await llamar('ajustar', { ruta: 'amp.bass', valor: 1 }); return; }
+    await abrirHilo(llamar, 'Tema');
+  });
+  await m.post('avisos', { aviso: 'ia', mostrar: false });
+  const antes = decodeProgram(m.amp.live).amp.bass;
+  assert.notEqual(antes, 1);
+  await m.pedirIA('investiga y prepáralo');
+  await hasta(() => m.estudio.estado().propuestas.length === 1, 'queda la propuesta');
+  assert.equal(decodeProgram(m.amp.live).amp.bass, antes);
+  await m.post('propuesta/probar', { id: m.estudio.estado().propuestas[0]!.id });
+  await m.quieto();
+  assert.equal(decodeProgram(m.amp.live).amp.bass, 1);
+});
+
+test('hilos: tres a la vez, con tope por mensaje y por profundidad', async (t) => {
+  let ahora = 0, maximo = 0, abiertos = 0, rechazos = 0;
+  const m = await montar(t, async (p, llamar) => {
+    if (!esHilo(p)) {
+      if (p.mensaje.includes('<informe')) return;
+      for (let i = 0; i < 20; i++) { if ((await llamar('abrir_hilo', { titulo: 'x', encargo: 'x' })).error) rechazos++; else abiertos++; }
+      return;
+    }
+    maximo = Math.max(maximo, ++ahora); await pausa(10); ahora--;
+  });
+  await m.pedirIA('muchos');
+  await hasta(() => !m.asistente.estado().investigando.length, 'terminan');
+  assert.deepEqual([maximo, abiertos, rechazos], [3, 12, 8]);
+  const niveles: string[] = [];
+  m.proveedor.guion = async (p, llamar) => { if (p.mensaje.includes('<informe')) return; niveles.push((await llamar('abrir_hilo', { titulo: 'y', encargo: 'y' })).error ? 'no' : 'sí'); };
+  await m.pedirIA('hondo');
+  await hasta(() => niveles.length === 4, 'llega al fondo');
+  assert.deepEqual(niveles, ['sí', 'sí', 'sí', 'no']);
+});
+
+test('hilos: Detener para todo, y nadie recibe informes de lo detenido', async (t) => {
+  let turnos = 0;
+  const m = await montar(t, async (p, llamar) => {
+    if (esHilo(p)) { await new Promise(() => undefined); }
+    turnos++;
+    await abrirHilo(llamar, 'Largo');
+  });
+  await m.pedirIA('investiga');
+  await hasta(() => m.asistente.estado().investigando.length === 1, 'trabaja');
+  await m.post('ia/detener');
+  await pausa(50);
+  assert.deepEqual([m.asistente.investigaciones()[0]!.estado, m.asistente.estado().investigando.length, m.asistente.estado().ocupado, turnos], ['detenido', 0, false, 1]);
+});
+
+test('hilos: sin plan se avisa una vez y se detiene el resto', async (t) => {
+  let turnos = 0;
+  const m = await montar(t, async (p, llamar) => {
+    if (esHilo(p)) return { fallo: 'limite' };
+    turnos++;
+    for (let i = 0; i < 5; i++) await abrirHilo(llamar, `Tema ${i}`);
+    return undefined;
+  });
+  await m.post('ia/enviar', { texto: 'investiga' });
+  await hasta(() => turnos === 1 && !m.asistente.estado().investigando.length && !m.asistente.estado().ocupado, 'se detiene');
+  await pausa(50);
+  assert.equal(turnos, 1);
+  const avisos = m.asistente.estado().mensajes.filter((x) => x.estado === 'error');
+  assert.ok(avisos.length >= 1 && avisos.length <= 3 && avisos.every((x) => /límite/.test(x.texto)));
+});
+
+test('chat: lo que se escribe mientras responde espera su turno; Detener lo descarta', async (t) => {
+  const pedidos: string[] = [];
+  const m = await montar(t, async (p) => { pedidos.push(p.mensaje); await pausa(40); });
+  await m.post('ia/enviar', { texto: 'uno' });
+  await m.post('ia/enviar', { texto: 'dos' });
+  await m.post('ia/enviar', { texto: 'tres' });
+  assert.deepEqual(m.asistente.estado().mensajes.filter((x) => x.estado === 'cola').map((x) => x.texto), ['dos', 'tres']);
+  await hasta(() => pedidos.length === 2 && !m.asistente.estado().ocupado, 'responde todo');
+  assert.deepEqual(pedidos, ['uno', 'dos\n\ntres']);
+  await m.post('ia/enviar', { texto: 'cuatro' });
+  await m.post('ia/enviar', { texto: 'cinco' });
+  await m.post('ia/detener');
+  await hasta(() => !m.asistente.estado().ocupado, 'para');
+  assert.equal(m.asistente.estado().mensajes.find((x) => x.texto === 'cinco')!.estado, 'cancelado');
+  assert.ok(!pedidos.includes('cinco'));
+});
+
+test('memoria: conversación y hilos siguen al reabrir, y si Claude la olvidó sigue con un repaso', async (t) => {
+  const archivo = path.join(mkdtempSync(path.join(tmpdir(), 'vox-memoria-')), 'asistente.json');
+  const { estudio } = await montar(t);
+  const pedidos: Pedido[] = [];
+  const falso = (olvido: boolean) => ({ nombre: 'x', disponible: async () => ({ ok: true }), responder: async (p: Pedido) => {
+    pedidos.push(p);
+    return olvido && p.sesion ? { sesion: null, texto: '', fallo: 'sin-conversacion' as const } : { sesion: 's1', texto: 'Hecho' };
+  } });
+  const a = new Asistente(estudio, falso(false), archivo);
+  await a.comprobar();
+  a.enviar('me gusta el eco largo');
+  await hasta(() => !a.estado().ocupado, 'responde');
+  await a.cerrar();
+  assert.equal(statSync(archivo).mode & 0o777, 0o600);
+  const b = new Asistente(estudio, falso(true), archivo);
+  await b.comprobar();
+  assert.deepEqual(b.estado().mensajes.map((x) => x.texto), ['me gusta el eco largo', 'Hecho']);
+  b.enviar('sigue');
+  await hasta(() => !b.estado().ocupado, 'responde');
+  assert.deepEqual(pedidos.map((p) => p.sesion), [null, 's1', null]);
+  assert.match(pedidos[2]!.mensaje, /eco largo[\s\S]*sigue$/);
+  writeFileSync(archivo, '{roto');
+  assert.deepEqual(new Asistente(estudio, falso(false), archivo).estado().mensajes, []);
+});
+
+test('claude: con internet solo suma buscar y leer, y junta las fuentes', async () => {
+  const { dir, f } = programa(`
+    fs.writeFileSync(__dirname+'/args.json',JSON.stringify(args));
+    di({type:'system',subtype:'init',apiKeySource:'none',tools:['WebFetch','WebSearch','mcp__ampli__ver_estado']});
+    di({type:'assistant',message:{content:[{type:'tool_use',id:'1',name:'WebSearch',input:{query:'marshall 1959'}}]}});
+    di({type:'user',message:{content:[{type:'tool_result',tool_use_id:'1',content:'Links: []'}]},tool_use_result:{query:'q',results:[{tool_use_id:'x',content:[{title:'Marshall',url:'https://a.example/m'},{title:'malo',url:'javascript:alert(1)'}]}]}});
+    di({type:'assistant',message:{content:[{type:'tool_use',id:'2',name:'WebFetch',input:{url:'https://a.example/m',prompt:'p'}},{type:'tool_use',id:'3',name:'WebFetch',input:{url:'https://b.example/'}}]}});
+    di({type:'user',message:{content:[{type:'tool_result',tool_use_id:'2',content:'ok'}]}});
+    di({type:'user',message:{content:[{type:'tool_result',tool_use_id:'3',is_error:true,content:'404'}]}});
+    di({type:'result',subtype:'success',is_error:false,result:'Hola',session_id:'abc'});`);
+  const sucesos: unknown[] = [];
+  const r = await new Claude(path.join(dir, 'v'), { programa: f }).responder({ ...pedidoDe(), web: true }, (s) => sucesos.push(s));
+  assert.equal(r.fallo, undefined);
+  assert.deepEqual(sucesos, [
+    { tipo: 'herramienta', nombre: 'WebSearch', detalle: 'marshall 1959' }, { tipo: 'fuente', fuente: { url: 'https://a.example/m', titulo: 'Marshall', leida: false } },
+    { tipo: 'herramienta', nombre: 'WebFetch', detalle: 'a.example' }, { tipo: 'herramienta', nombre: 'WebFetch', detalle: 'b.example' }, { tipo: 'fuente', fuente: { url: 'https://a.example/m', titulo: 'a.example', leida: true } },
+  ]);
+  const args = JSON.parse(readFileSync(path.join(dir, 'args.json'), 'utf8')) as string[];
+  assert.equal(args[args.indexOf('--tools') + 1], 'WebSearch,WebFetch');
+  assert.match(args[args.indexOf('--disallowedTools') + 1]!, /localhost/);
+  assert.deepEqual(enlacesDe(null, 'Links: [{"title":"T","url":"https://c.example/"}]\n\nmás'), [{ url: 'https://c.example/', titulo: 'T', leida: false }]);
+  const sin = programa(`di({type:'system',subtype:'init',apiKeySource:'none',tools:['WebSearch']});setInterval(()=>{},1000);`);
+  assert.match((await new Claude(sin.dir, { programa: sin.f }).responder(pedidoDe(), () => undefined)).detalle!, /WebSearch/, 'sin permiso para internet, se detiene');
 });

@@ -96,7 +96,7 @@ async function ampliReal(): Promise<Estudio> {
 }
 
 const estudio = o.ampli ? await ampliReal() : simulador();
-const asistente = new Asistente(estudio, new Claude(path.join(estadoLocal, 'asistente'), process.env.VOX_IA_MODELO ? { modelo: process.env.VOX_IA_MODELO } : {}));
+const asistente = new Asistente(estudio, new Claude(path.join(estadoLocal, 'asistente'), process.env.VOX_IA_MODELO ? { modelo: process.env.VOX_IA_MODELO } : {}), path.join(estudio.store.dataDir, 'asistente.json'));
 const servidor = new ServidorApp(estudio, asistente);
 
 let red: string | undefined;

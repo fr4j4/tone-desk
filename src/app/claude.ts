@@ -6,7 +6,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { accessSync, constants, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
-import type { Disponible, Fallo, Pedido, Proveedor, Resultado, Suceso } from './proveedor.js';
+import type { Disponible, Fallo, Fuente, Pedido, Proveedor, Resultado, Suceso } from './proveedor.js';
 
 /** Lista cerrada: lo que no está aquí no llega al programa, en particular ANTHROPIC_API_KEY y similares. */
 const ENTORNO = ['HOME', 'USER', 'LOGNAME', 'PATH', 'SHELL', 'LANG', 'LC_ALL', 'TZ', 'TMPDIR', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_STATE_HOME', 'XDG_CACHE_HOME',
@@ -31,17 +31,44 @@ const SIN_SESION = 'Claude Code no tiene una sesión iniciada. Abre una terminal
 const SIN_PROGRAMA = 'No encuentro Claude Code en este PC. Instálalo desde claude.com/claude-code, inicia sesión y vuelve aquí.';
 const SOLO_CUENTA = 'Claude Code está configurado con una API key u otro servicio, que se cobra aparte. Esta app solo usa la sesión de tu cuenta: escribe «claude auth login» en una terminal.';
 
+const WEB = ['WebSearch', 'WebFetch'];
+
+/** Solo direcciones de internet: van a la página como enlaces. */
+function fuenteDe(url: unknown, titulo: unknown, leida: boolean): Fuente | null {
+  try {
+    const u = new URL(String(url));
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+    return { url: u.href, titulo: (typeof titulo === 'string' && titulo.trim() ? titulo.trim() : u.hostname.replace(/^www\./, '')).slice(0, 140), leida };
+  } catch { return null; }
+}
+/** Los enlaces de una búsqueda, venga como datos o como texto. */
+export function enlacesDe(datos: unknown, texto: string): Fuente[] {
+  const out: Fuente[] = [];
+  const mirar = (v: unknown): void => {
+    if (Array.isArray(v)) return v.forEach(mirar);
+    if (!v || typeof v !== 'object') return;
+    const o = v as Record<string, unknown>;
+    const f = typeof o.url === 'string' ? fuenteDe(o.url, o.title, false) : null;
+    if (f) out.push(f); else Object.values(o).forEach(mirar);
+  };
+  mirar(datos);
+  if (!out.length) { const l = /Links: (\[.*\])/.exec(texto); if (l) try { mirar(JSON.parse(l[1]!)); } catch { /* otro formato */ } }
+  return out;
+}
+
 export function argumentos(p: Pedido, configMcp: string, modelo: string): string[] {
   return ['-p', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
-    '--tools', '', '--strict-mcp-config', '--mcp-config', configMcp,
-    '--allowedTools', p.herramientas.map((h) => `mcp__ampli__${h}`).join(','),
+    '--tools', p.web ? WEB.join(',') : '', '--strict-mcp-config', '--mcp-config', configMcp,
+    '--allowedTools', [...p.herramientas.map((h) => `mcp__ampli__${h}`), ...(p.web ? WEB : [])].join(','),
+    ...(p.web ? ['--disallowedTools', 'WebFetch(domain:localhost),WebFetch(domain:127.0.0.1)'] : []),
     '--permission-mode', 'dontAsk', '--permission-prompts', 'none',
     '--restricted', '--setting-sources', '', '--disable-slash-commands', '--no-chrome',
-    '--system-prompt', p.instrucciones, '--max-turns', '16', '--model', modelo,
+    '--system-prompt', p.instrucciones, '--max-turns', String(p.pasos ?? 16), '--model', modelo,
     ...(p.sesion ? ['--resume', p.sesion] : [])];
 }
 
 export function clasificar(texto: string): Fallo {
+  if (/no conversation found/i.test(texto)) return 'sin-conversacion';
   if (/usage limit|rate limit|limit reached|hit your .*limit|\b429\b/i.test(texto)) return 'limite';
   if (/not logged in|\/login|authentication|unauthorized|\b401\b|oauth/i.test(texto)) return 'sin-sesion';
   return 'otro';
@@ -99,9 +126,10 @@ export class Claude implements Proveedor {
       const hijo = spawn(programa, args, { cwd: this.carpeta, env: entornoLimpio(this.env), stdio: ['pipe', 'pipe', 'pipe'], detached: true });
       let sesion = p.sesion, texto = '', final: string | null = null, resto = '', errores = '';
       let fallo: Fallo | undefined, detalle: string | undefined;
+      const web = new Map<string, { nombre: string; url?: unknown }>();
       const parar = (f: Fallo, d?: string) => { if (!fallo) { fallo = f; detalle = d; } matar(hijo); };
       const cancelar = () => parar('cancelado');
-      const reloj = setTimeout(() => parar('tiempo'), this.opciones.limiteMs ?? 150_000);
+      const reloj = setTimeout(() => parar('tiempo'), this.opciones.limiteMs ?? p.limiteMs ?? 150_000);
       p.signal.addEventListener('abort', cancelar, { once: true });
       if (p.signal.aborted) cancelar();
 
@@ -111,13 +139,26 @@ export class Claude implements Proveedor {
         if (typeof m.session_id === 'string') sesion = m.session_id;
         if (m.type === 'system' && m.subtype === 'init') {
           if (m.apiKeySource && m.apiKeySource !== 'none') return parar('sin-sesion', SOLO_CUENTA);
-          const extra = (m.tools ?? []).filter((t: string) => !p.herramientas.some((h) => t === `mcp__ampli__${h}`));
+          const extra = (m.tools ?? []).filter((t: string) => !p.herramientas.some((h) => t === `mcp__ampli__${h}`) && !(p.web && WEB.includes(t)));
           if (extra.length) return parar('otro', `Claude Code ofreció herramientas que esta app no permite (${extra.slice(0, 3).join(', ')}). Se detuvo por seguridad.`);
         } else if (m.type === 'stream_event') {
           const d = m.event;
           if (d?.type === 'content_block_start' && d.content_block?.type === 'text' && texto && !texto.endsWith('\n')) { texto += '\n\n'; alSuceder({ tipo: 'texto', texto: '\n\n' }); }
           if (d?.type === 'content_block_delta' && d.delta?.type === 'text_delta') { texto += d.delta.text; alSuceder({ tipo: 'texto', texto: d.delta.text }); }
-          if (d?.type === 'content_block_start' && d.content_block?.type === 'tool_use') alSuceder({ tipo: 'herramienta', nombre: String(d.content_block.name).replace('mcp__ampli__', '') });
+          if (d?.type === 'content_block_start' && d.content_block?.type === 'tool_use' && !WEB.includes(d.content_block.name)) alSuceder({ tipo: 'herramienta', nombre: String(d.content_block.name).replace('mcp__ampli__', '') });
+        } else if (m.type === 'assistant' && Array.isArray(m.message?.content)) {
+          for (const c of m.message.content) {
+            if (c?.type !== 'tool_use' || !WEB.includes(c.name)) continue;
+            web.set(c.id, { nombre: c.name, url: c.input?.url });
+            alSuceder({ tipo: 'herramienta', nombre: c.name, detalle: c.name === 'WebSearch' ? String(c.input?.query ?? '') : fuenteDe(c.input?.url, '', true)?.titulo ?? '' });
+          }
+        } else if (m.type === 'user' && Array.isArray(m.message?.content)) {
+          for (const c of m.message.content) {
+            const w = c?.type === 'tool_result' && !c.is_error ? web.get(c.tool_use_id) : undefined;
+            if (!w) continue;
+            const halladas = w.nombre === 'WebFetch' ? [fuenteDe(w.url, '', true)] : enlacesDe(m.tool_use_result, typeof c.content === 'string' ? c.content : JSON.stringify(c.content));
+            for (const f of halladas) if (f) alSuceder({ tipo: 'fuente', fuente: f });
+          }
         } else if (m.type === 'result') {
           final = typeof m.result === 'string' ? m.result : '';
           if (m.subtype === 'error_max_turns') { fallo ??= 'otro'; detalle ??= 'La respuesta necesitó demasiados pasos. Prueba con un pedido más corto.'; }

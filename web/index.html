@@ -71,8 +71,9 @@
     <div class="charla-cabeza"><h2 id="t-asistente">Asistente</h2><button type="button" id="ia-nueva" class="boton chico">Empezar de nuevo</button></div>
     <div id="charla" class="charla" role="region" aria-label="Conversación" tabindex="0">
       <div id="ia-problema" class="problema" hidden><p></p><button type="button" class="boton">Volver a comprobar</button></div>
-      <div id="ia-inicio"><p>Pide un sonido con tus palabras. El volumen solo lo mueves tú.</p><div id="sugerencias" class="sugerencias"></div></div>
+      <div id="ia-inicio"><p>Pide un sonido con tus palabras, o pregunta por el de una canción: puedo buscarlo en internet. El volumen solo lo mueves tú.</p><div id="sugerencias" class="sugerencias"></div></div>
       <div id="mensajes" class="mensajes" role="log"></div>
+      <ul id="investigando" class="investigando" aria-label="Lo que está averiguando"></ul>
       <div id="propuestas"></div>
     </div>
   </section>
@@ -83,8 +84,8 @@
     <form id="ia-form">
       <label class="oculto" for="ia-texto">Qué quieres cambiar</label>
       <textarea id="ia-texto" rows="1" maxlength="2000" placeholder="Pide un cambio"></textarea>
+      <button type="button" class="icono detener" id="ia-detener" aria-label="Detener" data-ui="parar" hidden></button>
       <button type="submit" class="icono enviar" id="ia-enviar" aria-label="Pedir" data-ui="enviar"></button>
-      <button type="button" class="icono enviar" id="ia-detener" aria-label="Detener" data-ui="parar" hidden></button>
     </form>
   </div>
   <nav class="pestanas" aria-label="Secciones">
@@ -100,6 +101,7 @@
     <div class="menu">
       <button type="button" id="copias" class="boton">Copias anteriores<small>volver a un sonido de antes</small></button>
       <button type="button" id="traer" class="boton">Copiar los 8 programas del ampli<small>los guarda en este PC, sin cambiar el ampli</small></button>
+      <button type="button" id="ver-hilos" class="boton">Lo que investigó el asistente<small>qué encontró y en qué páginas</small></button>
       <button type="button" id="ver-avisos" class="boton">Avisos<small>qué te pregunta la app antes de un cambio</small></button>
     </div>
   </dialog>
@@ -126,6 +128,7 @@
     <p>Un aviso apagado deja pasar el cambio sin preguntar. Se recuerda al cerrar la app.</p>
     <div id="lista-avisos"></div>
   </dialog>
+  <dialog id="d-hilos" class="ancho" aria-labelledby="d-hilos-t"><h2 id="d-hilos-t">Lo que investigó el asistente</h2><div id="lista-hilos" class="lista-hilos"></div></dialog>
   <dialog id="d-historial" aria-labelledby="d-historial-t"><h2 id="d-historial-t">Qué cambió</h2><ul id="lista-historial" class="lista-historial"></ul></dialog>
   <dialog id="d-tope" aria-labelledby="d-tope-t">
     <h2 id="d-tope-t">Tope de volumen</h2>

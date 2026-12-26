@@ -499,6 +499,19 @@ $('traer').addEventListener('click', async () => {
   cerrar();
   avisar(r.nuevos.length ? `Copié ${r.nuevos.length} ${r.nuevos.length === 1 ? 'programa' : 'programas'} del ampli a este PC.${r.repetidos ? ` Los otros ${r.repetidos} ya estaban.` : ''}` : 'Los 8 programas del ampli ya estaban en este PC.');
 });
+const ESTADO_HILO = { cola: 'En espera', trabajando: 'Trabajando', esperando: 'Juntando lo que encontró', listo: '', error: 'No terminó', detenido: 'Detenido' };
+$('ver-hilos').addEventListener('click', async () => {
+  const todos = await pedir('hilos');
+  if (!todos) return;
+  const uno = (h) => {
+    const dentro = todos.filter((x) => x.padre === h.id);
+    return el('details', {}, el('summary', {}, el('b', { textContent: h.titulo }), el('small', { textContent: [ESTADO_HILO[h.estado], new Date(h.cambiado).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' })].filter(Boolean).join(' · ') })),
+      el('p', { textContent: limpio(h.informe) || 'Todavía no hay respuesta.' }), ...(h.fuentes.length ? [fuentesDe(h.fuentes)] : []), ...dentro.map(uno));
+  };
+  $('lista-hilos').replaceChildren(...todos.filter((h) => !h.padre).map(uno));
+  if (!todos.length) $('lista-hilos').append(el('p', { textContent: 'Todavía no investigó nada. Pregúntale, por ejemplo, cómo sonaba un disco que te guste.' }));
+  abrir('d-hilos');
+});
 $('copias').addEventListener('click', async () => {
   const lista = await pedir('copias');
   if (!lista) return;
@@ -524,15 +537,29 @@ const interruptoresAviso = new Map([
 }));
 
 // ---- Asistente ----
-const limpio = (t) => t.replace(/\*\*/g, '');
+const limpio = (t) => t.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1');
+const sitio = (url) => new URL(url).hostname.replace(/^www\./, '');
+function fuentesDe(fuentes) {
+  const enlace = (f) => el('li', {}, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer', textContent: f.titulo }), ` ${f.titulo === sitio(f.url) ? '' : sitio(f.url)}`);
+  const leidas = fuentes.filter((f) => f.leida), otras = fuentes.filter((f) => !f.leida);
+  return el('details', { className: 'fuentes' }, el('summary', { textContent: leidas.length ? `Fuentes: ${[...new Set(leidas.map((f) => sitio(f.url)))].slice(0, 2).join(', ')}${fuentes.length > 2 ? ' y más' : ''}` : `${fuentes.length} ${fuentes.length === 1 ? 'página encontrada' : 'páginas encontradas'}` }),
+    ...(leidas.length ? [el('h4', { textContent: 'Páginas que leyó' }), el('ul', {}, ...leidas.map(enlace))] : []),
+    ...(otras.length ? [el('h4', { textContent: 'También aparecieron en la búsqueda' }), el('ul', {}, ...otras.map(enlace))] : []));
+}
 function pintarMensaje(m) {
   let p = document.querySelector(`[data-m="${m.id}"]`);
   if (!p) { p = el('p', { className: m.de }); p.dataset.m = m.id; $('mensajes').append(p); }
   p.dataset.crudo = m.texto;
   const haciendo = m.haciendo ? `${m.haciendo}…` : '';
   p.textContent = [limpio(m.texto).trim(), haciendo].filter(Boolean).join('\n\n');
+  if (m.de === 'persona' && m.estado !== 'listo') p.append(el('small', { textContent: m.estado === 'cola' ? 'En espera' : 'No se envió' }));
   p.classList.toggle('error', m.estado === 'error');
   p.classList.toggle('haciendo', !m.texto && !!haciendo);
+  const f = JSON.stringify(m.fuentes ?? []);
+  if (p.dataset.fuentes === f) return;
+  p.dataset.fuentes = f;
+  document.querySelector(`[data-f="${m.id}"]`)?.remove();
+  if (m.fuentes?.length) { const d = fuentesDe(m.fuentes); d.dataset.f = m.id; p.after(d); }
 }
 const alFinal = () => { $('charla').scrollTop = $('charla').scrollHeight; };
 /** Sigue lo nuevo, salvo que la persona haya subido a leer. */
@@ -542,13 +569,13 @@ const pedirIA = async (t) => { miniCerrado = null; return pedir('ia/enviar', { t
 // En el teléfono, la última respuesta aparece sobre el cuadro de texto sin salir de donde estás.
 let miniCerrado, miniTexto = '';
 function pintarMini() {
-  const m = estado.ia.mensajes.at(-1), prop = estado.propuestas[0];
-  const clave = prop ? `p-${prop.id}` : m?.de === 'ia' ? m.id : null;
+  const m = estado.ia.mensajes.findLast((x) => x.de === 'ia'), prop = estado.propuestas[0];
+  const clave = prop ? `p-${prop.id}` : m?.id ?? null;
   // Lo que ya estaba antes de abrir la página no salta a la vista.
   if (miniCerrado === undefined) miniCerrado = prop ? null : clave;
   $('ia-mini').hidden = !clave || clave === miniCerrado;
   $('ia-mini').dataset.clave = clave ?? '';
-  miniTexto = prop ? `¿Pruebas «${prop.titulo}»? Puede sonar más fuerte.` : m ? limpio(m.texto).trim() || `${m.haciendo ?? 'Pensando'}…` : '';
+  miniTexto = prop ? `¿Pruebas «${prop.titulo}»?${prop.motivos.length ? ' Puede sonar más fuerte.' : ''}` : m ? limpio(m.texto).trim() || `${m.haciendo ?? 'Pensando'}…` : '';
   texto($('ia-mini-ver').firstChild, miniTexto);
   if ($('ia-mini-botones').dataset.id !== (prop?.id ?? '')) {
     $('ia-mini-botones').dataset.id = prop?.id ?? '';
@@ -568,17 +595,23 @@ function pintarAsistente() {
   const sigue = siguiendo();
   const caja = $('mensajes');
   const ids = new Set(ia.mensajes.map((m) => m.id));
-  for (const p of [...caja.children]) if (!ids.has(p.dataset.m)) p.remove();
+  for (const p of [...caja.children]) if (!ids.has(p.dataset.m ?? p.dataset.f)) p.remove();
   const clave = JSON.stringify(ia.mensajes);
   if (caja.dataset.clave !== clave) { caja.dataset.clave = clave; ia.mensajes.forEach(pintarMensaje); if (sigue) alFinal(); }
   $('ia-inicio').hidden = ia.mensajes.length > 0;
   for (const x of $('sugerencias').children) x.disabled = !ia.disponible;
   $('ia-problema').hidden = ia.disponible;
   texto($('ia-problema').firstElementChild, ia.motivo ?? '');
-  $('ia-enviar').hidden = ia.ocupado;
+  const trabaja = ia.ocupado || ia.investigando.length > 0;
   $('ia-enviar').disabled = !ia.disponible;
-  $('ia-detener').hidden = !ia.ocupado;
-  $('ia-nueva').disabled = ia.ocupado || !ia.mensajes.length;
+  $('ia-detener').hidden = !trabaja;
+  $('ia-nueva').disabled = trabaja || !ia.mensajes.length;
+  const ci = JSON.stringify(ia.investigando);
+  if ($('investigando').dataset.clave !== ci) {
+    $('investigando').dataset.clave = ci;
+    $('investigando').replaceChildren(...ia.investigando.map((h) => { const li = el('li', {}, el('b', { textContent: h.titulo }), el('span', { textContent: h.haciendo })); if (h.nivel > 1) li.className = 'sub'; return li; }));
+    if (sigue) alFinal();
+  }
   $('aviso-propuesta').hidden = !propuestas.length;
   pintarMini();
   const cp = JSON.stringify(propuestas);
@@ -589,12 +622,12 @@ function pintarAsistente() {
     const no = el('button', { type: 'button', className: 'boton', textContent: 'Ahora no' });
     no.addEventListener('click', () => pedir('propuesta/descartar', { id: p.id }));
     return el('article', { className: 'propuesta' }, el('h3', { textContent: p.titulo }), el('ul', {}, ...p.cambios.map((c) => el('li', { textContent: c.texto }))),
-      el('p', { textContent: 'Puede sonar más fuerte. El volumen no cambia; ten a mano Power Level.' }), el('label', { className: 'casilla' }, directo, 'No volver a mostrar: aplicar directamente'),
+      el('p', { textContent: p.motivos.length ? 'Puede sonar más fuerte. El volumen no cambia; ten a mano Power Level.' : 'El volumen no cambia.' }), ...(p.motivos.length ? [el('label', { className: 'casilla' }, directo, 'No volver a mostrar: aplicar directamente')] : []),
       el('div', { className: 'dialogo-botones' }, botonProbar(p.id, () => { if (directo.checked) noMostrar('ia'); }), no));
   }));
   if (propuestas.length) alFinal();
 }
-$('sugerencias').append(...['Dame más brillo', 'Algo limpio y suave', 'Un solo neoclásico'].map((t) => {
+$('sugerencias').append(...['Dame más brillo', 'Algo limpio y suave', '¿Cómo sonaba Malmsteen?'].map((t) => {
   const b = el('button', { type: 'button', className: 'boton chico', textContent: t });
   b.addEventListener('click', () => pedirIA(t));
   return b;
@@ -604,7 +637,7 @@ $('ia-texto').addEventListener('input', crecer);
 $('ia-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const t = $('ia-texto').value.trim();
-  if (t && !estado.ia.ocupado && await pedirIA(t)) { $('ia-texto').value = ''; crecer(); }
+  if (t && await pedirIA(t)) { $('ia-texto').value = ''; crecer(); }
 });
 $('ia-texto').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ia-form').requestSubmit(); } });
 $('ia-detener').addEventListener('click', () => pedir('ia/detener', {}));

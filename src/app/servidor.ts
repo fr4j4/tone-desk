@@ -189,6 +189,7 @@ export class ServidorApp {
       if (ruta === 'estado') return this.json(res, 200, this.estado());
       if (ruta === 'opciones') return this.json(res, 200, catalogo());
       if (ruta === 'copias') return this.json(res, 200, e.copias());
+      if (ruta === 'hilos') return this.json(res, 200, this.asistente.investigaciones());
       if (ruta === 'eventos') {
         res.writeHead(200, { ...CABECERAS, 'Content-Type': 'text/event-stream; charset=utf-8', Connection: 'keep-alive' });
         res.write(`event: estado\ndata: ${JSON.stringify(this.estado())}\n\n`);
@@ -245,7 +246,7 @@ export class ServidorApp {
       const turno = this.asistente.turnoDe((s) => iguales(s, dado));
       if (!turno) return void res.writeHead(401).end();
       if (req.method !== 'POST') return void res.writeHead(405).end();
-      const server = servidorIA(this.estudio, turno);
+      const server = servidorIA(this.estudio, turno, this.asistente);
       const transporte = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
       res.on('close', () => { void transporte.close(); void server.close(); });
       await server.connect(transporte as never);

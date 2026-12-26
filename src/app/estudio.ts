@@ -30,6 +30,8 @@ export interface Entrada {
 }
 interface EntradaInterna extends Entrada { copia: string; antes: Program; tonoAntes: TonoActual | null; clave: string; tocado: number }
 export interface Propuesta { id: string; titulo: string; cambios: Cambio[]; motivos: string[]; estado: 'pendiente' | 'probada' | 'descartada' }
+/** `sinPersona`: la IA siguió sola, al volver una investigación. Entonces nada se aplica: solo propone. */
+export interface TurnoIA { id: string; sinPersona: boolean }
 interface PropuestaInterna extends Propuesta { turno: string; parche: PartialProgram; tono: { id: string; name: string } | null }
 interface TonoActual { id: string | null; name: string; program: Program }
 interface Objetivo { valor: number; quien: Quien; clave: string; titulo: string }
@@ -348,7 +350,7 @@ export class Estudio extends EventEmitter {
     this.objetivos.clear();
     await this.enviar(() => this.aplicar(parche, 'persona', `efecto «${x.name}»`));
   }
-  iaCargarEfecto(turno: string, id: string): Promise<ResultadoIA> {
+  iaCargarEfecto(turno: TurnoIA, id: string): Promise<ResultadoIA> {
     const x = this.store.getEffect(id);
     return this.iaCambiar(turno, this.parcheDe(x), `Efecto «${x.name}»`);
   }
@@ -431,60 +433,60 @@ export class Estudio extends EventEmitter {
   // ---- Lo que puede hacer la IA -----------------------------------------------------------
 
   /** Aplica el cambio, salvo que pueda sonar más fuerte: entonces queda como propuesta para la persona. */
-  async iaCambiar(turno: string, parche: PartialProgram, titulo: string, tono: { id: string; name: string } | null = null): Promise<ResultadoIA> {
+  async iaCambiar(turno: TurnoIA, parche: PartialProgram, titulo: string, tono: { id: string; name: string } | null = null): Promise<ResultadoIA> {
     const r = await this.iaPreparar(turno, parche, titulo, tono);
-    if (!r.esperandoPersona || this.avisos.mostrar('ia')) return r;
+    if (!r.esperandoPersona || this.avisos.mostrar('ia') || turno.sinPersona) return r;
     // La persona apagó ese aviso: se aplica de una vez, y se espera a que las perillas lleguen.
-    const p = this.propuestas.find((x) => x.turno === turno && x.estado === 'pendiente');
+    const p = this.propuestas.find((x) => x.turno === turno.id && x.estado === 'pendiente');
     if (!p) return r;
     await this.aceptarPropuesta(p.id);
     for (let i = 0; i < 200 && this.objetivos.size; i++) await espera(this.ritmoMs);
     return { ...r, aplicado: true, esperandoPersona: false };
   }
-  private iaPreparar(turno: string, parche: PartialProgram, titulo: string, tono: { id: string; name: string } | null): Promise<ResultadoIA> {
+  private iaPreparar(turno: TurnoIA, parche: PartialProgram, titulo: string, tono: { id: string; name: string } | null): Promise<ResultadoIA> {
     const traeVolumen = parche.amp?.volume !== undefined;
     parche = sinVolumen(parche);
     return this.enviar(async () => {
       this.escribible();
       const ahora = this.listo().program;
-      const abierta = this.propuestas.find((p) => p.turno === turno && p.estado === 'pendiente');
+      const abierta = this.propuestas.find((p) => p.turno === turno.id && p.estado === 'pendiente');
       const total = abierta ? unir(abierta.parche, parche) : parche;
       const meta = decodeProgram(encodeProgram(completeProgram(total, ahora)));
       const cambios = diferencias(ahora, meta);
       const motivos = puedeSonarMasFuerte(ahora, meta);
       const nota = traeVolumen ? { nota: 'El volumen no se tocó: solo lo mueve la persona.' } : {};
       if (!cambios.length) return { aplicado: false, esperandoPersona: false, cambios: [], nota: `El sonido ya está así.${traeVolumen ? ` ${nota.nota}` : ''}` };
-      if (abierta || motivos.length) {
+      if (abierta || motivos.length || turno.sinPersona) {
         const datos = { titulo: titulo.slice(0, 80), cambios, motivos: motivos.map(nombreDe), parche: total, tono: tono ?? abierta?.tono ?? null };
         if (abierta) Object.assign(abierta, datos);
         else {
           for (const p of this.propuestas) if (p.estado === 'pendiente') p.estado = 'descartada';
-          this.propuestas = [...this.propuestas.slice(-10), { id: randomUUID(), turno, estado: 'pendiente', ...datos }];
+          this.propuestas = [...this.propuestas.slice(-10), { id: randomUUID(), turno: turno.id, estado: 'pendiente', ...datos }];
         }
         this.avisar();
         return { aplicado: false, esperandoPersona: true, cambios: cambios.map((c) => c.texto), ...nota };
       }
-      await this.aplicar(parche, 'ia', titulo.slice(0, 80), `ia-${turno}`);
+      await this.aplicar(parche, 'ia', titulo.slice(0, 80), `ia-${turno.id}`);
       if (tono) this.tono = { ...tono, id: tono.id || null, program: this.listo().program };
       this.avisar();
       return { aplicado: true, esperandoPersona: false, cambios: cambios.map((c) => c.texto), ...nota };
     });
   }
 
-  iaAjustar(turno: string, ruta: string, valor: Value): Promise<ResultadoIA> {
+  iaAjustar(turno: TurnoIA, ruta: string, valor: Value): Promise<ResultadoIA> {
     if (ruta === 'amp.volume') return Promise.reject(new Aviso('El volumen solo lo mueve la persona, con los botones de la página. No se cambió nada.'));
     return this.iaCambiar(turno, changeFor(ruta, valor), `${nombreDe(ruta)}: ${textoValor(ruta, valor)}`);
   }
 
-  iaCargarTono(turno: string, id: string): Promise<ResultadoIA> {
+  iaCargarTono(turno: TurnoIA, id: string): Promise<ResultadoIA> {
     const t = this.store.getTone(id);
     return this.iaCambiar(turno, t.program, `Tono «${t.name}»`, { id, name: t.name });
   }
 
-  async iaDeshacer(turno: string): Promise<ResultadoIA> {
+  async iaDeshacer(turno: TurnoIA): Promise<ResultadoIA> {
     const e = this.ultima();
     const antes = this.listo().program;
-    if (puedeSonarMasFuerte(antes, e.antes).length) return this.iaCambiar(turno, e.antes, `Deshacer: ${e.titulo}`.slice(0, 80), e.tonoAntes ? { id: e.tonoAntes.id ?? '', name: e.tonoAntes.name } : null);
+    if (turno.sinPersona || puedeSonarMasFuerte(antes, e.antes).length) return this.iaCambiar(turno, e.antes, `Deshacer: ${e.titulo}`.slice(0, 80), e.tonoAntes ? { id: e.tonoAntes.id ?? '', name: e.tonoAntes.name } : null);
     await this.deshacer(true);
     return { aplicado: true, esperandoPersona: false, cambios: diferencias(antes, this.listo().program).map((c) => c.texto) };
   }
