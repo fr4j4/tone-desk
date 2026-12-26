@@ -4,7 +4,8 @@ import { z } from 'zod';
 import { Service, type Source } from './service.js';
 import { AMP_FIELDS, AMP_MODELS, PEDALS, PEDAL_SLOTS, SLOTS } from './spec.js';
 import { Store } from './store.js';
-import { openMidi, type Transport } from './transport.js';
+import type { Transport } from './transport.js';
+import { abrirAmpli } from './candado.js';
 import type { PartialProgram } from './program.js';
 
 const value = z.union([z.number(), z.boolean(), z.string()]);
@@ -116,7 +117,7 @@ function sourceOf(a: { toneId?: string | undefined; program?: unknown; snapshotI
   };
 }
 
-export async function main(open: () => Transport = () => openMidi()): Promise<void> {
+export async function main(open: () => Transport | Promise<Transport> = () => abrirAmpli()): Promise<void> {
   const service = new Service(new Store(), open, process.env.VOX_READ_ONLY === '1');
   await createServer(service).connect(new StdioServerTransport());
 }

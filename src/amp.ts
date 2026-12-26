@@ -1,6 +1,6 @@
 import { decodeProgram, type Program } from './program.js';
 import { HEADER, liveChanges, parseReply, requestLive, requestMode, requestSlot, writeLive, writeSlot, type LiveChange, type Reply } from './messages.js';
-import { AMP_FIELDS, type Slot } from './spec.js';
+import { AMP_FIELDS, PEDAL_SLOTS, type Slot } from './spec.js';
 import type { Transport } from './transport.js';
 
 export interface LiveState { mode: string; data: Uint8Array; program: Program }
@@ -107,6 +107,8 @@ export class Amp {
     const goal = decodeProgram(data);
     try {
       await this.exchange(writeLive(data), 'ack');
+      // The amp may still announce its own values for a new model or pedal type.
+      if (now.program.amp.model !== goal.amp.model || PEDAL_SLOTS.some((s) => now.program[s].type !== goal[s].type)) await this.settle();
       return await this.report('whole', goal, []);
     } catch (e) {
       if (!(e instanceof Rejected)) throw e;

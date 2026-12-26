@@ -35,13 +35,14 @@ Compila una vez con `npm run build` y abre Claude Code en esta carpeta. El archi
 
 Para impedir cualquier cambio en el ampli, define la variable de entorno `VOX_READ_ONLY=1` para el servidor.
 
-## App gráfica (solo simulador)
+## App gráfica
 
 ```sh
-npm run app
+npm run app              # con un simulador
+npm run app -- --ampli   # con el ampli real; parte en solo lectura
 ```
 
-Perillas, tonos y un asistente que usa tu sesión de Claude Code, sin API keys. Todavía no se conecta a un ampli real. Ver [la app](docs/app.md).
+Perillas, tonos y un asistente que usa tu sesión de Claude Code, sin API keys. Los cambios desde la página todavía no se han probado en un ampli real. Ver [la app](docs/app.md).
 
 ## Otros comandos
 

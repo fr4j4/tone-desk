@@ -12,14 +12,14 @@ export class Service {
 
   constructor(
     readonly store: Store,
-    private readonly open: () => Transport,
+    private readonly open: () => Transport | Promise<Transport>,
     private readonly readOnly = false,
   ) {}
 
   /** One operation at a time. The MIDI port is only held while it runs. */
   private withAmp<T>(work: (amp: Amp) => Promise<T>): Promise<T> {
     const run = async () => {
-      const amp = new Amp(this.open(), { readOnly: this.readOnly });
+      const amp = new Amp(await this.open(), { readOnly: this.readOnly });
       try { return await work(amp); } finally { amp.close(); }
     };
     const result = this.queue.then(run, run);

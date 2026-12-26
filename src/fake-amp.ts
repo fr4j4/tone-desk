@@ -10,6 +10,8 @@ import type { Transport } from './transport.js';
 export class FakeAmp implements Transport {
   received: Uint8Array[] = [];
   refuseWhole = false;
+  /** Switched off or unplugged. */
+  mute = false;
   mode = [0, 4];
   open = 0;
   private listener: ((m: Uint8Array) => void) | null = null;
@@ -21,12 +23,16 @@ export class FakeAmp implements Transport {
   onMessage(l: ((m: Uint8Array) => void) | null): void { this.listener = l; }
   close(): void { this.open--; }
 
+  /** Something the amp says on its own, such as a turned knob. */
+  announce(...body: number[]): void { this.emit(...body); }
+
   private emit(...body: number[]): void {
     const m = Uint8Array.from([...HEADER, ...body, 0xf7]);
     setImmediate(() => this.listener?.(m));
   }
 
   send(message: Uint8Array): void {
+    if (this.mute) return;
     this.received.push(message);
     // The app runs for hours on this simulator.
     if (this.received.length > 20000) this.received.splice(0, 10000);

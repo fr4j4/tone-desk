@@ -8,7 +8,7 @@ import { Amp } from './amp.js';
 import { liveChanges, parseReply } from './messages.js';
 import { decodeProgram } from './program.js';
 import { SLOTS } from './spec.js';
-import { openMidi } from './transport.js';
+import { abrirAmpli } from './candado.js';
 
 const dir = process.argv[2];
 if (!dir) throw new Error('Falta la carpeta del respaldo');
@@ -17,7 +17,7 @@ const backup = (name: string): Uint8Array => {
   if (r.kind !== 'slot' && r.kind !== 'live') throw new Error(`Respaldo no válido: ${name}`);
   return r.data;
 };
-const amp = new Amp(openMidi(), { readOnly: true });
+const amp = new Amp(await abrirAmpli(), { readOnly: true });
 try {
   for (const slot of SLOTS) {
     const same = Buffer.compare(await amp.readSlot(slot), backup(slot)) === 0;

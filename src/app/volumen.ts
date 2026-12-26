@@ -2,7 +2,7 @@
  * Volumen: el único código que lo mueve, y solo lo llama una acción de la persona en la página.
  * Va aparte a propósito: Amp, Service y el servidor MCP siguen sin poder cambiarlo.
  */
-import { Amp } from '../amp.js';
+import { Amp, type LiveState } from '../amp.js';
 import { liveChanges, parseReply } from '../messages.js';
 import type { Transport } from '../transport.js';
 import type { Cola } from './cola.js';
@@ -13,6 +13,7 @@ export const PASO_TOPE = 1;
 const ESCALON = 0.1;
 
 export class ErrorVolumen extends Error {}
+const BLOQUEADO = 'El volumen está bloqueado. Quita el bloqueo, bajo las perillas, para poder subirlo.';
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const redondo = (n: number) => Math.round(n * 10) / 10;
 
@@ -20,6 +21,8 @@ export class Volumen {
   /** Vacío hasta leer el ampli por primera vez: sin tope conocido no se puede subir. */
   tope: number | null = null;
   subiendo = false;
+  /** Puesto en cada arranque. Mientras está, nada sube el volumen ni el tope. Bajar siempre funciona. */
+  bloqueado = true;
   private orden = 0;
 
   constructor(
@@ -27,10 +30,22 @@ export class Volumen {
     private readonly cola: Cola,
     private readonly alCambiar: (volumen: number) => void,
     private readonly pausaMs = 70,
+    /** Puede negarse lanzando un error, por ejemplo si el ampli cambió de programa. */
+    private readonly alLeer: (live: LiveState) => void = () => undefined,
   ) {}
 
   /** El tope parte en el volumen que ya tenía el ampli. */
   iniciar(volumen: number): void { this.tope ??= volumen; }
+
+  bloquear(si: boolean): void {
+    if (si) this.orden++;
+    this.bloqueado = si;
+  }
+  /** Tras reconectar o cambiar de programa: bloqueado, y con el tope más bajo de los dos. */
+  reiniciar(volumen: number | null): void {
+    this.bloquear(true);
+    if (volumen !== null) this.tope = Math.min(this.tope ?? volumen, volumen);
+  }
 
   /** Baja de inmediato: interrumpe una subida en curso y pasa delante de todo lo que espera. */
   bajar(cuanto: number): Promise<number> {
@@ -47,12 +62,15 @@ export class Volumen {
 
   /** Sube medio punto como máximo, de a poco y nunca por encima del tope. */
   subir(): Promise<number> {
+    if (this.bloqueado) return Promise.reject(new ErrorVolumen(BLOQUEADO));
     if (this.tope === null) return Promise.reject(new ErrorVolumen('Todavía no se leyó el volumen del ampli.'));
     if (this.subiendo) return Promise.reject(new ErrorVolumen('El volumen ya está subiendo. Espera un momento.'));
     this.subiendo = true;
     const orden = ++this.orden;
     return this.cola.hacer(() => this.conPuerto(async (puerto, amp) => {
-      const { program } = await amp.readLive();
+      const live = await amp.readLive();
+      this.alLeer(live);
+      const { program } = live;
       let actual = program.amp.volume as number;
       const meta = Math.min(redondo(actual + PASO), this.tope!);
       if (actual >= meta) throw new ErrorVolumen('El volumen ya está en el tope.');
@@ -73,6 +91,7 @@ export class Volumen {
     if (!Number.isFinite(nuevo) || nuevo < 0 || nuevo > 10) throw new ErrorVolumen('El tope va de 0 a 10.');
     if (desde !== this.tope) throw new ErrorVolumen('El tope cambió en otra pantalla. Míralo y vuelve a intentarlo.');
     if (nuevo > this.tope) {
+      if (this.bloqueado) throw new ErrorVolumen(BLOQUEADO);
       if (!confirmado) throw new ErrorVolumen('Subir el tope necesita tu confirmación.');
       if (redondo(nuevo - this.tope) > PASO_TOPE) throw new ErrorVolumen(`El tope sube de a ${PASO_TOPE} punto como máximo.`);
     }

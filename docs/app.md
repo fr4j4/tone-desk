@@ -1,6 +1,6 @@
 # La app gráfica y su asistente
 
-> **Estado:** funciona **solo con un simulador**. Todavía no se conecta a un ampli real, y nada de esta página se ha probado en uno.
+> **Estado:** funciona con un simulador y se conecta a un ampli real con `--ampli`. **Los cambios desde la página todavía no se han probado en un ampli real.**
 
 ```sh
 npm install
@@ -8,7 +8,7 @@ npm run app            # abre http://127.0.0.1:4040
 npm run app -- --red   # además, para el teléfono: muestra dirección, código y QR
 ```
 
-Otras opciones: `--puerto 4041`, `--datos <carpeta>` y `--copiar-biblioteca <carpeta>`, que copia tus tonos al simulador sin tocar los originales. `--ampli` existe, pero se niega a arrancar.
+Otras opciones: `--puerto 4041`, `--datos <carpeta>` y `--copiar-biblioteca <carpeta>`, que copia tus tonos al simulador sin tocar los originales.
 
 El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rechaza cualquier carpeta llamada `data`, donde está la biblioteca real.
 
@@ -22,6 +22,8 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 | `src/app/servidor.ts` | Página, API, avisos en vivo y control de acceso |
 | `src/app/estudio.ts` | Estado, perillas, tonos, deshacer, propuestas |
 | `src/app/volumen.ts` | El único código que mueve el volumen |
+| `src/app/guardia.ts` | Dueña de la conexión; revisa cada mensaje antes de enviarlo |
+| `src/candado.ts` | Un solo programa usa el ampli a la vez |
 | `src/app/cola.ts` | Una operación a la vez; bajar el volumen pasa primero |
 | `src/app/asistente.ts` | Conversación, instrucciones para la IA, detener |
 | `src/app/herramientas-ia.ts` | Lo único que la IA puede hacer |
@@ -35,6 +37,7 @@ Hay un solo proceso dueño del ampli. Las pantallas y la IA pasan por él.
 
 - La IA no puede moverlo, ni hacia arriba ni hacia abajo. No existe una herramienta para eso, `amp.volume` se rechaza y un volumen dentro de un tono se descarta. Además, `Amp` reenvía siempre el que leyó del ampli.
 - Tonos, copias y deshacer tampoco lo mueven.
+- **Bloquear volumen**, bajo las perillas, viene puesto en cada arranque. Mientras está, nadie puede subir el volumen ni el tope, y una subida en curso se detiene. Bajar siempre funciona. La IA ve si está puesto, pero no puede ponerlo ni quitarlo, y que esté quitado no le permite nada.
 - **Bajar** es inmediato: interrumpe una subida en curso y también detiene las perillas que venían subiendo.
 - **Subir** avanza 0,5 por toque, en escalones de 0,1. La orden no acepta un valor, y no se puede pedir otra subida hasta que termine.
 - **El tope** parte en el volumen leído del ampli. Subirlo exige confirmar aparte y avanza de a 1 punto. Se reinicia al cerrar la app.
@@ -85,13 +88,26 @@ Para agregar otro programa, como `agy` o `codex`, hay que implementar `Proveedor
 - Cada petición comprueba `Host`, `Origin` y la cookie. No hay CORS, y la página no carga nada de internet.
 - **Límites:** en la red viaja como HTTP, sin cifrar. Quien tenga el código controla la app, volumen incluido. Usa `--red` solo en una red de confianza. En el propio PC, cualquier programa del usuario puede usar la app.
 
-## Para conectar un ampli real
+## Con el ampli real
 
-1. Cerrar otros programas que usen el ampli, incluido el servidor MCP `vox-ai` de Claude Code. ALSA permite abrir el puerto dos veces, y las respuestas podrían mezclarse.
-2. Agregar un candado que respeten ambos, la app y `src/main.ts`, por ejemplo un archivo bloqueado o un socket. Otra opción es que el servidor MCP pida los cambios a la app cuando esté abierta.
-3. Habilitar `--ampli` con `openMidi()`, la biblioteca real y una insignia distinta de SIMULADOR.
-4. Medir con Power Level al mínimo: si acepta el mensaje de volumen, cuánto demora cada paso de una perilla y si se oyen saltos. Hoy cada paso abre el puerto y relee el estado; puede ser lento.
-5. Decidir qué pasa si se desconecta a mitad de una subida. Hoy se detiene con un error, sin reintentar.
+```sh
+npm run app -- --ampli
+```
+
+- **Antes de abrir**, se niega a arrancar si otro programa tiene el ampli (`src/candado.ts`) o si hay un servidor MCP `vox-ai` anterior al candado. También hace una copia de `data/` en `~/.local/state/vox-ai/respaldos/`.
+- Usa la biblioteca real, `data/`. En una copia de trabajo de Git, usa la de la carpeta principal. Agrega copias y tonos nuevos; nunca reemplaza un tono.
+- **Parte en solo lectura.** Solo lee el modo y el sonido. Para cambiar algo, la persona toca «Activar cambios» y confirma que Power Level está al mínimo. Hay que hacerlo en cada arranque, y la IA no puede.
+- Si se corta la conexión, vuelve la conexión o alguien cambia de programa en el ampli, descarta lo pendiente, vuelve a solo lectura y bloquea el volumen. El tope queda en el más bajo entre el anterior y el volumen leído.
+- Lo que puede sonar más fuerte pide confirmación. Para controles sueltos se puede dejar de preguntar hasta volver a solo lectura; para sonidos completos y tipos de ampli, no.
+- Usa una sola conexión MIDI. `src/app/guardia.ts` revisa cada mensaje justo antes de enviarlo: rechaza escrituras en A1–B4, un sonido con un volumen distinto del último leído, un volumen que no venga de sus botones y un cambio de tipo de ampli por separado.
+- **Bajar volumen** es lo único que también escribe en solo lectura: es la salida de emergencia.
+- Todo lo que sale y llega queda en `~/.local/state/vox-ai/midi-<fecha>.jsonl`, solo en este PC.
+
+Si alguien mueve el volumen en el ampli, la app lo muestra y no lo corrige, aunque pase el tope. Volver a elegir el mismo programa en el ampli se ve igual que mover sus perillas, así que no vuelve a solo lectura.
+
+### Candado en la copia principal
+
+El candado funciona entre programas que lo usan. La copia principal de `vox-ai` todavía no lo tiene. Para agregarlo hay que llevar `src/candado.ts`, los cambios de `src/server.ts` y `src/check-readonly.ts`, y que `Service` acepte un `open` que devuelva una promesa. Después hay que compilar y reiniciar los Claude Code abiertos. Un servidor anterior que se abra con la app en marcha la devuelve a solo lectura en la siguiente lectura, cada 4 segundos.
 
 ## Licencias y publicación
 

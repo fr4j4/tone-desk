@@ -1,16 +1,19 @@
-/** npm run app -- [--red] [--puerto 4040] [--datos carpeta] [--copiar-biblioteca carpeta] */
-import { cpSync, existsSync, mkdirSync, readdirSync, realpathSync } from 'node:fs';
+/** npm run app -- [--red] [--puerto 4040] [--datos carpeta] [--ampli] [--copiar-biblioteca carpeta] */
+import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { homedir, networkInterfaces } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import qrcode from 'qrcode-generator';
+import { servidoresSinCandado, tomarCandado } from '../candado.js';
 import { FakeAmp } from '../fake-amp.js';
 import { SLOTS } from '../spec.js';
 import { PROJECT_DIR, Store } from '../store.js';
+import { openMidi } from '../transport.js';
 import { Asistente } from './asistente.js';
 import { Claude } from './claude.js';
 import { bytesEjemplo, sembrar } from './ejemplos.js';
 import { Estudio } from './estudio.js';
+import type { Registro } from './guardia.js';
 import { ServidorApp } from './servidor.js';
 
 const salir = (m: string): never => { console.error(m); process.exit(1); };
@@ -19,32 +22,80 @@ const { values: o } = (() => {
   try {
     return parseArgs({ options: {
       ampli: { type: 'boolean', default: false }, red: { type: 'boolean', default: false }, puerto: { type: 'string', default: '4040' },
-      datos: { type: 'string', default: path.join(PROJECT_DIR, 'data-simulador') }, 'copiar-biblioteca': { type: 'string' },
+      datos: { type: 'string' }, 'copiar-biblioteca': { type: 'string' },
     } });
   } catch (e) { return salir((e as Error).message); }
 })();
-if (o.ampli) salir('Esta versión solo funciona con el simulador. Todavía no se conecta a un ampli real, y no se envió nada. Ábrela sin --ampli.');
 const puerto = Number(o.puerto);
 if (!Number.isInteger(puerto) || puerto < 0 || puerto > 65535) salir('El puerto no es válido.');
 
-// La biblioteca real nunca se usa como carpeta del simulador.
-const datos = path.resolve(o.datos);
-mkdirSync(datos, { recursive: true });
-if (path.basename(realpathSync(datos)) === 'data') salir('El simulador no puede usar una carpeta "data": ahí está la biblioteca real.');
-const store = new Store(path.join(datos, 'library'), datos);
-if (o['copiar-biblioteca']) {
-  mkdirSync(store.libraryDir, { recursive: true });
-  for (const f of readdirSync(o['copiar-biblioteca']).filter((x) => x.endsWith('.json'))) {
-    const destino = path.join(store.libraryDir, f);
-    if (!existsSync(destino)) cpSync(path.join(o['copiar-biblioteca'], f), destino);
-  }
-}
-sembrar(store);
+const estadoLocal = path.join(process.env.XDG_STATE_HOME ?? path.join(homedir(), '.local/state'), 'vox-ai');
+const sello = new Date().toISOString().replace(/[:.]/g, '-');
 
-const ampli = new FakeAmp(bytesEjemplo(0), SLOTS.map((_, i) => bytesEjemplo(i)));
-const estudio = new Estudio(store, () => { ampli.open++; return ampli; });
-const estadoLocal = process.env.XDG_STATE_HOME ?? path.join(homedir(), '.local/state');
-const asistente = new Asistente(estudio, new Claude(path.join(estadoLocal, 'vox-ai/asistente'), process.env.VOX_IA_MODELO ? { modelo: process.env.VOX_IA_MODELO } : {}));
+/** La biblioteca de la persona. En una copia de trabajo de Git, la de la carpeta principal. */
+function datosReales(): string {
+  try {
+    const m = /^gitdir: (.+)\/\.git\/worktrees\/[^/]+\s*$/.exec(readFileSync(path.join(PROJECT_DIR, '.git'), 'utf8'));
+    if (m) return path.join(m[1]!, 'data');
+  } catch { /* .git es una carpeta, o no hay */ }
+  return path.join(PROJECT_DIR, 'data');
+}
+
+function simulador(): Estudio {
+  // La biblioteca real nunca se usa como carpeta del simulador.
+  const datos = path.resolve(o.datos ?? path.join(PROJECT_DIR, 'data-simulador'));
+  mkdirSync(datos, { recursive: true });
+  if (path.basename(realpathSync(datos)) === 'data') salir('El simulador no puede usar una carpeta "data": ahí está la biblioteca real.');
+  const store = new Store(path.join(datos, 'library'), datos);
+  if (o['copiar-biblioteca']) {
+    mkdirSync(store.libraryDir, { recursive: true });
+    for (const f of readdirSync(o['copiar-biblioteca']).filter((x) => x.endsWith('.json'))) {
+      const destino = path.join(store.libraryDir, f);
+      if (!existsSync(destino)) cpSync(path.join(o['copiar-biblioteca'], f), destino);
+    }
+  }
+  sembrar(store);
+  const ampli = new FakeAmp(bytesEjemplo(0), SLOTS.map((_, i) => bytesEjemplo(i)));
+  return new Estudio(store, () => { ampli.open++; return ampli; });
+}
+
+/** Todo lo que sale y llega, para poder revisarlo después. Las respuestas repetidas se resumen. */
+function registroMidi(): Registro {
+  mkdirSync(estadoLocal, { recursive: true, mode: 0o700 });
+  const archivo = path.join(estadoLocal, `midi-${sello}.jsonl`);
+  const ultimas = new Map<string, string>();
+  let largo = 0;
+  console.log(`Registro de mensajes: ${archivo}`);
+  return (sentido, m, nota) => {
+    const hex = Buffer.from(m).toString('hex');
+    const rutina = sentido === 'sale' ? nota.startsWith('leer') : ultimas.get(nota) === hex;
+    if (sentido === 'llega') ultimas.set(nota, hex);
+    if (rutina && largo > 20e6) return;
+    const linea = JSON.stringify({ t: new Date().toISOString(), sentido, nota, ...(rutina && sentido === 'llega' ? { igual: true } : { hex }) }) + '\n';
+    largo += linea.length;
+    appendFileSync(archivo, linea, { mode: 0o600 });
+  };
+}
+
+async function ampliReal(): Promise<Estudio> {
+  const impedimento = () => {
+    const pids = servidoresSinCandado();
+    return pids.length ? `Hay un servidor vox-ai anterior abierto (proceso ${pids.join(', ')}), que podría usar el ampli a la vez. Cierra ese Claude Code.` : null;
+  };
+  const traba = impedimento();
+  if (traba) salir(traba);
+  try { await tomarCandado(); } catch (e) { salir((e as Error).message); }
+  const datos = path.resolve(o.datos ?? datosReales());
+  if (!existsSync(datos)) salir(`No encuentro la biblioteca en ${datos}. Indícala con --datos.`);
+  const respaldo = path.join(estadoLocal, 'respaldos', `data-${sello}`);
+  mkdirSync(path.dirname(respaldo), { recursive: true, mode: 0o700 });
+  cpSync(datos, respaldo, { recursive: true, errorOnExist: true, force: false });
+  console.log(`Biblioteca: ${datos}\nRespaldo de la biblioteca: ${respaldo}`);
+  return new Estudio(new Store(path.join(datos, 'library'), datos), () => openMidi(), 60, { real: true, registro: registroMidi(), impedimento });
+}
+
+const estudio = o.ampli ? await ampliReal() : simulador();
+const asistente = new Asistente(estudio, new Claude(path.join(estadoLocal, 'asistente'), process.env.VOX_IA_MODELO ? { modelo: process.env.VOX_IA_MODELO } : {}));
 const servidor = new ServidorApp(estudio, asistente);
 
 let red: string | undefined;
@@ -53,13 +104,13 @@ if (o.red) {
     .find((d) => d.family === 'IPv4' && !d.internal && /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(d.address))?.address;
   if (!red) salir('No encuentro una red local (wifi o cable) para conectar el teléfono.');
 }
-await estudio.iniciar(4000);
+try { await estudio.iniciar(4000); } catch (e) { salir((e as Error).message); }
 try { await servidor.abrir({ puerto, ...(red ? { red } : {}) }); } catch (e) {
   salir((e as NodeJS.ErrnoException).code === 'EADDRINUSE' ? `El puerto ${puerto} está ocupado. ¿Ya está abierta la app? Prueba con --puerto 4041.` : (e as Error).message);
 }
 void asistente.comprobar();
 
-console.log(`\nSIMULADOR: no hay ningún ampli conectado.\n\nAbre en este PC:  ${servidor.url}`);
+console.log(`${o.ampli ? '\nAMPLI REAL, en solo lectura hasta que actives los cambios en la página.' : '\nSIMULADOR: no hay ningún ampli conectado.'}\n\nAbre en este PC:  ${servidor.url}`);
 if (servidor.urlRed) {
   const enlace = `${servidor.urlRed}/entrar?codigo=${servidor.codigo}`;
   const qr = qrcode(0, 'M');

@@ -9,10 +9,17 @@ import { toHex, type Store, type Tone } from '../store.js';
 import type { Transport } from '../transport.js';
 import { Cola } from './cola.js';
 import { diferencias, nombreDe, textoValor, type Cambio } from './etiquetas.js';
+import { Guardia, type Registro } from './guardia.js';
 import { PASO, PASO_TOPE, Volumen } from './volumen.js';
 
 /** Error con un mensaje pensado para la persona. */
 export class Aviso extends Error {}
+/** En el ampli real, la persona confirma antes de algo que puede sonar más fuerte. */
+export class PideConfirmar extends Error {
+  constructor(readonly motivos: string[], /** No se puede pedir que deje de preguntar. */ readonly siempre: boolean) { super('Puede sonar más fuerte. Confirma antes de seguir.'); }
+}
+const SOLO_LECTURA = 'La app está en solo lectura: no cambia nada en el ampli. La persona puede tocar «Activar cambios» en la página.';
+export interface OpcionesEstudio { real?: boolean; registro?: Registro; /** Motivo para no usar el ampli, como otro programa abierto. */ impedimento?: () => string | null }
 
 export type Quien = 'persona' | 'ia' | 'ampli';
 export interface Entrada {
@@ -65,6 +72,8 @@ export function puedeSonarMasFuerte(de: Program, a: Program): string[] {
   return [...out];
 }
 
+const motivosDe = (de: Program, a: Program) => puedeSonarMasFuerte(de, a).map(nombreDe);
+
 /** Une dos descripciones parciales. Si cambia el tipo de un pedal, los ajustes anteriores ya no sirven. */
 function unir(a: PartialProgram, b: PartialProgram): PartialProgram {
   const out: PartialProgram = { ...a, ...b, amp: { ...a.amp, ...b.amp } };
@@ -85,6 +94,10 @@ const publica = ({ id, quien, titulo, cambios, cuando, deshecho, masFuerte }: En
 export class Estudio extends EventEmitter {
   readonly cola = new Cola();
   readonly volumen: Volumen;
+  readonly guardia: Guardia;
+  private soloLectura: boolean;
+  private motivo: string | null = null;
+  private relectura: NodeJS.Timeout | undefined;
   private readonly service: Service;
   private vivo: { mode: string; program: Program; volumen: number } | null = null;
   private error: string | null = null;
@@ -98,15 +111,20 @@ export class Estudio extends EventEmitter {
   private tonos: ReturnType<typeof resumen>[] = [];
   private vigia: NodeJS.Timeout | undefined;
 
-  constructor(readonly store: Store, private readonly abrir: () => Transport, private readonly ritmoMs = 60) {
+  constructor(readonly store: Store, abrir: () => Transport, private readonly ritmoMs = 60, private readonly opciones: OpcionesEstudio = {}) {
     super();
-    this.service = new Service(store, abrir);
-    this.volumen = new Volumen(abrir, this.cola, (v) => { if (this.vivo) { this.vivo.volumen = v; this.vivo.program.amp.volume = v; } this.avisar(); }, ritmoMs);
+    this.guardia = new Guardia(abrir, opciones.registro);
+    this.guardia.soloLectura = this.soloLectura = opciones.real === true;
+    this.guardia.puedeSubir = (v) => !this.volumen.bloqueado && this.volumen.tope !== null && v <= this.volumen.tope;
+    this.guardia.alAviso = () => { clearTimeout(this.relectura); this.relectura = setTimeout(() => void this.leer().catch(() => undefined), 200); };
+    this.service = new Service(store, () => this.guardia.abrir('sonido'));
+    this.volumen = new Volumen(() => this.guardia.abrir('volumen'), this.cola, (v) => { if (this.vivo) { this.vivo.volumen = v; this.vivo.program.amp.volume = v; } this.avisar(); }, ritmoMs, (live) => this.mismoPrograma(live));
   }
 
   async iniciar(vigilarMs = 0): Promise<void> {
     this.recargarTonos();
-    await this.leer();
+    const live = await this.leer();
+    if (this.opciones.real) this.store.saveSnapshot('al-conectar', live.mode, live.data);
     const p = this.vivo!.program;
     const t = this.store.listTones().find((x) => diferencias(x.program, p).length === 0);
     this.tono = { id: t?.id ?? null, name: t?.name ?? (p.name || 'Sin nombre'), program: p };
@@ -116,22 +134,27 @@ export class Estudio extends EventEmitter {
       this.vigia.unref();
     }
   }
-  cerrar(): void { clearInterval(this.vigia); this.objetivos.clear(); }
+  cerrar(): void { clearInterval(this.vigia); clearTimeout(this.relectura); this.objetivos.clear(); this.guardia.cerrar(); }
 
   /** Lee el ampli. Si alguien movió una perilla física, queda anotado. */
-  async leer(): Promise<void> {
-    await this.cola.hacer(async () => {
+  leer(): Promise<LiveState> {
+    return this.cola.hacer(async () => {
       try {
+        const traba = this.opciones.impedimento?.();
+        if (traba) { this.pausar(traba); if (!this.vivo) throw new Aviso(traba); }
         const antes = this.vivo?.program;
         const live = await this.conAmp((amp) => amp.readLive());
         if (antes) for (const c of diferencias(antes, live.program)) this.anotarMovido(c.ruta, c.de, c.a);
         const igual = !this.error && antes && this.vivo!.volumen === live.program.amp.volume && !diferencias(antes, live.program).length;
+        const volvio = this.error !== null;
+        const otro = this.vivo !== null && this.vivo.mode !== live.mode;
         this.fijar(live);
         this.error = null;
+        if (volvio || otro) this.pausar(volvio ? 'El ampli se volvió a conectar.' : 'El ampli cambió de programa.', this.vivo!.volumen);
         if (!igual) this.avisar();
+        return live;
       } catch (e) {
-        const nuevo = (e as Error).message;
-        if (this.error !== nuevo) { this.error = nuevo; this.avisar(); }
+        if (!(e instanceof Aviso)) this.desconectar((e as Error).message);
         throw e;
       }
     });
@@ -141,10 +164,10 @@ export class Estudio extends EventEmitter {
     const v = this.vivo;
     const pendientes = Object.fromEntries([...this.objetivos].map(([r, o]) => [r, o.valor]));
     return {
-      conexion: { modo: 'simulador' as const, ok: !!v && !this.error, error: this.error },
+      conexion: { modo: this.opciones.real ? 'ampli' as const : 'simulador' as const, ok: !!v && !this.error, error: this.error, soloLectura: this.soloLectura, motivo: this.motivo, programa: v?.mode ?? null },
       programa: v?.program ?? null, objetivos: pendientes,
       tono: this.tono && v ? { id: this.tono.id, nombre: this.tono.name, modificado: diferencias(this.tono.program, v.program).length > 0 } : null,
-      volumen: { actual: v?.volumen ?? null, tope: this.volumen.tope, paso: PASO, pasoTope: PASO_TOPE, subiendo: this.volumen.subiendo },
+      volumen: { actual: v?.volumen ?? null, tope: this.volumen.tope, paso: PASO, pasoTope: PASO_TOPE, subiendo: this.volumen.subiendo, bloqueado: this.volumen.bloqueado },
       historial: this.historial.slice(-12).reverse().map(publica),
       puedeDeshacer: this.historial.some((e) => !e.deshecho),
       propuestas: this.propuestas.filter((p) => p.estado === 'pendiente').map(({ id, titulo, cambios, motivos, estado }): Propuesta => ({ id, titulo, cambios, motivos, estado })),
@@ -161,24 +184,46 @@ export class Estudio extends EventEmitter {
 
   // ---- Lo que hace la persona -------------------------------------------------------------
 
-  async ajustar(ruta: string, valor: Value): Promise<void> {
+  /** Solo la persona, desde la página, y en cada arranque. */
+  async activarCambios(): Promise<void> {
+    await this.leer();
+    const traba = this.opciones.impedimento?.();
+    if (traba) throw new Aviso(traba);
+    this.guardia.soloLectura = this.soloLectura = false;
+    this.motivo = null;
+    this.avisar();
+  }
+  bloquearVolumen(si: boolean): void {
+    if (!si) this.escribible();
+    this.volumen.bloquear(si);
+    this.avisar();
+  }
+
+  async ajustar(ruta: string, valor: Value, confirmado = false): Promise<void> {
     if (ruta === 'amp.volume') throw new Aviso('El volumen no se mueve por aquí. Usa los botones de volumen.');
+    this.escribible();
     const p = this.listo().program;
     const f = campo(p, ruta);
     if (f && typeof valor === 'number' && f.kind !== 'bool' && f.kind !== 'choice') {
-      this.objetivos.set(ruta, { valor: this.normal(ruta, valor), quien: 'persona', clave: ruta, titulo: nombreDe(ruta) });
+      const meta = this.normal(ruta, valor);
+      this.confirmar(confirmado, motivosDe(p, completeProgram(changeFor(ruta, meta), p)), false);
+      this.objetivos.set(ruta, { valor: meta, quien: 'persona', clave: ruta, titulo: nombreDe(ruta) });
       this.avisar();
       void this.bombear();
       return;
     }
     if (!f && !['type', 'enabled'].includes(ruta.split('.')[1] ?? '') && ruta !== 'amp.model') throw new Aviso(`No existe el control "${ruta.slice(0, 40)}".`);
+    this.confirmar(confirmado, motivosDe(p, completeProgram(changeFor(ruta, valor), p)), ruta === 'amp.model');
     this.objetivos.clear();
-    await this.cola.hacer(() => this.aplicar(changeFor(ruta, valor), 'persona', nombreDe(ruta)));
+    await this.enviar(() => this.aplicar(changeFor(ruta, valor), 'persona', nombreDe(ruta)));
   }
 
-  async cargarTono(id: string): Promise<void> {
+  async cargarTono(id: string, confirmado = false): Promise<void> {
+    this.escribible();
+    this.confirmar(confirmado, motivosDe(this.listo().program, this.store.getTone(id).program), true, true);
     this.objetivos.clear();
-    await this.cola.hacer(async () => {
+    await this.enviar(async () => {
+      await this.releer();
       const tono = this.store.getTone(id);
       const r = await this.service.tryTone({ toneId: id });
       this.anotar('persona', `tono «${tono.name}»`, r.snapshotId, r.program, `tono-${randomUUID()}`);
@@ -190,9 +235,12 @@ export class Estudio extends EventEmitter {
     this.avisar();
   }
 
-  async deshacer(): Promise<void> {
+  async deshacer(confirmado = false): Promise<void> {
+    this.escribible();
+    this.confirmar(confirmado, motivosDe(this.listo().program, this.ultima().antes), false);
     this.objetivos.clear();
-    await this.cola.hacer(async () => {
+    await this.enviar(async () => {
+      await this.releer();
       const e = this.ultima();
       const r = await this.service.tryTone({ snapshotId: e.copia });
       for (const c of diferencias(this.listo().program, r.program)) this.anotarMovido(c.ruta, c.de, c.a);
@@ -204,9 +252,12 @@ export class Estudio extends EventEmitter {
     this.avisar();
   }
 
-  async restaurar(copia: string): Promise<void> {
+  async restaurar(copia: string, confirmado = false): Promise<void> {
+    this.escribible();
+    this.confirmar(confirmado, motivosDe(this.listo().program, this.store.getSnapshot(copia).program), true, true);
     this.objetivos.clear();
-    await this.cola.hacer(async () => {
+    await this.enviar(async () => {
+      await this.releer();
       const r = await this.service.tryTone({ snapshotId: copia });
       this.anotar('persona', 'Volver a una copia', r.snapshotId, r.program, `copia-${randomUUID()}`);
       this.fijarPrograma(r.program);
@@ -234,16 +285,18 @@ export class Estudio extends EventEmitter {
   }
 
   /** Detiene también las perillas que venían subiendo. */
-  bajarVolumen(cuanto: number): Promise<number> { this.objetivos.clear(); return this.volumen.bajar(cuanto); }
-  subirVolumen(): Promise<number> { return this.volumen.subir(); }
+  bajarVolumen(cuanto: number): Promise<number> { this.objetivos.clear(); return this.vigilado(this.volumen.bajar(cuanto)); }
+  async subirVolumen(): Promise<number> { this.escribible(); return this.vigilado(this.volumen.subir()); }
   fijarTope(a: number, desde: number, confirmado: boolean): void { this.volumen.fijarTope(a, desde, confirmado); this.avisar(); }
 
-  async aceptarPropuesta(id: string): Promise<void> {
+  async aceptarPropuesta(id: string, confirmado = false): Promise<void> {
+    this.escribible();
     const prop = this.pendiente(id);
+    this.confirmar(confirmado, prop.motivos, !!prop.tono || prop.cambios.some((c) => c.ruta === 'amp.model'), !!prop.tono);
     prop.estado = 'probada';
     this.objetivos.clear();
     try {
-      await this.cola.hacer(async () => {
+      await this.enviar(async () => {
         const ahora = this.listo().program;
         const meta = completeProgram(prop.parche, ahora);
         const cambios = diferencias(ahora, meta);
@@ -266,7 +319,8 @@ export class Estudio extends EventEmitter {
   iaCambiar(turno: string, parche: PartialProgram, titulo: string, tono: { id: string; name: string } | null = null): Promise<ResultadoIA> {
     const traeVolumen = parche.amp?.volume !== undefined;
     parche = sinVolumen(parche);
-    return this.cola.hacer(async () => {
+    return this.enviar(async () => {
+      this.escribible();
       const ahora = this.listo().program;
       const abierta = this.propuestas.find((p) => p.turno === turno && p.estado === 'pendiente');
       const total = abierta ? unir(abierta.parche, parche) : parche;
@@ -306,14 +360,15 @@ export class Estudio extends EventEmitter {
     const e = this.ultima();
     const antes = this.listo().program;
     if (puedeSonarMasFuerte(antes, e.antes).length) return this.iaCambiar(turno, e.antes, `Deshacer: ${e.titulo}`.slice(0, 80), e.tonoAntes ? { id: e.tonoAntes.id ?? '', name: e.tonoAntes.name } : null);
-    await this.deshacer();
+    await this.deshacer(true);
     return { aplicado: true, esperandoPersona: false, cambios: diferencias(antes, this.listo().program).map((c) => c.texto) };
   }
 
   paraIA() {
     const p = this.listo().program;
     return {
-      tono: this.estado().tono, sonido: p, volumen: { actual: this.vivo!.volumen, nota: 'Solo lectura. Lo mueve la persona.' },
+      tono: this.estado().tono, sonido: p, volumen: { actual: this.vivo!.volumen, bloqueado: this.volumen.bloqueado, nota: 'Solo lo mueve la persona, y solo ella quita o pone el bloqueo. Que no esté bloqueado no te permite nada.' },
+      ...(this.soloLectura ? { soloLectura: SOLO_LECTURA } : {}),
       movidoPorLaPersona: [...this.movidos].map(([r, m]) => `${nombreDe(r)}: ${textoValor(r, m.de)} → ${textoValor(r, m.a)}`),
       propuestaEsperando: this.propuestas.filter((x) => x.estado === 'pendiente').map((x) => x.titulo),
       puedeDeshacer: this.historial.some((e) => !e.deshecho),
@@ -322,6 +377,40 @@ export class Estudio extends EventEmitter {
   olvidarMovidos(): void { this.movidos.clear(); }
 
   // ---- Interno ----------------------------------------------------------------------------
+
+  private escribible(): void { if (this.soloLectura) throw new Aviso(SOLO_LECTURA); }
+  /** `entero` pregunta aunque no haya motivos a la vista: es un sonido completo. */
+  private confirmar(confirmado: boolean, motivos: string[], siempre: boolean, entero = false): void {
+    if (this.opciones.real && !confirmado && (entero || motivos.length)) throw new PideConfirmar(motivos, siempre);
+  }
+  /** Nada de lo que estaba en camino se envía después. */
+  private pausar(motivo: string, volumen: number | null = null): void {
+    this.objetivos.clear();
+    this.volumen.reiniciar(volumen);
+    if (this.opciones.real) { this.guardia.soloLectura = this.soloLectura = true; this.motivo = motivo; this.cola.vaciar(new Aviso(`${motivo} Se detuvo lo que estaba pendiente.`)); }
+    this.avisar();
+  }
+  private desconectar(mensaje: string): void {
+    this.guardia.cerrar();
+    if (this.error === mensaje) return;
+    this.error = mensaje;
+    this.pausar('Se perdió la conexión con el ampli.');
+    this.cola.vaciar(new Aviso('Se perdió la conexión con el ampli. No se envió.'));
+  }
+  private async vigilado<T>(trabajo: Promise<T>): Promise<T> {
+    try { return await trabajo; } catch (e) { if (this.guardia.perdida) this.desconectar((e as Error).message); throw e; }
+  }
+  /** Un cambio de sonido: en la cola, y con la conexión vigilada. */
+  private enviar<T>(trabajo: () => Promise<T>): Promise<T> {
+    return this.cola.hacer(() => this.vigilado((async () => { this.escribible(); return await trabajo(); })()));
+  }
+  private mismoPrograma(live: LiveState): void {
+    if (!this.vivo || live.mode === this.vivo.mode) return;
+    this.fijar(live);
+    this.pausar('El ampli cambió de programa.', this.vivo.volumen);
+    throw new Aviso('El ampli cambió de programa. No se envió nada.');
+  }
+  private async releer(): Promise<void> { const live = await this.conAmp((amp) => amp.readLive()); this.mismoPrograma(live); this.fijar(live); }
 
   private listo() {
     if (!this.vivo) throw new Aviso('Todavía no hay conexión con el ampli.');
@@ -339,7 +428,7 @@ export class Estudio extends EventEmitter {
   }
   private recargarTonos(): void { this.tonos = this.store.listTones().map(resumen); }
   private async conAmp<T>(trabajo: (amp: Amp) => Promise<T>): Promise<T> {
-    const amp = new Amp(this.abrir());
+    const amp = new Amp(this.guardia.abrir('sonido'));
     try { return await trabajo(amp); } finally { amp.close(); }
   }
   private fijar(live: LiveState): void {
@@ -357,6 +446,7 @@ export class Estudio extends EventEmitter {
   private async aplicar(parche: PartialProgram, quien: Quien, titulo: string, clave = `${quien}-${randomUUID()}`): Promise<void> {
     await this.conAmp(async (amp) => {
       const live = await amp.readLive();
+      this.mismoPrograma(live);
       const meta = completeProgram(sinVolumen(parche), live.program);
       const datos = encodeProgram(meta, live.data);
       if (toHex(datos) === toHex(live.data)) return this.fijar(live);
@@ -381,13 +471,13 @@ export class Estudio extends EventEmitter {
     const antes = this.store.getSnapshot(copia).program;
     if (ultima && ultima.clave === clave && !ultima.deshecho) {
       ultima.cambios = diferencias(ultima.antes, despues);
-      ultima.masFuerte = puedeSonarMasFuerte(ultima.antes, despues).map(nombreDe);
+      ultima.masFuerte = motivosDe(ultima.antes, despues);
       ultima.titulo = ultima.titulo === titulo ? titulo : 'Varios ajustes';
       ultima.tocado = Date.now();
       return;
     }
     this.historial = [...this.historial.slice(-49), {
-      id: randomUUID(), quien, titulo, copia, antes, clave, cambios: diferencias(antes, despues), masFuerte: puedeSonarMasFuerte(antes, despues).map(nombreDe),
+      id: randomUUID(), quien, titulo, copia, antes, clave, cambios: diferencias(antes, despues), masFuerte: motivosDe(antes, despues),
       cuando: new Date().toISOString(), deshecho: false, tonoAntes: this.tono, tocado: Date.now(),
     }];
   }
@@ -404,7 +494,7 @@ export class Estudio extends EventEmitter {
     try {
       while (this.objetivos.size) {
         for (const ruta of [...this.objetivos.keys()]) {
-          try { await this.cola.hacer(() => this.paso(ruta)); } catch (e) {
+          try { await this.enviar(() => this.paso(ruta)); } catch (e) {
             this.objetivos.delete(ruta);
             this.emit('aviso', (e as Error).message);
           }
@@ -419,6 +509,7 @@ export class Estudio extends EventEmitter {
     if (!this.objetivos.has(ruta)) return;
     await this.conAmp(async (amp) => {
       const live = await amp.readLive();
+      this.mismoPrograma(live);
       const o = this.objetivos.get(ruta);
       const actual = valorEn(live.program, ruta);
       if (!o || typeof actual !== 'number' || actual === o.valor) { if (this.objetivos.get(ruta) === o) this.objetivos.delete(ruta); return this.fijar(live); }

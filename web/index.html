@@ -13,9 +13,9 @@
   <header class="cabecera">
     <div class="tono">
       <h1 id="tono">Conectando…</h1>
-      <p id="modificado" class="modificado" hidden>Modificado</p>
+      <p id="modificado" class="modificado">Modificado</p>
     </div>
-    <p id="conexion" class="conexion"><span class="piloto" aria-hidden="true"></span><strong>SIMULADOR</strong><span id="conexion-texto">Conectando…</span></p>
+    <p id="conexion" class="conexion"><span class="piloto" aria-hidden="true"></span><strong id="insignia">SIMULADOR</strong><span id="conexion-texto">Conectando…</span></p>
     <div class="cabecera-botones">
       <button type="button" id="guardar" class="boton">Guardar tono</button>
       <button type="button" id="copias" class="boton">Copias</button>
@@ -23,8 +23,10 @@
   </header>
 
   <section class="ultimo" aria-label="Qué cambió">
-    <div id="ultimo" class="ultimo-texto" aria-live="polite">Aún no hay cambios.</div>
+    <button type="button" id="ultimo" class="ultimo-texto"><strong id="ultimo-titulo">Aún no hay cambios</strong><span id="ultimo-detalle"></span></button>
     <button type="button" id="deshacer" class="boton" disabled>Deshacer</button>
+    <button type="button" id="activar" class="boton fuerte" hidden>Activar cambios</button>
+    <p id="ultimo-voz" class="oculto" aria-live="polite"></p>
   </section>
 
   <nav class="pestanas" aria-label="Secciones">
@@ -39,6 +41,9 @@
       <h2 id="t-sonido" class="oculto">Sonido</h2>
       <label class="modelo">Tipo de ampli <select id="modelo"></select></label>
       <div id="perillas" class="perillas"></div>
+      <div class="bloqueo">
+        <button type="button" id="bloqueo" class="interruptor" role="switch" aria-checked="true"><span><b>Bloquear volumen</b><small>Mientras está puesto, nadie puede subirlo desde la app. «Bajar volumen» funciona siempre. El asistente nunca puede mover el volumen ni este bloqueo.</small></span><i></i></button>
+      </div>
       <div id="interruptores" class="interruptores"></div>
     </section>
 
@@ -60,9 +65,12 @@
         <h2 id="t-asistente">Asistente</h2>
         <button type="button" id="ia-nueva" class="boton chico">Empezar de nuevo</button>
       </div>
-      <div id="mensajes" class="mensajes" role="log" aria-label="Conversación" tabindex="0"></div>
-      <div id="propuestas"></div>
-      <div id="ia-problema" class="problema" hidden><p></p><button type="button" class="boton">Volver a comprobar</button></div>
+      <div id="charla" class="charla" role="region" aria-label="Conversación" tabindex="0">
+        <div id="ia-problema" class="problema" hidden><p></p><button type="button" class="boton">Volver a comprobar</button></div>
+        <div id="ia-inicio"><p>Pide un sonido con tus palabras. Lo que pueda sonar más fuerte espera tu permiso, y el volumen solo lo mueves tú.</p><div id="sugerencias" class="sugerencias"></div></div>
+        <div id="mensajes" class="mensajes" role="log"></div>
+        <div id="propuestas"></div>
+      </div>
       <form id="ia-form">
         <label class="oculto" for="ia-texto">Qué quieres cambiar</label>
         <textarea id="ia-texto" rows="2" maxlength="2000" placeholder="Por ejemplo: dame más brillo"></textarea>
@@ -84,9 +92,32 @@
     <p class="recordatorio"><strong>Lo más rápido para silenciar es Power Level, en el ampli.</strong> <span>Esta app no puede moverlo.</span></p>
   </section>
 
+  <dialog id="d-activar" aria-labelledby="d-activar-t">
+    <h2 id="d-activar-t">Activar cambios en tu ampli</h2>
+    <ol>
+      <li><strong>Pon Power Level al mínimo, en el ampli.</strong></li>
+      <li>Toca el botón de abajo. Activarlo no envía nada por sí solo.</li>
+      <li>Toca la guitarra y sube Power Level de a poco.</li>
+    </ol>
+    <p>El volumen del programa está en <strong id="d-activar-vol"></strong>. La app no lo cambia, y queda bloqueado.</p>
+    <div class="dialogo-botones"><button type="button" class="boton fuerte" id="activar-si">Power Level está al mínimo: activar</button><button type="button" class="boton" data-cerrar>Seguir sin cambiar nada</button></div>
+  </dialog>
+  <dialog id="d-confirmar" aria-labelledby="d-confirmar-t">
+    <h2 id="d-confirmar-t">Puede sonar más fuerte</h2>
+    <p id="d-confirmar-que"></p>
+    <p>Baja Power Level en el ampli y súbelo de a poco. El volumen del programa no cambia.</p>
+    <label id="d-confirmar-no" class="casilla"><input type="checkbox" id="no-preguntar"> No volver a preguntar por controles sueltos en esta sesión</label>
+    <div class="dialogo-botones"><button type="button" class="boton fuerte" id="confirmar-si">Hacer el cambio</button><button type="button" class="boton" data-cerrar>Cancelar</button></div>
+  </dialog>
+  <dialog id="d-historial" aria-labelledby="d-historial-t">
+    <h2 id="d-historial-t">Qué cambió</h2>
+    <ul id="lista-historial" class="lista-historial"></ul>
+    <div class="dialogo-botones"><button type="button" class="boton" data-cerrar>Cerrar</button></div>
+  </dialog>
   <dialog id="d-tope" aria-labelledby="d-tope-t">
     <h2 id="d-tope-t">Tope de volumen</h2>
     <p>Desde esta página, el volumen nunca pasa del tope. Ahora está en <strong id="d-tope-actual"></strong>.</p>
+    <p id="d-tope-bloqueado">El volumen está bloqueado. Para subir el tope, quita primero el bloqueo, bajo las perillas.</p>
     <p>Antes de subirlo, baja Power Level en el ampli. Subir el tope no cambia el volumen por sí solo.</p>
     <div class="dialogo-botones">
       <button type="button" class="boton peligro" id="tope-subir"></button>

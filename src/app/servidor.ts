@@ -8,7 +8,7 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { PROJECT_DIR } from '../store.js';
 import type { Asistente } from './asistente.js';
 import { catalogo } from './etiquetas.js';
-import { Aviso, type Estudio } from './estudio.js';
+import { Aviso, PideConfirmar, type Estudio } from './estudio.js';
 import { servidorIA } from './herramientas-ia.js';
 import { ErrorVolumen } from './volumen.js';
 
@@ -157,8 +157,8 @@ export class ServidorApp {
       if (cambia) throw new Rechazo(404, 'No existe.');
       return this.archivo(res, u.pathname);
     } catch (e) {
-      const conocido = e instanceof Rechazo ? e.codigo : e instanceof Aviso || e instanceof ErrorVolumen ? 409 : 400;
-      if (!res.headersSent) this.json(res, conocido, { error: (e as Error).message });
+      const conocido = e instanceof Rechazo ? e.codigo : e instanceof Aviso || e instanceof PideConfirmar || e instanceof ErrorVolumen ? 409 : 400;
+      if (!res.headersSent) this.json(res, conocido, { error: (e as Error).message, ...(e instanceof PideConfirmar ? { confirmar: { motivos: e.motivos, siempre: e.siempre } } : {}) });
       else res.end();
     }
   }
@@ -197,22 +197,25 @@ export class ServidorApp {
       throw new Rechazo(404, 'No existe.');
     }
     const b = await cuerpo(req);
+    const si = b.confirmado === true;
     const acciones: Record<string, () => unknown> = {
       ajustar: () => {
         const v = b.valor;
         if (typeof v !== 'number' && typeof v !== 'boolean' && typeof v !== 'string') throw new Rechazo(400, 'Falta el valor.');
-        return e.ajustar(texto(b.ruta, 'el control'), v);
+        return e.ajustar(texto(b.ruta, 'el control'), v, si);
       },
-      tono: () => e.cargarTono(texto(b.id, 'el tono')),
+      tono: () => e.cargarTono(texto(b.id, 'el tono'), si),
       guardar: () => e.guardarTono({ nombre: texto(b.nombre, 'el nombre'), cancion: String(b.cancion ?? ''), comentarios: String(b.comentarios ?? '') }),
-      deshacer: () => e.deshacer(),
-      restaurar: () => e.restaurar(texto(b.id, 'la copia')),
-      'propuesta/probar': () => e.aceptarPropuesta(texto(b.id, 'la propuesta')),
+      deshacer: () => e.deshacer(si),
+      restaurar: () => e.restaurar(texto(b.id, 'la copia'), si),
+      'propuesta/probar': () => e.aceptarPropuesta(texto(b.id, 'la propuesta'), si),
       'propuesta/descartar': () => e.descartarPropuesta(texto(b.id, 'la propuesta')),
+      activar: () => { if (!si) throw new Aviso('Confirma primero que Power Level está al mínimo.'); return e.activarCambios(); },
+      'volumen/bloquear': () => { if (typeof b.bloqueado !== 'boolean') throw new Rechazo(400, 'Falta el bloqueo.'); return e.bloquearVolumen(b.bloqueado); },
       // Subir no acepta un valor: siempre es un paso.
       'volumen/bajar': () => e.bajarVolumen(numero(b.cuanto, 'cuánto bajar')),
       'volumen/subir': () => e.subirVolumen(),
-      'volumen/tope': () => e.fijarTope(numero(b.a, 'el tope'), numero(b.desde, 'el tope anterior'), b.confirmado === true),
+      'volumen/tope': () => e.fijarTope(numero(b.a, 'el tope'), numero(b.desde, 'el tope anterior'), si),
       'ia/enviar': () => this.asistente.enviar(texto(b.texto, 'el mensaje')),
       'ia/detener': () => this.asistente.cancelar(),
       'ia/nueva': () => this.asistente.nueva(),

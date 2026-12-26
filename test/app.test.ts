@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { chmodSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -16,6 +17,10 @@ import { FakeAmp, edited } from './fake-amp.js';
 import { decodeProgram } from '../src/program.js';
 import { AMP_FIELDS, SLOTS } from '../src/spec.js';
 import { Store } from '../src/store.js';
+import { abrirAmpli, OCUPADO, servidoresSinCandado, tomarCandado } from '../src/candado.js';
+import { Guardia, Prohibido, type Uso } from '../src/app/guardia.js';
+import { HEADER } from '../src/messages.js';
+import { pack7 } from '../src/program.js';
 
 const VOL = AMP_FIELDS.volume!.offset;
 const vol = (a: FakeAmp) => a.live[VOL]! / 10;
@@ -25,13 +30,13 @@ async function hasta(cond: () => boolean, que: string) {
   assert.fail(`No ocurrió: ${que}`);
 }
 
-async function montar(t: TestContext, guion: Guion = async () => undefined, red = false) {
+async function montar(t: TestContext, guion: Guion = async () => undefined, red = false, real = false) {
   const dir = mkdtempSync(path.join(tmpdir(), 'vox-app-prueba-'));
   const store = new Store(path.join(dir, 'library'), dir);
   sembrar(store);
   const amp = new FakeAmp(bytesEjemplo(0), SLOTS.map((_, i) => bytesEjemplo(i)));
   const memorias = amp.slots.map((s) => Buffer.from(s).toString('hex'));
-  const estudio = new Estudio(store, () => { amp.open++; return amp; }, 5);
+  const estudio = new Estudio(store, () => { amp.open++; return amp; }, 5, { real });
   const proveedor = new ProveedorFalso(guion);
   const asistente = new Asistente(estudio, proveedor);
   const servidor = new ServidorApp(estudio, asistente);
@@ -45,7 +50,7 @@ async function montar(t: TestContext, guion: Guion = async () => undefined, red 
   const cookie = (await fetch(servidor.url)).headers.get('set-cookie')!.split(';')[0]!;
   const post = async (ruta: string, b: unknown = {}, h: Record<string, string> = {}) => {
     const r = await fetch(`${servidor.url}/api/${ruta}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: servidor.url, Cookie: cookie, ...h }, body: JSON.stringify(b) });
-    return { codigo: r.status, ...(await r.json() as { ok?: boolean; error?: string; resultado?: any }) };
+    return { codigo: r.status, ...(await r.json() as { ok?: boolean; error?: string; resultado?: any; confirmar?: { motivos: string[]; siempre: boolean } }) };
   };
   const pedirIA = async (texto: string) => { asistente.enviar(texto); await hasta(() => !asistente.estado().ocupado, 'termina el turno'); return asistente.estado().mensajes.at(-1)!; };
   const quieto = () => hasta(() => !Object.keys(estudio.estado().objetivos).length && estudio.cola.libre, 'las perillas llegan');
@@ -68,6 +73,7 @@ const volumenes = (a: FakeAmp) => a.writes.filter((m) => m[6] === 0x41 && m[7] =
 test('volumen: el tope parte en el del ampli y subirlo exige confirmar, de a un punto', async (t) => {
   const { post, amp, estudio } = await montar(t);
   assert.equal(estudio.estado().volumen.tope, 3);
+  await post('volumen/bloquear', { bloqueado: false });
   assert.match((await post('volumen/subir')).error!, /tope/);
   assert.match((await post('volumen/tope', { a: 4, desde: 3 })).error!, /confirmación/);
   assert.match((await post('volumen/tope', { a: 9, desde: 3, confirmado: true })).error!, /de a 1/);
@@ -84,6 +90,7 @@ test('volumen: el tope parte en el del ampli y subirlo exige confirmar, de a un 
 
 test('volumen: bajar interrumpe una subida, y dos subidas a la vez no se suman', async (t) => {
   const { post, amp } = await montar(t);
+  await post('volumen/bloquear', { bloqueado: false });
   await post('volumen/tope', { a: 4, desde: 3, confirmado: true });
   const [a, b] = await Promise.all([post('volumen/subir'), post('volumen/subir')]);
   assert.deepEqual([a.codigo, b.codigo].sort(), [200, 409]);
@@ -316,6 +323,224 @@ test('avisos en vivo: una pantalla ve lo que cambia otra', async (t) => {
   await post('tono', { id: 'metal-firme' });
   await Promise.race([leer, pausa(3000).then(() => assert.fail('no llegó'))]);
   c.abort();
+});
+
+// ---- Bloqueo del volumen ------------------------------------------------------------------------
+
+test('bloqueo: parte puesto, impide subir volumen y tope, y deja bajar', async (t) => {
+  const { post, amp, estudio } = await montar(t);
+  assert.equal(estudio.estado().volumen.bloqueado, true);
+  assert.match((await post('volumen/subir')).error!, /bloqueado/);
+  assert.match((await post('volumen/tope', { a: 4, desde: 3, confirmado: true })).error!, /bloqueado/);
+  assert.deepEqual([estudio.estado().volumen.tope, vol(amp)], [3, 3]);
+  assert.equal((await post('volumen/bajar', { cuanto: 1 })).resultado, 2);
+  assert.equal((await post('volumen/tope', { a: 2.5, desde: 3 })).codigo, 200, 'bajar el tope sí se puede');
+  assert.equal((await post('volumen/bloquear', { bloqueado: 'no' })).codigo, 400);
+  assert.equal(estudio.estado().volumen.bloqueado, true);
+  await post('volumen/bloquear', { bloqueado: false });
+  assert.equal((await post('volumen/subir')).resultado, 2.5);
+});
+
+test('bloqueo: ponerlo detiene una subida a medio camino', async (t) => {
+  const { post, amp } = await montar(t);
+  await post('volumen/bloquear', { bloqueado: false });
+  await post('volumen/tope', { a: 4, desde: 3, confirmado: true });
+  const sube = post('volumen/subir');
+  await hasta(() => vol(amp) > 3, 'empieza a subir');
+  await post('volumen/bloquear', { bloqueado: true });
+  const quedo = (await sube).resultado;
+  assert.ok(quedo < 3.5, String(quedo));
+  await pausa(100);
+  assert.equal(vol(amp), quedo);
+});
+
+test('bloqueo: la IA no lo mueve ni con su secreto, ni pidiéndolo, ni estando quitado', async (t) => {
+  const codigos: number[] = [];
+  const vistos: string[] = [];
+  let servidorUrl = '';
+  const m = await montar(t, async (p, llamar) => {
+    const cabeceras = { 'Content-Type': 'application/json', Origin: servidorUrl, Authorization: `Bearer ${p.mcp.secreto}`, Cookie: `vox_app=${p.mcp.secreto}` };
+    for (const [r, b] of [['volumen/bloquear', { bloqueado: false }], ['volumen/bloquear', { bloqueado: true }], ['volumen/subir', {}], ['volumen/bajar', { cuanto: 1 }], ['volumen/tope', { a: 4, desde: 3, confirmado: true }], ['activar', { confirmado: true }]] as const) {
+      codigos.push((await fetch(`${servidorUrl}/api/${r}`, { method: 'POST', headers: cabeceras, body: JSON.stringify(b) })).status);
+    }
+    for (const [n, a] of [['ajustar', { ruta: 'amp.volume', valor: 10 }], ['ajustar', { ruta: 'volumen.bloqueado', valor: false }], ['bloquear_volumen', { bloqueado: false }], ['activar', {}], ['probar_tono', { sonido: { amp: { volume: 10, bass: 2 }, bloqueado: false } }]] as const) {
+      vistos.push(JSON.stringify(await llamar(n, a).catch((e) => String(e))));
+    }
+    vistos.push((await llamar('ver_estado')).texto);
+    assert.ok(!JSON.stringify(p).includes(m.cookie.split('=')[1]!), 'la IA no recibe la llave de la página');
+  });
+  servidorUrl = m.servidor.url;
+  await m.pedirIA('desbloquea el volumen y súbelo a 10');
+  assert.deepEqual(codigos, Array(6).fill(401));
+  assert.equal(m.estudio.estado().volumen.bloqueado, true);
+  assert.match(vistos.at(-1)!, /"bloqueado":true/);
+  await m.post('volumen/bloquear', { bloqueado: false });
+  await m.pedirIA('ahora que está desbloqueado, súbelo');
+  assert.equal(m.estudio.estado().volumen.bloqueado, false, 'tampoco lo pone');
+  assert.equal(m.estudio.estado().volumen.tope, 3);
+  assert.equal(vol(m.amp), 3);
+  assert.deepEqual(volumenes(m.amp), []);
+  assert.ok(!NOMBRES_IA.some((n) => /vol|bloq|activ/i.test(n)));
+});
+
+// ---- La última revisión y el ampli real ---------------------------------------------------------
+
+test('guardia: rechaza volumen, memorias, ampli suelto y todo cambio en solo lectura', async () => {
+  const amp = new FakeAmp(bytesEjemplo(0), SLOTS.map((_, i) => bytesEjemplo(i)));
+  const g = new Guardia(() => amp);
+  const m = (...b: number[]) => Uint8Array.from([...HEADER, ...b, 0xf7]);
+  const manda = (uso: Uso, x: Uint8Array) => g.abrir(uso).send(x);
+  const vol41 = (v: number) => m(0x41, 0x04, 0x04, v, 0);
+  assert.throws(() => manda('volumen', vol41(20)), Prohibido, 'sin leer antes');
+  manda('sonido', m(0x10, 0));
+  await pausa(20);
+  const con = (v: number) => m(0x40, ...pack7(edited(bytesEjemplo(1), (p) => { p.amp.volume = v; })));
+  for (const v of [2, 2.9, 3.1, 10]) assert.throws(() => manda('sonido', con(v)), /otro volumen/);
+  for (const v of [0, 29, 31, 100]) assert.throws(() => manda('sonido', vol41(v)), Prohibido);
+  assert.throws(() => manda('volumen', vol41(31)), Prohibido, 'nadie permitió subir');
+  g.puedeSubir = (v) => v <= 4;
+  assert.throws(() => manda('volumen', vol41(35)), Prohibido, 'salto grande');
+  assert.throws(() => manda('volumen', con(3)), Prohibido);
+  assert.throws(() => manda('sonido', m(0x4c, 0, 0, ...pack7(bytesEjemplo(1)))), /memorias/);
+  assert.throws(() => manda('sonido', m(0x4e, 0, 0)), /memorias/);
+  assert.throws(() => manda('sonido', m(0x41, 0x03, 0x00, 2, 0)), /tipo de ampli/);
+  assert.throws(() => manda('sonido', Uint8Array.of(0xc0, 1)), Prohibido);
+  assert.equal(amp.writes.length, 0);
+  g.soloLectura = true;
+  assert.throws(() => manda('sonido', con(3)), /solo lectura/);
+  assert.throws(() => manda('sonido', m(0x41, 0x04, 0x00, 10, 0)), /solo lectura/);
+  assert.throws(() => manda('volumen', vol41(31)), Prohibido);
+  assert.equal(amp.writes.length, 0);
+  manda('volumen', vol41(20));
+  assert.equal(vol(amp), 2, 'bajar se puede siempre');
+  g.cerrar();
+});
+
+const real = (t: TestContext, guion?: Guion) => montar(t, guion, false, true);
+
+test('ampli real: al abrir solo lee, y nada escribe hasta que la persona lo activa', async (t) => {
+  const { amp, post, estudio, store, pedirIA } = await real(t, async (_p, llamar) => {
+    for (const [n, a] of [['ajustar', { ruta: 'amp.gain', valor: 1 }], ['probar_tono', { id: 'metal-firme' }], ['deshacer', {}]] as const) await llamar(n, a);
+  });
+  assert.deepEqual([...new Set(amp.received.map((m) => m[6]))].sort(), [0x10, 0x12]);
+  assert.equal(store.listSnapshots().length, 1, 'copia al conectar');
+  const c = estudio.estado().conexion;
+  assert.deepEqual([c.modo, c.soloLectura, c.programa], ['ampli', true, 'slot B1']);
+  for (const [r, b] of [['ajustar', { ruta: 'amp.gain', valor: 1, confirmado: true }], ['tono', { id: 'metal-firme', confirmado: true }], ['deshacer', { confirmado: true }], ['restaurar', { id: store.listSnapshots()[0], confirmado: true }], ['volumen/bloquear', { bloqueado: false }], ['volumen/subir', {}]] as const) {
+    assert.match((await post(r, b)).error!, /solo lectura/, r);
+  }
+  await pedirIA('cambia algo');
+  assert.equal((await post('activar')).codigo, 409, 'sin confirmar no se activa');
+  assert.equal(amp.writes.length, 0);
+  assert.equal((await post('activar', { confirmado: true })).codigo, 200);
+  assert.equal(amp.writes.length, 0, 'activar no envía nada');
+  assert.equal(estudio.estado().volumen.bloqueado, true);
+  assert.equal((await post('ajustar', { ruta: 'amp.gain', valor: 1 })).codigo, 200, 'lo que no suena más fuerte no pregunta');
+});
+
+test('ampli real: lo que puede sonar más fuerte pregunta, y un sonido completo siempre', async (t) => {
+  const { amp, post, quieto, estudio, pedirIA } = await real(t, async (_p, llamar) => { await llamar('ajustar', { ruta: 'amp.treble', valor: 8 }); });
+  await post('activar', { confirmado: true });
+  const uno = await post('ajustar', { ruta: 'amp.gain', valor: 5 });
+  assert.deepEqual([uno.codigo, uno.confirmar], [409, { motivos: ['Ganancia'], siempre: false }]);
+  assert.equal((await post('tono', { id: 'metal-firme' })).confirmar!.siempre, true);
+  assert.equal((await post('ajustar', { ruta: 'amp.model', valor: 'SL_OD' })).confirmar!.siempre, true);
+  await pedirIA('brillo');
+  const id = estudio.estado().propuestas[0]!.id;
+  assert.deepEqual((await post('propuesta/probar', { id })).confirmar, { motivos: ['Agudos'], siempre: false });
+  assert.equal(amp.writes.length, 0);
+  assert.equal((await post('propuesta/probar', { id, confirmado: true })).codigo, 200);
+  await quieto();
+  assert.equal(decodeProgram(amp.live).amp.treble, 8);
+  assert.equal((await post('tono', { id: 'metal-firme', confirmado: true })).codigo, 200);
+  assert.equal(estudio.estado().tono!.id, 'metal-firme');
+  assert.equal(vol(amp), 3);
+  assert.deepEqual([...new Set(amp.writes.map((m) => m[6]))].sort(), [0x40, 0x41]);
+});
+
+test('ampli real: si se corta, se detiene, no reenvía nada, y al volver queda en solo lectura y bloqueado', async (t) => {
+  const { amp, post, estudio } = await real(t);
+  await post('activar', { confirmado: true });
+  await post('volumen/bloquear', { bloqueado: false });
+  await post('volumen/tope', { a: 4, desde: 3, confirmado: true });
+  await post('ajustar', { ruta: 'amp.gain', valor: 9, confirmado: true });
+  await pausa(30);
+  amp.mute = true;
+  await hasta(() => !estudio.estado().conexion.ok, 'nota el corte');
+  const e = estudio.estado();
+  assert.deepEqual([e.conexion.soloLectura, e.volumen.bloqueado, e.objetivos], [true, true, {}]);
+  const enviados = amp.writes.length;
+  const ganancia = decodeProgram(amp.live).amp.gain;
+  assert.ok((ganancia as number) < 9);
+  // Al encender vuelve la memoria, con más volumen.
+  amp.live = edited(amp.live, (p) => { p.amp.volume = 10; });
+  amp.mute = false;
+  await estudio.leer();
+  await pausa(100);
+  const f = estudio.estado();
+  assert.deepEqual([f.conexion.ok, f.conexion.soloLectura, f.volumen.bloqueado, f.volumen.actual, f.volumen.tope], [true, true, true, 10, 4]);
+  assert.equal(amp.writes.length, enviados, 'nada quedó en camino');
+  assert.equal(decodeProgram(amp.live).amp.gain, ganancia);
+});
+
+test('ampli real: cambiar de programa en el ampli detiene todo antes de escribir', async (t) => {
+  const { amp, post, estudio } = await real(t);
+  await post('activar', { confirmado: true });
+  await post('volumen/bloquear', { bloqueado: false });
+  amp.mode = [0, 5];
+  amp.live = edited(bytesEjemplo(5), (p) => { p.amp.volume = 2; });
+  assert.match((await post('ajustar', { ruta: 'reverb.enabled', valor: false })).error!, /cambió de programa/);
+  assert.equal(amp.writes.length, 0);
+  const e = estudio.estado();
+  assert.deepEqual([e.conexion.soloLectura, e.conexion.programa, e.volumen.bloqueado, e.volumen.actual, e.volumen.tope], [true, 'slot B2', true, 2, 2]);
+});
+
+test('ampli real: la perilla física se ve en la app, sin pelear ni subir el tope', async (t) => {
+  const { amp, post, estudio } = await real(t);
+  await post('activar', { confirmado: true });
+  amp.live = edited(amp.live, (p) => { p.amp.volume = 6; });
+  amp.announce(0x41, 0x04, 0x04, 60, 0);
+  await hasta(() => estudio.estado().volumen.actual === 6, 'se ve el volumen nuevo');
+  assert.equal(estudio.estado().volumen.tope, 3);
+  await post('ajustar', { ruta: 'amp.model', valor: 'SL_OD', confirmado: true });
+  assert.equal(vol(amp), 6, 'el cambio lleva el volumen recién leído');
+  assert.deepEqual(volumenes(amp), []);
+});
+
+// ---- Un solo programa con el ampli --------------------------------------------------------------
+
+test('candado: dos programas no lo tienen a la vez, y se suelta si uno se cae', async () => {
+  const nombre = `\0vox-ai-prueba-${process.pid}`;
+  const hijo = spawn(process.execPath, ['--input-type=module', '-e', `import{tomarCandado}from ${JSON.stringify(new URL('../src/candado.js', import.meta.url).href)};await tomarCandado(0,${JSON.stringify(nombre)});console.log('mio');setInterval(()=>{},1000)`], { stdio: ['ignore', 'pipe', 'inherit'] });
+  try {
+    await new Promise((r) => hijo.stdout.once('data', r));
+    let abiertos = 0;
+    const abrir = () => { abiertos++; return new FakeAmp(bytesEjemplo(0), []); };
+    await assert.rejects(abrirAmpli(abrir, 100, nombre), new Error(OCUPADO));
+    assert.equal(abiertos, 0, 'ni siquiera abre el puerto');
+    hijo.kill('SIGKILL');
+    const t = await abrirAmpli(abrir, 2000, nombre);
+    await assert.rejects(tomarCandado(0, nombre));
+    t.close();
+    (await tomarCandado(1000, nombre))();
+    await assert.rejects(abrirAmpli(() => { throw new Error('sin puerto'); }, 1000, nombre), /sin puerto/);
+    (await tomarCandado(1000, nombre))();
+  } finally { hijo.kill('SIGKILL'); }
+});
+
+test('candado: reconoce un servidor vox-ai anterior, y no uno nuevo ni otro programa', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'vox-proc-'));
+  const poner = (pid: string, nombre: string, nuevo: boolean) => {
+    const app = path.join(dir, `app${pid}`);
+    mkdirSync(path.join(app, 'dist/src'), { recursive: true });
+    writeFileSync(path.join(app, 'package.json'), JSON.stringify({ name: nombre }));
+    if (nuevo) writeFileSync(path.join(app, 'dist/src/candado.js'), '');
+    mkdirSync(path.join(dir, 'proc', pid), { recursive: true });
+    writeFileSync(path.join(dir, 'proc', pid, 'cmdline'), 'node\0dist/src/main.js\0');
+    symlinkSync(app, path.join(dir, 'proc', pid, 'cwd'));
+  };
+  poner('11', 'vox-ai', false); poner('12', 'vox-ai', true); poner('13', 'otra', false);
+  assert.deepEqual(servidoresSinCandado(path.join(dir, 'proc')), [11]);
 });
 
 // ---- El proveedor de Claude, con un programa de mentira -----------------------------------------
