@@ -19,7 +19,7 @@ Todos son SysEx: `F0 42 30 00 01 34 <función> <datos> F7`.
 | `4C 00 pp` + programa | PC → ampli | Guarda un programa en la memoria interna | [Sin probar] |
 | `65 00 pp` + datos | PC → ampli | Guarda datos personalizados | [Sin probar], sin implementar |
 | `11 00 pp` | PC → ampli | Guarda el sonido actual en un espacio. Responde `21` o `22` | [Sin probar], sin implementar |
-| `41 id sub lo hi` | Ambos | Cambia un parámetro, o avisa que cambió | [VT40X] solo `reverb.mix` desde el PC; el resto, [Sin probar] |
+| `41 id sub lo hi` | Ambos | Cambia un parámetro, o avisa que cambió | [VT40X] |
 | `4E mm pp` | Ambos | Cambia de modo o programa, o avisa que cambió | [Sin probar], sin implementar |
 | `23` | Ampli → PC | Recibido | [VT40X] |
 | `24` / `26` | Ampli → PC | Error en los datos / error de formato | [Sin probar] |
@@ -107,12 +107,24 @@ Dos observaciones en un VT40X apoyan los índices oficiales del Phaser: el ampli
 - El modo y el programa seleccionado no cambiaron, y los 8 programas guardados siguieron iguales.
 - No llegaron avisos intercalados durante la prueba.
 - Se comprobó lo que el ampli informa, no cómo suena.
-- El programa restaurado solo difería en la reverb. Falta probar `40` con otro modelo de ampli u otros pedales. **[Sin probar]**
+
+## Prueba de todos los parámetros en un VT40X
+
+26 de diciembre de 2026, con el volumen del programa en 0 y a través de las herramientas MCP. Todo es **[VT40X]**. Se comprobó lo que el ampli informa al releer, no cómo suena.
+
+- **Tonos completos (`40`):** aceptó 8 tonos seguidos con 7 modelos de ampli y pedales distintos, y cada lectura coincidió con lo enviado.
+- **Modelos:** los 20 se pueden elegir por USB.
+- **Efectos:** los 10 tipos de pedal 1, los 7 de pedal 2 y las 4 reverbs, con todos sus parámetros. Se probó un valor por parámetro, no el rango completo.
+- **Índices:** el Phaser responde con 01 resonance, 02 manual y 03 depth. El delay responde con 04 mod speed y 05 mod depth.
+- **Chorus:** sus valores quedan en sus propios bytes.
+- **Al final,** el sonido original volvió idéntico y los 8 programas no cambiaron.
+
+El nombre en vivo (`41 00`) y los valores fuera de rango no se probaron.
 
 ## Comportamientos que hay que cuidar
 
-- **Bias y clase desactualizados.** Tras cambiarlos, la lectura del sonido actual puede devolver el valor anterior. **[Terceros: vox-amp-librarian]**
-- **Ráfaga al cambiar un tipo de pedal.** Después de aceptar el cambio, el ampli anuncia los valores de ese pedal. vox-amp-librarian espera ese número exacto de mensajes. **[Terceros]** El documento oficial no lo describe como respuesta a un cambio hecho desde el PC. Aquí se espera hasta 150 ms de silencio, con un máximo de 1,5 s. **[Sin probar]**
+- **Bias y clase desactualizados.** Tras cambiarlos, la lectura del sonido actual puede devolver el valor anterior. **[Terceros: vox-amp-librarian]** En nuestra prueba no ocurrió: los tres valores de bias y los dos de clase se leyeron bien enseguida. **[VT40X]**
+- **Ráfaga al cambiar un modelo o tipo de pedal.** El ampli confirma y anuncia los valores que puso: 13 mensajes para un modelo, 6 para un pedal y 5 para una reverb. Llegó completa entre 17 y 53 ms después del cambio. **[VT40X]** Los pedales con menos parámetros también anuncian 6. El documento oficial no lo describe como respuesta a un cambio hecho desde el PC. Se espera hasta que haya 150 ms de silencio, con un máximo de 1,5 s, y los valores enviados después se conservan. **[VT40X]**
 - **Mensajes intercalados.** Pueden llegar avisos entre una petición y su respuesta; se ignoran sin tomarlos como respuesta. **[Terceros: vox-preset-cli]**
 - **Fuera de rango.** Un VT100X rechazó una ganancia de 101. **[Terceros: pi-velvetronix]**
 - **Guardar y releer.** Un VT100X devolvió bytes idénticos tras guardar en A1 y A2. **[Terceros: pi-velvetronix]**

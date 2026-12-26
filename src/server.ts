@@ -118,7 +118,7 @@ function sourceOf(a: { toneId?: string | undefined; program?: unknown; snapshotI
   };
 }
 
-export async function main(open: () => Transport = openMidi): Promise<void> {
+export async function main(open: () => Transport = () => openMidi()): Promise<void> {
   const service = new Service(new Store(), open, process.env.VOX_READ_ONLY === '1');
   await createServer(service).connect(new StdioServerTransport());
 }

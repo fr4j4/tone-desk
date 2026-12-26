@@ -17,14 +17,14 @@
 
 ## Reglas de seguridad
 
-Todas tienen pruebas contra un ampli simulado. En un VT40X se comprobó la base que usan: leer, copiar, cambiar un parámetro, restaurar y releer. **[VT40X]** Las reglas en sí, a través de las herramientas MCP, siguen **[Sin probar]** en uno real.
+Todas tienen pruebas contra un ampli simulado. En un VT40X se comprobaron la copia previa, los cambios en vivo y la restauración. **[VT40X]** Guardar en un espacio sigue **[Sin probar]** en uno real.
 
 1. **Copia antes de cambiar.** `try_tone`, `adjust_parameter` y `restore_live` guardan primero el sonido actual.
 2. **El volumen no sube solo.** `try_tone` conserva el volumen actual. Subirlo más de 1 punto exige `allowLouder`.
 3. **Guardar en el ampli exige confirmación.** La primera llamada solo muestra qué se reemplazaría. Para escribir hay que repetirla con una frase exacta que incluye el espacio.
 4. **Respaldo del espacio y relectura.** Antes de escribir se copia lo que había; después se lee y se compara byte a byte.
 5. **Validar antes de enviar.** Un valor fuera de rango no llega al ampli.
-6. **Una operación a la vez.** El puerto se abre para cada operación y se cierra al terminar. Conviene no usar otro editor al mismo tiempo: sus mensajes podrían mezclarse. **[Sin probar]**
+6. **Una operación a la vez.** El puerto se abre para cada operación, y al terminar se libera el cliente MIDI. Cerrar solo el puerto dejaba clientes de ALSA abiertos hasta agotarlos. **[VT40X]** Conviene no usar otro editor al mismo tiempo: sus mensajes podrían mezclarse. **[Sin probar]**
 7. **Modo solo lectura** con `VOX_READ_ONLY=1`.
 
 La frase de confirmación protege contra errores, pero quien llama a la herramienta puede repetirla sin preguntar. La protección real es que la persona revise ese permiso en su cliente MCP.

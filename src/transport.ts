@@ -9,14 +9,17 @@ export interface Transport {
   close(): void;
 }
 
-export function openMidi(): Transport {
-  const input = new midi.Input();
-  const output = new midi.Output();
+export function openMidi(lib: Pick<typeof midi, 'Input' | 'Output'> = midi): Transport {
+  const input = new lib.Input();
+  const output = new lib.Output();
+  // closePort() alone keeps an ALSA client alive, and the system runs out of them.
+  const release = () => { input.destroy(); output.destroy(); };
   const find = (port: { getPortCount(): number; getPortName(i: number): string }) =>
     Array.from({ length: port.getPortCount() }, (_, i) => port.getPortName(i)).findIndex((n) => n.includes(PORT_NAME));
   const inPort = find(input);
   const outPort = find(output);
   if (inPort < 0 || outPort < 0) {
+    release();
     throw new Error(`No encuentro el puerto MIDI "${PORT_NAME}". Revisa que el ampli esté encendido y conectado por USB.`);
   }
   let listener: ((message: Uint8Array) => void) | null = null;
@@ -27,6 +30,6 @@ export function openMidi(): Transport {
   return {
     send: (message) => void output.sendMessage(Array.from(message)),
     onMessage: (l) => { listener = l; },
-    close: () => { input.closePort(); output.closePort(); },
+    close: release,
   };
 }
