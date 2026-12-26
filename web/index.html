@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2925">
+  <title>Mesa de tonos</title>
+  <link rel="icon" href="/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-vista="sonido">
+  <header class="cabecera">
+    <div class="tono">
+      <h1 id="tono">Conectando…</h1>
+      <p id="modificado" class="modificado" hidden>Modificado</p>
+    </div>
+    <p id="conexion" class="conexion"><span class="piloto" aria-hidden="true"></span><strong>SIMULADOR</strong><span id="conexion-texto">Conectando…</span></p>
+    <div class="cabecera-botones">
+      <button type="button" id="guardar" class="boton">Guardar tono</button>
+      <button type="button" id="copias" class="boton">Copias</button>
+    </div>
+  </header>
+
+  <section class="ultimo" aria-label="Qué cambió">
+    <div id="ultimo" class="ultimo-texto" aria-live="polite">Aún no hay cambios.</div>
+    <button type="button" id="deshacer" class="boton" disabled>Deshacer</button>
+  </section>
+
+  <nav class="pestanas" aria-label="Secciones">
+    <button type="button" data-ir="sonido" aria-current="true">Sonido</button>
+    <button type="button" data-ir="tonos">Tonos</button>
+    <button type="button" data-ir="efectos">Efectos</button>
+    <button type="button" data-ir="asistente">Asistente<span id="aviso-propuesta" class="punto" hidden><span class="oculto"> (hay una propuesta)</span></span></button>
+  </nav>
+
+  <main>
+    <section class="panel" data-seccion="sonido" aria-labelledby="t-sonido">
+      <h2 id="t-sonido" class="oculto">Sonido</h2>
+      <label class="modelo">Tipo de ampli <select id="modelo"></select></label>
+      <div id="perillas" class="perillas"></div>
+      <div id="interruptores" class="interruptores"></div>
+    </section>
+
+    <section data-seccion="tonos" aria-labelledby="t-tonos">
+      <div class="titulo-fila">
+        <h2 id="t-tonos">Tonos</h2>
+        <input id="buscar" type="search" placeholder="Buscar tono o canción" aria-label="Buscar tono o canción" autocomplete="off">
+      </div>
+      <div id="tonos" class="tonos"></div>
+    </section>
+
+    <section data-seccion="efectos" aria-labelledby="t-efectos">
+      <h2 id="t-efectos">Efectos</h2>
+      <div id="efectos" class="efectos"></div>
+    </section>
+
+    <section class="asistente" data-seccion="asistente" aria-labelledby="t-asistente">
+      <div class="titulo-fila">
+        <h2 id="t-asistente">Asistente</h2>
+        <button type="button" id="ia-nueva" class="boton chico">Empezar de nuevo</button>
+      </div>
+      <div id="mensajes" class="mensajes" role="log" aria-label="Conversación" tabindex="0"></div>
+      <div id="propuestas"></div>
+      <div id="ia-problema" class="problema" hidden><p></p><button type="button" class="boton">Volver a comprobar</button></div>
+      <form id="ia-form">
+        <label class="oculto" for="ia-texto">Qué quieres cambiar</label>
+        <textarea id="ia-texto" rows="2" maxlength="2000" placeholder="Por ejemplo: dame más brillo"></textarea>
+        <button type="submit" class="boton fuerte" id="ia-enviar">Pedir</button>
+        <button type="button" class="boton" id="ia-detener" hidden>Detener</button>
+      </form>
+    </section>
+  </main>
+
+  <section class="volumen" aria-label="Volumen">
+    <button type="button" id="bajar" class="bajar">Bajar volumen</button>
+    <div class="medidor">
+      <p><span class="medidor-nombre">Volumen</span> <output id="vol">–</output> <span id="tope">tope –</span></p>
+      <div class="barra" aria-hidden="true"><span id="vol-barra"></span><i id="tope-marca"></i></div>
+    </div>
+    <button type="button" id="subir" class="boton">Subir 0,5</button>
+    <button type="button" id="cero" class="boton">A cero</button>
+    <button type="button" id="cambiar-tope" class="boton">Tope</button>
+    <p class="recordatorio"><strong>Lo más rápido para silenciar es Power Level, en el ampli.</strong> <span>Esta app no puede moverlo.</span></p>
+  </section>
+
+  <dialog id="d-tope" aria-labelledby="d-tope-t">
+    <h2 id="d-tope-t">Tope de volumen</h2>
+    <p>Desde esta página, el volumen nunca pasa del tope. Ahora está en <strong id="d-tope-actual"></strong>.</p>
+    <p>Antes de subirlo, baja Power Level en el ampli. Subir el tope no cambia el volumen por sí solo.</p>
+    <div class="dialogo-botones">
+      <button type="button" class="boton peligro" id="tope-subir"></button>
+      <button type="button" class="boton" id="tope-bajar"></button>
+      <button type="button" class="boton" data-cerrar>Dejarlo así</button>
+    </div>
+  </dialog>
+  <dialog id="d-guardar" aria-labelledby="d-guardar-t">
+    <form method="dialog" id="f-guardar">
+      <h2 id="d-guardar-t">Guardar tono</h2>
+      <p>Se guarda en este PC, no en las memorias del ampli.</p>
+      <label>Nombre <input name="nombre" required maxlength="60" autocomplete="off"></label>
+      <label>Canción <input name="cancion" maxlength="80" autocomplete="off"></label>
+      <div class="dialogo-botones"><button type="submit" class="boton fuerte">Guardar tono</button><button type="button" class="boton" data-cerrar>Cancelar</button></div>
+    </form>
+  </dialog>
+  <dialog id="d-copias" aria-labelledby="d-copias-t">
+    <h2 id="d-copias-t">Copias anteriores</h2>
+    <p>La app guarda una copia antes de cada cambio. Al volver a una, el volumen no se mueve.</p>
+    <ul id="lista-copias" class="lista-copias"></ul>
+    <div class="dialogo-botones"><button type="button" class="boton" data-cerrar>Cerrar</button></div>
+  </dialog>
+  <div id="avisos" class="avisos" role="status"></div>
+</body>
+</html>

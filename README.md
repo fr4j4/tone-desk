@@ -35,6 +35,14 @@ Compila una vez con `npm run build` y abre Claude Code en esta carpeta. El archi
 
 Para impedir cualquier cambio en el ampli, define la variable de entorno `VOX_READ_ONLY=1` para el servidor.
 
+## App gráfica (solo simulador)
+
+```sh
+npm run app
+```
+
+Perillas, tonos y un asistente que usa tu sesión de Claude Code, sin API keys. Todavía no se conecta a un ampli real. Ver [la app](docs/app.md).
+
 ## Otros comandos
 
 `<carpeta>` contiene respuestas originales del ampli, de `A1.syx` a `B4.syx`. La comprobación necesita además `live.syx`.
@@ -53,6 +61,7 @@ La biblioteca y las copias quedan en `data/`, y los respaldos propios en `person
 - [El ampli](docs/ampli.md)
 - [El protocolo](docs/protocolo.md)
 - [Diseño y seguridad](docs/diseno.md)
+- [App gráfica y asistente](docs/app.md)
 - [Ideas](docs/ideas.md)
 - [Fuentes y licencias](docs/fuentes.md)
 

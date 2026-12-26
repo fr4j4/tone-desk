@@ -28,3 +28,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ```
+
+## Barlow y Barlow Semi Condensed
+
+Letras de la app gráfica, en `web/fuentes/`. Copyright 2017 The Barlow Project Authors (<https://github.com/jpt/barlow>). SIL Open Font License 1.1, con el texto completo en `web/fuentes/OFL.txt`.
+
+## qrcode-generator
+
+Dibuja el código QR en la terminal. Se instala con npm y no se copia en este repositorio. Copyright (c) 2009 Kazuhiko Arase, <https://github.com/kazuhikoarase/qrcode-generator>, licencia MIT.

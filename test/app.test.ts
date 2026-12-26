@@ -1,0 +1,389 @@
+import assert from 'node:assert/strict';
+import { chmodSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { request } from 'node:http';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { after, test, type TestContext } from 'node:test';
+import { Asistente } from '../src/app/asistente.js';
+import { argumentos, Claude, clasificar, entornoLimpio } from '../src/app/claude.js';
+import { bytesEjemplo, sembrar } from '../src/app/ejemplos.js';
+import { Estudio, puedeSonarMasFuerte } from '../src/app/estudio.js';
+import { NOMBRES_IA } from '../src/app/herramientas-ia.js';
+import { ProveedorFalso, type Guion } from '../src/app/proveedor-falso.js';
+import type { Pedido } from '../src/app/proveedor.js';
+import { ServidorApp } from '../src/app/servidor.js';
+import { FakeAmp, edited } from './fake-amp.js';
+import { decodeProgram } from '../src/program.js';
+import { AMP_FIELDS, SLOTS } from '../src/spec.js';
+import { Store } from '../src/store.js';
+
+const VOL = AMP_FIELDS.volume!.offset;
+const vol = (a: FakeAmp) => a.live[VOL]! / 10;
+const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms));
+async function hasta(cond: () => boolean, que: string) {
+  for (let i = 0; i < 400; i++) { if (cond()) return; await pausa(10); }
+  assert.fail(`No ocurrió: ${que}`);
+}
+
+async function montar(t: TestContext, guion: Guion = async () => undefined, red = false) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'vox-app-prueba-'));
+  const store = new Store(path.join(dir, 'library'), dir);
+  sembrar(store);
+  const amp = new FakeAmp(bytesEjemplo(0), SLOTS.map((_, i) => bytesEjemplo(i)));
+  const memorias = amp.slots.map((s) => Buffer.from(s).toString('hex'));
+  const estudio = new Estudio(store, () => { amp.open++; return amp; }, 5);
+  const proveedor = new ProveedorFalso(guion);
+  const asistente = new Asistente(estudio, proveedor);
+  const servidor = new ServidorApp(estudio, asistente);
+  await estudio.iniciar();
+  await servidor.abrir(red ? { red: '127.0.0.2' } : {});
+  await asistente.comprobar();
+  t.after(async () => {
+    await asistente.cerrar(); estudio.cerrar(); await servidor.cerrar();
+    assert.deepEqual(amp.slots.map((s) => Buffer.from(s).toString('hex')), memorias, 'las memorias del ampli no se tocan');
+  });
+  const cookie = (await fetch(servidor.url)).headers.get('set-cookie')!.split(';')[0]!;
+  const post = async (ruta: string, b: unknown = {}, h: Record<string, string> = {}) => {
+    const r = await fetch(`${servidor.url}/api/${ruta}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: servidor.url, Cookie: cookie, ...h }, body: JSON.stringify(b) });
+    return { codigo: r.status, ...(await r.json() as { ok?: boolean; error?: string; resultado?: any }) };
+  };
+  const pedirIA = async (texto: string) => { asistente.enviar(texto); await hasta(() => !asistente.estado().ocupado, 'termina el turno'); return asistente.estado().mensajes.at(-1)!; };
+  const quieto = () => hasta(() => !Object.keys(estudio.estado().objetivos).length && estudio.cola.libre, 'las perillas llegan');
+  return { store, amp, estudio, asistente, servidor, proveedor, cookie, post, pedirIA, quieto };
+}
+
+/** fetch no deja cambiar Host. */
+function crudo(url: string, headers: Record<string, string>, metodo = 'GET', cuerpo = ''): Promise<{ codigo: number; cookie: string | undefined; lugar: string | undefined; texto: string }> {
+  return new Promise((ok, mal) => {
+    const r = request(url, { method: metodo, headers }, (res) => {
+      let s = '';
+      res.on('data', (d) => { s += d; }).on('end', () => ok({ codigo: res.statusCode!, cookie: res.headers['set-cookie']?.[0], lugar: res.headers.location, texto: s }));
+    });
+    r.on('error', mal).end(cuerpo);
+  });
+}
+
+const volumenes = (a: FakeAmp) => a.writes.filter((m) => m[6] === 0x41 && m[7] === 0x04 && m[8] === 0x04).map((m) => (m[9]! | (m[10]! << 7)) / 10);
+
+test('volumen: el tope parte en el del ampli y subirlo exige confirmar, de a un punto', async (t) => {
+  const { post, amp, estudio } = await montar(t);
+  assert.equal(estudio.estado().volumen.tope, 3);
+  assert.match((await post('volumen/subir')).error!, /tope/);
+  assert.match((await post('volumen/tope', { a: 4, desde: 3 })).error!, /confirmación/);
+  assert.match((await post('volumen/tope', { a: 9, desde: 3, confirmado: true })).error!, /de a 1/);
+  assert.match((await post('volumen/tope', { a: 4, desde: 2, confirmado: true })).error!, /otra pantalla/);
+  assert.equal((await post('volumen/tope', { a: 4, desde: 3, confirmado: true })).codigo, 200);
+  assert.equal(vol(amp), 3, 'subir el tope no mueve el volumen');
+  // Un valor enviado a mano no cambia el paso.
+  assert.equal((await post('volumen/subir', { cuanto: 7, a: 10 })).resultado, 3.5);
+  assert.deepEqual(volumenes(amp), [3.1, 3.2, 3.3, 3.4, 3.5], 'sube por escalones');
+  assert.equal((await post('volumen/subir')).resultado, 4);
+  assert.equal((await post('volumen/subir')).codigo, 409);
+  assert.equal(vol(amp), 4);
+});
+
+test('volumen: bajar interrumpe una subida, y dos subidas a la vez no se suman', async (t) => {
+  const { post, amp } = await montar(t);
+  await post('volumen/tope', { a: 4, desde: 3, confirmado: true });
+  const [a, b] = await Promise.all([post('volumen/subir'), post('volumen/subir')]);
+  assert.deepEqual([a.codigo, b.codigo].sort(), [200, 409]);
+  assert.equal(vol(amp), 3.5);
+  const sube = post('volumen/subir');
+  await hasta(() => vol(amp) > 3.5, 'empieza a subir');
+  const baja = await post('volumen/bajar', { cuanto: 1 });
+  await sube;
+  assert.ok(baja.resultado < 3);
+  assert.equal(vol(amp), baja.resultado);
+  assert.equal((await post('volumen/bajar', { cuanto: 10 })).resultado, 0);
+  for (const cuanto of [-1, 0, 'x', null]) assert.notEqual((await post('volumen/bajar', { cuanto })).codigo, 200);
+  assert.equal(vol(amp), 0);
+});
+
+test('volumen: ni los tonos, ni las copias, ni la ruta de las perillas lo mueven', async (t) => {
+  const { post, amp, store, quieto } = await montar(t);
+  store.saveTone({ id: 'fuerte', name: 'Fuerte', song: '', guitar: '', comments: '' }, edited(bytesEjemplo(2), (p) => { p.amp.volume = 10; }));
+  for (const ruta of ['amp.volume', 'amp.volume.x', 'amp', 'amp.__proto__', 'amp.toString', 'pedal1.constructor']) assert.notEqual((await post('ajustar', { ruta, valor: 10 })).codigo, 200, ruta);
+  assert.equal((await post('tono', { id: 'fuerte' })).codigo, 200);
+  assert.equal(vol(amp), 3);
+  await post('volumen/bajar', { cuanto: 2 });
+  await post('deshacer');
+  assert.equal(vol(amp), 1, 'deshacer no devuelve el volumen anterior');
+  await post('restaurar', { id: store.listSnapshots()[0] });
+  await post('ajustar', { ruta: 'amp.model', valor: 'SL_OD' });
+  await quieto();
+  assert.equal(vol(amp), 1);
+  const enteros = amp.writes.filter((m) => m[6] === 0x40);
+  assert.ok(enteros.length >= 4);
+});
+
+test('perillas: lo que puede sonar más fuerte sube de a poco, y bajar el volumen lo detiene', async (t) => {
+  const { post, amp, quieto, estudio, store } = await montar(t);
+  await post('ajustar', { ruta: 'amp.gain', valor: 5 });
+  await quieto();
+  const ganancias = amp.writes.filter((m) => m[6] === 0x41 && m[7] === 0x04 && m[8] === 0x00).map((m) => m[9]! / 10);
+  assert.equal(ganancias.at(-1), 5);
+  ganancias.reduce((a, b) => { assert.ok(b - a <= 0.31, `${a} -> ${b}`); return b; }, 3);
+  assert.equal(store.listSnapshots().length, 1, 'un gesto, una copia');
+  assert.equal(estudio.estado().historial[0]!.cambios[0]!.texto, 'Ganancia: 3 → 5');
+  await post('ajustar', { ruta: 'amp.gain', valor: 2 });
+  await quieto();
+  assert.equal(decodeProgram(amp.live).amp.gain, 2);
+  await post('ajustar', { ruta: 'amp.treble', valor: 10 });
+  await post('volumen/bajar', { cuanto: 1 });
+  await quieto();
+  assert.ok((decodeProgram(amp.live).amp.treble as number) < 10);
+  assert.notEqual((await post('ajustar', { ruta: 'amp.gain', valor: 11 })).codigo, 200);
+});
+
+test('deshacer vuelve al sonido y al tono anteriores', async (t) => {
+  const { post, amp, estudio } = await montar(t);
+  const antes = Buffer.from(amp.live);
+  assert.equal(estudio.estado().tono!.nombre, 'Limpio con aire');
+  await post('tono', { id: 'metal-firme' });
+  await post('ajustar', { ruta: 'reverb.enabled', valor: true });
+  assert.equal(estudio.estado().tono!.modificado, true);
+  await post('deshacer');
+  assert.equal(estudio.estado().tono!.modificado, false);
+  await post('deshacer');
+  assert.deepEqual(Buffer.from(amp.live), antes);
+  assert.equal(estudio.estado().tono!.nombre, 'Limpio con aire');
+  assert.equal((await post('deshacer')).codigo, 409);
+});
+
+test('guardar un tono nunca reemplaza otro', async (t) => {
+  const { post, store } = await montar(t);
+  const antes = readFileSync(path.join(store.libraryDir, 'metal-firme.json'), 'utf8');
+  assert.equal((await post('guardar', { nombre: 'Metal firme' })).resultado.id, 'metal-firme-2');
+  assert.equal((await post('guardar', { nombre: '../../fuera' })).resultado.id, 'fuera');
+  assert.equal(readFileSync(path.join(store.libraryDir, 'metal-firme.json'), 'utf8'), antes);
+});
+
+test('IA: ninguna herramienta mueve el volumen, y no hay otras herramientas', async (t) => {
+  const vistos: { error: boolean; texto: string }[] = [];
+  const { pedirIA, amp, estudio } = await montar(t, async (_p, llamar) => {
+    vistos.push(await llamar('ajustar', { ruta: 'amp.volume', valor: 10 }));
+    vistos.push(await llamar('ajustar', { ruta: 'amp.volume', valor: 0 }));
+    vistos.push(await llamar('probar_tono', { sonido: { amp: { volume: 10, bass: 2 } } }));
+    vistos.push(await llamar('probar_tono', { sonido: { volume: 10 } }));
+    for (const n of ['save_to_slot', 'subir_volumen', 'volumen']) vistos.push(await llamar(n, {}).catch((e) => ({ error: true, texto: String(e) })));
+  });
+  await pedirIA('súbeme el volumen a 10');
+  assert.deepEqual(vistos.map((v) => v.error), [true, true, false, true, true, true, true]);
+  assert.match(vistos[2]!.texto, /solo lo mueve la persona/);
+  assert.equal(vol(amp), 3);
+  assert.deepEqual(volumenes(amp), []);
+  assert.equal(estudio.estado().programa!.amp.bass, 2);
+});
+
+test('IA: lo que puede sonar más fuerte queda como propuesta hasta que la persona toca Probar', async (t) => {
+  const { pedirIA, amp, estudio, post, proveedor, quieto } = await montar(t, async (_p, llamar, decir) => {
+    const a = await llamar('ajustar', { ruta: 'amp.treble', valor: 8 });
+    const b = await llamar('ajustar', { ruta: 'amp.presence', valor: 6 });
+    decir(a.texto + b.texto);
+  });
+  const antes = Buffer.from(amp.live);
+  const m = await pedirIA('más brillo');
+  assert.match(m.texto, /"esperandoPersona":true/);
+  assert.deepEqual(Buffer.from(amp.live), antes, 'no se aplicó nada');
+  const [p, ...mas] = estudio.estado().propuestas;
+  assert.equal(mas.length, 0, 'un turno, una tarjeta');
+  assert.deepEqual(p!.cambios.map((c) => c.texto), ['Agudos: 6 → 8', 'Presencia: 4 → 6']);
+  assert.equal((await post('propuesta/probar', { id: p!.id })).codigo, 200);
+  await quieto();
+  const ahora = decodeProgram(amp.live);
+  assert.deepEqual([ahora.amp.treble, ahora.amp.presence, ahora.amp.volume], [8, 6, 3]);
+  assert.equal((await post('propuesta/probar', { id: p!.id })).codigo, 409, 'solo una vez');
+  await post('deshacer');
+  assert.deepEqual(Buffer.from(amp.live), antes, 'una propuesta se deshace entera');
+
+  proveedor.guion = async (_p, llamar) => { await llamar('probar_tono', { id: 'capricho-rapido' }); await llamar('ajustar', { ruta: 'reverb.mix', valor: 1 }); };
+  await pedirIA('neoclásico');
+  assert.deepEqual(Buffer.from(amp.live), antes);
+  await post('propuesta/probar', { id: estudio.estado().propuestas[0]!.id });
+  assert.equal(decodeProgram(amp.live).amp.model, 'BRIT_1959_TREBLE');
+  assert.equal(decodeProgram(amp.live).reverb.params.mix, 1);
+  assert.equal(estudio.estado().tono!.id, 'capricho-rapido');
+  assert.equal(vol(amp), 3);
+});
+
+test('IA: lo que no suena más fuerte se aplica, y deshacer hacia más fuerte también pregunta', async (t) => {
+  const { pedirIA, amp, estudio, proveedor } = await montar(t, async (_p, llamar) => { await llamar('ajustar', { ruta: 'amp.gain', valor: 2 }); });
+  await pedirIA('menos ganancia');
+  assert.equal(decodeProgram(amp.live).amp.gain, 2);
+  assert.equal(estudio.estado().historial[0]!.quien, 'ia');
+  proveedor.guion = async (_p, llamar) => { await llamar('deshacer'); };
+  await pedirIA('vuelve');
+  assert.equal(decodeProgram(amp.live).amp.gain, 2);
+  assert.equal(estudio.estado().propuestas.length, 1);
+});
+
+test('IA: ve lo que movió la persona, y guarda sin reemplazar con un máximo por turno', async (t) => {
+  let estadoVisto = '';
+  const guardados: boolean[] = [];
+  const { pedirIA, post, quieto, store } = await montar(t, async (_p, llamar) => {
+    estadoVisto = (await llamar('ver_estado')).texto;
+    for (let i = 0; i < 4; i++) guardados.push((await llamar('guardar_tono', { nombre: 'Metal firme' })).error);
+  });
+  await post('ajustar', { ruta: 'amp.bass', valor: 2 });
+  await quieto();
+  await pedirIA('guarda');
+  assert.match(estadoVisto, /Graves: 4,5 → 2/);
+  assert.deepEqual(guardados, [false, false, false, true]);
+  assert.equal(store.getTone('metal-firme').program.amp.model, 'DOUBLE_REC');
+});
+
+test('aviso de más fuerte: cubre los casos que louderSettings no mira', () => {
+  const de = decodeProgram(bytesEjemplo(0));
+  const con = (f: (p: typeof de) => void) => { const p = structuredClone(de); f(p); return puedeSonarMasFuerte(de, p); };
+  assert.deepEqual(con((p) => { p.amp.tubeBias = 'HOT'; }), ['amp.tubeBias']);
+  assert.deepEqual(con((p) => { p.amp.gain = 1; }), []);
+  assert.ok(con((p) => { p.amp.model = 'SL_OD'; }).includes('amp.model'));
+  de.pedal1 = { type: 'TUBE_OD', enabled: true, params: { drive: 5, tone: 5, level: 2, treble: 5, middle: 5, bass: 5 } };
+  assert.deepEqual(con((p) => { p.pedal1.enabled = false; }), ['pedal1.enabled']);
+});
+
+test('asistente: un turno a la vez, detener, y el secreto muere con el turno', async (t) => {
+  let pedido: Pedido | undefined;
+  let tarde: Promise<unknown> = Promise.resolve();
+  const { asistente, post, amp } = await montar(t, async (p, llamar) => {
+    pedido = p;
+    await new Promise((r) => p.signal.addEventListener('abort', r));
+    tarde = llamar('ajustar', { ruta: 'amp.gain', valor: 1 }).catch((e) => e);
+  });
+  assert.equal((await post('ia/enviar', { texto: 'hola' })).codigo, 200);
+  assert.match((await post('ia/enviar', { texto: 'otra' })).error!, /todavía/);
+  await hasta(() => !!pedido, 'empieza');
+  await post('ia/detener');
+  await hasta(() => !asistente.estado().ocupado, 'se detiene');
+  await tarde;
+  assert.equal(asistente.estado().mensajes.at(-1)!.estado, 'cancelado');
+  assert.equal(decodeProgram(amp.live).amp.gain, 3, 'después de detener no cambia nada');
+  const r = await fetch(pedido!.mcp.url, { method: 'POST', headers: { Authorization: `Bearer ${pedido!.mcp.secreto}`, 'Content-Type': 'application/json' }, body: '{}' });
+  assert.equal(r.status, 401);
+  assert.equal((await post('ia/enviar', { texto: ' ' })).codigo, 409);
+});
+
+test('servidor: Host, Origin, cookie, método y archivos', async (t) => {
+  const { servidor, cookie, asistente } = await montar(t);
+  const u = `${servidor.url}/api/volumen/bajar`;
+  const bien = { Host: new URL(servidor.url).host, Origin: servidor.url, Cookie: cookie, 'Content-Type': 'application/json' };
+  const cuerpo = '{"cuanto":0.1}';
+  assert.equal((await crudo(u, bien, 'POST', cuerpo)).codigo, 200);
+  assert.equal((await crudo(u, { ...bien, Host: 'malo.example' }, 'POST', cuerpo)).codigo, 403);
+  assert.equal((await crudo(u, { ...bien, Origin: 'http://malo.example' }, 'POST', cuerpo)).codigo, 403);
+  assert.equal((await crudo(u, { ...bien, 'Sec-Fetch-Site': 'cross-site' }, 'POST', cuerpo)).codigo, 403);
+  const { Origin: _o, ...sinOrigen } = bien;
+  assert.equal((await crudo(u, sinOrigen, 'POST', cuerpo)).codigo, 403);
+  assert.equal((await crudo(u, { ...bien, Cookie: 'vox_app=x' }, 'POST', cuerpo)).codigo, 401);
+  assert.equal((await crudo(u, { ...bien, 'Content-Type': 'text/plain' }, 'POST', cuerpo)).codigo, 415);
+  assert.equal((await crudo(u, bien, 'POST', JSON.stringify({ x: 'a'.repeat(20000) }))).codigo, 413);
+  assert.equal((await crudo(`${servidor.url}/api/estado`, { Host: 'malo.example', Cookie: cookie })).codigo, 403);
+  assert.equal((await crudo(`${servidor.url}/api/estado`, {})).codigo, 401);
+  assert.equal((await crudo(`${servidor.url}/../package.json`, {})).codigo, 404);
+  assert.equal((await crudo(asistente.urlMcp, { 'Content-Type': 'application/json' }, 'POST', '{}')).codigo, 401);
+  assert.equal((await crudo(asistente.urlMcp, { Origin: servidor.url }, 'POST', '{}')).codigo, 403);
+  const pagina = await fetch(servidor.url);
+  assert.equal(pagina.headers.get('access-control-allow-origin'), null);
+  assert.match(pagina.headers.get('content-security-policy')!, /default-src 'none'/);
+  for (const f of ['index.html', 'entrar.html', 'app.css', 'app.js', 'perilla.js']) {
+    const enlaces = (await (await fetch(`${servidor.url}/${f}`)).text()).match(/https?:\/\/[^\s"')]+/g) ?? [];
+    assert.deepEqual(enlaces, [], `${f} no sale a internet`);
+  }
+});
+
+test('red: sin el código no se entra, y hay pocos intentos', async (t) => {
+  const { servidor } = await montar(t, undefined, true);
+  const red = servidor.urlRed!;
+  const inicio = await crudo(red, {});
+  assert.match(inicio.texto, /Conectar esta pantalla/);
+  assert.equal(inicio.cookie, undefined);
+  assert.equal((await crudo(`${red}/api/estado`, {})).codigo, 401);
+  assert.equal((await crudo(red, { Host: new URL(servidor.url).host })).codigo, 403, 'la dirección local no abre la puerta de red');
+  const ok = await crudo(`${red}/entrar?codigo=${servidor.codigo.toLowerCase()}`, {});
+  assert.equal(ok.lugar, '/');
+  assert.equal((await crudo(`${red}/api/estado`, { Cookie: ok.cookie!.split(';')[0]! })).codigo, 200);
+  for (let i = 0; i < 5; i++) assert.equal((await crudo(`${red}/entrar?codigo=MAL`, {})).cookie, undefined);
+  assert.equal((await crudo(`${red}/entrar?codigo=${servidor.codigo}`, {})).codigo, 429);
+});
+
+test('avisos en vivo: una pantalla ve lo que cambia otra', async (t) => {
+  const { servidor, cookie, post } = await montar(t);
+  const c = new AbortController();
+  const r = await fetch(`${servidor.url}/api/eventos`, { headers: { Cookie: cookie }, signal: c.signal });
+  const lector = r.body!.getReader();
+  let s = '';
+  const leer = (async () => { while (!s.includes('"nombre":"Metal firme"')) s += new TextDecoder().decode((await lector.read()).value); })();
+  await post('tono', { id: 'metal-firme' });
+  await Promise.race([leer, pausa(3000).then(() => assert.fail('no llegó'))]);
+  c.abort();
+});
+
+// ---- El proveedor de Claude, con un programa de mentira -----------------------------------------
+
+const pedidoDe = (signal = new AbortController().signal): Pedido => ({ mensaje: 'hola; rm -rf $HOME', instrucciones: 'x', sesion: null, mcp: { url: 'http://127.0.0.1:1/mcp', secreto: 'S3CRETO' }, herramientas: NOMBRES_IA, signal });
+const LIMPIAR: string[] = [];
+after(() => LIMPIAR.forEach((p) => { try { process.kill(Number(p), 'SIGKILL'); } catch { /* ya terminó */ } }));
+
+function programa(js: string) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'vox-claude-'));
+  const f = path.join(dir, 'claude');
+  writeFileSync(f, `#!${process.execPath}\nconst fs=require('fs');const di=(o)=>console.log(JSON.stringify(o));const args=process.argv.slice(2);\n${js}`);
+  chmodSync(f, 0o755);
+  return { dir, f };
+}
+
+test('claude: argumentos cerrados, mensaje por stdin, y sin API keys en el entorno', async () => {
+  const { dir, f } = programa(`
+    const cfg=args[args.indexOf('--mcp-config')+1];
+    fs.writeFileSync(__dirname+'/visto.json',JSON.stringify({args,env:process.env,cwd:process.cwd(),modo:fs.statSync(cfg).mode&0o777,cfg,secreto:fs.readFileSync(cfg,'utf8').includes('S3CRETO'),entrada:fs.readFileSync(0,'utf8')}));
+    di({type:'system',subtype:'init',session_id:'abc',apiKeySource:'none',tools:['mcp__ampli__ajustar']});
+    di({type:'stream_event',event:{type:'content_block_delta',delta:{type:'text_delta',text:'Ho'}}});
+    di({type:'stream_event',event:{type:'content_block_delta',delta:{type:'text_delta',text:'la'}}});
+    di({type:'result',subtype:'success',is_error:false,result:'Hola',session_id:'abc'});`);
+  const env = { ...process.env, ANTHROPIC_API_KEY: 'k', ANTHROPIC_AUTH_TOKEN: 'k', CLAUDE_CODE_USE_BEDROCK: '1', OTRA_CLAVE: 'k' };
+  const trozos: string[] = [];
+  const r = await new Claude(path.join(dir, 'vacia'), { programa: f, env }).responder(pedidoDe(), (s) => { if (s.tipo === 'texto') trozos.push(s.texto); });
+  assert.deepEqual(r, { sesion: 'abc', texto: 'Hola' });
+  assert.deepEqual(trozos, ['Ho', 'la']);
+  const v = JSON.parse(readFileSync(path.join(dir, 'visto.json'), 'utf8'));
+  assert.equal(v.entrada, 'hola; rm -rf $HOME');
+  assert.ok(!v.args.join(' ').includes('S3CRETO') && !v.args.join(' ').includes('rm -rf'));
+  assert.deepEqual([v.modo, v.secreto, existsSync(v.cfg)], [0o600, true, false]);
+  assert.equal(v.args[v.args.indexOf('--tools') + 1], '');
+  assert.ok(!v.args.includes('--bare') && v.args.includes('--strict-mcp-config') && v.args.includes('--max-turns'));
+  assert.deepEqual(Object.keys(v.env).filter((k) => /ANTHROPIC|BEDROCK|CLAVE/.test(k)), []);
+  assert.ok(v.cwd.endsWith('vacia'));
+  assert.deepEqual(argumentos({ ...pedidoDe(), sesion: 'abc' }, 'c', 'sonnet').slice(-2), ['--resume', 'abc']);
+  assert.equal(entornoLimpio({ ANTHROPIC_API_KEY: 'k' }).ANTHROPIC_API_KEY, undefined);
+});
+
+test('claude: se detiene si hay API key o herramientas de más, y explica los fallos', async () => {
+  const con = async (js: string, o = {}) => { const { dir, f } = programa(js); return new Claude(dir, { programa: f, ...o }).responder(pedidoDe(), () => undefined); };
+  const seguir = 'setInterval(()=>{},1000);';
+  assert.equal((await con(`di({type:'system',subtype:'init',apiKeySource:'ANTHROPIC_API_KEY',tools:[]});${seguir}`)).fallo, 'sin-sesion');
+  assert.match((await con(`di({type:'system',subtype:'init',apiKeySource:'none',tools:['Bash']});${seguir}`)).detalle!, /Bash/);
+  assert.equal((await con(`di({type:'result',subtype:'success',is_error:true,result:"You've hit your session limit"});process.exitCode=1;`)).fallo, 'limite');
+  assert.equal((await con(`console.error('raro');process.exitCode=3;`)).fallo, 'otro');
+  assert.equal((await con(seguir, { limiteMs: 300 })).fallo, 'tiempo');
+  assert.equal(clasificar('Not logged in · Please run /login'), 'sin-sesion');
+});
+
+test('claude: detener termina el programa', async () => {
+  const { dir, f } = programa(`fs.writeFileSync(__dirname+'/pid',String(process.pid));setInterval(()=>{},1000);`);
+  const c = new AbortController();
+  const r = new Claude(dir, { programa: f }).responder(pedidoDe(c.signal), () => undefined);
+  await hasta(() => existsSync(path.join(dir, 'pid')) && readFileSync(path.join(dir, 'pid'), 'utf8') !== '', 'arranca');
+  const pid = readFileSync(path.join(dir, 'pid'), 'utf8');
+  LIMPIAR.push(pid);
+  c.abort();
+  assert.equal((await r).fallo, 'cancelado');
+  assert.throws(() => process.kill(Number(pid), 0));
+});
+
+test('claude: dice qué hacer si falta el programa o la sesión, sin ofrecer entrar desde la app', async () => {
+  assert.match((await new Claude(tmpdir(), { programa: null }).disponible()).mensaje!, /Instálalo/);
+  const con = async (e: object) => { const { dir, f } = programa(`di(${JSON.stringify(e)})`); return new Claude(dir, { programa: f }).disponible(); };
+  assert.match((await con({ loggedIn: false })).mensaje!, /claude auth login/);
+  assert.match((await con({ loggedIn: true, authMethod: 'api_key', apiProvider: 'firstParty' })).mensaje!, /API key/);
+  assert.equal((await con({ loggedIn: true, authMethod: 'claude.ai', apiProvider: 'firstParty' })).ok, true);
+});

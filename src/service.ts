@@ -123,7 +123,7 @@ const LOUDNESS: [PedalSlot | 'amp', string][] = [
 ];
 
 /** Changes that can sound louder at the same volume. A hint only: nothing here measures loudness. */
-function louderSettings(from: Program, to: Program): string[] {
+export function louderSettings(from: Program, to: Program): string[] {
   const out: string[] = from.amp.model !== to.amp.model ? ['amp.model'] : [];
   for (const slot of PEDAL_SLOTS) {
     if (to[slot].enabled && (!from[slot].enabled || from[slot].type !== to[slot].type)) out.push(`${slot}.type`);
@@ -137,7 +137,7 @@ function louderSettings(from: Program, to: Program): string[] {
   return out;
 }
 
-function changeFor(path: string, value: Value): PartialProgram {
+export function changeFor(path: string, value: Value): PartialProgram {
   const [device, key, extra] = path.split('.');
   if (key && extra === undefined) {
     if (device === 'amp') return { amp: { [key]: value } };

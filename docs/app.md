@@ -1,0 +1,100 @@
+# La app gráfica y su asistente
+
+> **Estado:** funciona **solo con un simulador**. Todavía no se conecta a un ampli real, y nada de esta página se ha probado en uno.
+
+```sh
+npm install
+npm run app            # abre http://127.0.0.1:4040
+npm run app -- --red   # además, para el teléfono: muestra dirección, código y QR
+```
+
+Otras opciones: `--puerto 4041`, `--datos <carpeta>` y `--copiar-biblioteca <carpeta>`, que copia tus tonos al simulador sin tocar los originales. `--ampli` existe, pero se niega a arrancar.
+
+El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rechaza cualquier carpeta llamada `data`, donde está la biblioteca real.
+
+![En el PC](capturas/escritorio.png)
+
+## Partes
+
+| Archivo | Responsabilidad |
+|---|---|
+| `src/app/main.ts` | Arranque y opciones |
+| `src/app/servidor.ts` | Página, API, avisos en vivo y control de acceso |
+| `src/app/estudio.ts` | Estado, perillas, tonos, deshacer, propuestas |
+| `src/app/volumen.ts` | El único código que mueve el volumen |
+| `src/app/cola.ts` | Una operación a la vez; bajar el volumen pasa primero |
+| `src/app/asistente.ts` | Conversación, instrucciones para la IA, detener |
+| `src/app/herramientas-ia.ts` | Lo único que la IA puede hacer |
+| `src/app/proveedor.ts`, `claude.ts`, `proveedor-falso.ts` | Interfaz para programas de IA, Claude Code y uno de prueba |
+| `src/fake-amp.ts` | Simulador, compartido con las pruebas |
+| `web/` | La página, sin dependencias ni compilación |
+
+Hay un solo proceso dueño del ampli. Las pantallas y la IA pasan por él.
+
+## Volumen
+
+- La IA no puede moverlo, ni hacia arriba ni hacia abajo. No existe una herramienta para eso, `amp.volume` se rechaza y un volumen dentro de un tono se descarta. Además, `Amp` reenvía siempre el que leyó del ampli.
+- Tonos, copias y deshacer tampoco lo mueven.
+- **Bajar** es inmediato: interrumpe una subida en curso y también detiene las perillas que venían subiendo.
+- **Subir** avanza 0,5 por toque, en escalones de 0,1. La orden no acepta un valor, y no se puede pedir otra subida hasta que termine.
+- **El tope** parte en el volumen leído del ampli. Subirlo exige confirmar aparte y avanza de a 1 punto. Se reinicia al cerrar la app.
+- Los diálogos de la página no bloquean el botón «Bajar volumen».
+- **Límites:** la app no mide el sonido, no controla Power Level y no impide que alguien suba el volumen con la perilla del ampli.
+
+El candado de `Service` y del servidor MCP no cambió. `volumen.ts` es un camino aparte que solo usan los botones de la página.
+
+## Cambios que pueden sonar más fuerte
+
+- Si los pide la IA, no se aplican: quedan como propuesta con un botón «Probar». Deshacer también pasa por ahí si vuelve a algo que podría sonar más fuerte. Un turno junta todo en una sola tarjeta.
+- Si la persona mueve una perilla, sube de a 0,3 hasta llegar.
+- Cambiar de tono, de ampli o de pedal, o tocar «Probar» en una propuesta con esos cambios, se aplica de una vez, con el mismo volumen.
+- La detección amplía `louderSettings` con brillo extra, válvulas, clase, ecualización del pedal 1 y otros casos. Es una regla escrita a mano: puede equivocarse.
+
+Al cambiar el tipo de un pedal, la app envía el sonido completo con los valores por defecto de este proyecto. El servidor MCP, en cambio, deja que el ampli ponga los suyos.
+
+## El asistente
+
+Usa el programa **Claude Code** instalado en el PC, con la sesión que la persona ya inició en él. No usa API keys. Cada mensaje gasta del plan de esa cuenta.
+
+```text
+claude -p --output-format stream-json --verbose --include-partial-messages
+  --tools "" --strict-mcp-config --mcp-config <archivo privado>
+  --allowedTools <las 8 herramientas> --permission-mode dontAsk --permission-prompts none
+  --restricted --setting-sources "" --disable-slash-commands --no-chrome
+  --system-prompt <instrucciones> --max-turns 16 --model sonnet [--resume <sesión>]
+```
+
+- Se ejecuta por su ruta completa y sin shell. El mensaje va por la entrada estándar.
+- Recibe solo una lista cerrada de variables de entorno, así que `ANTHROPIC_API_KEY` y similares no llegan. Si `claude auth status` no indica una cuenta de claude.ai, o si el programa informa que usa una API key, la app se detiene.
+- Si el programa ofrece cualquier herramienta fuera de la lista, también se detiene.
+- Trabaja en una carpeta propia y vacía, `~/.local/state/vox-ai/asistente`. Claude Code guarda ahí asociadas sus conversaciones, dentro de su carpeta habitual.
+- Las herramientas llegan por un puerto aparte, solo para este PC, con un secreto distinto en cada turno. El secreto va en un archivo temporal privado que se borra al terminar.
+- Hay un turno a la vez, un límite de 150 segundos y un botón para detener.
+- `VOX_IA_MODELO` cambia el modelo.
+
+Puede: ver el estado y lo que movió la persona, ver opciones y tonos, ajustar, probar un tono, guardar con un nombre nuevo (hasta 3 por turno) y deshacer. **No puede:** mover el volumen, guardar en A1–B4, borrar ni reemplazar.
+
+Los nombres y comentarios de los tonos se tratan como datos. Las instrucciones ayudan, pero la protección real son las herramientas: aunque un comentario engañe a la IA, no hay ninguna que mueva el volumen.
+
+Para agregar otro programa, como `agy` o `codex`, hay que implementar `Proveedor`. Debe permitir lo mismo: quitar las herramientas propias, usar solo las nuestras y funcionar sin API keys. No se ha comprobado que esos programas lo permitan.
+
+## Acceso
+
+- Escucha en `127.0.0.1`. Con `--red` escucha además en una dirección de la red local.
+- El teléfono entra con un código al azar, que cambia en cada arranque, y recibe una cookie. Se aceptan 5 errores por minuto.
+- Cada petición comprueba `Host`, `Origin` y la cookie. No hay CORS, y la página no carga nada de internet.
+- **Límites:** en la red viaja como HTTP, sin cifrar. Quien tenga el código controla la app, volumen incluido. Usa `--red` solo en una red de confianza. En el propio PC, cualquier programa del usuario puede usar la app.
+
+## Para conectar un ampli real
+
+1. Cerrar otros programas que usen el ampli, incluido el servidor MCP `vox-ai` de Claude Code. ALSA permite abrir el puerto dos veces, y las respuestas podrían mezclarse.
+2. Agregar un candado que respeten ambos, la app y `src/main.ts`, por ejemplo un archivo bloqueado o un socket. Otra opción es que el servidor MCP pida los cambios a la app cuando esté abierta.
+3. Habilitar `--ampli` con `openMidi()`, la biblioteca real y una insignia distinta de SIMULADOR.
+4. Medir con Power Level al mínimo: si acepta el mensaje de volumen, cuánto demora cada paso de una perilla y si se oyen saltos. Hoy cada paso abre el puerto y relee el estado; puede ser lento.
+5. Decidir qué pasa si se desconecta a mitad de una subida. Hoy se detiene con un error, sin reintentar.
+
+## Licencias y publicación
+
+- Letras Barlow y Barlow Semi Condensed: SIL OFL 1.1, en `web/fuentes/OFL.txt`. Código QR: `qrcode-generator`, MIT. Ver [AVISOS](../AVISOS.md).
+- El arnés es propio. No se copió código de otro.
+- **Antes de publicar** una app que usa Claude Code con la cuenta de cada persona, hay que confirmar con Anthropic que sus términos lo permiten. Este proyecto no lo ha confirmado. Tampoco tiene licencia todavía.

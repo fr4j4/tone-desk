@@ -4,3 +4,6 @@ dist/
 # Tonos, copias y respaldos de cada persona
 data/
 personal/
+
+# Datos del simulador de la app
+data-simulador/

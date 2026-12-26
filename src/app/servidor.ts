@@ -1,0 +1,243 @@
+/** Página, API y avisos en vivo. La puerta de la IA va en otro puerto, solo para este PC. */
+import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import path from 'node:path';
+import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { PROJECT_DIR } from '../store.js';
+import type { Asistente } from './asistente.js';
+import { catalogo } from './etiquetas.js';
+import { Aviso, type Estudio } from './estudio.js';
+import { servidorIA } from './herramientas-ia.js';
+import { ErrorVolumen } from './volumen.js';
+
+const COOKIE = 'vox_app';
+const MAX_CUERPO = 16 * 1024;
+const MAX_INTENTOS = 5;
+const TIPOS: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8' };
+const CABECERAS = {
+  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'same-origin', 'Cache-Control': 'no-store',
+};
+
+/** Compara sin revelar por el tiempo cuánto acertó. */
+export function iguales(a: string, b: string): boolean {
+  const h = (s: string) => createHash('sha256').update(s).digest();
+  return timingSafeEqual(h(a), h(b));
+}
+
+class Rechazo extends Error { constructor(readonly codigo: number, mensaje: string) { super(mensaje); } }
+
+function archivos(): Map<string, { tipo: string; datos: Buffer }> {
+  const out = new Map<string, { tipo: string; datos: Buffer }>();
+  const raiz = path.join(PROJECT_DIR, 'web');
+  for (const f of readdirSync(raiz, { recursive: true, withFileTypes: true })) {
+    if (!f.isFile()) continue;
+    const completo = path.join(f.parentPath, f.name);
+    out.set(`/${path.relative(raiz, completo).split(path.sep).join('/')}`, { tipo: TIPOS[path.extname(f.name)] ?? 'application/octet-stream', datos: readFileSync(completo) });
+  }
+  return out;
+}
+
+async function cuerpo(req: IncomingMessage): Promise<Record<string, unknown>> {
+  if (!/^application\/json\b/.test(req.headers['content-type'] ?? '')) throw new Rechazo(415, 'Se esperaba JSON.');
+  let largo = 0;
+  const partes: Buffer[] = [];
+  for await (const p of req as AsyncIterable<Buffer>) {
+    largo += p.length;
+    if (largo > MAX_CUERPO) throw new Rechazo(413, 'El mensaje es demasiado grande.');
+    partes.push(p);
+  }
+  try {
+    const v = JSON.parse(Buffer.concat(partes).toString('utf8') || '{}');
+    if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+  } catch { /* cae abajo */ }
+  throw new Rechazo(400, 'JSON no válido.');
+}
+const texto = (v: unknown, nombre: string): string => { if (typeof v !== 'string') throw new Rechazo(400, `Falta ${nombre}.`); return v; };
+const numero = (v: unknown, nombre: string): number => { if (typeof v !== 'number' || !Number.isFinite(v)) throw new Rechazo(400, `Falta ${nombre}.`); return v; };
+
+const escuchar = (s: Server, puerto: number, dir: string) => new Promise<number>((ok, mal) => {
+  s.once('error', mal);
+  s.listen(puerto, dir, () => { s.off('error', mal); ok((s.address() as AddressInfo).port); });
+});
+
+export interface Opciones { puerto?: number; /** Dirección de la red local. Sin ella, solo se entra desde este PC. */ red?: string }
+
+export class ServidorApp {
+  private readonly servidores: Server[] = [];
+  private readonly sesiones = new Set<string>();
+  private readonly pantallas = new Set<ServerResponse>();
+  private readonly estaticos = archivos();
+  private intentos: number[] = [];
+  private latido: NodeJS.Timeout | undefined;
+  /** Sin letras ni números que se confundan. */
+  readonly codigo = Array.from({ length: 10 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[randomInt(31)]).join('');
+  url = '';
+  urlRed: string | null = null;
+
+  constructor(private readonly estudio: Estudio, private readonly asistente: Asistente) {
+    estudio.on('estado', () => this.difundir('estado', this.estado()));
+    estudio.on('texto', (t) => this.difundir('texto', t));
+    estudio.on('aviso', (mensaje: string) => this.difundir('aviso', { mensaje }));
+  }
+
+  estado() { return { ...this.estudio.estado(), ia: this.asistente.estado() }; }
+
+  async abrir(o: Opciones = {}): Promise<void> {
+    const mcp = createServer((req, res) => void this.puertaIA(req, res));
+    this.servidores.push(mcp);
+    this.asistente.urlMcp = `http://127.0.0.1:${await escuchar(mcp, 0, '127.0.0.1')}/mcp`;
+    const puerto = await this.pagina('127.0.0.1', o.puerto ?? 0, true);
+    this.url = `http://127.0.0.1:${puerto}`;
+    if (o.red) this.urlRed = `http://${o.red}:${await this.pagina(o.red, puerto, false)}`;
+    this.latido = setInterval(() => { for (const p of this.pantallas) p.write(': sigo aquí\n\n'); }, 20000);
+    this.latido.unref();
+  }
+
+  async cerrar(): Promise<void> {
+    clearInterval(this.latido);
+    for (const p of this.pantallas) p.end();
+    await Promise.all(this.servidores.map((s) => new Promise<void>((r) => { s.close(() => r()); s.closeAllConnections(); })));
+  }
+
+  private async pagina(dir: string, puerto: number, local: boolean): Promise<number> {
+    const s = createServer((req, res) => void this.atender(req, res, local, new Set(local ? [`127.0.0.1:${real}`, `localhost:${real}`] : [`${dir}:${real}`])));
+    let real = 0;
+    this.servidores.push(s);
+    real = await escuchar(s, puerto, dir);
+    return real;
+  }
+
+  private difundir(evento: string, datos: unknown): void {
+    if (!this.pantallas.size) return;
+    const m = `event: ${evento}\ndata: ${JSON.stringify(datos)}\n\n`;
+    for (const p of this.pantallas) p.write(m);
+  }
+
+  private json(res: ServerResponse, codigo: number, datos: unknown): void {
+    res.writeHead(codigo, { ...CABECERAS, 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(datos));
+  }
+
+  private autorizada(req: IncomingMessage): boolean {
+    const v = (req.headers.cookie ?? '').split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
+    return v !== undefined && [...this.sesiones].some((s) => iguales(s, v));
+  }
+  private nuevaSesion(): string {
+    const s = randomBytes(32).toString('hex');
+    this.sesiones.add(s);
+    if (this.sesiones.size > 200) this.sesiones.delete(this.sesiones.values().next().value!);
+    return `${COOKIE}=${s}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200`;
+  }
+
+  private async atender(req: IncomingMessage, res: ServerResponse, local: boolean, hosts: Set<string>): Promise<void> {
+    try {
+      // Host evita que un sitio ajeno llegue con otro nombre; Origin, que envíe órdenes.
+      const host = req.headers.host ?? '';
+      if (!hosts.has(host)) throw new Rechazo(403, 'Dirección no permitida.');
+      const origen = req.headers.origin;
+      const cambia = req.method !== 'GET';
+      if (origen !== undefined ? origen !== `http://${host}` : cambia) throw new Rechazo(403, 'Origen no permitido.');
+      const sitio = req.headers['sec-fetch-site'];
+      const u = new URL(req.url ?? '/', `http://${host}`);
+      if (sitio !== undefined && sitio !== 'same-origin' && !(sitio === 'none' || (!cambia && ['/', '/entrar'].includes(u.pathname)))) throw new Rechazo(403, 'Origen no permitido.');
+      if (cambia && req.method !== 'POST') throw new Rechazo(405, 'Método no permitido.');
+
+      const dentro = this.autorizada(req);
+      if (u.pathname === '/entrar') return this.entrar(res, u, local);
+      if (u.pathname === '/' && !cambia) {
+        if (!dentro && !local) return this.archivo(res, '/entrar.html');
+        return this.archivo(res, '/index.html', dentro ? {} : { 'Set-Cookie': this.nuevaSesion() });
+      }
+      if (u.pathname.startsWith('/api/')) {
+        if (!dentro) throw new Rechazo(401, 'Esta pantalla no está conectada. Vuelve a abrir la página.');
+        return await this.api(req, res, u.pathname.slice(5));
+      }
+      if (cambia) throw new Rechazo(404, 'No existe.');
+      return this.archivo(res, u.pathname);
+    } catch (e) {
+      const conocido = e instanceof Rechazo ? e.codigo : e instanceof Aviso || e instanceof ErrorVolumen ? 409 : 400;
+      if (!res.headersSent) this.json(res, conocido, { error: (e as Error).message });
+      else res.end();
+    }
+  }
+
+  private archivo(res: ServerResponse, ruta: string, extra: Record<string, string> = {}): void {
+    const f = this.estaticos.get(ruta);
+    if (!f) throw new Rechazo(404, 'No existe.');
+    res.writeHead(200, { ...CABECERAS, 'Content-Type': f.tipo, ...extra }).end(f.datos);
+  }
+
+  /** Conecta un teléfono con el código que muestra la terminal. Pocos intentos por minuto. */
+  private entrar(res: ServerResponse, u: URL, local: boolean): void {
+    const ahora = Date.now();
+    this.intentos = this.intentos.filter((t) => ahora - t < 60_000);
+    if (this.intentos.length >= MAX_INTENTOS) throw new Rechazo(429, 'Demasiados intentos. Espera un minuto.');
+    if (!local && !iguales((u.searchParams.get('codigo') ?? '').trim().toUpperCase(), this.codigo)) {
+      this.intentos.push(ahora);
+      return void res.writeHead(303, { ...CABECERAS, Location: '/' }).end();
+    }
+    res.writeHead(303, { ...CABECERAS, Location: '/', 'Set-Cookie': this.nuevaSesion() }).end();
+  }
+
+  private async api(req: IncomingMessage, res: ServerResponse, ruta: string): Promise<void> {
+    const e = this.estudio;
+    if (req.method === 'GET') {
+      if (ruta === 'estado') return this.json(res, 200, this.estado());
+      if (ruta === 'opciones') return this.json(res, 200, catalogo());
+      if (ruta === 'copias') return this.json(res, 200, e.copias());
+      if (ruta === 'eventos') {
+        res.writeHead(200, { ...CABECERAS, 'Content-Type': 'text/event-stream; charset=utf-8', Connection: 'keep-alive' });
+        res.write(`event: estado\ndata: ${JSON.stringify(this.estado())}\n\n`);
+        this.pantallas.add(res);
+        res.on('close', () => this.pantallas.delete(res));
+        return;
+      }
+      throw new Rechazo(404, 'No existe.');
+    }
+    const b = await cuerpo(req);
+    const acciones: Record<string, () => unknown> = {
+      ajustar: () => {
+        const v = b.valor;
+        if (typeof v !== 'number' && typeof v !== 'boolean' && typeof v !== 'string') throw new Rechazo(400, 'Falta el valor.');
+        return e.ajustar(texto(b.ruta, 'el control'), v);
+      },
+      tono: () => e.cargarTono(texto(b.id, 'el tono')),
+      guardar: () => e.guardarTono({ nombre: texto(b.nombre, 'el nombre'), cancion: String(b.cancion ?? ''), comentarios: String(b.comentarios ?? '') }),
+      deshacer: () => e.deshacer(),
+      restaurar: () => e.restaurar(texto(b.id, 'la copia')),
+      'propuesta/probar': () => e.aceptarPropuesta(texto(b.id, 'la propuesta')),
+      'propuesta/descartar': () => e.descartarPropuesta(texto(b.id, 'la propuesta')),
+      // Subir no acepta un valor: siempre es un paso.
+      'volumen/bajar': () => e.bajarVolumen(numero(b.cuanto, 'cuánto bajar')),
+      'volumen/subir': () => e.subirVolumen(),
+      'volumen/tope': () => e.fijarTope(numero(b.a, 'el tope'), numero(b.desde, 'el tope anterior'), b.confirmado === true),
+      'ia/enviar': () => this.asistente.enviar(texto(b.texto, 'el mensaje')),
+      'ia/detener': () => this.asistente.cancelar(),
+      'ia/nueva': () => this.asistente.nueva(),
+      'ia/comprobar': () => this.asistente.comprobar(),
+    };
+    if (!Object.hasOwn(acciones, ruta)) throw new Rechazo(404, 'No existe.');
+    this.json(res, 200, { ok: true, resultado: (await acciones[ruta]!()) ?? null });
+  }
+
+  /** Solo entra el programa de IA que la app lanzó, con el secreto de su turno. */
+  private async puertaIA(req: IncomingMessage, res: ServerResponse): Promise<void> {
+    try {
+      if (req.headers.origin !== undefined || `http://${req.headers.host}/mcp` !== this.asistente.urlMcp || req.url !== '/mcp') return void res.writeHead(403).end();
+      const dado = /^Bearer (.+)$/.exec(req.headers.authorization ?? '')?.[1] ?? '';
+      const turno = this.asistente.turnoDe((s) => iguales(s, dado));
+      if (!turno) return void res.writeHead(401).end();
+      if (req.method !== 'POST') return void res.writeHead(405).end();
+      const server = servidorIA(this.estudio, turno);
+      const transporte = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+      res.on('close', () => { void transporte.close(); void server.close(); });
+      await server.connect(transporte as never);
+      await transporte.handleRequest(req, res);
+    } catch (e) {
+      console.error(`Puerta de la IA: ${(e as Error).message}`);
+      if (!res.headersSent) res.writeHead(500).end();
+    }
+  }
+}
