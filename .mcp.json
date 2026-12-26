@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vox-ai": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["dist/src/main.js"]
+    }
+  }
+}

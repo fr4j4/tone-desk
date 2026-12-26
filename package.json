@@ -1,0 +1,26 @@
+{
+  "name": "vox-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Control del VOX VT20X/VT40X/VT100X por MIDI: nucleo, biblioteca de tonos y servidor MCP",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "check:amp": "node dist/src/check-readonly.js",
+    "seed": "node dist/src/seed.js",
+    "start": "node dist/src/main.js"
+  },
+  "dependencies": {
+    "@julusian/midi": "3.8.1",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}

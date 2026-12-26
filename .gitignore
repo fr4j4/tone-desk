@@ -1,0 +1,6 @@
+node_modules/
+dist/
+
+# Tonos, copias y respaldos de cada persona
+data/
+personal/
