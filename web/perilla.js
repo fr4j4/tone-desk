@@ -6,7 +6,11 @@ export const numero = (v) => String(Math.round(v * 100) / 100).replace('.', ',')
 const pasoDe = (c) => (c.kind === 'ms' ? (c.max > 100 ? 5 : 1) : 0.1);
 const unidad = (c, v) => (c.kind === 'ms' ? `${numero(v)} ms` : c.kind === 'hz' ? `${numero(v)}/s` : numero(v));
 
-export function crearPerilla(ruta, c, enviar) {
+/** Nombres que no caben sobre una perilla chica; el completo sale en la línea de ayuda. */
+const CORTO = { 'Velocidad del vaivén': 'Velocidad', 'Filtro de ruido': 'Anti ruido', Repeticiones: 'Repetir', 'Apagar graves': 'Sin graves', 'Apagar agudos': 'Sin agudos', 'Punto central': 'Centro' };
+
+/** `ayudar(nombre, ayuda, valor)` muestra la explicación en la línea fija de la página; sin datos, la quita. */
+export function crearPerilla(ruta, c, enviar, ayudar) {
   const id = `p-${ruta.replace('.', '-')}`;
   const caja = document.createElement('div');
   caja.className = 'perilla';
@@ -15,17 +19,21 @@ export function crearPerilla(ruta, c, enviar) {
   dial.append(document.createElement('span'));
   const salida = document.createElement('output');
   const nombre = document.createElement('b');
-  nombre.textContent = c.nombre;
-  nombre.id = `${id}-n`;
+  nombre.textContent = CORTO[c.nombre] ?? c.nombre;
   const ayuda = document.createElement('small');
+  ayuda.className = 'oculto';
   ayuda.textContent = c.ayuda;
   ayuda.id = `${id}-a`;
-  caja.append(dial, salida, nombre, ayuda);
+  caja.append(nombre, dial, salida, ayuda);
   const { min, max } = c;
-  for (const [k, v] of Object.entries({ role: 'slider', tabindex: 0, 'aria-labelledby': nombre.id, 'aria-describedby': ayuda.id, 'aria-valuemin': min, 'aria-valuemax': max })) dial.setAttribute(k, v);
+  for (const [k, v] of Object.entries({ role: 'slider', tabindex: 0, 'aria-label': c.nombre, 'aria-describedby': ayuda.id, 'aria-valuemin': min, 'aria-valuemax': max })) dial.setAttribute(k, v);
 
   const paso = pasoDe(c);
   const frac = (v) => (v - min) / (max - min);
+  let activa = false;
+  const explicar = () => { if (activa) ayudar(c.nombre, c.ayuda, unidad(c, valor)); };
+  const dejar = () => { if (activa && !agarrada && document.activeElement !== dial) { activa = false; ayudar(); } };
+  for (const ev of ['pointerenter', 'focus']) dial.addEventListener(ev, () => { activa = true; explicar(); });
   let valor = min, agarrada = false, propiaHasta = 0, reloj = 0, ultimo = 0, enviado = null;
 
   const pintar = () => {
@@ -33,6 +41,7 @@ export function crearPerilla(ruta, c, enviar) {
     dial.setAttribute('aria-valuenow', valor);
     dial.setAttribute('aria-valuetext', unidad(c, valor));
     salida.textContent = unidad(c, valor);
+    explicar();
   };
   const mandar = () => {
     clearTimeout(reloj); reloj = 0; ultimo = Date.now();
@@ -60,6 +69,8 @@ export function crearPerilla(ruta, c, enviar) {
   });
   dial.addEventListener('pointermove', (e) => { if (agarrada) poner(v0 + ((y0 - e.clientY) + (e.clientX - x0)) / 200 * (max - min) * (e.shiftKey ? 0.2 : 1)); });
   const soltar = () => { if (!agarrada) return; agarrada = false; if (valor !== v0) mandar(); };
+  dial.addEventListener('pointerleave', dejar);
+  dial.addEventListener('blur', () => { activa = false; ayudar(); });
   dial.addEventListener('pointerup', soltar);
   dial.addEventListener('pointercancel', soltar);
   dial.addEventListener('wheel', (e) => {

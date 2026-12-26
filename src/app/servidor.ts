@@ -8,6 +8,7 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { PROJECT_DIR } from '../store.js';
 import { esAviso } from './avisos.js';
 import type { Asistente } from './asistente.js';
+import { esClase } from './favoritos.js';
 import { catalogo } from './etiquetas.js';
 import { Aviso, PideConfirmar, type Estudio } from './estudio.js';
 import { servidorIA } from './herramientas-ia.js';
@@ -199,6 +200,7 @@ export class ServidorApp {
     }
     const b = await cuerpo(req);
     const si = b.confirmado === true;
+    const clase = () => { if (!esClase(b.clase)) throw new Rechazo(400, 'Falta decir si es tono o efecto.'); return b.clase; };
     const acciones: Record<string, () => unknown> = {
       ajustar: () => {
         const v = b.valor;
@@ -207,6 +209,14 @@ export class ServidorApp {
       },
       tono: () => e.cargarTono(texto(b.id, 'el tono'), si),
       guardar: () => e.guardarTono({ nombre: texto(b.nombre, 'el nombre'), cancion: String(b.cancion ?? ''), comentarios: String(b.comentarios ?? '') }),
+      'tono/actualizar': () => e.actualizarTono(texto(b.id, 'el tono')),
+      'efecto/guardar': () => e.guardarEfecto(texto(b.slot, 'el efecto'), texto(b.nombre, 'el nombre')),
+      efecto: () => e.cargarEfecto(texto(b.id, 'el efecto'), si),
+      favorito: () => { if (typeof b.favorito !== 'boolean') throw new Rechazo(400, 'Falta la marca.'); return e.marcarFavorito(clase(), texto(b.id, 'cuál'), b.favorito); },
+      renombrar: () => e.renombrar(clase(), texto(b.id, 'cuál'), texto(b.nombre, 'el nombre'), typeof b.cancion === 'string' ? b.cancion : undefined),
+      borrar: () => e.borrar(clase(), texto(b.id, 'cuál')),
+      recuperar: () => e.recuperar(clase(), texto(b.id, 'cuál'), texto(b.llave, 'la llave')),
+      'ampli/traer': () => e.traerDelAmpli(),
       deshacer: () => e.deshacer(si),
       restaurar: () => e.restaurar(texto(b.id, 'la copia'), si),
       'propuesta/probar': () => e.aceptarPropuesta(texto(b.id, 'la propuesta')),

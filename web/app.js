@@ -1,33 +1,69 @@
 import { crearPerilla, numero } from '/perilla.js';
+import { GRUPOS, PEDALES, ampli, crearDibujo, icono, ui, vestirAmpli, vestirPedal } from '/equipo.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e; };
-const PRINCIPALES = ['gain', 'treble', 'middle', 'bass', 'presence', 'resonance', 'noiseReduction'];
-const ELECCIONES = { OFF: 'Normal', COLD: 'Fría', HOT: 'Caliente', A: 'A', AB: 'AB', ONE: 'Uno', TWO: 'Dos', THREE: 'Tres' };
-let opciones, estado;
-const controles = new Map(); // ruta -> { recibir }
-
+const attr = (e, k, v) => { if (e.getAttribute(k) !== String(v)) e.setAttribute(k, v); };
 /** Pone el texto o el valor solo si cambió: así no se pierde una selección ni se redibuja de más. */
 const texto = (e, t) => { if (e.textContent !== t) e.textContent = t; };
-const elegir = (s, v) => { if (s.value !== v) s.value = v; };
+const PRINCIPALES = ['gain', 'treble', 'middle', 'bass', 'presence', 'resonance', 'noiseReduction'];
+const ELECCIONES = { OFF: 'Normal', COLD: 'Fría', HOT: 'Caliente', A: 'A', AB: 'AB', ONE: '1', TWO: '2', THREE: '3' };
+const LUGAR = { pedal1: 'Antes del ampli', pedal2: 'Después del ampli', reverb: 'Espacio, al final' };
+const CADENA = ['pedal1', 'amp', 'pedal2', 'reverb'];
+let opciones, estado;
+const controles = new Map(); // ruta -> { recibir }
+const nombreModelo = (id) => opciones.modelos.find((m) => m.id === id)?.nombre ?? id;
+const tipoDe = (slot, id) => opciones.efectos[slot].tipos.find((t) => t.id === id);
+
+for (const b of document.querySelectorAll('[data-ui]')) b.prepend(ui(b.dataset.ui));
+
 /** Deja los hijos en ese orden, moviendo solo los que no están en su lugar. */
 function ordenar(caja, nodos) {
   nodos.forEach((n, i) => { if (caja.children[i] !== n) caja.insertBefore(n, caja.children[i] ?? null); });
   while (caja.children.length > nodos.length) caja.lastElementChild.remove();
 }
-// Los diálogos no son modales: bloquearían «Bajar volumen».
-const abrir = (id) => { document.querySelectorAll('dialog[open]').forEach((d) => { if (d.id !== id) d.close(); }); $(id).show(); };
 
-function avisar(texto) {
-  for (const p of $('avisos').children) if (p.textContent === texto) return;
-  const p = el('p', { textContent: texto });
+// ---- Ventanas. No son modales: el volumen, arriba, siempre queda a mano. ----
+let volver = null;
+function abrir(id) {
+  const venia = document.activeElement;
+  document.querySelectorAll('dialog[open]').forEach((d) => { if (d.id !== id) d.close(); });
+  volver = venia;
+  $('velo').hidden = false;
+  if (!$(id).open) $(id).show();
+}
+const cerrar = () => document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+document.querySelectorAll('dialog').forEach((d) => {
+  const x = el('button', { type: 'button', className: 'icono cerrar' }, ui('cerrar'));
+  x.setAttribute('aria-label', 'Cerrar');
+  x.addEventListener('click', () => d.close());
+  d.append(x);
+  d.addEventListener('close', () => {
+    if (document.querySelector('dialog[open]')) return;
+    $('velo').hidden = true;
+    if (volver?.isConnected) volver.focus({ preventScroll: true });
+  });
+});
+$('velo').addEventListener('click', cerrar);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+document.querySelectorAll('[data-cerrar]').forEach((b) => b.addEventListener('click', cerrar));
+
+function avisar(mensaje, accion) {
+  // Uno a la vez, salvo los que todavía permiten recuperar algo.
+  for (const p of [...$('avisos').children]) if (!p.querySelector('button')) p.remove();
+  const p = el('p', {}, el('span', { textContent: mensaje }));
+  if (accion) {
+    const b = el('button', { type: 'button', textContent: accion.texto });
+    b.addEventListener('click', () => { p.remove(); accion.hacer(); });
+    p.append(b);
+  }
   $('avisos').append(p);
   while ($('avisos').children.length > 3) $('avisos').firstChild.remove();
-  setTimeout(() => p.remove(), 6000);
+  setTimeout(() => p.remove(), accion ? 12000 : 6000);
 }
 
-// Antes de algo que puede sonar más fuerte en el ampli real. Una pregunta a la vez.
-const NO_MOSTRAR = { sueltos: 'No volver a mostrar para controles sueltos', tonos: 'No volver a mostrar para tonos completos y tipo de ampli' };
+// ---- Pedidos al servidor ----
+const NO_MOSTRAR = { sueltos: 'No volver a mostrar para controles y efectos sueltos', tonos: 'No volver a mostrar para tonos completos y tipo de ampli' };
 let responder = null;
 function confirmar({ motivos, aviso }) {
   responder?.(false);
@@ -85,58 +121,99 @@ async function ajustar(ruta, valor) {
   if (sigue) ajustar(ruta, sigue.valor); else pedidos.delete(ruta);
 }
 
-function interruptor(ruta, c) {
-  const b = el('button', { type: 'button', className: 'interruptor' }, el('span', {}, el('b', { textContent: c.nombre }), el('small', { textContent: c.ayuda })), el('i'));
+// ---- Controles ----
+let ayuda = null;
+/** La explicación usa la línea de cambios, que tiene alto fijo: nada se mueve. */
+function ayudar(nombre, explica, valor) {
+  ayuda = nombre ? { titulo: valor === undefined ? nombre : `${nombre} ${valor}`, detalle: explica } : null;
+  if (estado) pintarUltimo();
+}
+const explicado = (e, c) => {
+  for (const ev of ['pointerenter', 'focusin']) e.addEventListener(ev, () => ayudar(c.nombre, c.ayuda));
+  for (const ev of ['pointerleave', 'focusout']) e.addEventListener(ev, () => ayudar());
+  return e;
+};
+function llave(ruta, c) {
+  const b = el('button', { type: 'button', className: 'llave' }, el('i'), el('span', { textContent: c.nombre }));
   b.setAttribute('role', 'switch');
+  b.title = c.ayuda;
   b.addEventListener('click', () => ajustar(ruta, b.getAttribute('aria-checked') !== 'true'));
-  controles.set(ruta, { recibir: (v) => { if (b.getAttribute('aria-checked') !== String(v)) b.setAttribute('aria-checked', v); } });
-  return b;
+  controles.set(ruta, { recibir: (v) => attr(b, 'aria-checked', v) });
+  return explicado(b, c);
 }
 function eleccion(ruta, c) {
-  const s = el('select', {}, ...c.choices.map((v) => el('option', { value: v, textContent: ELECCIONES[v] ?? v })));
-  s.addEventListener('change', () => ajustar(ruta, s.value));
-  controles.set(ruta, { recibir: (v) => elegir(s, v) });
-  return el('label', { className: 'eleccion' }, el('span', {}, el('b', { textContent: c.nombre }), el('small', { textContent: c.ayuda })), s);
+  const botones = c.choices.map((v) => {
+    const b = el('button', { type: 'button', textContent: ELECCIONES[v] ?? v });
+    b.addEventListener('click', () => ajustar(ruta, v));
+    return b;
+  });
+  const g = el('div', { className: 'segmentos' }, ...botones);
+  g.setAttribute('role', 'group');
+  g.setAttribute('aria-label', c.nombre);
+  controles.set(ruta, { recibir: (v) => botones.forEach((b, i) => attr(b, 'aria-pressed', c.choices[i] === v)) });
+  return explicado(el('div', { className: 'eleccion' }, el('span', { textContent: c.nombre }), g), c);
 }
 function perilla(ruta, c) {
-  const p = crearPerilla(ruta, c, ajustar);
+  const p = crearPerilla(ruta, c, ajustar, ayudar);
   controles.set(ruta, p);
   return p.caja;
 }
-const control = (ruta, c) => (c.kind === 'bool' ? interruptor(ruta, c) : c.kind === 'choice' ? eleccion(ruta, c) : perilla(ruta, c));
+const control = (ruta, c) => (c.kind === 'bool' ? llave(ruta, c) : c.kind === 'choice' ? eleccion(ruta, c) : perilla(ruta, c));
 
+const pedales = {}, eslabones = {};
 function armar() {
-  $('modelo').append(...opciones.modelos.map((m) => el('option', { value: m.id, textContent: m.nombre })));
-  $('modelo').addEventListener('change', (e) => ajustar('amp.model', e.target.value));
-  controles.set('amp.model', { recibir: (v) => elegir($('modelo'), v) });
+  $('modelo').append(ui('abajo'));
+  $('modelo').addEventListener('click', elegirAmpli);
   $('perillas').append(...PRINCIPALES.map((k) => control(`amp.${k}`, opciones.amp[k])));
   $('interruptores').append(...Object.keys(opciones.amp).filter((k) => !PRINCIPALES.includes(k)).map((k) => control(`amp.${k}`, opciones.amp[k])));
-  for (const [slot, e] of Object.entries(opciones.efectos)) {
-    const tipo = el('select', {}, ...e.tipos.map((t) => el('option', { value: t.id, textContent: `${t.nombre}: ${t.ayuda}` })));
-    tipo.setAttribute('aria-label', `Tipo de ${e.nombre.toLowerCase()}`);
-    tipo.addEventListener('change', () => ajustar(`${slot}.type`, tipo.value));
-    const encendido = interruptor(`${slot}.enabled`, { nombre: e.nombre, ayuda: '' });
-    const caja = el('article', { className: 'efecto' }, encendido, tipo, el('div', { className: 'perillas' }));
-    caja.dataset.slot = slot;
-    controles.set(`${slot}.type`, { recibir: (v) => elegir(tipo, v) });
+  for (const slot of CADENA) {
+    const d = crearDibujo(52), led = el('i', { className: 'led' }), nombre = el('b');
+    const b = el('button', { type: 'button', className: 'eslabon' }, slot === 'amp' ? ui('equipo') : d.svg, nombre, led);
+    b.addEventListener('click', () => irUnidad(slot));
+    eslabones[slot] = { b, d, nombre };
+    $('cadena').append(b);
+    if (slot === 'amp') continue;
+    const visor = crearDibujo(200);
+    const elegir = el('button', { type: 'button', className: 'elegir' }, el('span'), ui('abajo'));
+    elegir.addEventListener('click', () => elegirEfecto(slot));
+    const guardar = el('button', { type: 'button', className: 'icono' }, ui('guardar'));
+    guardar.setAttribute('aria-label', `Guardar este efecto (${LUGAR[slot].toLowerCase()})`);
+    guardar.title = 'Guardar este efecto en el PC';
+    guardar.addEventListener('click', () => guardarEfecto(slot));
+    const pie = el('button', { type: 'button', className: 'pisar' }, el('i', { className: 'led' }), el('span'), el('em'));
+    pie.setAttribute('role', 'switch');
+    pie.addEventListener('click', () => ajustar(`${slot}.enabled`, pie.getAttribute('aria-checked') !== 'true'));
+    controles.set(`${slot}.enabled`, { recibir: (v) => attr(pie, 'aria-checked', v) });
+    const caja = el('article', { className: 'pedal unidad' }, el('div', { className: 'visor' }, el('small', { textContent: LUGAR[slot] }), visor.svg),
+      el('div', { className: 'pedal-nombre' }, elegir, guardar), el('div', { className: 'perillas' }), pie);
+    caja.dataset.unidad = slot;
+    pedales[slot] = { caja, visor, elegir, pie };
     $('efectos').append(caja);
   }
+  irUnidad('amp');
+}
+function irUnidad(slot) {
+  document.body.dataset.unidad = slot;
+  for (const [s, e] of Object.entries(eslabones)) attr(e.b, 'aria-pressed', s === slot);
 }
 
 function pintarEfecto(slot, e) {
-  const caja = document.querySelector(`[data-slot="${slot}"]`);
+  const { caja, visor, elegir, pie } = pedales[slot], k = eslabones[slot], t = tipoDe(slot, e.type);
   caja.classList.toggle('apagado', !e.enabled);
-  texto(caja.querySelector('.interruptor small'), e.enabled ? 'Encendido' : 'Apagado');
+  k.b.classList.toggle('apagado', !e.enabled);
+  texto(pie.children[1], e.enabled ? 'Encendido' : 'Apagado');
+  visor.pintar(e.type, e.params);
   if (caja.dataset.tipo === e.type) return;
   caja.dataset.tipo = e.type;
-  for (const r of [...controles.keys()]) if (r.startsWith(`${slot}.`) && !/\.(type|enabled)$/.test(r)) controles.delete(r);
-  const { params } = opciones.efectos[slot].tipos.find((t) => t.id === e.type);
-  // Siempre seis lugares: cambiar de tipo no cambia el alto de la tarjeta.
-  const celdas = Object.entries(params).map(([k, c]) => {
-    const e = control(`${slot}.${k}`, c);
-    if (c.kind === 'bool' || c.kind === 'choice') e.classList.add('en-celda');
-    return e;
-  });
+  for (const x of [caja, k.b]) vestirPedal(x, e.type);
+  k.d.pintar(e.type, {});
+  texto(k.nombre, PEDALES[e.type].corto);
+  texto(elegir.firstChild, t.nombre);
+  attr(elegir, 'aria-label', `${t.nombre}. Cambiar el efecto`);
+  attr(pie, 'aria-label', t.nombre);
+  for (const r of [...controles.keys()]) if (r.startsWith(`${slot}.`) && !r.endsWith('.enabled')) controles.delete(r);
+  // Siempre seis lugares: cambiar de tipo no cambia el alto del pedal.
+  const celdas = Object.entries(t.params).map(([c, f]) => control(`${slot}.${c}`, f));
   while (celdas.length < 6) celdas.push(el('div'));
   caja.querySelector('.perillas').replaceChildren(...celdas);
 }
@@ -145,26 +222,69 @@ function pintarControles() {
   const p = estado.programa;
   if (!p) return;
   for (const s of Object.keys(opciones.efectos)) pintarEfecto(s, p[s]);
+  if ($('amp').dataset.modelo !== p.amp.model) {
+    $('amp').dataset.modelo = p.amp.model;
+    vestirAmpli($('amp'), p.amp.model);
+    vestirAmpli(eslabones.amp.b, p.amp.model);
+    texto($('modelo').firstChild, nombreModelo(p.amp.model));
+    texto(eslabones.amp.nombre, 'Ampli');
+  }
   for (const [ruta, c] of controles) {
     const [d, k] = ruta.split('.');
-    const real = d === 'amp' ? p.amp[k] : k === 'type' ? p[d].type : k === 'enabled' ? p[d].enabled : p[d].params[k];
+    const real = d === 'amp' ? p.amp[k] : k === 'enabled' ? p[d].enabled : p[d].params[k];
     c.recibir(pedidos.get(ruta) ?? estado.objetivos[ruta] ?? real, real);
   }
 }
 
+// ---- Elegir ampli o efecto ----
+const ficha = (nombre, detalle, actual, hacer, ...antes) => {
+  const b = el('button', { type: 'button', className: 'ficha' }, ...antes, el('span', {}, el('b', { textContent: nombre }), ...(detalle ? [el('small', { textContent: detalle })] : [])));
+  b.setAttribute('aria-pressed', actual);
+  b.addEventListener('click', () => { cerrar(); hacer(); });
+  return b;
+};
+function mostrarElegir(titulo, partes) {
+  texto($('d-elegir-t'), titulo);
+  $('elegir').replaceChildren(...partes.filter(([, f]) => f.length).flatMap(([t, f]) => [el('h3', { textContent: t }), el('div', { className: 'fichas' }, ...f)]));
+  abrir('d-elegir');
+  $('d-elegir').scrollTop = 0;
+  ($('elegir').querySelector('[aria-pressed="true"]') ?? $('d-elegir-t')).focus({ preventScroll: true });
+}
+function elegirAmpli() {
+  const vistos = new Set(GRUPOS.flatMap(([, ids]) => ids));
+  const grupos = [...GRUPOS, ['Otros', opciones.modelos.map((m) => m.id).filter((id) => !vistos.has(id))]];
+  mostrarElegir('Elige el tipo de ampli', grupos.map(([t, ids]) => [t, ids.map((id) => {
+    const muestra = el('i', { className: 'muestra' });
+    vestirAmpli(muestra, id);
+    const [nombre, ...canal] = nombreModelo(id).split(', ');
+    return ficha(nombre, canal.join(', '), estado.programa?.amp.model === id, () => ajustar('amp.model', id), muestra);
+  })]));
+}
+const pastilla = (tipo) => { const i = el('i', { className: 'pastilla' }, icono(tipo)); vestirPedal(i, tipo); return i; };
+function elegirEfecto(slot) {
+  const actual = estado.programa?.[slot].type;
+  mostrarElegir(`Elige el efecto · ${LUGAR[slot].toLowerCase()}`, [
+    ['Tus efectos guardados', estado.efectos.filter((x) => x.slot === slot).map((x) => ficha(x.name, tipoDe(slot, x.type).nombre, x.puesto, () => pedir('efecto', { id: x.id }), pastilla(x.type)))],
+    ['Todos', opciones.efectos[slot].tipos.map((t) => ficha(t.nombre, t.ayuda, t.id === actual, () => ajustar(`${slot}.type`, t.id), pastilla(t.id)))],
+  ]);
+}
+
+// ---- Volumen ----
 function pintarVolumen() {
-  const v = estado.volumen;
-  texto($('vol'), v.actual === null ? '–' : numero(v.actual));
-  texto($('tope'), v.tope === null ? 'tope –' : `tope ${numero(v.tope)}`);
-  document.querySelector('.barra').style.setProperty('--v', (v.actual ?? 0) / 10);
-  document.querySelector('.barra').style.setProperty('--t', (v.tope ?? 0) / 10);
-  if ($('bloqueo').getAttribute('aria-checked') !== String(v.bloqueado)) $('bloqueo').setAttribute('aria-checked', v.bloqueado);
-  texto($('subir'), v.bloqueado ? 'Bloqueado' : 'Subir 0,5');
-  $('bajar').disabled = $('cero').disabled = v.bloqueado || estado.conexion.soloLectura;
-  texto($('bajar').children[0], v.bloqueado ? 'Volumen bloqueado' : 'Bajar volumen');
-  texto($('bajar').children[1], v.bloqueado ? 'Muévelo en el ampli' : 'un punto menos');
-  $('subir').disabled = v.bloqueado || estado.conexion.soloLectura || v.subiendo || v.actual === null || v.actual >= v.tope;
-  $('cambiar-tope').disabled = v.tope === null;
+  const v = estado.volumen, lee = estado.conexion.soloLectura, actual = v.actual === null ? '–' : numero(v.actual);
+  texto($('vol'), actual); texto($('chip-vol'), actual);
+  texto($('tope'), v.tope === null || v.bloqueado ? '' : `tope ${numero(v.tope)}`);
+  $('fila-volumen').style.setProperty('--v', (v.actual ?? 0) / 10);
+  $('fila-volumen').style.setProperty('--t', (v.tope ?? 0) / 10);
+  $('fila-volumen').classList.toggle('bloqueado', v.bloqueado);
+  attr($('bloqueo'), 'aria-checked', v.bloqueado);
+  if ($('chip-candado').dataset.b !== String(v.bloqueado)) { $('chip-candado').dataset.b = v.bloqueado; $('chip-candado').replaceChildren(ui(v.bloqueado ? 'candado' : 'abierto')); }
+  $('chip-volumen').classList.toggle('abierto', !v.bloqueado);
+  texto($('chip-estado'), v.bloqueado ? ', bloqueado' : ', sin bloqueo');
+  $('bajar').disabled = $('cero').disabled = v.bloqueado || lee || !v.actual;
+  $('subir').disabled = v.bloqueado || lee || v.subiendo || v.actual === null || v.actual >= v.tope;
+  $('cambiar-tope').disabled = v.bloqueado || v.tope === null;
+  texto($('volumen-nota'), v.bloqueado ? 'La app no lo cambia. Muévelo en el ampli.' : 'Para silenciar rápido: Power Level, en el ampli.');
   texto($('d-tope-actual'), numero(v.tope ?? 0));
   const sube = Math.min(10, v.tope + v.pasoTope), baja = Math.max(0, v.tope - v.pasoTope);
   texto($('tope-subir'), `Sí, subir el tope a ${numero(sube)}`);
@@ -173,24 +293,40 @@ function pintarVolumen() {
   $('d-tope-bloqueado').hidden = !v.bloqueado;
   texto($('tope-bajar'), `Bajar el tope a ${numero(baja)}`);
   $('tope-bajar').hidden = baja === v.tope;
-  texto($('d-activar-vol'), numero(v.actual ?? 0));
+  texto($('d-activar-vol'), actual);
 }
+$('bajar').addEventListener('click', () => pedir('volumen/bajar', { cuanto: 1 }));
+$('cero').addEventListener('click', () => pedir('volumen/bajar', { cuanto: 10 }));
+$('subir').addEventListener('click', () => pedir('volumen/subir', {}));
+$('bloqueo').addEventListener('click', () => pedir('volumen/bloquear', { bloqueado: !estado.volumen.bloqueado }));
+$('cambiar-tope').addEventListener('click', () => abrir('d-tope'));
+$('chip-volumen').addEventListener('click', () => { cerrar(); ir('equipo'); irUnidad('amp'); $('fila-volumen').scrollIntoView({ block: 'nearest' }); $('bloqueo').focus({ preventScroll: true }); });
+const tope = (signo) => async () => {
+  const { tope: desde, pasoTope } = estado.volumen;
+  await pedir('volumen/tope', { desde, a: Math.min(10, Math.max(0, Math.round((desde + signo * pasoTope) * 10) / 10)), confirmado: signo > 0 });
+  $('d-tope').close();
+};
+$('tope-subir').addEventListener('click', tope(1));
+$('tope-bajar').addEventListener('click', tope(-1));
 
+// ---- Línea de cambios ----
 const QUIEN = { persona: 'Tú', ia: 'Asistente', ampli: 'Ampli' };
 const FUERTE = 'Puede sonar más fuerte';
-/** Una franja de alto fijo: el detalle completo está en «Qué cambió». */
+let vozPrevia = '';
 function pintarUltimo() {
   const c = estado.conexion;
   const e = estado.historial.find((x) => !x.deshecho);
   const fuerte = !!e?.masFuerte.length;
-  let titulo = 'Aún no hay cambios', detalle = 'Aquí verás qué cambió.';
+  let titulo = 'Aún no hay cambios', detalle = 'Aquí verás qué cambió y para qué sirve cada control.';
   if (!c.ok) { titulo = 'Sin conexión con el ampli'; detalle = c.error ?? 'Revisa el cable USB y que esté encendido.'; }
-  else if (c.soloLectura) { titulo = `Solo lectura${c.motivo ? ` · ${c.motivo}` : ''}`; detalle = 'Pon Power Level al mínimo y activa.'; }
+  else if (c.soloLectura) { titulo = 'Solo lectura'; detalle = c.motivo ? `${c.motivo} Pon Power Level al mínimo y activa.` : 'Pon Power Level al mínimo y activa.'; }
   else if (e) { titulo = `${QUIEN[e.quien]}: ${e.titulo}`; detalle = [...(fuerte ? [FUERTE] : []), e.cambios.map((x) => x.texto).join('; ') || 'Sin diferencias con lo anterior'].join(' · '); }
-  texto($('ultimo-titulo'), titulo);
-  texto($('ultimo-detalle'), detalle);
-  $('ultimo').classList.toggle('ojo', !c.ok || c.soloLectura || fuerte);
-  texto($('ultimo-voz'), `${titulo}. ${detalle}`);
+  const voz = `${titulo}. ${detalle}`;
+  if (voz !== vozPrevia) { vozPrevia = voz; texto($('ultimo-voz'), voz); }
+  const conAyuda = ayuda && c.ok && !c.soloLectura;
+  texto($('ultimo-titulo'), conAyuda ? ayuda.titulo : titulo);
+  texto($('ultimo-detalle'), conAyuda ? ayuda.detalle : detalle);
+  $('ultimo').classList.toggle('ojo', !conAyuda && (!c.ok || c.soloLectura || fuerte));
   $('deshacer').hidden = c.soloLectura;
   $('activar').hidden = !c.soloLectura;
   $('activar').disabled = !c.ok;
@@ -207,26 +343,186 @@ function pintarHistorial() {
     el('span', { textContent: e.cambios.map((c) => c.texto).join('; ') || 'Sin diferencias con lo anterior.' }))));
   if (!estado.historial.length) $('lista-historial').append(el('li', { textContent: 'Aún no hay cambios.' }));
 }
+$('ultimo').addEventListener('click', () => { if (!estado) return; if (estado.conexion.soloLectura && estado.conexion.ok) return $('activar').click(); pintarHistorial(); abrir('d-historial'); });
+$('deshacer').addEventListener('click', () => pedir('deshacer', {}));
+$('activar').addEventListener('click', () => { $('activar-no').checked = false; abrir('d-activar'); });
+$('activar-si').addEventListener('click', async () => { if (!await pedir('activar', { confirmado: true })) return; if ($('activar-no').checked) await noMostrar('activar'); $('d-activar').close(); });
 
-const botonesTono = new Map();
-function pintarTonos() {
-  const q = $('buscar').value.trim().toLowerCase();
-  const hay = estado.tonos.filter((t) => `${t.name} ${t.song}`.toLowerCase().includes(q));
-  ordenar($('tonos'), hay.length ? hay.map((t) => {
-    let b = botonesTono.get(t.id);
-    if (!b) {
-      b = el('button', { type: 'button' }, el('b'), el('small'));
-      b.addEventListener('click', () => pedir('tono', { id: t.id }));
-      botonesTono.set(t.id, b);
-    }
-    texto(b.children[0], t.name);
-    texto(b.children[1], t.song || t.comments.slice(0, 50));
-    b.setAttribute('aria-pressed', estado.tono?.id === t.id);
-    return b;
-  }) : [ningunTono]);
+// ---- Biblioteca ----
+let clase = 'tono', soloFavoritos = false;
+const filas = new Map();
+const porNombre = (a, b) => b.favorito - a.favorito || a.name.localeCompare(b.name, 'es');
+function visibles(c = clase, filtrar = true) {
+  const q = filtrar ? $('buscar').value.trim().toLowerCase() : '';
+  const de = c === 'tono' ? estado.tonos : estado.efectos;
+  return de.filter((t) => (!filtrar || !soloFavoritos || t.favorito) && `${t.name} ${t.song ?? ''} ${t.slot ? tipoDe(t.slot, t.type).nombre : nombreModelo(t.modelo)}`.toLowerCase().includes(q)).sort(porNombre);
 }
-const ningunTono = el('p', { textContent: 'Ningún tono coincide con esa búsqueda.' });
+const cargar = (c, id) => pedir(c, { id });
+function fila(c, t) {
+  let f = filas.get(`${c}-${t.id}`);
+  if (!f) {
+    const muestra = c === 'tono' ? el('i', { className: 'muestra' }, el('u'), el('u'), el('u')) : el('i', { className: 'pastilla' });
+    const abrirla = el('button', { type: 'button', className: 'fila-abrir' }, muestra, el('span', {}, el('b'), el('small')));
+    abrirla.addEventListener('click', () => cargar(c, t.id));
+    const estrella = el('button', { type: 'button', className: 'icono estrella' }, ui('estrella'));
+    estrella.addEventListener('click', () => pedir('favorito', { clase: c, id: t.id, favorito: estrella.getAttribute('aria-pressed') !== 'true' }));
+    const mas = el('button', { type: 'button', className: 'icono' }, ui('mas'));
+    mas.addEventListener('click', () => editar(c, t.id));
+    f = { li: el('div', { className: 'fila' }, abrirla, estrella, mas), abrirla, muestra, estrella, mas };
+    filas.set(`${c}-${t.id}`, f);
+  }
+  const [nombre, detalle] = f.abrirla.lastChild.children;
+  texto(nombre, t.name);
+  if (c === 'tono') {
+    texto(detalle, t.song || nombreModelo(t.modelo));
+    vestirAmpli(f.muestra, t.modelo);
+    ['pedal1', 'pedal2', 'reverb'].forEach((s, i) => { f.muestra.children[i].style.setProperty('--cuerpo', t.efectos[s] ? PEDALES[t.efectos[s]].cuerpo : 'transparent'); });
+  } else {
+    texto(detalle, tipoDe(t.slot, t.type).nombre);
+    if (f.muestra.dataset.tipo !== t.type) { f.muestra.dataset.tipo = t.type; f.muestra.replaceChildren(icono(t.type)); vestirPedal(f.muestra, t.type); }
+  }
+  attr(f.abrirla, 'aria-pressed', c === 'tono' ? estado.tono?.id === t.id : t.puesto);
+  attr(f.estrella, 'aria-pressed', t.favorito);
+  attr(f.estrella, 'aria-label', `Favorito: ${t.name}`);
+  attr(f.mas, 'aria-label', `Cambiar nombre o borrar: ${t.name}`);
+  return f.li;
+}
+const titulos = Object.fromEntries(Object.entries(LUGAR).map(([s, t]) => [s, el('h3', { textContent: t })]));
+const vacio = el('p', { className: 'vacio' });
+function pintarBiblioteca() {
+  const hay = visibles();
+  let nodos;
+  if (clase === 'tono') nodos = hay.map((t) => fila('tono', t));
+  else nodos = Object.keys(LUGAR).flatMap((s) => { const de = hay.filter((x) => x.slot === s); return de.length ? [titulos[s], ...de.map((t) => fila('efecto', t))] : []; });
+  if (!nodos.length) {
+    const total = clase === 'tono' ? estado.tonos.length : estado.efectos.length;
+    texto(vacio, total ? 'Nada coincide con esa búsqueda.' : clase === 'tono' ? 'Todavía no hay tonos. Usa Guardar, arriba.' : 'Todavía no hay efectos guardados. Ajusta un efecto y toca el marcador junto a su nombre: queda aquí para usarlo con cualquier tono.');
+    nodos = [vacio];
+  }
+  ordenar($('lista'), nodos);
+  const t = estado.tonos.length, e = estado.efectos.length;
+  texto($('lista-pie'), `En este PC: ${t} ${t === 1 ? 'tono' : 'tonos'} y ${e} ${e === 1 ? 'efecto' : 'efectos'}`);
+}
+document.querySelectorAll('[data-clase]').forEach((b) => b.addEventListener('click', () => {
+  clase = b.dataset.clase;
+  document.querySelectorAll('[data-clase]').forEach((x) => attr(x, 'aria-pressed', x === b));
+  if (estado) pintarBiblioteca();
+}));
+$('buscar').addEventListener('input', () => estado && pintarBiblioteca());
+$('solo-favoritos').addEventListener('click', () => { soloFavoritos = !soloFavoritos; attr($('solo-favoritos'), 'aria-pressed', soloFavoritos); if (estado) pintarBiblioteca(); });
 
+const rapidos = new Map();
+function pintarRapidos() {
+  const todos = [...visibles('tono', false).map((t) => ['tono', t]), ...visibles('efecto', false).map((t) => ['efecto', t])];
+  const fav = todos.filter(([, t]) => t.favorito);
+  ordenar($('rapidos'), (fav.length ? fav : todos.slice(0, 8)).map(([c, t]) => {
+    let b = rapidos.get(`${c}-${t.id}`);
+    if (!b) { b = el('button', { type: 'button' }, el('i'), el('span')); b.addEventListener('click', () => cargar(c, t.id)); rapidos.set(`${c}-${t.id}`, b); }
+    b.firstChild.style.setProperty('--cuerpo', c === 'tono' ? ampli(t.modelo).cuerpo : PEDALES[t.type].cuerpo);
+    texto(b.lastChild, t.name);
+    attr(b, 'aria-pressed', c === 'tono' ? estado.tono?.id === t.id : t.puesto);
+    return b;
+  }));
+}
+const saltar = (paso) => () => {
+  const l = visibles('tono', false);
+  if (!l.length) return;
+  const i = l.findIndex((t) => t.id === estado.tono?.id);
+  cargar('tono', l[i < 0 ? 0 : (i + paso + l.length) % l.length].id);
+};
+$('anterior').addEventListener('click', saltar(-1));
+$('siguiente').addEventListener('click', saltar(1));
+$('ir-tonos').addEventListener('click', () => { document.querySelector('[data-clase="tono"]').click(); ir('biblioteca'); });
+
+let editando = null;
+function editar(c, id) {
+  const t = (c === 'tono' ? estado.tonos : estado.efectos).find((x) => x.id === id);
+  if (!t) return;
+  editando = { clase: c, id, name: t.name };
+  texto($('d-item-t'), t.name);
+  $('f-item').nombre.value = t.name;
+  $('f-item').cancion.value = t.song ?? '';
+  $('item-cancion').hidden = c !== 'tono';
+  abrir('d-item');
+}
+$('f-item').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { clase: c, id } = editando;
+  if (await pedir('renombrar', { clase: c, id, nombre: e.target.nombre.value, ...(c === 'tono' ? { cancion: e.target.cancion.value } : {}) })) $('d-item').close();
+});
+$('item-borrar').addEventListener('click', async () => {
+  const { clase: c, id, name } = editando;
+  const r = await pedir('borrar', { clase: c, id });
+  if (!r) return;
+  $('d-item').close();
+  avisar(`Borrado: ${name}`, { texto: 'Recuperar', hacer: () => pedir('recuperar', { clase: c, id, llave: r.llave }) });
+});
+
+// ---- Guardar ----
+$('guardar').addEventListener('click', () => {
+  if (!estado) return;
+  const t = estado.tono, puede = !!t?.id && t.modificado;
+  $('f-guardar').reset();
+  $('actualizar-caja').hidden = !puede;
+  if (puede) texto($('actualizar'), `Guardar los cambios en «${t.nombre}»`);
+  abrir('d-guardar');
+});
+$('actualizar').addEventListener('click', async () => { const r = await pedir('tono/actualizar', { id: estado.tono.id }); if (r) { $('d-guardar').close(); avisar(`Tono actualizado: ${r.nombre}`); } });
+$('f-guardar').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await pedir('guardar', Object.fromEntries(new FormData(e.target)));
+  if (r) { $('d-guardar').close(); avisar(`Tono guardado: ${r.nombre}`); }
+});
+let slotGuardar = null;
+function guardarEfecto(slot) {
+  if (!estado?.programa) return;
+  slotGuardar = slot;
+  $('f-guardar-efecto').reset();
+  texto($('d-guardar-efecto-que'), `Guarda ${tipoDe(slot, estado.programa[slot].type).nombre} con sus ajustes, para usarlo con cualquier tono.`);
+  abrir('d-guardar-efecto');
+}
+$('f-guardar-efecto').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await pedir('efecto/guardar', { slot: slotGuardar, nombre: e.target.nombre.value });
+  if (r) { $('d-guardar-efecto').close(); avisar(`Efecto guardado: ${r.nombre}`); }
+});
+
+// ---- Más opciones ----
+$('mas').addEventListener('click', () => abrir('d-mas'));
+$('ver-avisos').addEventListener('click', () => abrir('d-avisos'));
+$('traer').addEventListener('click', async () => {
+  $('traer').disabled = true;
+  const r = await pedir('ampli/traer', {});
+  $('traer').disabled = false;
+  if (!r) return;
+  cerrar();
+  avisar(r.nuevos.length ? `Copié ${r.nuevos.length} ${r.nuevos.length === 1 ? 'programa' : 'programas'} del ampli a este PC.${r.repetidos ? ` Los otros ${r.repetidos} ya estaban.` : ''}` : 'Los 8 programas del ampli ya estaban en este PC.');
+});
+$('copias').addEventListener('click', async () => {
+  const lista = await pedir('copias');
+  if (!lista) return;
+  $('lista-copias').replaceChildren(...lista.map((c) => {
+    const b = el('button', { type: 'button', className: 'boton' }, el('span', { textContent: c.nombre }), el('span', { textContent: new Date(c.cuando).toLocaleString('es', { dateStyle: 'short', timeStyle: 'medium' }) }));
+    b.addEventListener('click', async () => { if (await pedir('restaurar', { id: c.id })) cerrar(); });
+    return el('li', {}, b);
+  }));
+  if (!lista.length) $('lista-copias').append(el('li', { textContent: 'Todavía no hay copias.' }));
+  abrir('d-copias');
+});
+const interruptoresAviso = new Map([
+  ['activar', 'Activar cambios', 'pregunta al abrir la app y al reconectar'],
+  ['sueltos', 'Controles y efectos sueltos', 'cuando uno puede sonar más fuerte'],
+  ['tonos', 'Tonos completos y tipo de ampli', 'cada vez que cargas uno'],
+  ['ia', 'Propuestas del asistente', 'espera tu permiso si puede sonar más fuerte'],
+].map(([k, nombre, explica]) => {
+  const b = el('button', { type: 'button', className: 'llave' }, el('i'), el('span', {}, el('b', { textContent: nombre }), el('small', { textContent: explica })));
+  b.setAttribute('role', 'switch');
+  b.addEventListener('click', () => pedir('avisos', { aviso: k, mostrar: !estado.avisos[k] }));
+  $('lista-avisos').append(b);
+  return [k, (si) => attr(b, 'aria-checked', si)];
+}));
+
+// ---- Asistente ----
 const limpio = (t) => t.replace(/\*\*/g, '');
 function pintarMensaje(m) {
   let p = document.querySelector(`[data-m="${m.id}"]`);
@@ -240,6 +536,31 @@ function pintarMensaje(m) {
 const alFinal = () => { $('charla').scrollTop = $('charla').scrollHeight; };
 /** Sigue lo nuevo, salvo que la persona haya subido a leer. */
 const siguiendo = () => $('charla').scrollHeight - $('charla').scrollTop - $('charla').clientHeight < 60;
+const pedirIA = async (t) => { miniCerrado = null; return pedir('ia/enviar', { texto: t }); };
+
+// En el teléfono, la última respuesta aparece sobre el cuadro de texto sin salir de donde estás.
+let miniCerrado, miniTexto = '';
+function pintarMini() {
+  const m = estado.ia.mensajes.at(-1), prop = estado.propuestas[0];
+  const clave = prop ? `p-${prop.id}` : m?.de === 'ia' ? m.id : null;
+  // Lo que ya estaba antes de abrir la página no salta a la vista.
+  if (miniCerrado === undefined) miniCerrado = prop ? null : clave;
+  $('ia-mini').hidden = !clave || clave === miniCerrado;
+  $('ia-mini').dataset.clave = clave ?? '';
+  miniTexto = prop ? `¿Pruebas «${prop.titulo}»? Puede sonar más fuerte.` : m ? limpio(m.texto).trim() || `${m.haciendo ?? 'Pensando'}…` : '';
+  texto($('ia-mini-ver').firstChild, miniTexto);
+  if ($('ia-mini-botones').dataset.id !== (prop?.id ?? '')) {
+    $('ia-mini-botones').dataset.id = prop?.id ?? '';
+    $('ia-mini-botones').replaceChildren(...(prop ? [botonProbar(prop.id)] : []));
+  }
+}
+function botonProbar(id, despues) {
+  const b = el('button', { type: 'button', className: 'boton fuerte', textContent: 'Probar' });
+  b.addEventListener('click', async () => { if (await pedir('propuesta/probar', { id })) despues?.(); });
+  return b;
+}
+$('ia-mini-cerrar').addEventListener('click', () => { miniCerrado = $('ia-mini').dataset.clave; $('ia-mini').hidden = true; });
+$('ia-mini-ver').addEventListener('click', () => ir('chat'));
 
 function pintarAsistente() {
   const { ia, propuestas } = estado;
@@ -258,131 +579,83 @@ function pintarAsistente() {
   $('ia-detener').hidden = !ia.ocupado;
   $('ia-nueva').disabled = ia.ocupado || !ia.mensajes.length;
   $('aviso-propuesta').hidden = !propuestas.length;
+  pintarMini();
   const cp = JSON.stringify(propuestas);
   if ($('propuestas').dataset.clave === cp) return;
   $('propuestas').dataset.clave = cp;
   $('propuestas').replaceChildren(...propuestas.map((p) => {
-    const probar = el('button', { type: 'button', className: 'boton fuerte', textContent: 'Probar' });
-    const no = el('button', { type: 'button', className: 'boton', textContent: 'Ahora no' });
     const directo = el('input', { type: 'checkbox' });
-    probar.addEventListener('click', async () => { if (await pedir('propuesta/probar', { id: p.id }) && directo.checked) noMostrar('ia'); });
+    const no = el('button', { type: 'button', className: 'boton', textContent: 'Ahora no' });
     no.addEventListener('click', () => pedir('propuesta/descartar', { id: p.id }));
     return el('article', { className: 'propuesta' }, el('h3', { textContent: p.titulo }), el('ul', {}, ...p.cambios.map((c) => el('li', { textContent: c.texto }))),
-      el('p', { textContent: 'Puede sonar más fuerte. El volumen no cambia; ten a mano Power Level.' }), el('label', { className: 'casilla' }, directo, 'No volver a mostrar: aplicar directamente'), el('div', {}, probar, no));
+      el('p', { textContent: 'Puede sonar más fuerte. El volumen no cambia; ten a mano Power Level.' }), el('label', { className: 'casilla' }, directo, 'No volver a mostrar: aplicar directamente'),
+      el('div', { className: 'dialogo-botones' }, botonProbar(p.id, () => { if (directo.checked) noMostrar('ia'); }), no));
   }));
   if (propuestas.length) alFinal();
 }
+$('sugerencias').append(...['Dame más brillo', 'Algo limpio y suave', 'Un solo neoclásico'].map((t) => {
+  const b = el('button', { type: 'button', className: 'boton chico', textContent: t });
+  b.addEventListener('click', () => pedirIA(t));
+  return b;
+}));
+const crecer = () => { const t = $('ia-texto'); t.style.height = 'auto'; t.style.height = `${Math.min(t.scrollHeight + 2, 120)}px`; };
+$('ia-texto').addEventListener('input', crecer);
+$('ia-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const t = $('ia-texto').value.trim();
+  if (t && !estado.ia.ocupado && await pedirIA(t)) { $('ia-texto').value = ''; crecer(); }
+});
+$('ia-texto').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ia-form').requestSubmit(); } });
+$('ia-detener').addEventListener('click', () => pedir('ia/detener', {}));
+$('ia-nueva').addEventListener('click', () => pedir('ia/nueva', {}));
+$('ia-problema').querySelector('button').addEventListener('click', () => pedir('ia/comprobar', {}));
+
+// ---- Página ----
+function ir(vista) {
+  document.body.dataset.vista = vista;
+  document.querySelectorAll('[data-ir]').forEach((x) => (x.dataset.ir === vista ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')));
+  if (vista === 'chat') alFinal();
+}
+document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => { cerrar(); ir(b.dataset.ir); }));
+// Con el teclado del teléfono abierto, la página usa solo el alto que queda.
+const alto = () => document.documentElement.style.setProperty('--alto', `${Math.round(visualViewport.height)}px`);
+visualViewport?.addEventListener('resize', alto);
 
 function pintar() {
   const c = estado.conexion, real = c.modo === 'ampli';
   texto($('tono'), estado.tono?.nombre ?? 'Sin tono');
-  $('modificado').style.visibility = estado.tono?.modificado ? 'visible' : 'hidden';
+  texto($('modificado'), estado.tono?.modificado ? 'Con cambios sin guardar' : 'Tono guardado');
+  if (estado.tono && !estado.tono.id && !estado.tono.modificado) texto($('modificado'), 'Sin guardar en el PC');
+  $('ir-tonos').classList.toggle('modificado', !!estado.tono && (estado.tono.modificado || !estado.tono.id));
   $('conexion').classList.toggle('real', real);
-  texto($('insignia'), real ? 'AMPLI REAL' : 'SIMULADOR');
-  $('conexion').classList.toggle('ok', estado.conexion.ok);
-  texto($('conexion-texto'), !c.ok ? 'Sin conexión' : !real ? 'Sin ampli real' : c.programa?.startsWith('slot ') ? `Programa ${c.programa.slice(5)}` : 'Conectado');
-  for (const [k, c] of interruptoresAviso) c(estado.avisos[k]);
-  pintarControles(); pintarVolumen(); pintarUltimo(); pintarTonos(); pintarAsistente();
+  $('conexion').classList.toggle('ok', c.ok);
+  texto($('insignia'), !c.ok ? 'SIN CONEXIÓN' : real ? 'AMPLI REAL' : 'SIMULADOR');
+  texto($('conexion-texto'), !c.ok ? '' : !real ? 'Sin ampli real' : 'Conectado');
+  for (const [k, pon] of interruptoresAviso) pon(estado.avisos[k]);
+  pintarControles(); pintarVolumen(); pintarUltimo(); pintarBiblioteca(); pintarRapidos(); pintarAsistente();
 }
 
 function conectar() {
   const s = new EventSource('/api/eventos');
   s.addEventListener('estado', (e) => { estado = JSON.parse(e.data); pintar(); });
   s.addEventListener('texto', (e) => {
-    const { id, texto } = JSON.parse(e.data);
+    const { id, texto: t } = JSON.parse(e.data);
     const p = document.querySelector(`[data-m="${id}"]`);
     if (!p) return;
-    p.dataset.crudo = (p.dataset.crudo ?? '') + texto;
+    p.dataset.crudo = (p.dataset.crudo ?? '') + t;
     p.classList.remove('haciendo');
     const sigue = siguiendo();
     p.textContent = limpio(p.dataset.crudo).trim();
     if (sigue) alFinal();
+    if ($('ia-mini').dataset.clave === id) texto($('ia-mini-ver').firstChild, p.textContent);
   });
   s.addEventListener('aviso', (e) => avisar(JSON.parse(e.data).mensaje));
   s.onerror = () => {
     $('conexion').classList.remove('ok');
-    $('conexion-texto').textContent = 'Reconectando…';
+    texto($('insignia'), 'RECONECTANDO');
     if (s.readyState === EventSource.CLOSED) setTimeout(conectar, 3000);
   };
 }
-
-// Volumen
-$('bajar').addEventListener('click', () => pedir('volumen/bajar', { cuanto: 1 }));
-$('cero').addEventListener('click', () => pedir('volumen/bajar', { cuanto: 10 }));
-$('subir').addEventListener('click', () => pedir('volumen/subir', {}));
-$('bloqueo').addEventListener('click', () => pedir('volumen/bloquear', { bloqueado: !estado.volumen.bloqueado }));
-$('cambiar-tope').addEventListener('click', () => abrir('d-tope'));
-const tope = (signo) => async () => {
-  const { tope: desde, pasoTope } = estado.volumen;
-  await pedir('volumen/tope', { desde, a: Math.min(10, Math.max(0, Math.round((desde + signo * pasoTope) * 10) / 10)), confirmado: signo > 0 });
-  $('d-tope').close();
-};
-$('tope-subir').addEventListener('click', tope(1));
-$('tope-bajar').addEventListener('click', tope(-1));
-
-// Resto
-$('activar').addEventListener('click', () => { $('activar-no').checked = false; abrir('d-activar'); });
-$('activar-si').addEventListener('click', async () => { if (!await pedir('activar', { confirmado: true })) return; if ($('activar-no').checked) await noMostrar('activar'); $('d-activar').close(); });
-$('ultimo').addEventListener('click', () => { if (!estado) return; if (estado.conexion.soloLectura && estado.conexion.ok) return abrir('d-activar'); pintarHistorial(); abrir('d-historial'); });
-$('deshacer').addEventListener('click', () => pedir('deshacer', {}));
-$('buscar').addEventListener('input', () => estado && pintarTonos());
-$('guardar').addEventListener('click', () => { $('f-guardar').reset(); abrir('d-guardar'); });
-$('f-guardar').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const r = await pedir('guardar', Object.fromEntries(new FormData(e.target)));
-  if (r) { $('d-guardar').close(); avisar(`Tono guardado: ${r.nombre}`); }
-});
-$('copias').addEventListener('click', async () => {
-  const lista = await pedir('copias');
-  if (!lista) return;
-  $('lista-copias').replaceChildren(...lista.map((c) => {
-    const b = el('button', { type: 'button', className: 'boton' }, el('span', { textContent: c.nombre }), el('span', { textContent: new Date(c.cuando).toLocaleString('es', { dateStyle: 'short', timeStyle: 'medium' }) }));
-    b.addEventListener('click', async () => { if (await pedir('restaurar', { id: c.id })) $('d-copias').close(); });
-    return el('li', {}, b);
-  }));
-  if (!lista.length) $('lista-copias').append(el('li', { textContent: 'Todavía no hay copias.' }));
-  abrir('d-copias');
-});
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('dialog[open]').forEach((d) => d.close()); });
-document.querySelectorAll('[data-cerrar]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
-document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => {
-  document.body.dataset.vista = b.dataset.ir;
-  document.querySelectorAll('[data-ir]').forEach((x) => x.toggleAttribute('aria-current', x === b));
-  b.setAttribute('aria-current', 'true');
-  scrollTo(0, 0);
-  if (b.dataset.ir === 'asistente') alFinal();
-}));
-
-// Avisos
-const interruptoresAviso = new Map([
-  ['activar', 'Activar cambios', 'pregunta al abrir la app y al reconectar'],
-  ['sueltos', 'Controles sueltos', 'cuando uno puede sonar más fuerte'],
-  ['tonos', 'Tonos completos y tipo de ampli', 'cada vez que cargas uno'],
-  ['ia', 'Propuestas del asistente', 'espera tu permiso si puede sonar más fuerte'],
-].map(([k, nombre, ayuda]) => {
-  const b = el('button', { type: 'button', className: 'interruptor' }, el('span', {}, el('b', { textContent: nombre }), el('small', { textContent: ayuda })), el('i'));
-  b.setAttribute('role', 'switch');
-  b.addEventListener('click', () => pedir('avisos', { aviso: k, mostrar: !estado.avisos[k] }));
-  $('lista-avisos').append(b);
-  return [k, (si) => b.setAttribute('aria-checked', si)];
-}));
-$('ver-avisos').addEventListener('click', () => abrir('d-avisos'));
-
-// Asistente
-$('sugerencias').append(...['Dame más brillo', 'Algo limpio y suave', 'Un solo neoclásico'].map((t) => {
-  const b = el('button', { type: 'button', className: 'boton chico', textContent: t });
-  b.addEventListener('click', () => pedir('ia/enviar', { texto: t }));
-  return b;
-}));
-$('ia-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const texto = $('ia-texto').value.trim();
-  if (texto && !estado.ia.ocupado && await pedir('ia/enviar', { texto })) $('ia-texto').value = '';
-});
-$('ia-texto').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ia-form').requestSubmit(); } });
-$('ia-detener').addEventListener('click', () => pedir('ia/detener', {}));
-$('ia-nueva').addEventListener('click', () => pedir('ia/nueva', {}));
-$('ia-problema').querySelector('button').addEventListener('click', () => pedir('ia/comprobar', {}));
 
 opciones = await pedir('opciones');
 if (opciones) { armar(); conectar(); }

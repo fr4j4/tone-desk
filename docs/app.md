@@ -14,6 +14,24 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 
 ![En el PC](capturas/escritorio.png)
 
+| Equipo | Un efecto, con una propuesta | Biblioteca | Asistente |
+|---|---|---|---|
+| ![](capturas/telefono.png) | ![](capturas/telefono-efecto.png) | ![](capturas/telefono-biblioteca.png) | ![](capturas/telefono-asistente.png) |
+
+## Interfaz
+
+- **PC** (desde 1240 px de ancho): biblioteca, ampli con sus tres efectos y asistente, todo en una pantalla y sin desplazar la página.
+- **Teléfono y tableta:** una franja muestra el camino completo del sonido y se toca lo que se quiere ajustar. El cuadro para pedir cambios está siempre abajo, y la respuesta aparece ahí mismo.
+- Cada uno de los 21 efectos tiene su color, su forma y un dibujo que sigue a sus perillas (`web/equipo.js`). Los amplis también cambian de color. Los dibujos son una ayuda visual: no miden el sonido.
+- Nada cambia de alto cuando cambia un efecto o aparece un mensaje. La explicación de cada control sale en la línea fija de arriba.
+
+## Biblioteca del PC
+
+- Sin límite de cantidad, frente a los 8 programas del ampli.
+- **Tonos completos y efectos sueltos.** Un efecto se guarda con sus ajustes en `<datos>/effects/` y se puede usar con cualquier tono, siempre en su mismo lugar (antes del ampli, después o al final).
+- Favoritos, buscar, cambiar el nombre, actualizar un tono y borrar. Al borrar o actualizar, la versión anterior queda en `<datos>/papelera/`; nada se elimina.
+- «Copiar los 8 programas del ampli» solo los lee y no repite los que ya están.
+
 ## Partes
 
 | Archivo | Responsabilidad |
@@ -29,6 +47,7 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 | `src/app/herramientas-ia.ts` | Lo único que la IA puede hacer |
 | `src/app/proveedor.ts`, `claude.ts`, `proveedor-falso.ts` | Interfaz para programas de IA, Claude Code y uno de prueba |
 | `src/fake-amp.ts` | Simulador, compartido con las pruebas |
+| `src/app/favoritos.ts` | Favoritos de la biblioteca |
 | `web/` | La página, sin dependencias ni compilación |
 
 Hay un solo proceso dueño del ampli. Las pantallas y la IA pasan por él.
@@ -61,7 +80,7 @@ Usa el programa **Claude Code** instalado en el PC, con la sesión que la person
 ```text
 claude -p --output-format stream-json --verbose --include-partial-messages
   --tools "" --strict-mcp-config --mcp-config <archivo privado>
-  --allowedTools <las 8 herramientas> --permission-mode dontAsk --permission-prompts none
+  --allowedTools <las 11 herramientas> --permission-mode dontAsk --permission-prompts none
   --restricted --setting-sources "" --disable-slash-commands --no-chrome
   --system-prompt <instrucciones> --max-turns 16 --model sonnet [--resume <sesión>]
 ```
@@ -74,7 +93,7 @@ claude -p --output-format stream-json --verbose --include-partial-messages
 - Hay un turno a la vez, un límite de 150 segundos y un botón para detener.
 - `VOX_IA_MODELO` cambia el modelo.
 
-Puede: ver el estado y lo que movió la persona, ver opciones y tonos, ajustar, probar un tono, guardar con un nombre nuevo (hasta 3 por turno) y deshacer. **No puede:** mover el volumen, guardar en A1–B4, borrar ni reemplazar.
+Puede: ver el estado y lo que movió la persona, ver opciones y tonos, ajustar, probar un tono o un efecto guardado, guardar ambos con un nombre nuevo (hasta 3 por turno) y deshacer. **No puede:** mover el volumen, guardar en A1–B4, borrar, cambiar nombres ni reemplazar.
 
 Los nombres y comentarios de los tonos se tratan como datos. Las instrucciones ayudan, pero la protección real son las herramientas: aunque un comentario engañe a la IA, no hay ninguna que mueva el volumen.
 
@@ -94,7 +113,7 @@ npm run app -- --ampli
 ```
 
 - **Antes de abrir**, se niega a arrancar si otro programa tiene el ampli (`src/candado.ts`) o si hay un servidor MCP `vox-ai` anterior al candado. También hace una copia de `data/` en `~/.local/state/vox-ai/respaldos/`.
-- Usa la biblioteca real, `data/`. En una copia de trabajo de Git, usa la de la carpeta principal. Agrega copias y tonos nuevos; nunca reemplaza un tono.
+- Usa la biblioteca real, `data/`. En una copia de trabajo de Git, usa la de la carpeta principal. Un tono solo se reemplaza o se borra si la persona lo pide, y la versión anterior queda en la papelera.
 - **Parte en solo lectura.** Solo lee el modo y el sonido. Para cambiar algo, la persona toca «Activar cambios» y confirma que Power Level está al mínimo. Hay que hacerlo en cada arranque, salvo que apague ese aviso. La IA no puede.
 - Si se corta la conexión, vuelve la conexión o alguien cambia de programa en el ampli, descarta lo pendiente, vuelve a solo lectura y bloquea el volumen. El tope queda en el más bajo entre el anterior y el volumen leído.
 - Usa una sola conexión MIDI. `src/app/guardia.ts` revisa cada mensaje justo antes de enviarlo: rechaza escrituras en A1–B4, un sonido con un volumen distinto del último leído, un volumen que no venga de sus botones y un cambio de tipo de ampli por separado.

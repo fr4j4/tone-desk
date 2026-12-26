@@ -1,14 +1,16 @@
 /** El centro de la app: un solo dueño del ampli, el estado que ven todas las pantallas y las reglas de la IA. */
 import { randomUUID } from 'node:crypto';
 import { EventEmitter } from 'node:events';
+import path from 'node:path';
 import { Amp, type LiveState } from '../amp.js';
 import { completeProgram, decodeProgram, encodeProgram, type PartialProgram, type Program } from '../program.js';
 import { changeFor, louderSettings, Service } from '../service.js';
-import { AMP_FIELDS, PEDALS, PEDAL_SLOTS, type FieldSpec, type PedalSlot, type Value } from '../spec.js';
-import { toHex, toneBytes, type Store, type Tone } from '../store.js';
+import { AMP_FIELDS, PEDALS, PEDAL_SLOTS, SLOTS, type FieldSpec, type PedalSlot, type Value } from '../spec.js';
+import { toHex, toneBytes, type Effect, type Store, type Tone } from '../store.js';
 import type { Transport } from '../transport.js';
 import { Avisos, type NombreAviso } from './avisos.js';
 import { Cola } from './cola.js';
+import { Favoritos, type Clase } from './favoritos.js';
 import { diferencias, nombreDe, textoValor, type Cambio } from './etiquetas.js';
 import { Guardia, LecturaVieja, type Registro } from './guardia.js';
 import { PASO, PASO_TOPE, Volumen } from './volumen.js';
@@ -91,7 +93,18 @@ const sinVolumen = (p: PartialProgram): PartialProgram => {
   const { volume: _v, ...amp } = p.amp ?? {};
   return { ...p, amp };
 };
-const resumen = ({ id, name, song, comments, program }: Tone) => ({ id, name, song, comments, modelo: program.amp.model as string });
+const resumen = ({ id, name, song, comments, program }: Tone) => ({
+  id, name, song, comments, modelo: program.amp.model as string,
+  efectos: Object.fromEntries(PEDAL_SLOTS.map((s) => [s, program[s].enabled ? program[s].type : null])) as Record<PedalSlot, string | null>,
+});
+/** Nombre de archivo a partir de un nombre escrito por la persona. */
+const idDe = (nombre: string, hay: Set<string>, base = 'tono'): string => {
+  const limpio = nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50).replace(/-+$/, '') || base;
+  let id = limpio;
+  for (let n = 2; hay.has(id); n++) id = `${limpio}-${n}`;
+  return id;
+};
+const conNombre = (v: string, que: string): string => { const n = v.trim().slice(0, 60); if (!n) throw new Aviso(`Ponle un nombre al ${que}.`); return n; };
 const publica = ({ id, quien, titulo, cambios, cuando, deshecho, masFuerte }: EntradaInterna): Entrada => ({ id, quien, titulo, cambios, cuando, deshecho, masFuerte });
 
 export class Estudio extends EventEmitter {
@@ -113,6 +126,8 @@ export class Estudio extends EventEmitter {
   private bombeando = false;
   private avisado = false;
   private tonos: ReturnType<typeof resumen>[] = [];
+  private efectos: Effect[] = [];
+  private readonly favoritos: Favoritos;
   private vigia: NodeJS.Timeout | undefined;
 
   constructor(readonly store: Store, abrir: () => Transport, private readonly ritmoMs = 60, private readonly opciones: OpcionesEstudio = {}) {
@@ -120,6 +135,7 @@ export class Estudio extends EventEmitter {
     this.guardia = new Guardia(abrir, opciones.registro);
     this.guardia.soloLectura = this.soloLectura = opciones.real === true;
     this.avisos = opciones.avisos ?? new Avisos();
+    this.favoritos = new Favoritos(path.join(store.dataDir, 'favoritos.json'));
     this.guardia.bloqueado = () => this.volumen.bloqueado;
     this.guardia.alVolumen = (v) => { if (this.vivo) { this.vivo.volumen = v; this.vivo.program.amp.volume = v; this.avisar(); } };
     this.guardia.puedeSubir = (v) => !this.volumen.bloqueado && this.volumen.tope !== null && v <= this.volumen.tope;
@@ -180,7 +196,9 @@ export class Estudio extends EventEmitter {
       historial: this.historial.slice(-12).reverse().map(publica),
       puedeDeshacer: this.historial.some((e) => !e.deshecho),
       propuestas: this.propuestas.filter((p) => p.estado === 'pendiente').map(({ id, titulo, cambios, motivos, estado }): Propuesta => ({ id, titulo, cambios, motivos, estado })),
-      tonos: this.tonos, avisos: this.avisos.todos(),
+      tonos: this.tonos.map((t) => ({ ...t, favorito: this.favoritos.tiene('tono', t.id) })),
+      efectos: this.efectos.map((x) => ({ id: x.id, name: x.name, slot: x.slot, type: x.type, favorito: this.favoritos.tiene('efecto', x.id), puesto: !!v && this.esElMismo(x, v.program) })),
+      avisos: this.avisos.todos(),
     };
   }
 
@@ -278,19 +296,107 @@ export class Estudio extends EventEmitter {
 
   /** Guarda el sonido actual con un nombre nuevo. Nunca reemplaza otro tono. */
   async guardarTono(meta: { nombre: string; cancion?: string; comentarios?: string }): Promise<{ id: string; nombre: string }> {
-    const nombre = meta.nombre.trim().slice(0, 60);
-    if (!nombre) throw new Aviso('Ponle un nombre al tono.');
-    const base = nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'tono';
-    let id = base;
+    const nombre = conNombre(meta.nombre, 'tono');
+    let id = '';
     await this.cola.hacer(async () => {
-      const hay = new Set(this.store.listTones().map((t) => t.id));
-      for (let n = 2; hay.has(id); n++) id = `${base}-${n}`;
+      id = idDe(nombre, new Set(this.store.listTones().map((t) => t.id)));
       await this.service.saveTone({ id, name: nombre, song: (meta.cancion ?? '').trim().slice(0, 80), guitar: '', comments: (meta.comentarios ?? '').trim().slice(0, 300) }, { live: true });
       this.tono = { id, name: nombre, program: this.listo().program };
       this.recargarTonos();
     });
     this.avisar();
     return { id, nombre };
+  }
+
+  /** Pone el sonido actual en un tono que ya existe. La versión anterior queda en la papelera. */
+  async actualizarTono(id: string): Promise<{ nombre: string }> {
+    const { name } = this.store.getTone(id);
+    await this.cola.hacer(async () => {
+      const live = await this.conAmp((amp) => amp.readLive());
+      this.fijar(live);
+      this.store.updateTone(id, live.data);
+      this.tono = { id, name, program: live.program };
+    });
+    this.recargarTonos();
+    this.avisar();
+    return { nombre: name };
+  }
+
+  // Efectos sueltos: un pedal con sus ajustes, sin el resto del sonido.
+  private esElMismo(x: Effect, p: Program): boolean {
+    const e = p[x.slot];
+    return e.enabled && e.type === x.type && Object.keys(e.params).every((k) => e.params[k] === this.parcheDe(x)[x.slot]!.params![k]);
+  }
+  /** Solo los ajustes que ese tipo tiene. Los que falten quedan en su valor inicial. */
+  private parcheDe(x: Effect): PartialProgram {
+    const campos = PEDALS[x.slot].types.find((t) => t.id === x.type)!.params;
+    return { [x.slot]: { type: x.type, enabled: true, params: Object.fromEntries(Object.entries(campos).map(([k, f]) => [k, x.params?.[k] ?? f.default])) } };
+  }
+  guardarEfecto(slot: string, nombre: string): { id: string; nombre: string } {
+    if (!PEDAL_SLOTS.includes(slot as PedalSlot)) throw new Aviso('Ese efecto no existe.');
+    const s = slot as PedalSlot, n = conNombre(nombre, 'efecto'), e = this.listo().program[s];
+    const id = idDe(n, new Set(this.store.listEffects().map((x) => x.id)), 'efecto');
+    this.store.saveEffect({ id, name: n, slot: s, type: e.type, params: { ...e.params } });
+    this.recargarTonos();
+    this.avisar();
+    return { id, nombre: n };
+  }
+  async cargarEfecto(id: string, confirmado = false): Promise<void> {
+    this.escribible();
+    const x = this.store.getEffect(id), parche = this.parcheDe(x), p = this.listo().program;
+    this.confirmar(confirmado, motivosDe(p, completeProgram(parche, p)), 'sueltos');
+    this.objetivos.clear();
+    await this.enviar(() => this.aplicar(parche, 'persona', `efecto «${x.name}»`));
+  }
+  iaCargarEfecto(turno: string, id: string): Promise<ResultadoIA> {
+    const x = this.store.getEffect(id);
+    return this.iaCambiar(turno, this.parcheDe(x), `Efecto «${x.name}»`);
+  }
+
+  // Orden de la biblioteca: solo la persona.
+  marcarFavorito(clase: Clase, id: string, si: boolean): void {
+    if (clase === 'tono') this.store.getTone(id); else this.store.getEffect(id);
+    this.favoritos.poner(clase, id, si);
+    this.avisar();
+  }
+  renombrar(clase: Clase, id: string, nombre: string, cancion?: string): void {
+    const n = conNombre(nombre, clase);
+    this.store.rename(clase === 'tono' ? 'tone' : 'effect', id, n, cancion?.trim().slice(0, 80));
+    if (clase === 'tono' && this.tono?.id === id) this.tono = { ...this.tono, name: n };
+    this.recargarTonos();
+    this.avisar();
+  }
+  /** Lo mueve a la papelera del PC. Devuelve la llave para recuperarlo. */
+  borrar(clase: Clase, id: string): { llave: string } {
+    const llave = this.store.trash(clase === 'tono' ? 'tone' : 'effect', id);
+    if (clase === 'tono' && this.tono?.id === id) this.tono = { ...this.tono, id: null };
+    this.recargarTonos();
+    this.avisar();
+    return { llave };
+  }
+  recuperar(clase: Clase, id: string, llave: string): void {
+    this.store.untrash(clase === 'tono' ? 'tone' : 'effect', id, llave);
+    this.recargarTonos();
+    this.avisar();
+  }
+  /** Copia al PC los 8 programas del ampli. Solo los lee. Los que ya están iguales en la biblioteca no se repiten. */
+  async traerDelAmpli(): Promise<{ nuevos: string[]; repetidos: number }> {
+    const nuevos: string[] = [];
+    let repetidos = 0;
+    await this.vigilado(this.cola.hacer(async () => {
+      const hay = this.store.listTones();
+      const ids = new Set(hay.map((t) => t.id)), datos = new Set(hay.map((t) => toHex(toneBytes(t))));
+      const leidos = await this.conAmp(async (amp) => { const out: Uint8Array[] = []; for (const s of SLOTS) out.push(await amp.readSlot(s)); return out; });
+      leidos.forEach((d, i) => {
+        if (datos.has(toHex(d))) { repetidos++; return; }
+        const slot = SLOTS[i]!, name = decodeProgram(d).name.trim() || `Programa ${slot}`, id = idDe(`${name} ${slot}`, ids);
+        this.store.saveTone({ id, name, song: '', guitar: '', comments: `Copiado del programa ${slot} del ampli.` }, d);
+        ids.add(id); datos.add(toHex(d)); nuevos.push(name);
+      });
+    }));
+    this.recargarTonos();
+    this.avisar();
+    return { nuevos, repetidos };
   }
 
   /** Detiene también las perillas que venían subiendo. */
@@ -477,7 +583,7 @@ export class Estudio extends EventEmitter {
     if (!e) throw new Aviso('No hay nada que deshacer.');
     return e;
   }
-  private recargarTonos(): void { this.tonos = this.store.listTones().map(resumen); }
+  private recargarTonos(): void { this.tonos = this.store.listTones().map(resumen); this.efectos = this.store.listEffects(); }
   private async conAmp<T>(trabajo: (amp: Amp) => Promise<T>): Promise<T> {
     const amp = new Amp(this.guardia.abrir('sonido'), { few: POCOS });
     try { return await trabajo(amp); } finally { amp.close(); }

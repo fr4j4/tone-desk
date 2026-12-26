@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -730,4 +730,95 @@ test('claude: dice qué hacer si falta el programa o la sesión, sin ofrecer ent
   assert.match((await con({ loggedIn: false })).mensaje!, /claude auth login/);
   assert.match((await con({ loggedIn: true, authMethod: 'api_key', apiProvider: 'firstParty' })).mensaje!, /API key/);
   assert.equal((await con({ loggedIn: true, authMethod: 'claude.ai', apiProvider: 'firstParty' })).ok, true);
+});
+
+// ---- Biblioteca del PC: efectos sueltos, favoritos, nombres y papelera -------------------------------
+
+test('efectos: se guardan sueltos, sin límite ni reemplazos, y cargar uno solo cambia ese pedal', async (t) => {
+  const { post, amp, estudio, store, quieto } = await montar(t);
+  const ids = new Set<string>();
+  for (let i = 0; i < 30; i++) ids.add((await post('efecto/guardar', { slot: 'pedal2', nombre: 'Mi eco' })).resultado.id);
+  assert.equal(ids.size, 30);
+  assert.equal(store.listEffects().length, 30);
+  const [id] = ids, antes = decodeProgram(amp.live), e = antes.pedal2;
+  const otro = e.type === 'TAPE_ECHO' ? 'FLANGER' : 'TAPE_ECHO';
+  await post('ajustar', { ruta: 'pedal2.type', valor: otro, confirmado: true });
+  await quieto();
+  assert.equal(decodeProgram(amp.live).pedal2.type, otro);
+  assert.equal((await post('efecto', { id, confirmado: true })).codigo, 200);
+  await quieto();
+  const ahora = decodeProgram(amp.live);
+  assert.deepEqual([ahora.pedal2.type, ahora.pedal2.params, ahora.pedal2.enabled], [e.type, e.params, true]);
+  assert.deepEqual([ahora.amp, ahora.pedal1, ahora.reverb], [antes.amp, antes.pedal1, antes.reverb]);
+  assert.equal(estudio.estado().efectos.every((x) => x.puesto), true);
+  assert.deepEqual(volumenes(amp), []);
+  for (const [r, b] of [['efecto/guardar', { slot: 'amp', nombre: 'x' }], ['efecto/guardar', { slot: 'pedal1', nombre: ' ' }], ['efecto', { id: '../avisos' }], ['efecto', { id: 'no-existe' }]] as const) assert.ok((await post(r, b)).codigo >= 400, r);
+});
+
+test('efectos: un archivo dañado no esconde los demás', async (t) => {
+  const { post, dir, store } = await montar(t);
+  await post('efecto/guardar', { slot: 'reverb', nombre: 'Sala' });
+  writeFileSync(path.join(dir, 'effects', 'roto.json'), '{');
+  assert.deepEqual(store.listEffects().map((x) => x.name), ['Sala']);
+});
+
+test('biblioteca: actualizar, cambiar nombre, borrar y recuperar no pierden nada', async (t) => {
+  const { post, dir, store, estudio, quieto } = await montar(t);
+  const { id, raw, name } = store.listTones()[0]!;
+  const papelera = () => readdirSync(path.join(dir, 'papelera')).length;
+  await post('tono', { id, confirmado: true });
+  await post('ajustar', { ruta: 'amp.bass', valor: 1 });
+  await quieto();
+  assert.equal(estudio.estado().tono!.modificado, true);
+  assert.equal((await post('tono/actualizar', { id })).codigo, 200);
+  assert.equal(store.getTone(id).program.amp.bass, 1);
+  assert.equal(estudio.estado().tono!.modificado, false);
+  const guardado = JSON.parse(readFileSync(path.join(dir, 'papelera', readdirSync(path.join(dir, 'papelera'))[0]!), 'utf8'));
+  assert.equal(guardado.raw, raw, 'la versión anterior queda en la papelera');
+  await post('renombrar', { clase: 'tono', id, nombre: 'Otro nombre', cancion: 'Una canción' });
+  assert.deepEqual([store.getTone(id).name, store.getTone(id).song, estudio.estado().tono!.nombre], ['Otro nombre', 'Una canción', 'Otro nombre']);
+  assert.equal(papelera(), 2);
+  const { llave } = (await post('borrar', { clase: 'tono', id })).resultado;
+  assert.ok(!store.listTones().some((x) => x.id === id));
+  const otro = store.listTones()[0]!.id;
+  assert.ok((await post('recuperar', { clase: 'tono', id: otro, llave })).codigo >= 400, 'la llave es de un solo tono');
+  assert.ok((await post('recuperar', { clase: 'tono', id, llave: '../avisos' })).codigo >= 400);
+  assert.equal((await post('recuperar', { clase: 'tono', id, llave })).codigo, 200);
+  assert.equal(store.getTone(id).name, 'Otro nombre');
+  assert.notEqual(name, 'Otro nombre');
+});
+
+test('favoritos: se recuerdan y solo aceptan lo que existe', async (t) => {
+  const { post, estudio } = await montar(t);
+  const id = estudio.estado().tonos[0]!.id;
+  assert.equal((await post('favorito', { clase: 'tono', id, favorito: true })).codigo, 200);
+  assert.deepEqual(estudio.estado().tonos.filter((x) => x.favorito).map((x) => x.id), [id]);
+  assert.ok((await post('favorito', { clase: 'tono', id: 'nada', favorito: true })).codigo >= 400);
+  assert.ok((await post('favorito', { clase: 'otra', id, favorito: true })).codigo >= 400);
+});
+
+test('programas del ampli: se copian al PC sin escribir en el ampli, y no se repiten', async (t) => {
+  const { post, amp, store } = await montar(t);
+  const antes = store.listTones().length, escritos = amp.writes.length;
+  const uno = (await post('ampli/traer')).resultado;
+  assert.equal(uno.nuevos.length + uno.repetidos, 8);
+  assert.equal(store.listTones().length, antes + uno.nuevos.length);
+  assert.deepEqual((await post('ampli/traer')).resultado, { nuevos: [], repetidos: 8 });
+  assert.equal(amp.writes.slice(escritos).filter((m) => [0x40, 0x41, 0x4c, 0x4e].includes(m[6]!)).length, 0, 'solo lecturas');
+});
+
+test('efectos: la IA los usa y guarda, pero no los borra, renombra ni reemplaza, y no mueve el volumen', async (t) => {
+  const vistos: string[] = [];
+  const m = await montar(t, async (_p, llamar) => {
+    await llamar('guardar_efecto', { slot: 'reverb', nombre: 'Sala' });
+    vistos.push((await llamar('ver_efectos')).texto);
+    vistos.push((await llamar('probar_efecto', { id: 'sala' })).texto);
+  });
+  await m.pedirIA('guarda la reverb y pruébala');
+  await m.pedirIA('otra vez');
+  assert.equal(m.store.listEffects().length, 2, 'un nombre repetido no reemplaza');
+  assert.match(vistos[0]!, /Sala/);
+  assert.deepEqual(volumenes(m.amp), []);
+  assert.equal(vol(m.amp), 3);
+  assert.ok(!NOMBRES_IA.some((n) => /borrar|renombrar|actualizar|favorito|traer/.test(n)));
 });

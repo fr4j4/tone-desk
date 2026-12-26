@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decodeProgram, encodeProgram, type Program } from './program.js';
+import { decodeProgram, encodeProgram, type Pedal, type Program } from './program.js';
+import { PEDALS, PEDAL_SLOTS, type PedalSlot } from './spec.js';
 
 export interface Tone {
   id: string;
@@ -13,6 +14,8 @@ export interface Tone {
   /** The 62 program bytes, in hex. Keeps what `program` does not describe. */
   raw: string;
 }
+/** One effect with its settings, on its own. It only fits the amp section it came from. */
+export interface Effect { id: string; name: string; slot: PedalSlot; type: string; params: Pedal['params'] }
 export interface Snapshot { id: string; takenAt: string; reason: string; mode: string; program: Program; raw: string }
 
 export const toHex = (data: Uint8Array): string => Buffer.from(data).toString('hex');
@@ -63,6 +66,50 @@ export class Store {
       throw new Error(`Ya existe el tono "${tone.id}". Usa otro id, o overwrite: true para reemplazarlo.`);
     }
     return this.write(this.libraryDir, tone.id, { ...tone, program: decodeProgram(data), raw: toHex(data) }, overwrite);
+  }
+
+  private get effectDir(): string { return path.join(this.dataDir, 'effects'); }
+  /** Files that do not describe a known effect are skipped, so one bad file does not hide the rest. */
+  listEffects(): Effect[] {
+    return this.ids(this.effectDir).flatMap((id) => { try { return [this.getEffect(id)]; } catch { return []; } });
+  }
+  getEffect(id: string): Effect {
+    const e = this.read<Effect>(this.effectDir, id, 'el efecto');
+    if (!PEDAL_SLOTS.includes(e.slot) || !PEDALS[e.slot].types.some((t) => t.id === e.type)) throw new Error(`El efecto "${id}" no es válido.`);
+    return { ...e, id };
+  }
+  saveEffect(effect: Effect): string { return this.write(this.effectDir, effect.id, effect); }
+
+  private dirOf(what: 'tone' | 'effect'): string { return what === 'tone' ? this.libraryDir : this.effectDir; }
+  private get trashDir(): string { return path.join(this.dataDir, 'papelera'); }
+  /** Nothing is erased: the file goes to data/papelera. Returns the key that brings it back. */
+  trash(what: 'tone' | 'effect', id: string): string {
+    const file = this.file(this.dirOf(what), id);
+    if (!existsSync(file)) throw new Error('Ya no existe.');
+    mkdirSync(this.trashDir, { recursive: true });
+    const key = this.stamp(this.trashDir, `${what}-${id}`);
+    renameSync(file, path.join(this.trashDir, `${key}.json`));
+    return key;
+  }
+  /** Brings a file back, unless its place is taken. */
+  untrash(what: 'tone' | 'effect', id: string, key: string): void {
+    const from = this.file(this.trashDir, key), to = this.file(this.dirOf(what), id);
+    if (!key.includes(`-${what}-`) || !existsSync(from) || (JSON.parse(readFileSync(from, 'utf8')) as { id?: string }).id !== id) throw new Error('Ya no está en la papelera.');
+    if (existsSync(to)) throw new Error('Ya hay otro con ese nombre interno.');
+    renameSync(from, to);
+  }
+  /** Replaces a file through a temporary one. The previous version stays in data/papelera. */
+  private replace(what: 'tone' | 'effect', id: string, value: unknown): void {
+    const file = this.file(this.dirOf(what), id);
+    mkdirSync(this.trashDir, { recursive: true });
+    copyFileSync(file, path.join(this.trashDir, `${this.stamp(this.trashDir, `${what}-${id}`)}.json`));
+    writeFileSync(`${file}.nuevo`, JSON.stringify(value, null, 2) + '\n');
+    renameSync(`${file}.nuevo`, file);
+  }
+  updateTone(id: string, data: Uint8Array): void { this.replace('tone', id, { ...this.getTone(id), program: decodeProgram(data), raw: toHex(data) }); }
+  rename(what: 'tone' | 'effect', id: string, name: string, song?: string): void {
+    const now = what === 'tone' ? this.getTone(id) : this.getEffect(id);
+    this.replace(what, id, { ...now, name, ...(song !== undefined && what === 'tone' ? { song } : {}) });
   }
 
   private get snapshotDir(): string { return path.join(this.dataDir, 'snapshots'); }

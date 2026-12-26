@@ -5,7 +5,7 @@ import type { PartialProgram } from '../program.js';
 import { catalogo } from './etiquetas.js';
 import type { Estudio } from './estudio.js';
 
-export const NOMBRES_IA = ['ver_estado', 'ver_opciones', 'ver_tonos', 'ver_tono', 'ajustar', 'probar_tono', 'guardar_tono', 'deshacer'] as const;
+export const NOMBRES_IA = ['ver_estado', 'ver_opciones', 'ver_tonos', 'ver_tono', 'ajustar', 'probar_tono', 'guardar_tono', 'ver_efectos', 'probar_efecto', 'guardar_efecto', 'deshacer'] as const;
 /** Tonos que puede guardar en un mismo turno. */
 const MAX_GUARDADOS = 3;
 
@@ -56,6 +56,16 @@ export function servidorIA(estudio: Estudio, turno: Turno): McpServer {
     if (turno.guardados >= MAX_GUARDADOS) throw new Error('Ya guardaste varios tonos en este turno. Pregunta antes de guardar más.');
     turno.guardados++;
     return estudio.guardarTono(a);
+  }));
+  server.registerTool('ver_efectos', { description: 'Lista los efectos sueltos que la persona guardó, con su lugar (pedal1, pedal2 o reverb).', annotations: lee }, () => responder(() => estudio.estado().efectos));
+  server.registerTool('probar_efecto', { description: `Pone un efecto suelto guardado, sin cambiar el resto del sonido.${PROPUESTA}`, annotations: cambia, inputSchema: { id: z.string().max(80) } }, (a) => responder(() => estudio.iaCargarEfecto(turno.id, a.id)));
+  server.registerTool('guardar_efecto', {
+    description: 'Guarda en el PC un efecto del sonido actual, con sus ajustes y un nombre nuevo. Úsala solo si la persona lo pide.',
+    annotations: cambia, inputSchema: { slot: z.enum(['pedal1', 'pedal2', 'reverb']), nombre: z.string().min(1).max(60) },
+  }, (a) => responder(() => {
+    if (turno.guardados >= MAX_GUARDADOS) throw new Error('Ya guardaste varias cosas en este turno. Pregunta antes de guardar más.');
+    turno.guardados++;
+    return estudio.guardarEfecto(a.slot, a.nombre);
   }));
   server.registerTool('deshacer', { description: `Deshace el último cambio de sonido.${PROPUESTA}`, annotations: cambia }, () => responder(() => estudio.iaDeshacer(turno.id)));
   return server;
