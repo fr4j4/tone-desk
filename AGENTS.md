@@ -1,6 +1,6 @@
 # Instructions for AI agents
 
-vox-ai controls a VOX Valvetronix VT20X/VT40X/VT100X guitar amp over USB MIDI. A real amp can get loud enough to hurt someone's hearing, so read the rules first. Human documentation: [README.md](README.md) (English), [README.es.md](README.es.md) (Spanish).
+vox-ai controls a VOX Valvetronix VT20X/VT40X/VT100X guitar amp over USB MIDI. A real amp can get loud enough to hurt someone's hearing, so read the rules first. Human documentation: [README.md](README.md) (English), [README.es.md](README.es.md) (Spanish). This file in Spanish: [AGENTS.es.md](AGENTS.es.md).
 
 ## Rules
 
@@ -62,11 +62,13 @@ The person turns on changes in the page. That step is theirs, not yours.
 
 ## The app's assistant
 
-Optional. By default it needs [Claude Code](https://claude.com/claude-code) installed and signed in with a claude.ai account. Check with `claude auth status`. If it is missing, tell the person; they sign in themselves with `claude auth login`. The person can choose another AI in the page, with an API key they type there themselves. Do not ask for a key, type it or read `~/.local/state/vox-ai/ia.json`, and do not press the page's install button for them.
+Optional. The person chooses the AI in the page, under Settings → Assistant: Claude Code (preselected), Antigravity CLI, an API key (Anthropic, OpenAI, Google Gemini, OpenRouter or another compatible service) or a local model (Ollama, LM Studio). See [the options](docs/en/ai.md#choosing-the-ai).
+
+The official programs need the person's own sign-in: check Claude Code with `claude auth status`; they sign in themselves with `claude auth login` or `agy login`. They type any API key in the page themselves. Do not ask for a key, type it or read `~/.local/state/vox-ai/ia.json`, and do not press the page's install button for them.
 
 ## MCP server
 
-`.mcp.json` registers a server called `vox-ai` for Claude Code, which asks the person to approve it. **It talks to the real amp; there is no simulator mode.** It takes the amp only during each operation, and cannot use it while the app is open with `--ampli`.
+`.mcp.json` registers a server called `vox-ai` for Claude Code, which asks the person to approve it. Other MCP clients can run it too (see below). **It talks to the real amp; there is no simulator mode.** It takes the amp only during each operation, and cannot use it while the app is open with `--ampli`.
 
 ```sh
 npm run build      # creates dist/, needed before the first use
@@ -87,6 +89,6 @@ After a change, report `mismatches`, `mayBeLouder` and `ignoredVolume` if they a
 
 - TypeScript in `src/`, tests in `test/`, the page in `web/` with no build step. Run `npm test` before you finish.
 - Code comments and on-screen texts are mostly in Spanish. Every new on-screen text needs its translation in `web/idiomas/en.json`, and every preset in `presets/idiomas/en.json`; the tests check it.
-- Documentation exists in both languages: change `docs/en/` and `docs/es/` together, and keep the marks that say how each claim was checked.
+- Documentation exists in both languages: change `docs/en/` and `docs/es/` together (also `AGENTS.md` with `AGENTS.es.md`, and the two READMEs), and keep the marks that say how each claim was checked.
 - Do not copy code from vox-preset-cli or OsciTronix: their licences set conditions. See [sources](docs/en/sources.md).
 - Start with [design and safety](docs/en/design.md) and [the app](docs/en/app.md).

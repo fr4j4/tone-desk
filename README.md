@@ -23,7 +23,7 @@ npm ci
 npm run app
 ```
 
-Open <http://127.0.0.1:4040> and choose your language. Close it with Ctrl+C. Terminal messages are in Spanish for now.
+Open <http://127.0.0.1:4040> and choose your language. **Settings** (the gear) holds the language, the assistant and your copies. Close the app with Ctrl+C. Terminal messages are in Spanish for now.
 
 **Rather have an AI install it?** Give your agent this: *"Install https://github.com/fr4j4/vox-valvetronix-ai following its AGENTS.md. Use only the simulator."*
 
@@ -40,11 +40,21 @@ It starts read-only. To change the sound, tap **Turn on changes**. To use it fro
 
 ## The assistant
 
-Optional: the knobs, presets and library work without it. It uses [Claude Code](https://claude.com/claude-code) as installed on your PC, with **your own Claude account**. Each message counts against your plan's limits. To sign in, run `claude auth login`. You can also use Google's Antigravity CLI, not tested with the real program yet, an API key from Anthropic, OpenAI, Gemini or another service, or a model on your PC: see [choosing the AI](docs/en/ai.md#choosing-the-ai).
+Optional: the knobs, presets and library work without it. You choose which AI it uses in **Settings** (the gear) → **Assistant**:
 
-It cannot move the volume or write to the amp's programs. See [what it sends and what it costs](docs/en/ai.md). We have not yet confirmed with Anthropic that its terms allow [distributing an app that works this way](docs/en/licences.md#before-publishing-the-ai-providers-terms).
+| Option | What you need | What has been tested |
+|---|---|---|
+| Claude Code (preselected) | The program, signed in with your Claude account | Used for real |
+| Antigravity CLI | Google's program, signed in with your Google account | Simulated program only |
+| API key: Anthropic, OpenAI, Google Gemini or OpenRouter | A key from that service, billed by them | Simulated service only |
+| Ollama or LM Studio | A model on your PC that can use tools | Simulated service only |
+| Another service | An OpenAI-compatible address | Simulated service only |
 
-You can also use the amp from Claude Code or another MCP client: see [AGENTS.md](AGENTS.md#mcp-server).
+A subscription counts against your plan's limits; an API key is billed at the service's prices. See [how to set each one up, what it sends and what it costs](docs/en/ai.md#choosing-the-ai).
+
+Whatever you choose, it cannot move the volume or write to the amp's programs. Before this app is published, provider terms still need checking: Anthropic's are [not confirmed](docs/en/licences.md#before-publishing-the-ai-providers-terms) and Google's have not been reviewed.
+
+You can also use the amp from an MCP client, such as Claude Code: see [AGENTS.md](AGENTS.md#mcp-server).
 
 ## What has been tested
 
@@ -76,4 +86,4 @@ Your presets and copies live in `data/` (`data-simulador/` with the simulator). 
 
 None yet, so no permission to reuse the code has been granted. Third-party notices are in [NOTICES.md](NOTICES.md).
 
-An independent project. It is not affiliated with or endorsed by VOX, KORG, Anthropic or the artists mentioned in the presets. Names and trademarks belong to their owners and only describe compatibility or what a sound resembles.
+An independent project. It is not affiliated with or endorsed by VOX, KORG, Anthropic, Google, OpenAI or the artists mentioned in the presets. Names and trademarks belong to their owners and only describe compatibility or what a sound resembles.
