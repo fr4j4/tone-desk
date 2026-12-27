@@ -898,13 +898,14 @@ test('hilos: tres a la vez, con tope por mensaje y por profundidad', async (t) =
       for (let i = 0; i < 20; i++) { if ((await llamar('abrir_hilo', { titulo: 'x', encargo: 'x' })).error) rechazos++; else abiertos++; }
       return;
     }
-    maximo = Math.max(maximo, ++ahora); await pausa(10); ahora--;
+    maximo = Math.max(maximo, ++ahora); await pausa(100); ahora--;
   });
   await m.pedirIA('muchos');
   await hasta(() => !m.asistente.estado().investigando.length, 'terminan');
   assert.deepEqual([maximo, abiertos, rechazos], [3, 12, 8]);
   const niveles: string[] = [];
-  m.proveedor.guion = async (p, llamar) => { if (p.mensaje.includes('<informe')) return; niveles.push((await llamar('abrir_hilo', { titulo: 'y', encargo: 'y' })).error ? 'no' : 'sí'); };
+  // Los informes pendientes pueden llegar en el mismo turno que el mensaje.
+  m.proveedor.guion = async (p, llamar) => { if (p.mensaje.includes('<informe') && !p.mensaje.includes('hondo')) return; niveles.push((await llamar('abrir_hilo', { titulo: 'y', encargo: 'y' })).error ? 'no' : 'sí'); };
   await m.pedirIA('hondo');
   await hasta(() => niveles.length === 4, 'llega al fondo');
   assert.deepEqual(niveles, ['sí', 'sí', 'sí', 'no']);
