@@ -1,14 +1,12 @@
 import { cara } from '/equipo.js';
+import { coma } from '/idioma.js';
 // Una perilla: arrastrar, rueda (con la perilla seleccionada), teclado y tacto.
 const ENVIO_MS = 70;
-export const numero = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
+export const numero = (v) => String(Math.round(v * 100) / 100).replace('.', coma);
 
 /** Paso por tipo de valor: niveles de a 0,1; velocidades de a 0,1; tiempos de a 5 ms. */
 const pasoDe = (c) => (c.kind === 'ms' ? (c.max > 100 ? 5 : 1) : 0.1);
 const unidad = (c, v) => (c.kind === 'ms' ? `${numero(v)} ms` : c.kind === 'hz' ? `${numero(v)}/s` : numero(v));
-
-/** Nombres que no caben sobre una perilla chica; el completo sale en la línea de ayuda. */
-const CORTO = { 'Velocidad del vaivén': 'Velocidad', 'Filtro de ruido': 'Anti ruido', Repeticiones: 'Repetir', 'Apagar graves': 'Sin graves', 'Apagar agudos': 'Sin agudos', 'Punto central': 'Centro' };
 
 /** `ayudar(nombre, ayuda, valor)` muestra la explicación en la línea fija de la página; sin datos, la quita. */
 export function crearPerilla(ruta, c, enviar, ayudar) {
@@ -20,7 +18,7 @@ export function crearPerilla(ruta, c, enviar, ayudar) {
   dial.append(...cara());
   const salida = document.createElement('output');
   const nombre = document.createElement('b');
-  nombre.textContent = CORTO[c.nombre] ?? c.nombre;
+  nombre.textContent = c.corto ?? c.nombre;
   const ayuda = document.createElement('small');
   ayuda.className = 'oculto';
   ayuda.textContent = c.ayuda;

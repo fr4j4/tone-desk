@@ -10,14 +10,15 @@ import { esAviso } from './avisos.js';
 import type { Asistente } from './asistente.js';
 import { esClase } from './favoritos.js';
 import { catalogo } from './etiquetas.js';
-import { Aviso, PideConfirmar, type Estudio } from './estudio.js';
+import { IDIOMAS, traducirPagina } from './idioma.js';
+import { Aviso, PideConfirmar, PideGuardar, type Estudio } from './estudio.js';
 import { servidorIA } from './herramientas-ia.js';
 import { ErrorVolumen } from './volumen.js';
 
 const COOKIE = 'vox_app';
 const MAX_CUERPO = 16 * 1024;
 const MAX_INTENTOS = 5;
-const TIPOS: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8' };
+const TIPOS: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8' };
 const CABECERAS = {
   'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'same-origin', 'Cache-Control': 'no-store',
@@ -146,11 +147,11 @@ export class ServidorApp {
       if (sitio !== undefined && sitio !== 'same-origin' && !(sitio === 'none' || (!cambia && ['/', '/entrar'].includes(u.pathname)))) throw new Rechazo(403, 'Origen no permitido.');
       if (cambia && req.method !== 'POST') throw new Rechazo(405, 'Método no permitido.');
 
-      const dentro = this.autorizada(req);
+      const dentro = this.autorizada(req), idioma = this.estudio.idioma.para(req.headers['accept-language']);
       if (u.pathname === '/entrar') return this.entrar(res, u, local);
       if (u.pathname === '/' && !cambia) {
-        if (!dentro && !local) return this.archivo(res, '/entrar.html');
-        return this.archivo(res, '/index.html', dentro ? {} : { 'Set-Cookie': this.nuevaSesion() });
+        if (!dentro && !local) return this.archivo(res, '/entrar.html', {}, idioma);
+        return this.archivo(res, '/index.html', dentro ? {} : { 'Set-Cookie': this.nuevaSesion() }, idioma);
       }
       if (u.pathname.startsWith('/api/')) {
         if (!dentro) throw new Rechazo(401, 'Esta pantalla no está conectada. Vuelve a abrir la página.');
@@ -159,16 +160,17 @@ export class ServidorApp {
       if (cambia) throw new Rechazo(404, 'No existe.');
       return this.archivo(res, u.pathname);
     } catch (e) {
-      const conocido = e instanceof Rechazo ? e.codigo : e instanceof Aviso || e instanceof PideConfirmar || e instanceof ErrorVolumen ? 409 : 400;
-      if (!res.headersSent) this.json(res, conocido, { error: (e as Error).message, ...(e instanceof PideConfirmar ? { confirmar: { motivos: e.motivos, aviso: e.aviso } } : {}) });
+      const conocido = e instanceof Rechazo ? e.codigo : e instanceof Aviso || e instanceof PideConfirmar || e instanceof PideGuardar || e instanceof ErrorVolumen ? 409 : 400;
+      if (!res.headersSent) this.json(res, conocido, { error: (e as Error).message, ...(e instanceof PideConfirmar ? { confirmar: { motivos: e.motivos, aviso: e.aviso } } : {}), ...(e instanceof PideGuardar ? { sinGuardar: { nombre: e.nombre, tono: e.tono } } : {}) });
       else res.end();
     }
   }
 
-  private archivo(res: ServerResponse, ruta: string, extra: Record<string, string> = {}): void {
+  /** Con `idioma`, la página sale ya traducida. */
+  private archivo(res: ServerResponse, ruta: string, extra: Record<string, string> = {}, idioma?: string): void {
     const f = this.estaticos.get(ruta);
     if (!f) throw new Rechazo(404, 'No existe.');
-    res.writeHead(200, { ...CABECERAS, 'Content-Type': f.tipo, ...extra }).end(f.datos);
+    res.writeHead(200, { ...CABECERAS, 'Content-Type': f.tipo, ...extra }).end(idioma ? traducirPagina(f.datos.toString('utf8'), idioma) : f.datos);
   }
 
   /** Conecta un teléfono con el código que muestra la terminal. Pocos intentos por minuto. */
@@ -187,7 +189,7 @@ export class ServidorApp {
     const e = this.estudio;
     if (req.method === 'GET') {
       if (ruta === 'estado') return this.json(res, 200, this.estado());
-      if (ruta === 'opciones') return this.json(res, 200, catalogo());
+      if (ruta === 'opciones') return this.json(res, 200, { ...catalogo(), idiomas: [...IDIOMAS].map(([id, { nombre, pregunta }]) => ({ id, nombre, pregunta })) });
       if (ruta === 'copias') return this.json(res, 200, e.copias());
       if (ruta === 'presets') return this.json(res, 200, e.presets.map(({ program: p, ...x }) => ({ ...x, modelo: p.amp?.model, efectos: { pedal1: p.pedal1?.enabled ? p.pedal1.type : null, pedal2: p.pedal2?.enabled ? p.pedal2.type : null, reverb: p.reverb?.enabled ? p.reverb.type : null } })));
       if (ruta === 'hilos') return this.json(res, 200, this.asistente.investigaciones());
@@ -201,7 +203,7 @@ export class ServidorApp {
       throw new Rechazo(404, 'No existe.');
     }
     const b = await cuerpo(req);
-    const si = b.confirmado === true;
+    const si = b.confirmado === true, soltar = b.soltar === true;
     const clase = () => { if (!esClase(b.clase)) throw new Rechazo(400, 'Falta decir si es tono o efecto.'); return b.clase; };
     const acciones: Record<string, () => unknown> = {
       ajustar: () => {
@@ -209,12 +211,12 @@ export class ServidorApp {
         if (typeof v !== 'number' && typeof v !== 'boolean' && typeof v !== 'string') throw new Rechazo(400, 'Falta el valor.');
         return e.ajustar(texto(b.ruta, 'el control'), v, si);
       },
-      tono: () => e.cargarTono(texto(b.id, 'el tono'), si),
+      tono: () => e.cargarTono(texto(b.id, 'el tono'), si, soltar),
       guardar: () => e.guardarTono({ nombre: texto(b.nombre, 'el nombre'), cancion: String(b.cancion ?? ''), comentarios: String(b.comentarios ?? '') }),
       'tono/actualizar': () => e.actualizarTono(texto(b.id, 'el tono')),
       'efecto/guardar': () => e.guardarEfecto(texto(b.slot, 'el efecto'), texto(b.nombre, 'el nombre')),
       efecto: () => e.cargarEfecto(texto(b.id, 'el efecto'), si),
-      preset: () => e.cargarPreset(texto(b.id, 'el preset'), si),
+      preset: () => e.cargarPreset(texto(b.id, 'el preset'), si, soltar),
       'preset/guardar': () => e.guardarPreset(texto(b.id, 'el preset')),
       favorito: () => { if (typeof b.favorito !== 'boolean') throw new Rechazo(400, 'Falta la marca.'); return e.marcarFavorito(clase(), texto(b.id, 'cuál'), b.favorito); },
       renombrar: () => e.renombrar(clase(), texto(b.id, 'cuál'), texto(b.nombre, 'el nombre'), typeof b.cancion === 'string' ? b.cancion : undefined),
@@ -222,11 +224,12 @@ export class ServidorApp {
       recuperar: () => e.recuperar(clase(), texto(b.id, 'cuál'), texto(b.llave, 'la llave')),
       'ampli/traer': () => e.traerDelAmpli(),
       deshacer: () => e.deshacer(si),
-      restaurar: () => e.restaurar(texto(b.id, 'la copia'), si),
-      'propuesta/probar': () => e.aceptarPropuesta(texto(b.id, 'la propuesta')),
+      restaurar: () => e.restaurar(texto(b.id, 'la copia'), si, soltar),
+      'propuesta/probar': () => e.aceptarPropuesta(texto(b.id, 'la propuesta'), soltar),
       'propuesta/descartar': () => e.descartarPropuesta(texto(b.id, 'la propuesta')),
       activar: () => { if (!si) throw new Aviso('Confirma primero que Power Level está al mínimo.'); return e.activarCambios(); },
       avisos: () => { if (!esAviso(b.aviso) || typeof b.mostrar !== 'boolean') throw new Rechazo(400, 'Falta el aviso.'); return e.ponerAviso(b.aviso, b.mostrar); },
+      idioma: () => { const x = texto(b.idioma, 'el idioma'); if (!IDIOMAS.has(x)) throw new Rechazo(400, 'Ese idioma no está.'); return e.ponerIdioma(x); },
       'volumen/bloquear': () => { if (typeof b.bloqueado !== 'boolean') throw new Rechazo(400, 'Falta el bloqueo.'); return e.bloquearVolumen(b.bloqueado); },
       // Subir no acepta un valor: siempre es un paso.
       'volumen/bajar': () => e.bajarVolumen(numero(b.cuanto, 'cuánto bajar')),

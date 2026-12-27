@@ -284,6 +284,10 @@ dialog li + li { margin-top: .35rem; }
 .ficha small { display: block; font-size: .84rem; line-height: 1.25; color: var(--tenue); }
 .ficha .pastilla { width: 52px; height: 40px; }
 .ficha .muestra { width: 50px; height: 38px; }
+.bandera img { display: block; width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px #0006; }
+.idiomas { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .6rem; margin-top: 1rem; }
+.idiomas .ficha { min-height: 64px; padding-inline: .9rem; gap: .9rem; }
+.idiomas img { width: 48px; height: 32px; border-radius: 4px; }
 .menu { display: grid; gap: .5rem; margin-top: .9rem; }
 .menu .boton { flex-direction: column; align-items: flex-start; gap: .15rem; padding: .6rem .8rem; text-align: left; }
 .menu small { font: 400 .88rem/1.3 Barlow, sans-serif; color: var(--tenue); }

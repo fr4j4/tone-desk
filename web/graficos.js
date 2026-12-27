@@ -1,4 +1,5 @@
 import { PEDALES } from '/equipo.js';
+import { idioma, t as _ } from '/idioma.js';
 // Gráficos de cada efecto: una línea sobre una grilla, calculada desde los ajustes. Son una ayuda visual: no miden el sonido.
 const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
 const forma = {
@@ -30,10 +31,10 @@ function dibujar(x, w, h, tipo, p, on, t, mini = false) {
     linea(x, w, (u) => m - forma[tipo](s(u), g, u * TAU * n) * al * A, col, 2.2, m);
   } else if (k === 'sens') { // curva de entrada y salida
     rejilla(x, w, h, 8, 4); const um = 1 - p.sens * 0.075, r = 1 - p.sens * 0.085, su = p.level * 0.012; x.setLineDash([3, 4]); linea(x, w, (u) => h - u * h, 'rgba(255,255,255,.4)', 1.3); x.setLineDash([]);
-    linea(x, w, (u) => h - 6 - (u < um ? u : um + (u - um) * r) * (h - 16) * (0.86 + su), col, 2.2, h); x.beginPath(); x.arc(um * w, h - 6 - um * (h - 16) * (0.86 + su), 4, 0, TAU); x.fillStyle = col; x.fill(); rotulo(x, 'suave', 8, h - 8); rotulo(x, 'fuerte', w - 8, h - 8, 'right');
+    linea(x, w, (u) => h - 6 - (u < um ? u : um + (u - um) * r) * (h - 16) * (0.86 + su), col, 2.2, h); x.beginPath(); x.arc(um * w, h - 6 - um * (h - 16) * (0.86 + su), 4, 0, TAU); x.fillStyle = col; x.fill(); rotulo(x, _('suave'), 8, h - 8); rotulo(x, _('fuerte'), w - 8, h - 8, 'right');
   } else if (k === 'timeMs') {
     const tot = Math.max(1500, Math.min(4000, p.timeMs * 5)), pie = 22, H = h - pie, X = (ms) => 10 + (ms / tot) * (w - 20), paso = tot > 2600 ? 1000 : 500; x.lineWidth = 1; x.strokeStyle = GRIS; x.beginPath(); for (let q = 0; q <= tot; q += paso / 2) { x.moveTo(Math.round(X(q)) + 0.5, 0); x.lineTo(Math.round(X(q)) + 0.5, H); } x.moveTo(0, H + 0.5); x.lineTo(w, H + 0.5); x.stroke();
-    for (let q = 0; q < tot; q += paso) rotulo(x, q ? `${(q / 1000).toLocaleString('es')} s` : '0', X(q), h - 7, q ? 'center' : 'left');
+    for (let q = 0; q < tot; q += paso) rotulo(x, q ? `${(q / 1000).toLocaleString(idioma)} s` : '0', X(q), h - 7, q ? 'center' : 'left');
     let a = 0.4 + p.level * 0.055; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillRect(X(0) - 1.5, H * 0.12, 3, H * 0.88);
     for (let i = 1; i < 60; i++) { const q = X(i * p.timeMs); if (q > w - 4 || a < 0.015) break; const an = tipo === 'ANALOG_DELAY' ? Math.min(4 + i * 1.1, 12) : 4; x.globalAlpha = tipo === 'ANALOG_DELAY' ? Math.max(0.35, 1 - i * 0.09) : 1; x.fillStyle = col; const z = H * 0.86 * a, dx = tipo === 'TAPE_ECHO' ? Math.sin(i * 1.7) * p.modDepth * 0.35 : 0; x.fillRect(q - an / 2 + dx, H - z, an, z); x.globalAlpha = 1; a *= 0.25 + p.feedback * 0.068; }
   } else if (k === 'time') {
@@ -48,7 +49,7 @@ function dibujar(x, w, h, tipo, p, on, t, mini = false) {
   } else { // flanger y phaser: valles que se desplazan
     rejilla(x, w, h, 8, 4); const s = on ? Math.sin(t * p.speedHz * TAU) : 0, c = 0.18 + p.manual * 0.05 + s * p.depth * 0.022, q = 0.05 + (10 - p.resonance) * 0.007; let f;
     if (tipo === 'FLANGER') f = (u) => Math.abs(Math.cos(Math.PI * u * (5 + c * 9))) ** (0.5 + p.resonance * 0.12); else { const v = { BLK_PHASER: [0, 0.34], ORG_PHASER_1: [0, 0.26], ORG_PHASER_2: [0, 0.2, 0.4] }[tipo]; f = (u) => v.reduce((a, d) => a * (1 - 0.94 * Math.exp(-1 * ((u - c - d + 0.08) / q) ** 2)), 1) * (0.78 + 0.02 * p.resonance); }
-    linea(x, w, (u) => h - 10 - f(u) * (h - 26), col, 2.2, h); rotulo(x, 'graves', 8, h - 8); rotulo(x, 'agudos', w - 8, h - 8, 'right');
+    linea(x, w, (u) => h - 10 - f(u) * (h - 26), col, 2.2, h); rotulo(x, _('graves'), 8, h - 8); rotulo(x, _('agudos'), w - 8, h - 8, 'right');
   }
 }
 /** Ecualización del ampli: orientativa, para ver hacia dónde empuja cada control. */
@@ -56,7 +57,7 @@ export function curvaAmpli(cv, a, col) {
   chico = false;
   const L = lienzo(cv); if (!L) return; const [x, w, h] = L; rejilla(x, w, h, 6, 4);
   const c = (u, m, an) => Math.exp(-1 * ((u - m) / an) ** 2), y = (u) => 0.47 + ((a.resonance - 5) * 0.04 * c(u, 0.04, 0.1) + (a.bass - 5) * 0.066 * c(u, 0.2, 0.16) + (a.middle - 5) * 0.066 * c(u, 0.48, 0.17) + (a.treble - 5) * 0.066 * c(u, 0.76, 0.15) + (a.presence - 5) * 0.045 * c(u, 0.95, 0.1) + (a.lowCut ? -0.12 * c(u, 0, 0.14) : 0) + (a.midBoost ? 0.12 * c(u, 0.5, 0.18) : 0) + (a.brightCap ? 0.07 * c(u, 0.98, 0.18) : 0));
-  linea(x, w, (u) => h - y(u) * h - 6, col, 2.2, h); rotulo(x, 'graves', 8, h - 8); rotulo(x, 'medios', w * 0.48, h - 8, 'center'); rotulo(x, 'agudos', w - 8, h - 8, 'right');
+  linea(x, w, (u) => h - y(u) * h - 6, col, 2.2, h); rotulo(x, _('graves'), 8, h - 8); rotulo(x, _('medios'), w * 0.48, h - 8, 'center'); rotulo(x, _('agudos'), w - 8, h - 8, 'right');
 }
 
 /** Miniatura de un efecto, para listas: solo la línea, sin textos. */

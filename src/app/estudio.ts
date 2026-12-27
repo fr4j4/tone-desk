@@ -10,7 +10,8 @@ import { toHex, toneBytes, type Effect, type Store, type Tone } from '../store.j
 import type { Transport } from '../transport.js';
 import { Avisos, type NombreAviso } from './avisos.js';
 import { Cola } from './cola.js';
-import { cargarPresets, type Preset } from '../presets.js';
+import { cargarPresets, traducirPresets, type Preset } from '../presets.js';
+import { Idioma } from './idioma.js';
 import { Favoritos, type Clase } from './favoritos.js';
 import { diferencias, nombreDe, textoValor, type Cambio } from './etiquetas.js';
 import { Guardia, LecturaVieja, type Registro } from './guardia.js';
@@ -21,6 +22,10 @@ export class Aviso extends Error {}
 /** En el ampli real, la persona confirma antes de algo que puede sonar más fuerte. */
 export class PideConfirmar extends Error {
   constructor(readonly motivos: string[], /** El aviso que se puede apagar. */ readonly aviso: NombreAviso) { super('Puede sonar más fuerte. Confirma antes de seguir.'); }
+}
+/** Hay ajustes sin guardar y el cambio pedido los reemplaza. `tono`: el tono propio que se puede actualizar. */
+export class PideGuardar extends Error {
+  constructor(readonly nombre: string, readonly tono: string | null) { super('Hay cambios sin guardar. Guárdalos o confirma que quieres seguir sin ellos.'); }
 }
 const SOLO_LECTURA = 'La app está en solo lectura: no cambia nada en el ampli. La persona puede tocar «Activar cambios» en la página.';
 export interface OpcionesEstudio { real?: boolean; avisos?: Avisos; registro?: Registro; /** Motivo para no usar el ampli, como otro programa abierto. */ impedimento?: () => string | null; presets?: Preset[] }
@@ -115,6 +120,7 @@ export class Estudio extends EventEmitter {
   readonly volumen: Volumen;
   readonly guardia: Guardia;
   readonly avisos: Avisos;
+  readonly idioma: Idioma;
   private soloLectura: boolean;
   private motivo: string | null = null;
   private relectura: NodeJS.Timeout | undefined;
@@ -135,7 +141,9 @@ export class Estudio extends EventEmitter {
 
   constructor(readonly store: Store, abrir: () => Transport, private readonly ritmoMs = 60, private readonly opciones: OpcionesEstudio = {}) {
     super();
-    this.presets = opciones.presets ?? cargarPresets();
+    this.originales = opciones.presets ?? cargarPresets();
+    this.idioma = new Idioma(path.join(store.dataDir, 'idioma.json'));
+    this.presets = traducirPresets(this.originales, this.idioma.actual);
     this.guardia = new Guardia(abrir, opciones.registro);
     this.guardia.soloLectura = this.soloLectura = opciones.real === true;
     this.avisos = opciones.avisos ?? new Avisos();
@@ -203,6 +211,7 @@ export class Estudio extends EventEmitter {
       tonos: this.tonos.map((t) => ({ ...t, favorito: this.favoritos.tiene('tono', t.id) })),
       efectos: this.efectos.map((x) => ({ id: x.id, name: x.name, slot: x.slot, type: x.type, favorito: this.favoritos.tiene('efecto', x.id), puesto: !!v && this.esElMismo(x, v.program) })),
       avisos: this.avisos.todos(),
+      idioma: this.idioma.elegido,
     };
   }
 
@@ -226,6 +235,13 @@ export class Estudio extends EventEmitter {
     this.avisos.poner(aviso, mostrar);
     this.avisar();
     if (aviso === 'activar' && this.soloLectura) void this.leer().catch(() => undefined);
+  }
+  ponerIdioma(idioma: string): void {
+    this.idioma.poner(idioma);
+    this.presets = traducirPresets(this.originales, idioma);
+    const x = this.presets.find((p) => p.id === this.tono?.preset);
+    if (x) this.tono = { ...this.tono!, name: x.nombre };
+    this.avisar();
   }
   bloquearVolumen(si: boolean): void {
     if (!si) this.escribible();
@@ -252,8 +268,10 @@ export class Estudio extends EventEmitter {
     await this.enviar(() => this.aplicar(changeFor(ruta, valor), 'persona', nombreDe(ruta)));
   }
 
-  async cargarTono(id: string, confirmado = false): Promise<void> {
+  async cargarTono(id: string, confirmado = false, soltar = false): Promise<void> {
     this.escribible();
+    this.store.getTone(id);
+    this.cuidar(soltar);
     this.confirmar(confirmado, motivosDe(this.listo().program, this.store.getTone(id).program), 'tonos', true);
     this.objetivos.clear();
     await this.enviar(async () => {
@@ -284,8 +302,10 @@ export class Estudio extends EventEmitter {
     this.avisar();
   }
 
-  async restaurar(copia: string, confirmado = false): Promise<void> {
+  async restaurar(copia: string, confirmado = false, soltar = false): Promise<void> {
     this.escribible();
+    this.store.getSnapshot(copia);
+    this.cuidar(soltar);
     this.confirmar(confirmado, motivosDe(this.listo().program, this.store.getSnapshot(copia).program), 'tonos', true);
     this.objetivos.clear();
     await this.enviar(async () => {
@@ -358,15 +378,17 @@ export class Estudio extends EventEmitter {
   }
 
   // Presets: sonidos que vienen con la app. No traen volumen, y nadie los cambia ni los borra.
-  readonly presets: readonly Preset[];
+  private readonly originales: readonly Preset[];
+  presets: readonly Preset[];
   private preset(id: string): Preset {
     const x = this.presets.find((p) => p.id === id);
     if (!x) throw new Aviso('Ese preset no existe.');
     return x;
   }
-  async cargarPreset(id: string, confirmado = false): Promise<void> {
+  async cargarPreset(id: string, confirmado = false, soltar = false): Promise<void> {
     this.escribible();
     const x = this.preset(id), parche = sinVolumen(x.program), p = this.listo().program;
+    this.cuidar(soltar);
     this.confirmar(confirmado, motivosDe(p, completeProgram(parche, p)), 'tonos', true);
     this.objetivos.clear();
     await this.enviar(async () => {
@@ -388,7 +410,7 @@ export class Estudio extends EventEmitter {
   buscarPresets(q: string) {
     const limpio = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
     const palabras = limpio(q).split(/\s+/).filter(Boolean);
-    return this.presets.filter((x) => { const en = limpio(`${x.nombre} ${x.artista} ${x.cancion} ${x.estilo} ${x.descripcion}`); return palabras.every((w) => en.includes(w)); });
+    return this.presets.filter((x, i) => { const es = this.originales[i]!, en = limpio(`${x.nombre} ${x.artista} ${x.cancion} ${x.estilo} ${x.descripcion} ${es.nombre} ${es.descripcion}`); return palabras.every((w) => en.includes(w)); });
   }
   iaCargarPreset(turno: TurnoIA, id: string): Promise<ResultadoIA> {
     const x = this.preset(id);
@@ -447,9 +469,10 @@ export class Estudio extends EventEmitter {
   fijarTope(a: number, desde: number, confirmado: boolean): void { this.volumen.fijarTope(a, desde, confirmado); this.avisar(); }
 
   /** La tarjeta de la propuesta ya es el aviso: tocar «Probar» lo confirma. */
-  async aceptarPropuesta(id: string): Promise<void> {
+  async aceptarPropuesta(id: string, soltar = false): Promise<void> {
     this.escribible();
     const prop = this.pendiente(id);
+    if (prop.tono) this.cuidar(soltar);
     prop.estado = 'probada';
     this.objetivos.clear();
     try {
@@ -478,7 +501,7 @@ export class Estudio extends EventEmitter {
     if (!r.esperandoPersona || this.avisos.mostrar('ia') || turno.sinPersona) return r;
     // La persona apagó ese aviso: se aplica de una vez, y se espera a que las perillas lleguen.
     const p = this.propuestas.find((x) => x.turno === turno.id && x.estado === 'pendiente');
-    if (!p) return r;
+    if (!p || (p.tono && this.sinGuardar())) return r;
     await this.aceptarPropuesta(p.id);
     for (let i = 0; i < 200 && this.objetivos.size; i++) await espera(this.ritmoMs);
     return { ...r, aplicado: true, esperandoPersona: false };
@@ -494,9 +517,12 @@ export class Estudio extends EventEmitter {
       const meta = decodeProgram(encodeProgram(completeProgram(total, ahora)));
       const cambios = diferencias(ahora, meta);
       const motivos = puedeSonarMasFuerte(ahora, meta);
-      const nota = traeVolumen ? { nota: 'El volumen no se tocó: solo lo mueve la persona.' } : {};
-      if (!cambios.length) return { aplicado: false, esperandoPersona: false, cambios: [], nota: `El sonido ya está así.${traeVolumen ? ` ${nota.nota}` : ''}` };
-      if (abierta || motivos.length || turno.sinPersona) {
+      // Otro sonido reemplazaría ajustes sin guardar: decide la persona, al tocar «Probar».
+      const pierde = !!(tono ?? abierta?.tono) && this.sinGuardar();
+      const notas = [...(traeVolumen ? ['El volumen no se tocó: solo lo mueve la persona.'] : []), ...(pierde ? [`Hay ajustes sin guardar en «${this.tono!.name}». Al tocar Probar, la app le preguntará a la persona si quiere guardarlos.`] : [])];
+      const nota = notas.length ? { nota: notas.join(' ') } : {};
+      if (!cambios.length) return { aplicado: false, esperandoPersona: false, cambios: [], nota: `El sonido ya está así.${traeVolumen ? ` ${notas[0]}` : ''}` };
+      if (abierta || motivos.length || pierde || turno.sinPersona) {
         const datos = { titulo: titulo.slice(0, 80), cambios, motivos: motivos.map(nombreDe), parche: total, tono: tono ?? abierta?.tono ?? null };
         if (abierta) Object.assign(abierta, datos);
         else {
@@ -549,6 +575,13 @@ export class Estudio extends EventEmitter {
   /** `entero` pregunta aunque no haya motivos a la vista: es un sonido completo. */
   private confirmar(confirmado: boolean, motivos: string[], aviso: NombreAviso, entero = false): void {
     if (this.opciones.real && !confirmado && this.avisos.mostrar(aviso) && (entero || motivos.length)) throw new PideConfirmar(motivos, aviso);
+  }
+  /** El sonido tiene ajustes que se perderían al cambiar a otro. */
+  private sinGuardar(): boolean {
+    return !!this.tono && !!this.vivo && this.avisos.mostrar('guardar') && (this.objetivos.size > 0 || diferencias(this.tono.program, this.vivo.program).length > 0);
+  }
+  private cuidar(soltar: boolean): void {
+    if (!soltar && this.sinGuardar()) throw new PideGuardar(this.tono!.name, this.tono!.id);
   }
   private habilitar(): void {
     this.guardia.soloLectura = this.soloLectura = false;

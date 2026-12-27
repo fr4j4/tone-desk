@@ -67,6 +67,18 @@ export function validarPreset(v: unknown): Preset {
   return v as unknown as Preset;
 }
 
+/** Los textos de los presets en otro idioma: idiomas/<idioma>.json, por id. Lo que falte queda en español. */
+export type Traduccion = Partial<Pick<Preset, 'nombre' | 'guitarra' | 'descripcion' | 'equipo'>>;
+export function traducirPresets(presets: readonly Preset[], idioma: string, dir = PRESETS_DIR): Preset[] {
+  let textos: Record<string, Traduccion> = {};
+  try { textos = JSON.parse(readFileSync(path.join(dir, 'idiomas', `${idioma}.json`), 'utf8')) as typeof textos; } catch { /* idioma original, o sin traducir */ }
+  return presets.map((x) => {
+    const de = Object.hasOwn(textos, x.id) ? textos[x.id]! : {};
+    const texto = (k: keyof Traduccion) => (typeof de[k] === 'string' && de[k].trim() ? de[k] : x[k]);
+    return { ...x, nombre: texto('nombre'), guitarra: texto('guitarra'), descripcion: texto('descripcion'), equipo: texto('equipo') };
+  });
+}
+
 /** Lee todos los archivos de la carpeta, uno por estilo. Lo que esté dañado se salta y se informa en `alFallar`. */
 export function cargarPresets(dir = PRESETS_DIR, alFallar: (mensaje: string) => void = () => undefined): Preset[] {
   const out = new Map<string, Preset>();

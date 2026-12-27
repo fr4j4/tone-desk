@@ -51,7 +51,7 @@ async function montar(t: TestContext, guion: Guion = async () => undefined, red 
   const cookie = (await fetch(servidor.url)).headers.get('set-cookie')!.split(';')[0]!;
   const post = async (ruta: string, b: unknown = {}, h: Record<string, string> = {}) => {
     const r = await fetch(`${servidor.url}/api/${ruta}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: servidor.url, Cookie: cookie, ...h }, body: JSON.stringify(b) });
-    return { codigo: r.status, ...(await r.json() as { ok?: boolean; error?: string; resultado?: any; confirmar?: { motivos: string[]; aviso: string } }) };
+    return { codigo: r.status, ...(await r.json() as { ok?: boolean; error?: string; resultado?: any; confirmar?: { motivos: string[]; aviso: string }; sinGuardar?: { nombre: string; tono: string | null } }) };
   };
   const pedirIA = async (texto: string) => { asistente.enviar(texto); await hasta(() => !asistente.estado().ocupado, 'termina el turno'); return asistente.estado().mensajes.at(-1)!; };
   const libre = () => post('volumen/bloquear', { bloqueado: false });
@@ -471,7 +471,7 @@ test('ampli real: lo que puede sonar más fuerte pregunta, y un sonido completo 
   assert.equal((await post('propuesta/probar', { id })).codigo, 200, 'la tarjeta ya es el aviso');
   await quieto();
   assert.equal(decodeProgram(amp.live).amp.treble, 8);
-  assert.equal((await post('tono', { id: 'metal-firme', confirmado: true })).codigo, 200);
+  assert.equal((await post('tono', { id: 'metal-firme', confirmado: true, soltar: true })).codigo, 200);
   assert.equal(estudio.estado().tono!.id, 'metal-firme');
   assert.equal(vol(amp), 3);
   assert.deepEqual([...new Set(amp.writes.map((m) => m[6]))].sort(), [0x40, 0x41]);
@@ -552,7 +552,7 @@ test('bloqueo: en ninguna operación sale un volumen distinto del que tiene el a
     if (m[6] === 0x10 && ++lecturas % 5 === 0) girar();
   };
   await post('activar', { confirmado: true });
-  const si = { confirmado: true };
+  const si = { confirmado: true, soltar: true };
   const pasos: [string, object][] = [['tono', { id: 'fuerte', ...si }], ['ajustar', { ruta: 'amp.model', valor: 'SL_OD', ...si }], ['ajustar', { ruta: 'amp.gain', valor: 6, ...si }], ['ajustar', { ruta: 'pedal2.type', valor: 'FLANGER', ...si }], ['ajustar', { ruta: 'reverb.enabled', valor: false, ...si }],
     ['deshacer', si], ['deshacer', si], ['tono', { id: 'metal-firme', ...si }], ['restaurar', { id: store.listSnapshots()[0], ...si }], ['volumen/bajar', { cuanto: 1 }], ['volumen/subir', {}], ['volumen/tope', { a: 10, desde: 3, ...si }]];
   for (const [r, b] of pasos) {
@@ -594,6 +594,8 @@ test('avisos: cada uno se apaga, se recuerda, y se vuelve a encender', async (t)
   await quieto();
   assert.equal((await post('tono', { id: 'metal-firme' })).codigo, 409, 'cada aviso es aparte');
   await post('avisos', { aviso: 'tonos', mostrar: false });
+  assert.ok((await post('tono', { id: 'metal-firme' })).sinGuardar, 'queda el de cambios sin guardar');
+  await post('avisos', { aviso: 'guardar', mostrar: false });
   assert.equal((await post('tono', { id: 'metal-firme' })).codigo, 200);
   assert.equal((await post('tono', { id: 'limpio-con-aire' })).codigo, 200);
   await m.pedirIA('brillo');
@@ -614,7 +616,7 @@ test('avisos: cada uno se apaga, se recuerda, y se vuelve a encender', async (t)
   assert.deepEqual(volumenes(amp), []);
 
   const archivo = path.join(dir, 'avisos.json');
-  assert.deepEqual(new Avisos(archivo).todos(), { activar: false, sueltos: false, tonos: false, ia: false });
+  assert.deepEqual(new Avisos(archivo).todos(), { activar: false, guardar: false, sueltos: false, tonos: false, ia: false });
   const otro = new Estudio(m.store, () => { amp.open++; return amp; }, 5, { real: true, avisos: new Avisos(archivo) });
   estudio.cerrar();
   const antes = amp.writes.length;
@@ -1041,4 +1043,80 @@ test('presets: aunque uno trajera volumen, no llega al ampli; la IA los busca y 
   await m.quieto();
   assert.equal(vol(m.amp), 3);
   assert.deepEqual(volumenes(m.amp), []);
+});
+
+test('sin guardar: cambiar de sonido con ajustes pendientes pregunta, y solo entonces', async (t) => {
+  const vistos: string[] = [];
+  const m = await montar(t, async (_p, llamar) => { vistos.push((await llamar('probar_tono', { id: 'capricho-rapido' })).texto); });
+  const { post, estudio, quieto, store, amp } = m, x = estudio.presets[0]!, y = estudio.presets[1]!;
+  assert.equal((await post('preset', { id: x.id })).codigo, 200, 'nada pendiente');
+  assert.equal((await post('preset', { id: y.id })).codigo, 200, 'mirar presets seguidos no pregunta');
+  const graves = decodeProgram(amp.live).amp.bass as number;
+  await post('ajustar', { ruta: 'amp.bass', valor: graves - 1 });
+  for (const [r, b] of [['tono', { id: 'metal-firme' }], ['preset', { id: x.id }], ['restaurar', { id: store.listSnapshots()[0] }]] as const) {
+    const p = await post(r, { ...b, confirmado: true });
+    assert.deepEqual([p.codigo, p.sinGuardar], [409, { nombre: y.nombre, tono: null }], r);
+  }
+  await quieto();
+  const conAjuste = Buffer.from(amp.live).toString('hex');
+  assert.equal(decodeProgram(amp.live).amp.bass, graves - 1, 'el ajuste sigue ahí');
+
+  // La IA no lo reemplaza sola: queda como propuesta, y al tocar Probar también se pregunta.
+  for (const mostrar of [true, false]) {
+    await post('avisos', { aviso: 'ia', mostrar });
+    await m.pedirIA('otro');
+    assert.match(vistos.at(-1)!, /"esperandoPersona":true/);
+    assert.match(vistos.at(-1)!, /sin guardar/);
+    assert.equal(Buffer.from(amp.live).toString('hex'), conAjuste);
+  }
+  const id = estudio.estado().propuestas[0]!.id;
+  assert.ok((await post('propuesta/probar', { id })).sinGuardar);
+  assert.equal(estudio.estado().propuestas[0]!.id, id, 'la propuesta sigue');
+
+  // Volver el ajuste a como estaba no deja nada pendiente.
+  await post('ajustar', { ruta: 'amp.bass', valor: graves });
+  await quieto();
+  assert.equal((await post('tono', { id: 'metal-firme' })).codigo, 200);
+
+  // En un tono propio se ofrece ese tono; guardado, ya no pregunta.
+  await post('ajustar', { ruta: 'amp.bass', valor: 1.5 });
+  await quieto();
+  assert.equal((await post('preset', { id: x.id })).sinGuardar!.tono, 'metal-firme');
+  await post('tono/actualizar', { id: 'metal-firme' });
+  assert.equal((await post('preset', { id: x.id })).codigo, 200);
+
+  await post('ajustar', { ruta: 'amp.bass', valor: 2.5 });
+  await quieto();
+  assert.equal((await post('tono', { id: 'metal-firme', soltar: true })).codigo, 200, 'seguir sin guardar');
+  await post('ajustar', { ruta: 'amp.bass', valor: 3.5 });
+  await quieto();
+  await post('avisos', { aviso: 'guardar', mostrar: false });
+  assert.equal((await post('preset', { id: x.id })).codigo, 200, 'aviso apagado');
+  assert.equal(vol(amp), 3);
+});
+
+test('idioma: se elige una vez, se recuerda, y vale para la página, los presets y la IA', async (t) => {
+  const pedidos: string[] = [];
+  const m = await montar(t, async (p) => { pedidos.push(p.instrucciones); });
+  const { post, estudio, servidor, cookie, store } = m;
+  const pagina = async (l = '') => (await fetch(servidor.url, { headers: { Cookie: cookie, 'Accept-Language': l } })).text();
+  assert.equal(estudio.estado().idioma, null, 'hay que preguntarlo');
+  assert.match(await pagina('es-CL,es;q=0.9,en;q=0.8'), /<html lang="es">[^]*Bloquear volumen/);
+  assert.match(await pagina('en-US,en'), /<html lang="en">[^]*Lock volume/);
+  assert.equal((await post('idioma', { idioma: '../x' })).codigo, 400);
+  await m.pedirIA('hola');
+  assert.equal((await post('idioma', { idioma: 'en' })).codigo, 200);
+  assert.equal(estudio.estado().idioma, 'en');
+  assert.match(await pagina('es'), /<html lang="en">/, 'manda lo elegido');
+  await m.pedirIA('hola');
+  assert.doesNotMatch(pedidos[0]!, /Idioma: la persona eligió/);
+  assert.match(pedidos[1]!, /eligió inglés[^]*Ganancia = Gain/);
+  const lista = async () => (await (await fetch(`${servidor.url}/api/presets`, { headers: { Cookie: cookie } })).json()) as { id: string; descripcion: string }[];
+  const en = await lista();
+  await post('idioma', { idioma: 'es' });
+  const es = await lista();
+  assert.deepEqual(en.map((x) => x.id), es.map((x) => x.id));
+  assert.ok(en.every((x, i) => x.descripcion !== es[i]!.descripcion));
+  await post('idioma', { idioma: 'en' });
+  assert.equal(new Estudio(store, () => m.amp).estado().idioma, 'en', 'al volver a abrir');
 });

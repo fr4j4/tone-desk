@@ -36,6 +36,18 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 - Favoritos, buscar, cambiar el nombre, actualizar un tono y borrar. Al borrar o actualizar, la versión anterior queda en `<datos>/papelera/`; nada se elimina.
 - «Copiar los 8 programas del ampli» solo los lee y no repite los que ya están.
 
+## Cambios sin guardar
+
+Si el sonido tiene ajustes sin guardar y se elige otro (un tono, un preset, una copia o una propuesta del asistente), la app pregunta: guardar y cambiar, cambiar sin guardar, o quedarse. Sin ajustes pendientes no pregunta, y el aviso se puede apagar. El servidor lo exige (`PideGuardar`), así que vale para cualquier pantalla. El asistente no reemplaza ajustes pendientes por su cuenta: deja una propuesta. No cubre un cambio de programa hecho en el propio ampli.
+
+## Idiomas
+
+- Español e inglés. Se pregunta la primera vez, se recuerda en `<datos>/idioma.json` y se cambia con la bandera de la cabecera. Es uno para toda la app: las demás pantallas siguen.
+- Los textos se escriben en español en el código. `web/idiomas/<id>.json` tiene la traducción de cada uno; el servidor traduce el HTML y la página, el resto (`web/traducir.js`). Lo que escribe la persona no se traduce.
+- El asistente responde en el idioma elegido, con los nombres que se ven en la pantalla.
+- **Agregar un idioma:** `web/idiomas/<id>.json`, su bandera `web/idiomas/<id>.svg` y los presets en `presets/idiomas/<id>.json`. `test/idioma.test.ts` dice qué falta. En `web/*.js`, todo texto va dentro de `_('…')`.
+- Los mensajes de la terminal siguen en español.
+
 ## Partes
 
 | Archivo | Responsabilidad |
@@ -53,6 +65,7 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 | `src/app/proveedor.ts`, `claude.ts`, `proveedor-falso.ts` | Interfaz para programas de IA, Claude Code y uno de prueba |
 | `src/fake-amp.ts` | Simulador, compartido con las pruebas |
 | `src/app/favoritos.ts` | Favoritos de la biblioteca |
+| `src/app/idioma.ts` | Idioma elegido y páginas traducidas |
 | `web/` | La página, sin dependencias ni compilación |
 
 Hay un solo proceso dueño del ampli. Las pantallas y la IA pasan por él.

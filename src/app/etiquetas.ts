@@ -20,7 +20,7 @@ export const AMP_TEXTOS: Record<string, [string, string]> = {
 };
 export const EFECTO_TEXTOS: Record<PedalSlot, string> = { pedal1: 'Pedal 1', pedal2: 'Pedal 2', reverb: 'Reverb' };
 
-const PARAMETROS: Record<string, [string, string]> = {
+export const PARAMETROS: Record<string, [string, string]> = {
   sens: ['Sensibilidad', 'cuánto empareja las notas'], level: ['Nivel', 'cuánto se oye el efecto'], attack: ['Ataque', 'qué tan rápido actúa'],
   voice: ['Voz', 'color del pedal'], speedHz: ['Velocidad', 'qué tan rápido se mueve'], depth: ['Profundidad', 'cuánto se nota el movimiento'],
   manual: ['Punto central', 'dónde actúa el efecto'], mix: ['Mezcla', 'cuánto efecto se agrega'], lowCut: ['Menos graves', 'limpia lo grave'],
@@ -32,7 +32,7 @@ const PARAMETROS: Record<string, [string, string]> = {
   time: ['Duración', 'cuánto tarda en apagarse'], preDelayMs: ['Separación', 'pausa antes de la reverb'],
   lowDamp: ['Apagar graves', 'cuánto se apagan los graves'], highDamp: ['Apagar agudos', 'cuánto se apagan los agudos'],
 };
-const TIPOS: Record<string, [string, string]> = {
+export const TIPOS: Record<string, [string, string]> = {
   COMP: ['Compresor', 'empareja las notas'], CHORUS: ['Chorus', 'ensancha el sonido'], TUBE_OD: ['Overdrive de válvulas', 'empuje cálido'],
   GOLD_DRIVE: ['Overdrive dorado', 'empuje transparente'], TREBLE_BOOST: ['Empuje de agudos', 'corta y brilla'], RC_TURBO: ['Distorsión turbo', 'distorsión áspera'],
   ORANGE_DIST: ['Distorsión naranja', 'distorsión clásica'], FAT_DIST: ['Distorsión gruesa', 'distorsión llena'], BRIT_LEAD: ['Solo británico', 'distorsión para solos'], FUZZ: ['Fuzz', 'distorsión peluda'],

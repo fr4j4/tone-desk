@@ -21,6 +21,7 @@
     <button type="button" id="chip-volumen" class="chip-volumen"><span id="chip-candado"></span><span class="chip-palabra">Volumen</span> <b id="chip-vol">–</b><span id="chip-estado" class="oculto"></span></button>
     <button type="button" id="guardar" class="boton fuerte" data-ui="guardar"><span>Guardar</span></button>
     <button type="button" id="mas" class="icono" aria-label="Más opciones" data-ui="mas"></button>
+    <button type="button" id="cambiar-idioma" class="icono bandera" aria-label="Cambiar el idioma" title="Cambiar el idioma"><img alt="" width="24" height="16"></button>
     </div>
   </header>
 
@@ -128,6 +129,16 @@
     <label class="casilla"><input type="checkbox" id="no-preguntar"> <span id="d-confirmar-no"></span></label>
     <div class="dialogo-botones"><button type="button" class="boton fuerte" id="confirmar-si">Hacer el cambio</button><button type="button" class="boton" data-cerrar>Cancelar</button></div>
   </dialog>
+  <dialog id="d-sin-guardar" aria-labelledby="d-sin-guardar-t">
+    <h2 id="d-sin-guardar-t">Tienes cambios sin guardar</h2>
+    <p id="d-sin-guardar-que"></p>
+    <form id="f-sin-guardar">
+      <label id="sin-guardar-nombre">Guardarlo como <input name="nombre" maxlength="60" autocomplete="off"></label>
+      <label class="casilla"><input type="checkbox" id="sin-guardar-no"> <span>No volver a mostrar: cambiar sin preguntar</span></label>
+      <div class="dialogo-botones"><button type="submit" class="boton fuerte" id="sin-guardar-si"></button><button type="button" class="boton" id="sin-guardar-soltar">Cambiar sin guardar</button><button type="button" class="boton" data-cerrar>Quedarme aquí</button></div>
+    </form>
+  </dialog>
+  <dialog id="d-idioma" aria-labelledby="d-idioma-t"><h2 id="d-idioma-t"></h2><div id="lista-idiomas" class="idiomas"></div></dialog>
   <dialog id="d-avisos" aria-labelledby="d-avisos-t">
     <h2 id="d-avisos-t">Avisos antes de un cambio</h2>
     <p>Un aviso apagado deja pasar el cambio sin preguntar. Se recuerda al cerrar la app.</p>

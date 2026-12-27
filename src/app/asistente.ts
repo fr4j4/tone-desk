@@ -9,7 +9,7 @@ import path from 'node:path';
 import type { Estudio } from './estudio.js';
 import { Aviso } from './estudio.js';
 import { HILOS_IA, LECTURA_IA, NOMBRES_IA, type Hilos, type Turno } from './herramientas-ia.js';
-import { INSTRUCCIONES, INSTRUCCIONES_HILO } from './instrucciones.js';
+import { instrucciones, instruccionesHilo } from './instrucciones.js';
 import type { Disponible, Fallo, Fuente, Pedido, Proveedor, Resultado, Suceso } from './proveedor.js';
 
 export interface Mensaje { id: string; de: 'persona' | 'ia'; texto: string; estado: 'cola' | 'escribiendo' | 'listo' | 'error' | 'cancelado'; haciendo?: string; fuentes?: Fuente[] }
@@ -213,7 +213,7 @@ export class Asistente implements Hilos {
     this.estudio.avisar();
     let fuentes = juntar(...entradas.map((e) => e.fuentes));
     const r = await this.pedir(a, entradas.map((e) => e.texto).join('\n\n'), this.sesion, () => antes.map((x) => `${x.de === 'persona' ? 'Persona' : 'Tú'}: ${x.texto.slice(0, 600)}`).join('\n'),
-      { instrucciones: INSTRUCCIONES, herramientas: [...NOMBRES_IA, ...HILOS_IA], pasos: 30, limiteMs: 240_000 }, (s) => {
+      { instrucciones: instrucciones(this.estudio.idioma.actual), herramientas: [...NOMBRES_IA, ...HILOS_IA], pasos: 30, limiteMs: 240_000 }, (s) => {
         if (s.tipo === 'texto') { m.texto += s.texto; delete m.haciendo; this.estudio.emit('texto', { id: m.id, texto: s.texto }); }
         else if (s.tipo === 'fuente') fuentes = juntar(fuentes, [s.fuente]);
         else { m.haciendo = haciendo(s); this.estudio.avisar(); }
@@ -242,7 +242,7 @@ export class Asistente implements Hilos {
     this.estudio.avisar();
     h.fuentes = juntar(h.fuentes, ...entradas.map((e) => e.fuentes));
     const r = await this.pedir(a, entradas.map((e) => e.texto).join('\n\n'), h.sesion, () => (informe ? `Encargo: ${h.encargo}\nTu informe anterior: ${informe}` : ''),
-      { instrucciones: INSTRUCCIONES_HILO, herramientas: [...LECTURA_IA, ...HILOS_IA], pasos: 50, limiteMs: 600_000 }, (s) => {
+      { instrucciones: instruccionesHilo(this.estudio.idioma.actual), herramientas: [...LECTURA_IA, ...HILOS_IA], pasos: 50, limiteMs: 600_000 }, (s) => {
         if (s.tipo === 'fuente') h.fuentes = juntar(h.fuentes, [s.fuente]);
         else if (s.tipo === 'herramienta' && enCurso(h)) { h.haciendo = haciendo(s); this.estudio.avisar(); }
       });

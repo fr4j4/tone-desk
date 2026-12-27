@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-export const AVISOS = ['activar', 'sueltos', 'tonos', 'ia'] as const;
+export const AVISOS = ['activar', 'guardar', 'sueltos', 'tonos', 'ia'] as const;
 export type NombreAviso = (typeof AVISOS)[number];
 export const esAviso = (v: unknown): v is NombreAviso => AVISOS.includes(v as NombreAviso);
 
