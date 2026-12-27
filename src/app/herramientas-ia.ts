@@ -70,13 +70,13 @@ export function servidorIA(estudio: Estudio, turno: Turno, hilos: Hilos): McpSer
     annotations: cambia, inputSchema: { ruta: z.string().max(60), valor },
   }, (a) => responder(() => estudio.iaAjustar(turno, a.ruta, a.valor)));
   server.registerTool('probar_tono', {
-    description: `Prueba un preset propio (id de ver_tonos) o uno descrito por ti (sonido). Lo que no indiques en sonido queda como está.${PROPUESTA}`,
-    annotations: cambia, inputSchema: { id: z.string().max(80).optional(), titulo: z.string().max(60).optional(), sonido: sonido.optional() },
+    description: `Pone un preset propio (id de ver_tonos) o un sonido descrito por ti. Con sonido, indica destino: «actual» retoca el preset que está puesto y conserva su nombre; «nuevo» crea otro aparte, con el título que le des, y no toca el anterior. Lo que no indiques en sonido queda como está.${PROPUESTA}`,
+    annotations: cambia, inputSchema: { id: z.string().max(80).optional(), titulo: z.string().max(60).optional(), sonido: sonido.optional(), destino: z.enum(['actual', 'nuevo']).optional().describe('Obligatorio con sonido') },
   }, (a) => responder(() => {
     if ((a.id === undefined) === (a.sonido === undefined)) throw new Error('Indica id o sonido, uno de los dos.');
     if (a.id !== undefined) return estudio.iaCargarTono(turno, a.id);
     const titulo = a.titulo ?? a.sonido!.name ?? 'Sonido nuevo';
-    return estudio.iaCambiar(turno, a.sonido as PartialProgram, titulo, { id: '', name: titulo });
+    return estudio.iaCambiar(turno, a.sonido as PartialProgram, titulo, a.destino === 'actual' ? null : { id: '', name: titulo });
   }));
   server.registerTool('guardar_tono', {
     description: 'Guarda el sonido actual como un preset propio de la persona, con un nombre nuevo. Úsala solo si lo pide. Nunca reemplaza otro. Llena los datos que ya sepas.',

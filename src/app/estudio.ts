@@ -52,7 +52,7 @@ const notasDe = (d: Detalles): ToneNotes => Object.fromEntries(([['cancion', 'so
 const SIN_NOTAS = { song: '', guitar: '', comments: '' };
 const deIA = (t: TonoIA, program: Program): TonoActual => ({ id: t.id || null, name: t.name, program, ...(t.preset ? { preset: t.preset } : {}), ...(t.id || t.preset ? {} : { nuevo: true }) });
 interface Objetivo { valor: number; quien: Quien; clave: string; titulo: string }
-export interface ResultadoIA { aplicado: boolean; esperandoPersona: boolean; cambios: string[]; nota?: string }
+export interface ResultadoIA { aplicado: boolean; esperandoPersona: boolean; cambios: string[]; nota?: string; /** El preset en el que quedó el sonido, si ya se aplicó. */ preset?: { nombre: string; nuevo: boolean } }
 
 /** Escalón de las perillas que pueden sonar más fuerte. */
 const ESCALON = 0.3;
@@ -601,7 +601,7 @@ export class Estudio extends EventEmitter {
 
   /** `null` al terminar la conversación por voz. Solo la persona dice si los cambios se aplican solos. */
   conversar(auto: boolean | null): void { this.voz = auto === null ? null : { auto }; }
-  /** Lo pidió hablando y dijo que se aplique solo: nada vuelve a preguntar. Lo anterior se recupera con Deshacer. */
+  /** Lo pidió hablando y dijo que se aplique solo: nada vuelve a preguntar. Si se perdiera algo sin guardar, antes se guarda. */
   private sinPreguntar(turno: TurnoIA): boolean { return !!turno.voz && !turno.sinPersona && this.voz?.auto === true; }
 
   /** La tarjeta de la propuesta ya es el aviso: tocar «Probar», o decirlo, lo confirma. */
@@ -634,6 +634,23 @@ export class Estudio extends EventEmitter {
 
   /** Aplica el cambio, salvo que pueda sonar más fuerte: entonces queda como propuesta para la persona. */
   async iaCambiar(turno: TurnoIA, parche: PartialProgram, titulo: string, tono: TonoIA | null = null): Promise<ResultadoIA> {
+    const copia = tono && this.sinPreguntar(turno) ? await this.conservar() : null;
+    const r = await this.iaCambiarAhora(turno, parche, titulo, tono);
+    const nota = [copia && `Lo que sonaba tenía cambios sin guardar y quedó como el preset «${copia}».`, r.nota].filter(Boolean).join(' ');
+    return { ...r, ...(nota ? { nota } : {}), ...(r.aplicado && this.tono ? { preset: { nombre: this.tono.name, nuevo: !!tono && !tono.id && !tono.preset } } : {}) };
+  }
+  /** Guarda como preset propio lo que se perdería al poner otro sonido. Lo que hizo la IA ya queda en el chat, listo para guardar. */
+  private async conservar(): Promise<string | null> {
+    for (let i = 0; i < 200 && this.objetivos.size; i++) await espera(this.ritmoMs);
+    if (!this.sinGuardar() || this.sonidosIA.todos().some((x) => !diferencias(x.program, this.listo().program).length)) return null;
+    const base = this.tono!.name.slice(0, 50), usados = new Set(this.store.listTones().map((t) => t.name));
+    let nombre = base;
+    for (let n = 2; usados.has(nombre) || (n === 2 && !this.tono!.nuevo); n++) nombre = `${base} (${n})`;
+    await this.guardarTono({ nombre });
+    this.emit('aviso', `Tenía cambios sin guardar. Los guardé en tus presets como «${nombre}».`);
+    return nombre;
+  }
+  private async iaCambiarAhora(turno: TurnoIA, parche: PartialProgram, titulo: string, tono: TonoIA | null): Promise<ResultadoIA> {
     const r = await this.iaPreparar(turno, parche, titulo, tono);
     // En una conversación por voz manda lo que eligió al empezarla; si no, el aviso.
     if (!r.esperandoPersona || turno.sinPersona || (turno.voz ? !this.sinPreguntar(turno) : this.avisos.mostrar('ia'))) return r;

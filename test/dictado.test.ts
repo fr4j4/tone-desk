@@ -189,9 +189,9 @@ test('conversación: con permiso se aplica todo sin volver a preguntar, y se pue
   const rock = { amp: { model: 'BRIT_1959_TREBLE', gain: 9 }, pedal1: { enabled: true } };
   const m = await charlar(t, async (p, h) => {
     n++;
-    if (n === 1) await h('probar_tono', { nombre: 'Rockero', sonido: rock });
+    if (n === 1) await h('probar_tono', { titulo: 'Rockero', destino: 'nuevo', sonido: rock });
     if (n === 2) await h('ajustar', { ruta: 'amp.gain', valor: 10 });
-    if (n === 3) await h('probar_tono', { nombre: 'Otro', sonido: { amp: { model: 'VOX_AC30', gain: 8 } } });
+    if (n === 3) await h('probar_tono', { titulo: 'Otro', destino: 'nuevo', sonido: { amp: { model: 'VOX_AC30', gain: 8 } } });
     if (n === 4) await h('deshacer', {});
   });
   await m.estudio.ajustar('amp.gain', 3, true);
@@ -207,6 +207,34 @@ test('conversación: con permiso se aplica todo sin volver a preguntar, y se pue
   assert.deepEqual([m.vivo().amp.model, m.vivo().amp.gain, m.esperando()], ['VOX_AC30', 8, 0], 'tampoco pregunta por lo que está sin guardar');
   await m.decir('deshacer');
   assert.deepEqual([m.vivo().amp.model, m.vivo().amp.gain, m.esperando()], ['BRIT_1959_TREBLE', 10, 0]);
+});
+
+test('conversación: ajusta el preset actual o crea uno nuevo, y no se pierde lo que la persona cambió', async (t) => {
+  let n = 0;
+  const vistos: { preset?: { nombre: string; nuevo: boolean }; nota?: string }[] = [];
+  const m = await charlar(t, async (p, h) => {
+    const [titulo, destino, bass] = ([['x', 'actual', 4], ['Rockero', 'nuevo', 6], ['x', 'actual', 7], ['Limpio', 'nuevo', 2]] as const)[n++]!;
+    vistos.push(JSON.parse((await h('probar_tono', { titulo, destino, sonido: { amp: { bass } } })).texto));
+  });
+  m.avisos.poner('guardar', true);
+  await m.estudio.guardarTono({ nombre: 'Mío' });
+  await m.empezar(true);
+  await m.decir('menos graves');
+  assert.deepEqual([vistos[0]!.preset, m.estudio.estado().tono?.modificado], [{ nombre: 'Mío', nuevo: false }, true]);
+  await m.estudio.ajustar('amp.treble', 1, true);
+  await hasta(() => m.vivo().amp.treble === 1, 'lo movió la persona');
+  await m.decir('dame un sonido rockero');
+  assert.deepEqual(vistos[1]!.preset, { nombre: 'Rockero', nuevo: true });
+  assert.match(vistos[1]!.nota!, /«Mío \(2\)»/);
+  await m.decir('más graves');
+  assert.deepEqual(vistos[2]!.preset, { nombre: 'Rockero', nuevo: false });
+  await m.decir('dame uno limpio');
+  assert.equal(vistos[3]!.nota, undefined, 'lo que hizo la IA ya queda en el chat');
+  const propios = m.estudio.estado().tonos.map((x) => x.name);
+  assert.deepEqual(propios, ['Mío (2)', 'Mío'].sort((a, b) => propios.indexOf(a) - propios.indexOf(b)));
+  const copia = m.estudio.store.listTones().find((x) => x.name === 'Mío (2)')!;
+  assert.deepEqual([copia.program.amp.bass, copia.program.amp.treble], [4, 1]);
+  assert.equal(m.esperando(), 0);
 });
 
 test('conversación: si pidió que le pregunten, espera aunque ese aviso esté apagado; y al terminar se acaba el permiso', async (t) => {

@@ -98,6 +98,9 @@ class Oreja {
   private adelantar(): void {
     if (this.ocupada || Date.now() - this.ultima < CADA_MS) return;
     const { frase } = this, va = this.oido.slice(Math.max(0, this.inicio - this.desde));
+    // Si ya calló, lo que viene es el texto final: otra vuelta lo atrasaría.
+    const cola = fuerza(va.subarray(-0.3 * HZ)), todo = fuerza(va);
+    if (cola < todo * 0.2) return;
     this.ocupada = true;
     this.turno = this.turno.then(async () => {
       if (this.cerrada || frase !== this.frase) return;
@@ -106,6 +109,7 @@ class Oreja {
     }).catch((e: Error) => console.error(`Dictado: ${e.message}`)).finally(() => { this.ocupada = false; this.ultima = Date.now(); });
   }
 }
+const fuerza = (m: Float32Array) => Math.sqrt(m.reduce((s, x) => s + x * x, 0) / Math.max(1, m.length));
 const avisar = (oye: object) => process.send?.({ oye });
 let oreja: Oreja | null = null;
 
