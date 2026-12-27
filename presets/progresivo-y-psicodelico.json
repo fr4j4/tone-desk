@@ -1,0 +1,358 @@
+[
+  {
+    "id": "pink-floyd-shine-on-you-crazy-diamond",
+    "nombre": "Shine On You Crazy Diamond",
+    "artista": "Pink Floyd",
+    "cancion": "Shine On You Crazy Diamond",
+    "estilo": "Progresivo y psicodélico",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Limpio amplio y triste, con phaser lento.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Hiwatt DR103 con graves 7, agudos 7, medios 4 y presencia 6, un Colorsound suave y un phaser MXR Phase 90. El VT40X no trae Hiwatt: uso el Marshall por el canal normal, casi limpio. La sala es agregada.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: David Gilmour en Shine On You Crazy Diamond",
+        "url": "https://www.guitarworld.com/artists/tonal-recall-part-2"
+      }
+    ],
+    "program": {
+      "name": "SHINE ON YOU CRA",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2.5,
+        "gain": 4,
+        "treble": 6.5,
+        "middle": 4.5,
+        "bass": 6,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 1.5,
+          "tone": 5,
+          "level": 6,
+          "treble": 4,
+          "middle": 5,
+          "bass": 5.5
+        }
+      },
+      "pedal2": {
+        "type": "ORG_PHASER_1",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.4,
+          "resonance": 3,
+          "manual": 5,
+          "depth": 3.5
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 5,
+          "time": 6.5,
+          "preDelayMs": 25,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "pink-floyd-comfortably-numb",
+    "nombre": "Comfortably Numb",
+    "artista": "Pink Floyd",
+    "cancion": "Comfortably Numb",
+    "estilo": "Progresivo y psicodélico",
+    "guitarra": "Stratocaster en el puente",
+    "descripcion": "El solo: fuzz cremoso, eco y espacio.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Stratocaster negra, Big Muff, Hiwatt y parlante giratorio, con eco leve. Guitar Chalk sugiere eco de 400 a 500 ms con 2 o 3 repeticiones. El fuzz del VT40X es de otro tipo, así que uso la distorsión gruesa.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar Chalk: Pink Floyd",
+        "url": "https://www.guitarchalk.com/pink-floyd-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "COMFORTABLY NUMB",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 4.5,
+        "gain": 4,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 5.5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FAT_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 6.5,
+          "tone": 4.5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 6,
+          "bass": 6
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 440,
+          "level": 4,
+          "feedback": 3.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 2
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 4,
+          "time": 6,
+          "preDelayMs": 25,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "rush-red-barchetta",
+    "nombre": "Red Barchetta",
+    "artista": "Rush",
+    "cancion": "Red Barchetta",
+    "estilo": "Progresivo y psicodélico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Crujido abierto y ancho, con chorus.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: combos Marshall con graves 3, medios 6,5, agudos 6 y ganancia 5, junto con Hiwatt, y chorus Boss CE-1. Aquí es un solo Marshall con chorus.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Alex Lifeson en Red Barchetta",
+        "url": "https://www.guitarworld.com/artists/tonal-recall-part-2"
+      }
+    ],
+    "program": {
+      "name": "RED BARCHETTA",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 3,
+        "gain": 5,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.8,
+          "depth": 5,
+          "manual": 5,
+          "mix": 4.5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "rush-limelight",
+    "nombre": "Limelight",
+    "artista": "Rush",
+    "cancion": "Limelight",
+    "estilo": "Progresivo y psicodélico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Solo flotante, con ecos largos que se cruzan.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Marshall 4140, chorus, reverb y ecos cerca de 480 y 680 ms. El VT40X tiene un solo eco: queda el de 480. Las demás perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar World: Alex Lifeson en Red Barchetta",
+        "url": "https://www.guitarworld.com/artists/tonal-recall-part-2"
+      }
+    ],
+    "program": {
+      "name": "LIMELIGHT",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.7,
+          "depth": 4.5,
+          "manual": 5,
+          "mix": 3.5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 480,
+          "level": 5,
+          "feedback": 4.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 4.5,
+          "time": 6,
+          "preDelayMs": 25,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "marillion-solo-de-steve-rothery",
+    "nombre": "Solo de Steve Rothery",
+    "artista": "Marillion",
+    "cancion": "",
+    "estilo": "Progresivo y psicodélico",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Solo limpio y brillante que flota.",
+    "certeza": "equipo conocido",
+    "equipo": "Sound On Sound cuenta cómo grababa Steve Rothery: distorsión Boss DS-1 modificada en un Roland JC-120 limpio, con eco y reverb. El artículo no da números: las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Sound On Sound: el sonido de Steve Rothery",
+        "url": "https://www.soundonsound.com/techniques/how-got-sound-steve-rothery?amp"
+      }
+    ],
+    "program": {
+      "name": "SOLO DE STEVE RO",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 4.5,
+        "gain": 3.5,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "ORANGE_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 5,
+          "tone": 4.5,
+          "level": 5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 450,
+          "level": 4.5,
+          "feedback": 4,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 5,
+          "time": 6.5,
+          "preDelayMs": 25,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]

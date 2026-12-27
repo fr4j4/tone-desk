@@ -1,0 +1,282 @@
+[
+  {
+    "id": "wes-montgomery-round-midnight",
+    "nombre": "’Round Midnight",
+    "artista": "Wes Montgomery",
+    "cancion": "’Round Midnight",
+    "estilo": "Jazz, surf y años 60",
+    "guitarra": "Guitarra de caja en el mango, con el pulgar",
+    "descripcion": "Jazz oscuro y redondo.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: probablemente una Gibson ES-175 en un Fender Super Reverb, sin efectos. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "ROUND MIDNIGHT",
+      "amp": {
+        "model": "DELUXE_CL_NORMAL",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 3.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 2,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "john-scofield-fusion-con-chorus",
+    "nombre": "Fusión con chorus",
+    "artista": "John Scofield",
+    "cancion": "",
+    "estilo": "Jazz, surf y años 60",
+    "guitarra": "Guitarra de caja",
+    "descripcion": "Jazz con grano y chorus.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Vox AC30 y pedales RAT, compresor y chorus; sugiere ganancia 6, graves 5, medios 6, agudos 6 y presencia 5. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: John Scofield",
+        "url": "https://www.guitarchalk.com/john-scofield-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "FUSION CON CHORU",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 2.5,
+        "gain": 5.5,
+        "treble": 5.5,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.8,
+          "depth": 4,
+          "manual": 5,
+          "mix": 3,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 350,
+          "level": 2,
+          "feedback": 1.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-shadows-apache",
+    "nombre": "Apache",
+    "artista": "The Shadows",
+    "cancion": "Apache",
+    "estilo": "Jazz, surf y años 60",
+    "guitarra": "Stratocaster en el puente",
+    "descripcion": "Melodía limpia con eco de cinta, como de película.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Stratocaster, Vox AC15 y eco Meazzi de varias cabezas. El AC30 es el Vox más cercano, y el eco tiene una sola cabeza.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "APACHE",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 6.5,
+        "middle": 5.5,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 4.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 300,
+          "level": 5,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1.5
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dick-dale-misirlou",
+    "nombre": "Misirlou",
+    "artista": "Dick Dale",
+    "cancion": "Misirlou",
+    "estilo": "Jazz, surf y años 60",
+    "guitarra": "Stratocaster en el puente, cuerdas gruesas",
+    "descripcion": "Surf: resorte exagerado y ataque rápido.",
+    "certeza": "aproximado",
+    "equipo": "Reverb describe el sonido surf: ampli Fender limpio y fuerte, y mucha reverb de resorte. No da ajustes de Dick Dale; las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Reverb: secretos del sonido surf",
+        "url": "https://reverb.com/news/secrets-of-the-surf-guitar-sound"
+      }
+    ],
+    "program": {
+      "name": "MISIRLOU",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 4.5,
+        "treble": 7,
+        "middle": 5.5,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 7,
+          "time": 5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,1272 @@
+[
+  {
+    "id": "van-halen-everybody-wants-some",
+    "nombre": "Everybody Wants Some!!",
+    "artista": "Van Halen",
+    "cancion": "Everybody Wants Some!!",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "El famoso «sonido marrón»: Marshall al máximo con phaser.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall 1959 con todo en 10 y el voltaje reducido, flanger MXR y Phase 90 en velocidad 3. Aquí solo cabe uno de los dos, así que queda el phaser, y los controles no llegan a 10 para que no retumbe.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Van Halen en Everybody Wants Some",
+        "url": "https://www.guitarworld.com/features/the-secrets-behind-eddie-van-halens-guitar-tone-on-everybody-wants-some"
+      }
+    ],
+    "program": {
+      "name": "EVERYBODY WANTS",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4.5,
+        "gain": 8.5,
+        "treble": 8,
+        "middle": 8,
+        "bass": 7,
+        "presence": 7,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ORG_PHASER_1",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.5,
+          "resonance": 3,
+          "manual": 5,
+          "depth": 4
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "van-halen-ain-t-talkin-bout-love",
+    "nombre": "Ain't Talkin' 'bout Love",
+    "artista": "Van Halen",
+    "cancion": "Ain't Talkin' 'bout Love",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Arpegio distorsionado con flanger metálico.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Marshall Super Lead a tope, eco Echoplex, y flanger MXR en la introducción. Las perillas del flanger vienen del artículo de Guitar World sobre otra canción del grupo.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar World: Van Halen en Everybody Wants Some",
+        "url": "https://www.guitarworld.com/features/the-secrets-behind-eddie-van-halens-guitar-tone-on-everybody-wants-some"
+      }
+    ],
+    "program": {
+      "name": "AIN'T TALKIN' 'B",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4.5,
+        "gain": 8,
+        "treble": 7.5,
+        "middle": 7.5,
+        "bass": 6,
+        "presence": 6.5,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "FLANGER",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.25,
+          "depth": 4,
+          "manual": 4,
+          "lowCut": false,
+          "highCut": false,
+          "resonance": 7
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "van-halen-cathedral",
+    "nombre": "Cathedral",
+    "artista": "Van Halen",
+    "cancion": "Cathedral",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina en el puente; haz crecer cada nota con el volumen de la guitarra",
+    "descripcion": "El eco devuelve cada nota y parece un órgano.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World la nombra entre las canciones que usan eco con puntillo de una repetición. El tiempo es estimado: ajústalo a tu velocidad.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: la técnica del eco con puntillo",
+        "url": "https://www.guitarworld.com/lessons/epic-guitar-dotted-8th-echo-technique"
+      }
+    ],
+    "program": {
+      "name": "CATHEDRAL",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 5.5,
+        "middle": 5.5,
+        "bass": 4.5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.8,
+          "depth": 4,
+          "manual": 5,
+          "mix": 3,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 400,
+          "level": 7,
+          "feedback": 0.5,
+          "tone": 7,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "guns-n-roses-welcome-to-the-jungle",
+    "nombre": "Welcome to the Jungle",
+    "artista": "Guns N' Roses",
+    "cancion": "Welcome to the Jungle",
+    "estilo": "Hard rock",
+    "guitarra": "Les Paul, doble bobina en el puente",
+    "descripcion": "Marshall gordo y agresivo, con el eco de la introducción.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall Super Lead modificado con presencia 8, graves 5, medios 8,5, agudos 7 y volumen 10. El eco de 318 ms es solo de la introducción: apaga el pedal 2 para el resto.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Slash en Welcome to the Jungle",
+        "url": "https://www.guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction"
+      }
+    ],
+    "program": {
+      "name": "WELCOME TO THE J",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4,
+        "gain": 8,
+        "treble": 7,
+        "middle": 8.5,
+        "bass": 5,
+        "presence": 7.5,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 318,
+          "level": 5,
+          "feedback": 3.5,
+          "tone": 7,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "guns-n-roses-sweet-child-o-mine",
+    "nombre": "Sweet Child O' Mine",
+    "artista": "Guns N' Roses",
+    "cancion": "Sweet Child O' Mine",
+    "estilo": "Hard rock",
+    "guitarra": "Les Paul. Mango con el tono casi cerrado para la introducción; puente para el solo",
+    "descripcion": "Redondo y con medios, sirve para la introducción y el solo.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: réplica de Les Paul en un Marshall JCM800 modificado, tono cerca de 2 en la introducción y wah en el solo. El VT40X no trae wah. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar World: Slash en Welcome to the Jungle",
+        "url": "https://www.guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction"
+      }
+    ],
+    "program": {
+      "name": "SWEET CHILD O' M",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4,
+        "gain": 7,
+        "treble": 6.5,
+        "middle": 7.5,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "guns-n-roses-paradise-city",
+    "nombre": "Paradise City",
+    "artista": "Guns N' Roses",
+    "cancion": "Paradise City",
+    "estilo": "Hard rock",
+    "guitarra": "Les Paul, mango para los arpegios",
+    "descripcion": "Los arpegios del comienzo, con chorus.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World cuenta que Slash usa un chorus MXR con las perillas cerca de la mitad. El ampli limpio es una suposición.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 50 momentos con efectos",
+        "url": "https://www.guitarworld.com/features/greatest-guitar-effects-moments"
+      }
+    ],
+    "program": {
+      "name": "PARADISE CITY",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 1,
+          "depth": 5,
+          "manual": 5,
+          "mix": 4.5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "ac-dc-hells-bells",
+    "nombre": "Hells Bells",
+    "artista": "AC/DC",
+    "cancion": "Hells Bells",
+    "estilo": "Hard rock",
+    "guitarra": "Gibson SG, doble bobina en el puente",
+    "descripcion": "Crujido clásico, con menos distorsión de la que parece.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall 2203 con presencia 0, graves 5, medios 6, agudos 5 y ganancia 6. Aquí la ganancia baja a 5,5, porque el modelo del VT40X es de una versión posterior.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Angus Young en Hells Bells",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-angus-youngs-guitar-tone-on-acdcs-hells-bells"
+      }
+    ],
+    "program": {
+      "name": "HELLS BELLS",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 2.5,
+        "gain": 5.5,
+        "treble": 5.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 1,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "ac-dc-thunderstruck",
+    "nombre": "Thunderstruck",
+    "artista": "AC/DC",
+    "cancion": "Thunderstruck",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina de poca salida en el puente",
+    "descripcion": "La rítmica de Malcolm Young: seca, clara y casi sin graves.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall Super Bass con presencia 3, graves 1, medios 5, agudos 6 y volumen 7, sin efectos. Aquí hay algo más de graves, porque el parlante es más chico.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Malcolm Young en Thunderstruck",
+        "url": "https://www.guitarworld.com/artists/acdc-thunderstruck-secrets-behind-malcolm-young-guitar-sound-tonal-recall"
+      }
+    ],
+    "program": {
+      "name": "THUNDERSTRUCK",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2,
+        "gain": 6,
+        "treble": 6,
+        "middle": 5,
+        "bass": 2.5,
+        "presence": 3,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "aerosmith-walk-this-way",
+    "nombre": "Walk This Way",
+    "artista": "Aerosmith",
+    "cancion": "Walk This Way",
+    "estilo": "Hard rock",
+    "guitarra": "Pastilla simple gruesa (P-90) o doble bobina en el puente",
+    "descripcion": "Riff con mucho medio y poca saturación.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: ampli Ampeg V-2 con volumen 6, agudos 6, medios 8 y graves 3. El VT40X no tiene ese ampli, así que uso el Marshall 1959 con los mismos números.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Joe Perry en Walk This Way",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-joe-perrys-guitar-tone-on-aerosmiths-walk-this-way"
+      }
+    ],
+    "program": {
+      "name": "WALK THIS WAY",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2,
+        "gain": 6,
+        "treble": 6,
+        "middle": 8,
+        "bass": 3,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "ufo-only-you-can-rock-me",
+    "nombre": "Only You Can Rock Me",
+    "artista": "UFO",
+    "cancion": "Only You Can Rock Me",
+    "estilo": "Hard rock",
+    "guitarra": "Flying V, doble bobina en el puente",
+    "descripcion": "Solo nasal y cantado, con agudos muy bajos.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall de 50 W con presencia 7, graves 5, medios 6, agudos 1 y volumen 9. Aquí los agudos van en 2 para que no se apague.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Michael Schenker en Only You Can Rock Me",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-michael-schenkers-tone-on-ufos-only-you-can-rock-me"
+      }
+    ],
+    "program": {
+      "name": "ONLY YOU CAN ROC",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3.5,
+        "gain": 8,
+        "treble": 2,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 7,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "ufo-rock-bottom",
+    "nombre": "Rock Bottom",
+    "artista": "UFO",
+    "cancion": "Rock Bottom",
+    "estilo": "Hard rock",
+    "guitarra": "Flying V, doble bobina en el puente",
+    "descripcion": "El tono de «wah a medio pisar» de Michael Schenker.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Flying V, Marshall de 50 W y un wah fijo que resalta los medios. El VT40X no trae wah: lo imito con los medios del ampli y del pedal.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar World: Michael Schenker en Only You Can Rock Me",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-michael-schenkers-tone-on-ufos-only-you-can-rock-me"
+      }
+    ],
+    "program": {
+      "name": "ROCK BOTTOM",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3.5,
+        "gain": 7.5,
+        "treble": 4,
+        "middle": 8.5,
+        "bass": 4,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": true,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 3.5,
+          "level": 6,
+          "treble": 3,
+          "middle": 8,
+          "bass": 3.5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 350,
+          "level": 2,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "bon-jovi-rock-de-estadio",
+    "nombre": "Rock de estadio",
+    "artista": "Bon Jovi",
+    "cancion": "",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Rock de estadio de los 80, con eco y placa.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para Richie Sambora un JCM800 con ganancia 8, graves 6, medios 4, agudos 7 y presencia 6, más eco y reverb. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Richie Sambora",
+        "url": "https://www.guitarchalk.com/richie-sambora-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "ROCK DE ESTADIO",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 5,
+        "gain": 7.5,
+        "treble": 7,
+        "middle": 4.5,
+        "bass": 6,
+        "presence": 6,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 380,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4.5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "motley-crue-riffs-de-los-80",
+    "nombre": "Riffs de los 80",
+    "artista": "Mötley Crüe",
+    "cancion": "",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Metal de los 80, grueso y con eco corto.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para Mick Mars ganancia 7,5, graves 6, medios 4,5, agudos 5,5 y presencia 6, con eco de 340 ms casi sin repeticiones. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Mick Mars",
+        "url": "https://www.guitarchalk.com/mick-mars-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RIFFS DE LOS 80",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 5.5,
+        "gain": 7,
+        "treble": 5.5,
+        "middle": 4.5,
+        "bass": 6,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 340,
+          "level": 2,
+          "feedback": 1.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dokken-solo-de-george-lynch",
+    "nombre": "Solo de George Lynch",
+    "artista": "Dokken",
+    "cancion": "",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Solo de los 80 con medios marcados, al estilo de George Lynch.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Soldano SLO-100 con ganancia 8, graves 5, medios 6, agudos 7 y presencia 6, con eco corto y chorus leve. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: George Lynch",
+        "url": "https://www.guitarchalk.com/george-lynch-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SOLO DE GEORGE L",
+      "amp": {
+        "model": "SL_OD",
+        "noiseReduction": 5,
+        "gain": 7.5,
+        "treble": 7,
+        "middle": 6,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.6,
+          "depth": 3,
+          "manual": 5,
+          "mix": 2,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 300,
+          "level": 2.5,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "extreme-riffs-con-funk",
+    "nombre": "Riffs con funk",
+    "artista": "Extreme",
+    "cancion": "",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Funk metal con ataque percusivo.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para Nuno Bettencourt un Mesa Mark III con ganancia 7 a 8, graves 2 a 3, medios 3 a 4 y agudos 7 a 8. El VT40X no trae ese ampli: uso el Soldano, con graves bajos.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Nuno Bettencourt",
+        "url": "https://www.guitarchalk.com/nuno-bettencourt-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RIFFS CON FUNK",
+      "amp": {
+        "model": "SL_OD",
+        "noiseReduction": 5,
+        "gain": 7,
+        "treble": 7,
+        "middle": 4.5,
+        "bass": 3.5,
+        "presence": 3.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FAT_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 2,
+          "tone": 6,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "toto-solo-de-steve-lukather",
+    "nombre": "Solo de Steve Lukather",
+    "artista": "Toto",
+    "cancion": "",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina",
+    "descripcion": "Solo de estudio: pulido, con chorus, eco y sala.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para Steve Lukather ganancia 7, graves 6, medios 5, agudos 7 y presencia 6, con eco, chorus y reverb suaves. El ampli original es otro: uso el Soldano.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Steve Lukather",
+        "url": "https://www.guitarchalk.com/steve-lukather-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SOLO DE STEVE LU",
+      "amp": {
+        "model": "SL_OD",
+        "noiseReduction": 4.5,
+        "gain": 6.5,
+        "treble": 6.5,
+        "middle": 5.5,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.5,
+          "depth": 4,
+          "manual": 5,
+          "mix": 3,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 420,
+          "level": 4,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 4,
+          "time": 5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "black-label-society-riffs-de-zakk-wylde",
+    "nombre": "Riffs de Zakk Wylde",
+    "artista": "Black Label Society",
+    "cancion": "",
+    "estilo": "Hard rock",
+    "guitarra": "Les Paul, doble bobina en el puente",
+    "descripcion": "Pared de graves y ganancia para riffs con armónicos.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para Zakk Wylde un JCM800 con ganancia 10, graves 10, medios 5, agudos 4 y presencia 5. Aquí ganancia y graves van más bajos, para que no retumbe en casa.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Zakk Wylde",
+        "url": "https://www.guitarchalk.com/zakk-wylde-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RIFFS DE ZAKK WY",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 6,
+        "gain": 8.5,
+        "treble": 5,
+        "middle": 5,
+        "bass": 7,
+        "presence": 5,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "king-s-x-out-of-the-silent-planet",
+    "nombre": "Out of the Silent Planet",
+    "artista": "King’s X",
+    "cancion": "Out of the Silent Planet",
+    "estilo": "Hard rock",
+    "guitarra": "Pastillas simples, puente y medio juntas",
+    "descripcion": "Ancho y brillante, con chorus fijo.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: ampli Lab Series L5 con volumen 9, graves 6, medios algo arriba, agudos 8,5 y reverb 1, más chorus y dos ecos cortos. El VT40X no trae ese ampli: uso el Soldano.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Ty Tabor en Out of the Silent Planet",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-ty-tabors-guitar-tone-on-out-of-the-silent-planet-by-kings-x"
+      }
+    ],
+    "program": {
+      "name": "OUT OF THE SILEN",
+      "amp": {
+        "model": "SL_OD",
+        "noiseReduction": 5,
+        "gain": 6,
+        "treble": 7.5,
+        "middle": 5.5,
+        "bass": 6,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.6,
+          "depth": 5,
+          "manual": 5,
+          "mix": 4,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 280,
+          "level": 3.5,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "soda-stereo-de-musica-ligera",
+    "nombre": "De Música Ligera",
+    "artista": "Soda Stereo",
+    "cancion": "De Música Ligera",
+    "estilo": "Rock latino",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Acordes anchos, con grano y chorus leve.",
+    "certeza": "equipo conocido",
+    "equipo": "Equipboard reúne el equipo de Gustavo Cerati: Vox AC30 y AC50, Roland JC-120, Bogner Shiva y un multiefecto Roland GP-8. No da ajustes ni dice qué usó en esta grabación. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Equipboard: Gustavo Cerati",
+        "url": "https://equipboard.com/gustavo-cerati"
+      }
+    ],
+    "program": {
+      "name": "DE MUSICA LIGERA",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 3,
+        "gain": 6,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.7,
+          "depth": 4,
+          "manual": 5,
+          "mix": 3,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4.5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "soda-stereo-persiana-americana",
+    "nombre": "Persiana americana",
+    "artista": "Soda Stereo",
+    "cancion": "Persiana americana",
+    "estilo": "Rock latino",
+    "guitarra": "Pastilla simple en el puente",
+    "descripcion": "Rítmica limpia y seca de los 80, con chorus.",
+    "certeza": "aproximado",
+    "equipo": "Parte del equipo de Gustavo Cerati reunido en Equipboard, que incluye Roland JC-120. No encontré ajustes de esta grabación.",
+    "fuentes": [
+      {
+        "titulo": "Equipboard: Gustavo Cerati",
+        "url": "https://equipboard.com/gustavo-cerati"
+      }
+    ],
+    "program": {
+      "name": "PERSIANA AMERICA",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 7,
+        "middle": 5,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 4.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 1,
+          "depth": 5.5,
+          "manual": 5,
+          "mix": 4.5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 300,
+          "level": 2,
+          "feedback": 1.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "pappo-blues-pesado",
+    "nombre": "Blues pesado",
+    "artista": "Pappo",
+    "cancion": "",
+    "estilo": "Rock latino",
+    "guitarra": "Gibson, doble bobina en el puente",
+    "descripcion": "Blues pesado, sin efectos: guitarra directo al ampli.",
+    "certeza": "equipo conocido",
+    "equipo": "La Nación cuenta que tocaba Gibson conectadas directo al ampli, sin efectos. No dice qué ampli: el Marshall y las perillas son una suposición.",
+    "fuentes": [
+      {
+        "titulo": "La Nación: el arsenal de Pappo",
+        "url": "https://www.lanacion.com.ar/espectaculos/musica/el-arsenal-de-pappo-la-historia-de-sus-guitarras-preferidas-nid2111274/"
+      }
+    ],
+    "program": {
+      "name": "BLUES PESADO",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 3.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 7,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "carlos-santana-black-magic-woman",
+    "nombre": "Black Magic Woman",
+    "artista": "Carlos Santana",
+    "cancion": "Black Magic Woman",
+    "estilo": "Rock latino",
+    "guitarra": "Doble bobina en el mango, tono algo cerrado",
+    "descripcion": "Solo cremoso, de notas muy largas.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para un Mesa Boogie ganancia 7 a 8, agudos 6 a 7, medios 5 a 6, graves 3 a 4, presencia 2 a 3 y reverb leve. Son ajustes del sitio, no de esta canción. Uso el Dumble con su canal sucio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Carlos Santana",
+        "url": "https://www.guitarchalk.com/carlos-santana-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "BLACK MAGIC WOMA",
+      "amp": {
+        "model": "BOUTIQUE_OD",
+        "noiseReduction": 3.5,
+        "gain": 7,
+        "treble": 5.5,
+        "middle": 7,
+        "bass": 4.5,
+        "presence": 3,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]

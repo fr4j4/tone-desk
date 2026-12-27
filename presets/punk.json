@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ramones-pared-de-acordes",
+    "nombre": "Pared de acordes",
+    "artista": "Ramones",
+    "cancion": "",
+    "estilo": "Punk",
+    "guitarra": "Pastilla potente en el puente, todo hacia abajo",
+    "descripcion": "Pared de acordes, rápida y brillante.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Marshall con ganancia 8, graves 5, medios 5, agudos 7 y presencia 6, sin efectos. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Johnny Ramone",
+        "url": "https://www.guitarchalk.com/johnny-ramone-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "PARED DE ACORDES",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4,
+        "gain": 7.5,
+        "treble": 7,
+        "middle": 5.5,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "green-day-punk-pop",
+    "nombre": "Punk pop",
+    "artista": "Green Day",
+    "cancion": "",
+    "estilo": "Punk",
+    "guitarra": "Pastilla P-90 o doble bobina en el puente",
+    "descripcion": "Punk pop crujiente, con acordes claros.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar Chalk cita a su técnico: Marshall Super Lead modificado, tonos a la mitad y ganancia algo por debajo de la mitad. Aquí la ganancia sube un poco, porque el modelo del VT40X no está modificado.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Green Day",
+        "url": "https://www.guitarchalk.com/green-day-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "PUNK POP",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3.5,
+        "gain": 6.5,
+        "treble": 5.5,
+        "middle": 5.5,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "blink-182-octavas-y-acordes",
+    "nombre": "Octavas y acordes",
+    "artista": "Blink-182",
+    "cancion": "",
+    "estilo": "Punk",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Distorsión clara para octavas y acordes abiertos.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para Tom DeLonge ganancia 7, graves 5, medios 6 y agudos 6 en la distorsión, sobre un Fender limpio. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Tom DeLonge",
+        "url": "https://www.guitarchalk.com/tom-delonge-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "OCTAVAS Y ACORDE",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]

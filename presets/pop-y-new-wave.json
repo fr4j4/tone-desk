@@ -1,0 +1,983 @@
+[
+  {
+    "id": "the-police-walking-on-the-moon",
+    "nombre": "Walking on the Moon",
+    "artista": "The Police",
+    "cancion": "Walking on the Moon",
+    "estilo": "Pop y new wave",
+    "guitarra": "Pastilla simple en el puente",
+    "descripcion": "El acorde que queda flotando, con giro y eco.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall con presencia 3, graves 4, medios 3, agudos 6 y volumen 5, compresor MXR, flanger Electric Mistress y un eco de 330 ms con una repetición. El VT40X no puede usar flanger y eco a la vez: queda el eco, y un chorus en lugar del flanger.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Andy Summers en Walking on the Moon",
+        "url": "https://www.guitarworld.com/gear/tonal-recall-the-police-andy-summers"
+      }
+    ],
+    "program": {
+      "name": "WALKING ON THE M",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2,
+        "gain": 4,
+        "treble": 6,
+        "middle": 4,
+        "bass": 4,
+        "presence": 3.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.8,
+          "depth": 7,
+          "manual": 5,
+          "mix": 5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 330,
+          "level": 6,
+          "feedback": 0.5,
+          "tone": 6,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-police-message-in-a-bottle",
+    "nombre": "Message in a Bottle",
+    "artista": "The Police",
+    "cancion": "Message in a Bottle",
+    "estilo": "Pop y new wave",
+    "guitarra": "Telecaster en el mango",
+    "descripcion": "Arpegio limpio, parejo y con brillo móvil.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Telecaster, flanger Electric Mistress y quizá compresor MXR. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "School of Rock: ajustes de pedales de 7 artistas",
+        "url": "https://schoolofrock.com/resources/guitar/guitar-pedal-settings-used-by-7-famous-artists"
+      }
+    ],
+    "program": {
+      "name": "MESSAGE IN A BOT",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2,
+        "gain": 4,
+        "treble": 6.5,
+        "middle": 4.5,
+        "bass": 4,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 5.5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "FLANGER",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.4,
+          "depth": 5,
+          "manual": 5,
+          "lowCut": false,
+          "highCut": false,
+          "resonance": 2.5
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "u2-where-the-streets-have-no-name",
+    "nombre": "Where the Streets Have No Name",
+    "artista": "U2",
+    "cancion": "Where the Streets Have No Name",
+    "estilo": "Pop y new wave",
+    "guitarra": "Stratocaster en el puente",
+    "descripcion": "Arpegio que se multiplica con el eco. Toca a tiempo y deja que él complete.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Stratocaster, dos Vox AC30 y ecos de 360 y 480 ms. El VT40X tiene un solo eco: queda el de 360. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "WHERE THE STREET",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 2,
+        "gain": 4,
+        "treble": 6.5,
+        "middle": 5,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 1,
+          "tone": 5.5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 360,
+          "level": 6,
+          "feedback": 3,
+          "tone": 7,
+          "modSpeed": 2,
+          "modDepth": 2
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4.5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "u2-vertigo",
+    "nombre": "Vertigo",
+    "artista": "U2",
+    "cancion": "Vertigo",
+    "estilo": "Pop y new wave",
+    "guitarra": "Telecaster en el puente",
+    "descripcion": "Riff sucio y directo, con eco discreto.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Fender Deluxe antiguo con volumen 10 y tono 12, en una escala hasta 12, distorsión con ganancia 8 y eco de 440 ms. Uso el Fender Bassman y menos ganancia en el pedal.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: The Edge en Vertigo",
+        "url": "https://www.guitarworld.com/artists/the-secrets-behind-the-edges-guitar-tone-on-u2s-vertigo"
+      }
+    ],
+    "program": {
+      "name": "VERTIGO",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 4,
+        "gain": 6.5,
+        "treble": 7,
+        "middle": 6,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 6,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 6.5,
+          "bass": 4
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 440,
+          "level": 2.5,
+          "feedback": 2.5,
+          "tone": 6,
+          "modSpeed": 2,
+          "modDepth": 1.5
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "the-smiths-how-soon-is-now",
+    "nombre": "How Soon Is Now?",
+    "artista": "The Smiths",
+    "cancion": "How Soon Is Now?",
+    "estilo": "Pop y new wave",
+    "guitarra": "Guitarra de caja o pastillas simples",
+    "descripcion": "Acorde que late, denso y oscuro.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: guitarra Epiphone Casino y cuatro Fender Twin con vibrato. El trémolo es del VT40X, y la velocidad es estimada: ajústala con TAP.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "HOW SOON IS NOW?",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 3,
+        "gain": 5,
+        "treble": 6,
+        "middle": 5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TREMOLO",
+        "enabled": true,
+        "params": {
+          "speedHz": 5.3,
+          "depth": 8.5,
+          "duty": 5,
+          "shape": 3,
+          "level": 5
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 4.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-smiths-arpegios-de-johnny-marr",
+    "nombre": "Arpegios de Johnny Marr",
+    "artista": "The Smiths",
+    "cancion": "",
+    "estilo": "Pop y new wave",
+    "guitarra": "Pastillas simples, puente y mango juntas",
+    "descripcion": "Arpegios brillantes de Johnny Marr.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Fender Twin con agudos 7, medios 3, graves 4 y reverb 3, o un Roland con chorus. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Johnny Marr",
+        "url": "https://www.guitarchalk.com/johnny-marr-the-smiths-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "ARPEGIOS DE JOHN",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 7,
+        "middle": 3.5,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 4.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.8,
+          "depth": 5,
+          "manual": 5,
+          "mix": 3.5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-cure-a-forest",
+    "nombre": "A Forest",
+    "artista": "The Cure",
+    "cancion": "A Forest",
+    "estilo": "Pop y new wave",
+    "guitarra": "Pastillas simples en el puente",
+    "descripcion": "Frío y con remolino: flanger y sala.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: flanger Boss BF-2 con profundidad 3 y velocidad y resonancia a la mitad, más reverb y eco. El ampli es estimado.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 50 momentos con efectos",
+        "url": "https://www.guitarworld.com/features/greatest-guitar-effects-moments"
+      },
+      {
+        "titulo": "Guitar Chalk: The Cure",
+        "url": "https://www.guitarchalk.com/the-cure-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "A FOREST",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 6.5,
+        "middle": 4,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 4.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "FLANGER",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.5,
+          "depth": 4,
+          "manual": 6,
+          "lowCut": false,
+          "highCut": false,
+          "resonance": 5
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 5,
+          "time": 6,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-cure-chorus-melancolico",
+    "nombre": "Chorus melancólico",
+    "artista": "The Cure",
+    "cancion": "",
+    "estilo": "Pop y new wave",
+    "guitarra": "Pastillas simples",
+    "descripcion": "Chorus ancho y triste, para melodías lentas.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Roland JC-120 con agudos 7, medios 4, graves 6, reverb 7 y chorus profundo. El VT40X no trae ese ampli: uso un limpio con chorus.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: The Cure",
+        "url": "https://www.guitarchalk.com/the-cure-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "CHORUS MELANCOLI",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 2.5,
+        "treble": 7,
+        "middle": 4,
+        "bass": 5.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 1,
+          "depth": 8,
+          "manual": 5,
+          "mix": 5.5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 400,
+          "level": 3,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 6,
+          "time": 6,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-cult-she-sells-sanctuary",
+    "nombre": "She Sells Sanctuary",
+    "artista": "The Cult",
+    "cancion": "She Sells Sanctuary",
+    "estilo": "Pop y new wave",
+    "guitarra": "Doble bobina de poca salida en el puente",
+    "descripcion": "Introducción brillante, con eco largo.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Roland JC-120 junto con un ampli de válvulas, ecos cerca de 400 y 800 ms y el chorus del Roland. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "SHE SELLS SANCTU",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 2.5,
+        "gain": 4,
+        "treble": 7,
+        "middle": 4.5,
+        "bass": 4,
+        "presence": 5.5,
+        "resonance": 4.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.9,
+          "depth": 5.5,
+          "manual": 5,
+          "mix": 4.5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 400,
+          "level": 5,
+          "feedback": 4,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-fixx-one-thing-leads-to-another",
+    "nombre": "One Thing Leads to Another",
+    "artista": "The Fixx",
+    "cancion": "One Thing Leads to Another",
+    "estilo": "Pop y new wave",
+    "guitarra": "Puente y medio juntas",
+    "descripcion": "Rítmica seca, exprimida y con chorus.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: combos Marshall con presencia 4, graves 4, medios 7, agudos 5 y ganancia 3, compresor MXR y chorus MXR. Solo cabe uno en el pedal 1: queda el compresor, y un flanger suave hace de chorus.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: One Thing Leads to Another",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-the-distinctive-guitar-tone-on-the-fixxs-one-thing-leads-to-another"
+      }
+    ],
+    "program": {
+      "name": "ONE THING LEADS",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 2.5,
+        "gain": 3,
+        "treble": 5.5,
+        "middle": 7,
+        "bass": 4,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 7,
+          "level": 5.5,
+          "attack": 4,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "FLANGER",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.6,
+          "depth": 3.5,
+          "manual": 5,
+          "lowCut": false,
+          "highCut": false,
+          "resonance": 1
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "killing-joke-eighties",
+    "nombre": "Eighties",
+    "artista": "Killing Joke",
+    "cancion": "Eighties",
+    "estilo": "Pop y new wave",
+    "guitarra": "Doble bobina o guitarra de caja",
+    "descripcion": "Acordes metálicos, anchos y tensos.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: dos amplis Burman con graves 2,5, medios 4,5, agudos 5 y presencia 4, y un Memory Man en modo chorus. Uso el JCM800 con ganancia media.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Geordie Walker en Eighties",
+        "url": "https://www.guitarworld.com/features/the-secrets-behind-geordie-walkers-guitar-tone-on-eighties"
+      }
+    ],
+    "program": {
+      "name": "EIGHTIES",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 3,
+        "gain": 5,
+        "treble": 5.5,
+        "middle": 5,
+        "bass": 3.5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.8,
+          "depth": 6,
+          "manual": 5,
+          "mix": 5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 80,
+          "level": 3.5,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "the-cars-touch-and-go",
+    "nombre": "Touch and Go",
+    "artista": "The Cars",
+    "cancion": "Touch and Go",
+    "estilo": "Pop y new wave",
+    "guitarra": "Pastillas simples en serie o doble bobina",
+    "descripcion": "El solo, casi como una trompeta.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Mesa Boogie Mark II con agudos 5, graves 3, medios 10, ganancia 9 y presencia 5, y ecualizador con mucho medio. Uso el Soldano con los medios altos.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Elliot Easton en Touch and Go",
+        "url": "https://www.guitarworld.com/features/the-secrets-behind-elliot-eastons-tone-on-the-cars-touch-and-go"
+      }
+    ],
+    "program": {
+      "name": "TOUCH AND GO",
+      "amp": {
+        "model": "SL_OD",
+        "noiseReduction": 4.5,
+        "gain": 6.5,
+        "treble": 5.5,
+        "middle": 9,
+        "bass": 3.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": true,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "prince-purple-rain",
+    "nombre": "Purple Rain",
+    "artista": "Prince",
+    "cancion": "Purple Rain",
+    "estilo": "Pop y new wave",
+    "guitarra": "Pastilla simple en el puente",
+    "descripcion": "Solo intenso, con eco y mucha sala.",
+    "certeza": "aproximado",
+    "equipo": "School of Rock sugiere para este solo un Boss BD-2 con nivel y tono a la mitad y ganancia un poco más arriba. No nombra ampli: el resto es estimado.",
+    "fuentes": [
+      {
+        "titulo": "School of Rock: ajustes de pedales de 7 artistas",
+        "url": "https://schoolofrock.com/resources/guitar/guitar-pedal-settings-used-by-7-famous-artists"
+      }
+    ],
+    "program": {
+      "name": "PURPLE RAIN",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 4,
+        "gain": 4.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 6.5,
+          "tone": 5.5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 450,
+          "level": 4,
+          "feedback": 3.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 5,
+          "time": 6.5,
+          "preDelayMs": 25,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dire-straits-sultans-of-swing",
+    "nombre": "Sultans of Swing",
+    "artista": "Dire Straits",
+    "cancion": "Sultans of Swing",
+    "estilo": "Pop y new wave",
+    "guitarra": "Stratocaster, posición intermedia, con los dedos",
+    "descripcion": "Limpio con chasquido, muy sensible a los dedos.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Stratocaster con el selector entre medio y puente, y un Fender Twin. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "SULTANS OF SWING",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 4.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 4,
+        "presence": 4.5,
+        "resonance": 4.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]

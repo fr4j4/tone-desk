@@ -1,0 +1,634 @@
+[
+  {
+    "id": "avenged-sevenfold-ritmica-pulida",
+    "nombre": "Rítmica pulida",
+    "artista": "Avenged Sevenfold",
+    "cancion": "",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Rítmica gruesa y pulida.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Bogner Uberschall con ganancia 8,5, graves 5, medios 5, agudos 7 y presencia 6,5. El VT40X no trae Bogner: uso el Soldano.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Avenged Sevenfold",
+        "url": "https://www.guitarchalk.com/avenged-sevenfold-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RITMICA PULIDA",
+      "amp": {
+        "model": "SL_OD",
+        "noiseReduction": 6.5,
+        "gain": 8,
+        "treble": 7,
+        "middle": 5,
+        "bass": 5.5,
+        "presence": 6.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 0.5,
+          "tone": 6,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "system-of-a-down-riffs-cortados",
+    "nombre": "Riffs cortados",
+    "artista": "System of a Down",
+    "cancion": "",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente, afinación grave",
+    "descripcion": "Golpes secos y pesados.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Mesa Dual Rectifier con ganancia 8,5, graves 6,5, medios 3,5, agudos 6 y presencia 6. Son ajustes del sitio; el VT40X sí trae ese ampli.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: System of a Down",
+        "url": "https://www.guitarchalk.com/system-of-a-down-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RIFFS CORTADOS",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 7,
+        "gain": 8,
+        "treble": 6,
+        "middle": 3.5,
+        "bass": 6.5,
+        "presence": 6,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "tool-jambi",
+    "nombre": "Jambi",
+    "artista": "Tool",
+    "cancion": "Jambi",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Medios enormes y graves profundos.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk recoge para esta canción un Diezel VH4 con ganancia 4,5, graves 8, medios 10 y agudos 8,5, mezclado con un Marshall. El VT40X trae un modelo del VH4; los valores van algo más moderados.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Adam Jones",
+        "url": "https://www.guitarchalk.com/amp-settings-for-adam-jones-of-tool/"
+      }
+    ],
+    "program": {
+      "name": "JAMBI",
+      "amp": {
+        "model": "BOUTIQUE_METAL",
+        "noiseReduction": 5,
+        "gain": 5.5,
+        "treble": 7,
+        "middle": 8.5,
+        "bass": 6.5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "korn-riffs-graves",
+    "nombre": "Riffs graves",
+    "artista": "Korn",
+    "cancion": "",
+    "estilo": "Metal moderno",
+    "guitarra": "Siete cuerdas o afinación muy grave, puente",
+    "descripcion": "Graves gruesos y ataque sucio.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Mesa Triple Rectifier con ganancia 10, graves 8, medios 5 a 7, agudos 4 y presencia 5. Aquí van más bajos la ganancia y los graves.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Korn",
+        "url": "https://www.guitarchalk.com/korn-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RIFFS GRAVES",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 7,
+        "gain": 8,
+        "treble": 5,
+        "middle": 5.5,
+        "bass": 7,
+        "presence": 5,
+        "resonance": 7,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "deftones-pared-con-aire",
+    "nombre": "Pared con aire",
+    "artista": "Deftones",
+    "cancion": "",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente, afinación grave",
+    "descripcion": "Pared ancha y con aire alrededor.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere ganancia 6 a 7, graves 6, medios 5, agudos 6 y presencia 5. Nombra un Soldano SLO-100 en el disco más reciente, y el VT40X trae ese modelo.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Deftones",
+        "url": "https://www.guitarchalk.com/deftones-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "PARED CON AIRE",
+      "amp": {
+        "model": "SL_OD",
+        "noiseReduction": 5.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 5,
+        "bass": 6,
+        "presence": 5,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 420,
+          "level": 1.5,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "gojira-ritmica-precisa",
+    "nombre": "Rítmica precisa",
+    "artista": "Gojira",
+    "cancion": "",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente, afinación grave",
+    "descripcion": "Preciso y percusivo, con ganancia medida.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: ampli EVH 5150 III con ganancia 4 a 5, graves 5 a 6, medios 5 a 6, agudos 6 a 7, presencia 6 y resonancia 4 a 5, más un empuje casi sin ganancia. El VT40X trae ese ampli.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Gojira",
+        "url": "https://www.guitarchalk.com/gojira-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RITMICA PRECISA",
+      "amp": {
+        "model": "ERUPT_III_CH3",
+        "noiseReduction": 7,
+        "gain": 5,
+        "treble": 6.5,
+        "middle": 5.5,
+        "bass": 5.5,
+        "presence": 6,
+        "resonance": 4.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 0.5,
+          "tone": 6,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "dream-theater-ritmica-progresiva",
+    "nombre": "Rítmica progresiva",
+    "artista": "Dream Theater",
+    "cancion": "",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina; mango para solos",
+    "descripcion": "Rítmica progresiva, apretada y con cuerpo.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para John Petrucci un Mesa JP-2C con ganancia 8, agudos 6, medios 4, graves 5 y presencia 3, con ecualizador en «V». Uso el Rectifier con esa forma.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: John Petrucci",
+        "url": "https://www.guitarchalk.com/dream-theater-john-petrucci-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RITMICA PROGRESI",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 6.5,
+        "gain": 7,
+        "treble": 6.5,
+        "middle": 4.5,
+        "bass": 5.5,
+        "presence": 4.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 0.5,
+          "tone": 6,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "dream-theater-solo-de-john-petrucci",
+    "nombre": "Solo de John Petrucci",
+    "artista": "Dream Theater",
+    "cancion": "",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el mango",
+    "descripcion": "Solo líquido con eco y sala.",
+    "certeza": "aproximado",
+    "equipo": "El sitio nombra un ampli Mesa y un eco TC Flashback, sin ajustes del eco. El sonido completo es una aproximación.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: John Petrucci",
+        "url": "https://www.guitarchalk.com/dream-theater-john-petrucci-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SOLO DE JOHN PET",
+      "amp": {
+        "model": "SL_OD",
+        "noiseReduction": 5,
+        "gain": 7,
+        "treble": 5.5,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 1.5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 480,
+          "level": 4,
+          "feedback": 3.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "muse-plug-in-baby",
+    "nombre": "Plug In Baby",
+    "artista": "Muse",
+    "cancion": "Plug In Baby",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Fuzz descontrolado y brillante.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World y MusicRadar: Matt Bellamy con un Z.Vex Fuzz Factory y un phaser lento y sutil. El ampli y las perillas son estimados.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar World: 50 momentos con efectos",
+        "url": "https://www.guitarworld.com/features/greatest-guitar-effects-moments"
+      }
+    ],
+    "program": {
+      "name": "PLUG IN BABY",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 5.5,
+        "gain": 5,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "FUZZ",
+        "enabled": true,
+        "params": {
+          "drive": 8,
+          "tone": 6.5,
+          "level": 5.5,
+          "treble": 6.5,
+          "middle": 6,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ORG_PHASER_1",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.2,
+          "resonance": 3,
+          "manual": 5,
+          "depth": 2.5
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  }
+]

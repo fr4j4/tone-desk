@@ -1,0 +1,914 @@
+[
+  {
+    "id": "stevie-ray-vaughan-pride-and-joy",
+    "nombre": "Pride and Joy",
+    "artista": "Stevie Ray Vaughan",
+    "cancion": "Pride and Joy",
+    "estilo": "Blues",
+    "guitarra": "Stratocaster, pastilla del medio; mango para el segundo solo",
+    "descripcion": "Shuffle de Texas: gordo, claro y con ataque.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Fender Vibroverb con volumen 6, agudos 5,5, medios 3 y graves 4, sin reverb, y un Tube Screamer con empuje 2 a 3 y tono 4. Aquí el nivel del pedal va más bajo que el 9 original, para evitar un salto de volumen.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Stevie Ray Vaughan en Pride and Joy",
+        "url": "https://www.guitarworld.com/artists/tonal-recall-part-1"
+      }
+    ],
+    "program": {
+      "name": "PRIDE AND JOY",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 6,
+        "treble": 5.5,
+        "middle": 4,
+        "bass": 4,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 2.5,
+          "tone": 4,
+          "level": 7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "stevie-ray-vaughan-lenny",
+    "nombre": "Lenny",
+    "artista": "Stevie Ray Vaughan",
+    "cancion": "Lenny",
+    "estilo": "Blues",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Balada limpia, con aire y brillo.",
+    "certeza": "aproximado",
+    "equipo": "Mismo tipo de Fender que Pride and Joy, sin pedal y con resorte. Es una aproximación: no encontré ajustes de esta grabación.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Stevie Ray Vaughan en Pride and Joy",
+        "url": "https://www.guitarworld.com/artists/tonal-recall-part-1"
+      }
+    ],
+    "program": {
+      "name": "LENNY",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 4,
+        "treble": 5.5,
+        "middle": 4.5,
+        "bass": 4.5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 4,
+          "time": 4.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "gary-moore-still-got-the-blues",
+    "nombre": "Still Got the Blues",
+    "artista": "Gary Moore",
+    "cancion": "Still Got the Blues",
+    "estilo": "Blues",
+    "guitarra": "Les Paul en el mango; puente para parte del solo",
+    "descripcion": "Solo cremoso, largo y muy expresivo.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall JTM45 con presencia 5, graves 3, medios 9 y agudos 7, y pedal Guv’nor con ganancia 7, graves 7, medios 10, agudos 8,5 y nivel 6. El VT40X trae un pedal británico parecido. La reverb es agregada.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Gary Moore en Still Got the Blues",
+        "url": "https://www.guitarworld.com/artists/the-secrets-behind-gary-moores-tone-on-still-got-the-blues"
+      }
+    ],
+    "program": {
+      "name": "STILL GOT THE BL",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 4,
+        "gain": 4.5,
+        "treble": 6.5,
+        "middle": 8.5,
+        "bass": 3.5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "BRIT_LEAD",
+        "enabled": true,
+        "params": {
+          "drive": 7,
+          "tone": 6,
+          "level": 6,
+          "treble": 7.5,
+          "middle": 8.5,
+          "bass": 6.5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4.5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "gary-moore-parisienne-walkways",
+    "nombre": "Parisienne Walkways",
+    "artista": "Gary Moore",
+    "cancion": "Parisienne Walkways",
+    "estilo": "Blues",
+    "guitarra": "Les Paul en el mango",
+    "descripcion": "La nota eterna: mucho sustain y mucha sala.",
+    "certeza": "aproximado",
+    "equipo": "Usa la base publicada para Still Got the Blues, con más ganancia, eco y sala. Es una aproximación propia.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Gary Moore en Still Got the Blues",
+        "url": "https://www.guitarworld.com/artists/the-secrets-behind-gary-moores-tone-on-still-got-the-blues"
+      }
+    ],
+    "program": {
+      "name": "PARISIENNE WALKW",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3.5,
+        "gain": 7.5,
+        "treble": 5.5,
+        "middle": 8,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "BRIT_LEAD",
+        "enabled": true,
+        "params": {
+          "drive": 5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 7,
+          "bass": 5.5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 450,
+          "level": 4,
+          "feedback": 3.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 5,
+          "time": 6.5,
+          "preDelayMs": 25,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "buddy-guy-damn-right-i-ve-got-the-blues",
+    "nombre": "Damn Right, I've Got the Blues",
+    "artista": "Buddy Guy",
+    "cancion": "Damn Right, I've Got the Blues",
+    "estilo": "Blues",
+    "guitarra": "Stratocaster, mango y puente",
+    "descripcion": "Fender antiguo gritando: agudo, seco y salvaje.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Fender Bassman de 1958 con presencia 12, medios 12, graves 2, agudos 11 y volumen 10, en una escala hasta 12, sin efectos. Aquí está pasado a escala de 10 y algo suavizado.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Buddy Guy en Damn Right, I've Got the Blues",
+        "url": "https://www.guitarworld.com/features/the-secrets-behind-buddy-guys-tone-on-damn-right-ive-got-the-blues"
+      }
+    ],
+    "program": {
+      "name": "DAMN RIGHT, I'VE",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 3,
+        "gain": 8,
+        "treble": 7.5,
+        "middle": 9,
+        "bass": 2,
+        "presence": 7.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "b-b-king-solo-de-b-b-king",
+    "nombre": "Solo de B.B. King",
+    "artista": "B.B. King",
+    "cancion": "",
+    "estilo": "Blues",
+    "guitarra": "Doble bobina, puente y mango juntas",
+    "descripcion": "Limpio redondo que canta con pocas notas.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Fender Twin con agudos 5, medios 7, graves 6 y reverb 3. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: B.B. King",
+        "url": "https://www.guitarchalk.com/b-b-king-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SOLO DE B.B. KIN",
+      "amp": {
+        "model": "DELUXE_CL_NORMAL",
+        "noiseReduction": 2,
+        "gain": 5,
+        "treble": 5,
+        "middle": 7,
+        "bass": 5.5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "gary-clark-jr-when-my-train-pulls-in",
+    "nombre": "When My Train Pulls In",
+    "artista": "Gary Clark Jr.",
+    "cancion": "When My Train Pulls In",
+    "estilo": "Blues",
+    "guitarra": "Pastilla P-90 en el puente",
+    "descripcion": "Blues moderno con fuzz grueso.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Fender Vibro-King con volumen 6, agudos 6, graves 3 y medios 5, reverb de resorte, fuzz con ganancia 2,5 y un overdrive. Solo cabe un pedal: queda el fuzz con más empuje.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Gary Clark Jr. en When My Train Pulls In",
+        "url": "https://www.guitarworld.com/artists/the-secrets-behind-gary-clark-jr-s-guitar-tone-on-when-my-train-pulls-in"
+      }
+    ],
+    "program": {
+      "name": "WHEN MY TRAIN PU",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 4,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 5,
+        "bass": 3.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FUZZ",
+        "enabled": true,
+        "params": {
+          "drive": 4.5,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "joe-bonamassa-solo-de-blues-rock",
+    "nombre": "Solo de blues rock",
+    "artista": "Joe Bonamassa",
+    "cancion": "",
+    "estilo": "Blues",
+    "guitarra": "Les Paul, mango para solos",
+    "descripcion": "Blues rock lleno de medios, con eco corto.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere ganancia 6, graves 5, medios 7, agudos 3 y presencia 6, con Tube Screamer y eco. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Joe Bonamassa",
+        "url": "https://www.guitarchalk.com/joe-bonamassa-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SOLO DE BLUES RO",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 3.5,
+        "gain": 6,
+        "treble": 4,
+        "middle": 7,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 2.5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 320,
+          "level": 2.5,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "allman-brothers-band-statesboro-blues",
+    "nombre": "Statesboro Blues",
+    "artista": "Allman Brothers Band",
+    "cancion": "Statesboro Blues",
+    "estilo": "Blues",
+    "guitarra": "Doble bobina en el puente, con slide",
+    "descripcion": "Slide de Duane Allman: Marshall lleno, sin pedales.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Marshall Super Lead con presencia 6, graves 7, medios 8, agudos 6 y volumen 8. Son ajustes del sitio, no de esta canción. Aquí la ganancia va más baja.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Duane Allman",
+        "url": "https://www.guitarchalk.com/duane-allman-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "STATESBORO BLUES",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 2.5,
+        "gain": 7,
+        "treble": 6,
+        "middle": 8,
+        "bass": 6,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "robin-trower-bridge-of-sighs",
+    "nombre": "Bridge of Sighs",
+    "artista": "Robin Trower",
+    "cancion": "Bridge of Sighs",
+    "estilo": "Blues",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Lento y pesado, con un giro hipnótico.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World y MusicRadar: Stratocaster, Marshall y Uni-Vibe con velocidad e intensidad cerca de la mitad. El phaser negro imita ese pedal.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 50 momentos con efectos",
+        "url": "https://www.guitarworld.com/features/greatest-guitar-effects-moments"
+      },
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "BRIDGE OF SIGHS",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3.5,
+        "gain": 6.5,
+        "treble": 5.5,
+        "middle": 6.5,
+        "bass": 5.5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 3.5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "BLK_PHASER",
+        "enabled": true,
+        "params": {
+          "speedHz": 1.5,
+          "resonance": 4,
+          "manual": 5,
+          "depth": 6.5
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "john-mayer-gravity",
+    "nombre": "Gravity",
+    "artista": "John Mayer",
+    "cancion": "Gravity",
+    "estilo": "Blues",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Limpio cálido que se rompe apenas al apretar.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar Chalk nombra amplis Dumble y Two-Rock, y pedales Ibanez TS10 y Klon Centaur. No da números. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: John Mayer",
+        "url": "https://www.guitarchalk.com/john-mayer-amp-settings-guitar/"
+      }
+    ],
+    "program": {
+      "name": "GRAVITY",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 4.5,
+        "treble": 5,
+        "middle": 4.5,
+        "bass": 5.5,
+        "presence": 4,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 2,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "robben-ford-solo-de-blues-y-jazz",
+    "nombre": "Solo de blues y jazz",
+    "artista": "Robben Ford",
+    "cancion": "",
+    "estilo": "Blues",
+    "guitarra": "Doble bobina o Telecaster",
+    "descripcion": "Solo de blues y jazz: suave, con notas muy claras.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: su ampli principal es un Dumble Overdrive Special, y sugiere eco de unos 116 ms, muy leve. El VT40X trae un modelo de ese ampli. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Robben Ford",
+        "url": "https://www.guitarchalk.com/robben-ford-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SOLO DE BLUES Y",
+      "amp": {
+        "model": "BOUTIQUE_OD",
+        "noiseReduction": 3,
+        "gain": 5.5,
+        "treble": 5.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 116,
+          "level": 2,
+          "feedback": 1,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "blues-para-practicar",
+    "nombre": "Blues para practicar",
+    "artista": "",
+    "cancion": "",
+    "estilo": "Blues",
+    "guitarra": "Mango para solos, puente para rítmica",
+    "descripcion": "Blues para practicar: se ensucia solo cuando tocas fuerte.",
+    "certeza": "aproximado",
+    "equipo": "Sonido propio de uso general. Parte de los amplis Fender que nombran las fuentes de esta sección.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Stevie Ray Vaughan en Pride and Joy",
+        "url": "https://www.guitarworld.com/artists/tonal-recall-part-1"
+      }
+    ],
+    "program": {
+      "name": "BLUES PARA PRACT",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 2,
+        "gain": 5,
+        "treble": 5.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]

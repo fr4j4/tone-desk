@@ -1,0 +1,562 @@
+[
+  {
+    "id": "metallica-sad-but-true",
+    "nombre": "Sad But True",
+    "artista": "Metallica",
+    "cancion": "Sad But True",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina en el puente, afinación un tono abajo",
+    "descripcion": "Pesado y ancho, con graves enormes.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Mesa/Boogie Mark IIC++ con agudos 5, graves 2, medios 0, presencia 3 y ganancia 6, más varios ecualizadores que levantan graves y agudos. El VT40X no trae Mark: uso el Rectifier y copio la curva final.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: James Hetfield en Sad But True",
+        "url": "https://www.guitarworld.com/gear/secrets-behind-metallica-sad-but-true"
+      }
+    ],
+    "program": {
+      "name": "SAD BUT TRUE",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 6.5,
+        "gain": 7,
+        "treble": 6.5,
+        "middle": 3.5,
+        "bass": 6.5,
+        "presence": 4.5,
+        "resonance": 7,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 0.5,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "metallica-master-of-puppets",
+    "nombre": "Master of Puppets",
+    "artista": "Metallica",
+    "cancion": "Master of Puppets",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Thrash seco, para púa hacia abajo sin parar.",
+    "certeza": "aproximado",
+    "equipo": "No encontré ajustes publicados de esta grabación. Parto del estilo de Sad But True, con menos graves y más ataque.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: James Hetfield en Sad But True",
+        "url": "https://www.guitarworld.com/gear/secrets-behind-metallica-sad-but-true"
+      }
+    ],
+    "program": {
+      "name": "MASTER OF PUPPET",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 7,
+        "gain": 7,
+        "treble": 7,
+        "middle": 4,
+        "bass": 5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 0.5,
+          "tone": 6.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "metallica-nothing-else-matters",
+    "nombre": "Nothing Else Matters",
+    "artista": "Metallica",
+    "cancion": "Nothing Else Matters",
+    "estilo": "Metal clásico",
+    "guitarra": "Mango",
+    "descripcion": "Arpegios limpios y anchos.",
+    "certeza": "aproximado",
+    "equipo": "No encontré ajustes publicados. Guitar World sí cuenta que en otra balada del grupo usaron un Roland JC-120 con chorus; el sonido parte de ahí.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 50 momentos con efectos",
+        "url": "https://www.guitarworld.com/features/greatest-guitar-effects-moments"
+      }
+    ],
+    "program": {
+      "name": "NOTHING ELSE MAT",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 2.5,
+        "treble": 6.5,
+        "middle": 4.5,
+        "bass": 5.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.6,
+          "depth": 4.5,
+          "manual": 5,
+          "mix": 3.5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 4.5,
+          "time": 5.5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "megadeth-riffs-de-thrash",
+    "nombre": "Riffs de thrash",
+    "artista": "Megadeth",
+    "cancion": "",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Riffs veloces y afilados de Dave Mustaine.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para el JCM800 de los primeros discos ganancia 7 a 8, graves 4, medios 6, agudos 7 y presencia 6, con un overdrive de empuje. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Dave Mustaine",
+        "url": "https://www.guitarchalk.com/megadeth-dave-mustaine-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RIFFS DE THRASH",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 6.5,
+        "gain": 7.5,
+        "treble": 7,
+        "middle": 6,
+        "bass": 4,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 1,
+          "tone": 6,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "iron-maiden-melodias-de-dave-murray",
+    "nombre": "Melodías de Dave Murray",
+    "artista": "Iron Maiden",
+    "cancion": "",
+    "estilo": "Metal clásico",
+    "guitarra": "Mango para las melodías; doble bobina o Stratocaster",
+    "descripcion": "Melodías a dos guitarras: claras, con cuerpo y algo de eco.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para Dave Murray ganancia 8, graves 6, medios 7,5, agudos 6,5, presencia 6 y resonancia 5 en un Marshall moderno. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Dave Murray",
+        "url": "https://www.guitarchalk.com/dave-murray-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "MELODIAS DE DAVE",
+      "amp": {
+        "model": "BRIT_VM",
+        "noiseReduction": 4.5,
+        "gain": 6.5,
+        "treble": 6.5,
+        "middle": 7.5,
+        "bass": 5.5,
+        "presence": 6,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 360,
+          "level": 2.5,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "pantera-riffs-de-dimebag",
+    "nombre": "Riffs de Dimebag",
+    "artista": "Pantera",
+    "cancion": "",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina potente en el puente",
+    "descripcion": "Riffs como sierra: agudos altos y medios hundidos.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para Dimebag Darrell un Randall de transistores con ganancia 10, graves 6, medios 3, agudos 8 y presencia 7. El VT40X no trae Randall: uso el EVH y menos ganancia.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Dimebag Darrell",
+        "url": "https://www.guitarchalk.com/dimebag-darrell-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RIFFS DE DIMEBAG",
+      "amp": {
+        "model": "ERUPT_III_CH3",
+        "noiseReduction": 7.5,
+        "gain": 7.5,
+        "treble": 7.5,
+        "middle": 3,
+        "bass": 6,
+        "presence": 6.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 0.5,
+          "tone": 6.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "FLANGER",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.2,
+          "depth": 2,
+          "manual": 5,
+          "lowCut": false,
+          "highCut": false,
+          "resonance": 2
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "sepultura-groove-pesado",
+    "nombre": "Groove pesado",
+    "artista": "Sepultura",
+    "cancion": "",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Pesado y rítmico, con medios bajos.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere ganancia 7,5, graves 6,5, medios 4, agudos 6 y presencia 5 en un preamplificador Mesa. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Sepultura",
+        "url": "https://www.guitarchalk.com/sepultura-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "GROOVE PESADO",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 7,
+        "gain": 7,
+        "treble": 6,
+        "middle": 4,
+        "bass": 6.5,
+        "presence": 5,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 1.5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "entombed-drowned",
+    "nombre": "Drowned",
+    "artista": "Entombed",
+    "cancion": "Drowned",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina en el puente, afinación muy grave",
+    "descripcion": "La motosierra sueca del death metal.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: pedal Boss HM-2 con todo al máximo en un combo Peavey. El VT40X no trae ese pedal: uso la distorsión gruesa con agudos y graves altos.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "DROWNED",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 7.5,
+        "gain": 5,
+        "treble": 7,
+        "middle": 5,
+        "bass": 6,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FAT_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 8,
+          "tone": 7.5,
+          "level": 5.5,
+          "treble": 8,
+          "middle": 6,
+          "bass": 7.5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  }
+]

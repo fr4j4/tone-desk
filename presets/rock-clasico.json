@@ -1,0 +1,1690 @@
+[
+  {
+    "id": "black-sabbath-iron-man",
+    "nombre": "Iron Man",
+    "artista": "Black Sabbath",
+    "cancion": "Iron Man",
+    "estilo": "Rock clásico",
+    "guitarra": "Gibson SG, pastilla del puente",
+    "descripcion": "El origen del metal: puro medio y agudo, con graves en cero.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Laney Supergroup con presencia 10, graves 0, medios 10, agudos 10 y ganancia 10, y un treble booster delante. El VT40X no trae Laney: uso un Marshall, con valores menos extremos.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Tony Iommi en Iron Man",
+        "url": "https://www.guitarworld.com/artists/tonal-recall-part-1"
+      }
+    ],
+    "program": {
+      "name": "IRON MAN",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4,
+        "gain": 7.5,
+        "treble": 7,
+        "middle": 8.5,
+        "bass": 2,
+        "presence": 7,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 4.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "led-zeppelin-whole-lotta-love",
+    "nombre": "Whole Lotta Love",
+    "artista": "Led Zeppelin",
+    "cancion": "Whole Lotta Love",
+    "estilo": "Rock clásico",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Riff cortante con un poco de fuzz.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: Les Paul por amplis Vox y Rickenbacker de transistores, probablemente con un fuzz Tone Bender. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 sonidos del rock clásico",
+        "url": "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "WHOLE LOTTA LOVE",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3,
+        "gain": 5.5,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FUZZ",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5.5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "led-zeppelin-riffs-de-jimmy-page",
+    "nombre": "Riffs de Jimmy Page",
+    "artista": "Led Zeppelin",
+    "cancion": "",
+    "estilo": "Rock clásico",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Marshall abierto y grande para riffs de Jimmy Page.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk propone ganancia 5, graves 8, medios 6, agudos 8, presencia 8 y reverb 4, y aclara que es su punto de partida, no el de Page. Aquí los graves van más bajos.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Jimmy Page",
+        "url": "https://www.guitarchalk.com/jimmy-page-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RIFFS DE JIMMY P",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 2.5,
+        "gain": 5.5,
+        "treble": 7,
+        "middle": 6,
+        "bass": 6,
+        "presence": 6.5,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "cream-sunshine-of-your-love",
+    "nombre": "Sunshine of Your Love",
+    "artista": "Cream",
+    "cancion": "Sunshine of Your Love",
+    "estilo": "Rock clásico",
+    "guitarra": "Doble bobina en el mango, con el tono de la guitarra casi cerrado",
+    "descripcion": "El «tono de mujer» de Clapton: oscuro, grueso y cantado.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World y MusicRadar: Gibson SG o Les Paul en Marshall Super Lead, con el tono de la guitarra bajado. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 sonidos del rock clásico",
+        "url": "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "SUNSHINE OF YOUR",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 3,
+        "gain": 8,
+        "treble": 5,
+        "middle": 7,
+        "bass": 5,
+        "presence": 4,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "john-mayall-con-eric-clapton-hideaway",
+    "nombre": "Hideaway",
+    "artista": "John Mayall con Eric Clapton",
+    "cancion": "Hideaway",
+    "estilo": "Rock clásico",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Blues rock británico: crujido dulce que responde a la mano.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Les Paul en un combo Marshall Bluesbreaker, con volumen 7, graves 5, medios 6, agudos 7 y presencia 6 sugeridos por el sitio. Aquí uso el Marshall 1959.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Eric Clapton",
+        "url": "https://www.guitarchalk.com/eric-clapton-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "HIDEAWAY",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 2.5,
+        "gain": 5.5,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "jimi-hendrix-voodoo-child-slight-return",
+    "nombre": "Voodoo Child (Slight Return)",
+    "artista": "Jimi Hendrix",
+    "cancion": "Voodoo Child (Slight Return)",
+    "estilo": "Rock clásico",
+    "guitarra": "Stratocaster, mango y puente",
+    "descripcion": "Fuzz y Marshall a punto de desbordarse.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar y Guitar World: Stratocaster, Fuzz Face, wah y Marshall al máximo. El VT40X no trae wah. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar World: 25 sonidos del rock clásico",
+        "url": "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "VOODOO CHILD (SL",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FUZZ",
+        "enabled": true,
+        "params": {
+          "drive": 5.5,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "jimi-hendrix-little-wing",
+    "nombre": "Little Wing",
+    "artista": "Jimi Hendrix",
+    "cancion": "Little Wing",
+    "estilo": "Rock clásico",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Limpio cálido con giro lento y resorte.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk nombra Stratocaster, Marshall y Uni-Vibe entre su equipo. El phaser negro imita ese giro; todo lo demás es estimado.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Jimi Hendrix",
+        "url": "https://www.guitarchalk.com/jimi-hendrix-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "LITTLE WING",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 5.5,
+        "middle": 5.5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "BLK_PHASER",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.6,
+          "resonance": 3,
+          "manual": 5,
+          "depth": 5
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "jeff-beck-freeway-jam",
+    "nombre": "Freeway Jam",
+    "artista": "Jeff Beck",
+    "cancion": "Freeway Jam",
+    "estilo": "Rock clásico",
+    "guitarra": "Stratocaster en el puente",
+    "descripcion": "Medios marcados y un empuje de pedal. Se controla con el volumen de la guitarra.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: ampli Ampeg VT-40 con volumen 7, agudos 6, medios 8 y graves 2, y pedal Colorsound con empuje 6, agudos 4 y graves 6. Uso un Marshall, porque el VT40X no trae Ampeg.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Jeff Beck en Freeway Jam",
+        "url": "https://www.guitarworld.com/features/jeff-beck-freeway-jam-guitar-tone"
+      }
+    ],
+    "program": {
+      "name": "FREEWAY JAM",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 3,
+        "gain": 5.5,
+        "treble": 6,
+        "middle": 8,
+        "bass": 2.5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 5.5,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 4,
+          "middle": 5,
+          "bass": 6
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-who-won-t-get-fooled-again",
+    "nombre": "Won't Get Fooled Again",
+    "artista": "The Who",
+    "cancion": "Won't Get Fooled Again",
+    "estilo": "Rock clásico",
+    "guitarra": "Doble bobina de poca salida en el puente",
+    "descripcion": "Acordes enormes, de un Fender antiguo al máximo.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Fender Bandmaster de 1959 con volumen 10, agudos 7, graves 5 y presencia 5, en una escala hasta 12. Aquí está pasado a escala de 10 en el Fender Bassman.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Pete Townshend en Won't Get Fooled Again",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-pete-townshends-tone-on-the-whos-wont-get-fooled-again"
+      }
+    ],
+    "program": {
+      "name": "WON'T GET FOOLED",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 2.5,
+        "gain": 8,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 4,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "faces-stay-with-me",
+    "nombre": "Stay with Me",
+    "artista": "Faces",
+    "cancion": "Stay with Me",
+    "estilo": "Rock clásico",
+    "guitarra": "Doble bobina en el puente; suena mejor con slide",
+    "descripcion": "Crujido de Ron Wood, ideal para slide y afinación abierta.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Hiwatt DR103 con graves 5, agudos 5, medios 7 y presencia 4, y un empuje incluido en la guitarra. Uso un Marshall y el overdrive dorado como ese empuje.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Ron Wood en Stay with Me",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-ron-woods-crunchy-tone-on-the-faces-stay-with-me"
+      }
+    ],
+    "program": {
+      "name": "STAY WITH ME",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2.5,
+        "gain": 7,
+        "treble": 5.5,
+        "middle": 7,
+        "bass": 5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 2,
+          "tone": 5,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "blue-oyster-cult-don-t-fear-the-reaper",
+    "nombre": "(Don't Fear) The Reaper",
+    "artista": "Blue Öyster Cult",
+    "cancion": "(Don't Fear) The Reaper",
+    "estilo": "Rock clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "El arpegio: limpio con cuerpo, algo de placa y eco corto.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: combo Music Man con volumen 4, agudos 6, medios 8, graves 3 y brillo activado, más placa y eco de cinta leve. Uso el Fender Deluxe, el más parecido.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Don't Fear the Reaper",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-the-guitar-tone-on-blue-oyster-cults-dont-fear-the-reaper"
+      }
+    ],
+    "program": {
+      "name": "(DON'T FEAR) THE",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 4,
+        "treble": 6,
+        "middle": 8,
+        "bass": 3,
+        "presence": 4,
+        "resonance": 4.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 110,
+          "level": 2.5,
+          "feedback": 1,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "mountain-mississippi-queen",
+    "nombre": "Mississippi Queen",
+    "artista": "Mountain",
+    "cancion": "Mississippi Queen",
+    "estilo": "Rock clásico",
+    "guitarra": "Una sola pastilla gruesa (P-90), tocando cerca del mango",
+    "descripcion": "Gordo, sencillo y con sustain.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: Les Paul Junior en un Marshall de 50 W, sin efectos. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 sonidos del rock clásico",
+        "url": "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "MISSISSIPPI QUEE",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3,
+        "gain": 7.5,
+        "treble": 5.5,
+        "middle": 7.5,
+        "bass": 5.5,
+        "presence": 5,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "free-all-right-now",
+    "nombre": "All Right Now",
+    "artista": "Free",
+    "cancion": "All Right Now",
+    "estilo": "Rock clásico",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Seco y abierto: acordes con aire entre golpes.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: Les Paul en un Marshall, sin efectos. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 sonidos del rock clásico",
+        "url": "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "ALL RIGHT NOW",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 2,
+        "gain": 5.5,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "david-bowie-moonage-daydream",
+    "nombre": "Moonage Daydream",
+    "artista": "David Bowie",
+    "cancion": "Moonage Daydream",
+    "estilo": "Rock clásico",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Solo dramático de Mick Ronson, con medios que cantan.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: Les Paul Custom, fuzz Tone Bender, wah a medio pisar y Marshall. Los medios altos reemplazan al wah, que el VT40X no trae.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 sonidos del rock clásico",
+        "url": "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "MOONAGE DAYDREAM",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4,
+        "gain": 6.5,
+        "treble": 5,
+        "middle": 8,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": true,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FUZZ",
+        "enabled": true,
+        "params": {
+          "drive": 4.5,
+          "tone": 4.5,
+          "level": 5.5,
+          "treble": 4,
+          "middle": 7.5,
+          "bass": 4
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 400,
+          "level": 4,
+          "feedback": 3.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 4,
+          "time": 5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "zz-top-la-grange",
+    "nombre": "La Grange",
+    "artista": "ZZ Top",
+    "cancion": "La Grange",
+    "estilo": "Rock clásico",
+    "guitarra": "Stratocaster, posición intermedia",
+    "descripcion": "Boogie seco y crujiente.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: Stratocaster de 1955 directa a un Marshall Super Lead, sin efectos. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 sonidos del rock clásico",
+        "url": "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "LA GRANGE",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 2.5,
+        "gain": 6,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "zz-top-texas-en-vivo",
+    "nombre": "Texas en vivo",
+    "artista": "ZZ Top",
+    "cancion": "",
+    "estilo": "Rock clásico",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "El sonido en vivo de Billy Gibbons: grueso y redondo.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un JCM900 con ganancia 5 a 6, graves 10, medios 7, agudos 4 y presencia 6. Aquí uso el JCM800 y menos graves.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Billy Gibbons",
+        "url": "https://www.guitarchalk.com/billy-gibbons-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "TEXAS EN VIVO",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 3,
+        "gain": 6,
+        "treble": 4.5,
+        "middle": 7,
+        "bass": 7,
+        "presence": 5.5,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 120,
+          "level": 2,
+          "feedback": 0.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-tie-your-mother-down",
+    "nombre": "Tie Your Mother Down",
+    "artista": "Queen",
+    "cancion": "Tie Your Mother Down",
+    "estilo": "Rock clásico",
+    "guitarra": "Puente y medio juntas; baja el volumen de la guitarra para limpiar",
+    "descripcion": "Vox al máximo con empuje de agudos: rasposo y elegante.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Vox AC30 con volumen 10 y el corte de agudos en 0, y un Rangemaster siempre encendido en 10. Aquí el empuje va más bajo para que el salto de volumen sea menor.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Brian May en Tie Your Mother Down",
+        "url": "https://www.guitarworld.com/artists/the-secrets-behind-brian-mays-guitar-sound-on-queens-tie-your-mother-down"
+      }
+    ],
+    "program": {
+      "name": "TIE YOUR MOTHER",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 3,
+        "gain": 8,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-brighton-rock",
+    "nombre": "Brighton Rock",
+    "artista": "Queen",
+    "cancion": "Brighton Rock",
+    "estilo": "Rock clásico",
+    "guitarra": "Puente y medio juntas",
+    "descripcion": "El solo a varias voces: eco fuerte, de casi un segundo.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: AC30, treble booster y eco de unos 800 ms, con una repetición fuerte. Las demás perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 50 momentos con efectos",
+        "url": "https://www.guitarworld.com/features/greatest-guitar-effects-moments"
+      },
+      {
+        "titulo": "Guitar World: Brian May en Tie Your Mother Down",
+        "url": "https://www.guitarworld.com/artists/the-secrets-behind-brian-mays-guitar-sound-on-queens-tie-your-mother-down"
+      }
+    ],
+    "program": {
+      "name": "BRIGHTON ROCK",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 3,
+        "gain": 7,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 800,
+          "level": 7,
+          "feedback": 0.5,
+          "tone": 7,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-rolling-stones-i-can-t-get-no-satisfaction",
+    "nombre": "(I Can’t Get No) Satisfaction",
+    "artista": "The Rolling Stones",
+    "cancion": "(I Can’t Get No) Satisfaction",
+    "estilo": "Rock clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "El riff con fuzz, áspero y zumbón.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World y MusicRadar: Keith Richards con un fuzz Maestro FZ-1. El ampli y las perillas son estimados.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 sonidos del rock clásico",
+        "url": "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "(I CANT GET NO)",
+      "amp": {
+        "model": "DELUXE_CL_NORMAL",
+        "noiseReduction": 4,
+        "gain": 4,
+        "treble": 5.5,
+        "middle": 6,
+        "bass": 4.5,
+        "presence": 4,
+        "resonance": 4.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FUZZ",
+        "enabled": true,
+        "params": {
+          "drive": 6,
+          "tone": 6,
+          "level": 5.5,
+          "treble": 6,
+          "middle": 5.5,
+          "bass": 3.5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-rolling-stones-brown-sugar",
+    "nombre": "Brown Sugar",
+    "artista": "The Rolling Stones",
+    "cancion": "Brown Sugar",
+    "estilo": "Rock clásico",
+    "guitarra": "Telecaster en el puente, con afinación abierta en sol",
+    "descripcion": "Rítmica de Keith Richards: brillante, apenas sucia.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Fender Twin con agudos 7, medios 5, graves 4, reverb 3 y brillo activado. Son ajustes del sitio, no de esta canción.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Keith Richards",
+        "url": "https://www.guitarchalk.com/keith-richards-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "BROWN SUGAR",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 2,
+        "gain": 5.5,
+        "treble": 7,
+        "middle": 5,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-beatles-guitarras-de-george-harrison",
+    "nombre": "Guitarras de George Harrison",
+    "artista": "The Beatles",
+    "cancion": "",
+    "estilo": "Rock clásico",
+    "guitarra": "Guitarra de caja o Stratocaster",
+    "descripcion": "Limpio brillante con un hilo de suciedad.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para George Harrison un Vox AC30 con ganancia 3, graves 6, medios 6, agudos 6, presencia 4 y reverb 3. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: George Harrison",
+        "url": "https://www.guitarchalk.com/george-harrison-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "GUITARRAS DE GEO",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5.5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 4,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "lynyrd-skynyrd-sweet-home-alabama",
+    "nombre": "Sweet Home Alabama",
+    "artista": "Lynyrd Skynyrd",
+    "cancion": "Sweet Home Alabama",
+    "estilo": "Rock clásico",
+    "guitarra": "Stratocaster, posición intermedia",
+    "descripcion": "Limpio con chasquido y un poco de grano.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk nombra Marshall y Fender Twin, y sugiere para el Twin graves 4, medios 6, agudos 6 y reverb 3. No dice cuál se usó aquí.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Lynyrd Skynyrd",
+        "url": "https://www.guitarchalk.com/lynyrd-skynyrd-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SWEET HOME ALABA",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 4,
+        "presence": 4.5,
+        "resonance": 4.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 4,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "focus-hocus-pocus",
+    "nombre": "Hocus Pocus",
+    "artista": "Focus",
+    "cancion": "Hocus Pocus",
+    "estilo": "Rock clásico",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Riff veloz con mucho agudo y el pedal como distorsión.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: ampli Fender Super Showman con agudos 9, medios 7, graves 3 y volumen 7, y un pedal Colorsound que da la suciedad. Uso el Fender Bassman y el treble booster.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Jan Akkerman en Hocus Pocus",
+        "url": "https://www.guitarworld.com/features/the-secrets-behind-jan-akkermans-guitar-tone-on-hocus-pocus-by-focus"
+      }
+    ],
+    "program": {
+      "name": "HOCUS POCUS",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 3.5,
+        "gain": 7,
+        "treble": 8,
+        "middle": 7,
+        "bass": 3,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 5.5,
+          "tone": 6.5,
+          "level": 6,
+          "treble": 7,
+          "middle": 5,
+          "bass": 2.5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "pat-travers-boom-boom-out-go-the-lights",
+    "nombre": "Boom Boom (Out Go the Lights)",
+    "artista": "Pat Travers",
+    "cancion": "Boom Boom (Out Go the Lights)",
+    "estilo": "Rock clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Blues rock en vivo, con phaser rápido.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall 1987 con presencia 6, graves 4, medios 8, agudos 7 y volumen 8,5, y phaser MXR en velocidad 5,5. También usaba otros efectos que aquí no caben.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Pat Travers en Boom Boom",
+        "url": "https://www.guitarworld.com/artists/the-secrets-behind-pat-travers-guitar-tone-on-boom-boom-out-go-the-lights"
+      }
+    ],
+    "program": {
+      "name": "BOOM BOOM (OUT G",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3.5,
+        "gain": 7.5,
+        "treble": 7,
+        "middle": 8,
+        "bass": 4,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ORG_PHASER_2",
+        "enabled": true,
+        "params": {
+          "speedHz": 1.2,
+          "resonance": 4,
+          "manual": 5,
+          "depth": 4.5
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]

@@ -59,6 +59,7 @@ La biblioteca y las copias quedan en `data/`, y los respaldos propios en `person
 
 ## Documentación
 
+- [Biblioteca de presets](docs/presets.md): sonidos de artistas y canciones, con sus fuentes.
 - [El ampli](docs/ampli.md)
 - [El protocolo](docs/protocolo.md)
 - [Diseño y seguridad](docs/diseno.md)
