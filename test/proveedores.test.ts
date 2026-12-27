@@ -364,6 +364,7 @@ paso({step_index:50,step_type:'agent_response',text_delta:r.join(' ')});fin(r.jo
   assert.ok(s.permissions.allow.every((x: string) => /^mcp\(ampli\/[a-z_]+\)$/.test(x)));
   assert.ok(!v.args.some((x: string) => /dangerously|menos graves/.test(x)));
   assert.match(v.agente, /excludeDefaultComponents: true\ninheritMcp: false/);
+  assert.match(v.agente, /ServerName "ampli"[^\n]*ajustar/);
   assert.equal(v.env.GEMINI_API_KEY, undefined);
   assert.deepEqual(readdirSync(path.join(dir, 'agy-carpeta', '.agents', 'agents')), [], 'no deja agentes');
 });
@@ -380,6 +381,12 @@ test('antigravity: se detiene si usa algo más, o si no toma el agente de la app
   assert.match((await con(`paso({step_index:1,step_type:'agent_response',text_delta:'x'});seguir();`)).detalle!, /no aceptó los límites/);
   assert.match((await con(`init(BASE);paso({step_index:1,step_type:'tool',tool_name:'write_file'});seguir();`)).detalle!, /write_file/);
   assert.match((await con(`init(BASE);paso({step_index:1,step_type:'tool',tool_name:'call_mcp_tool',tool_info:{parameters:{ServerName:'otro',ToolName:'x'}}});seguir();`)).detalle!, /otro\/x/);
+  // Una herramienta nuestra con el servidor mal escrito: el programa la rechaza y puede corregirse, pero no sin fin ni si llegara a funcionar.
+  const mal = (n: number, x: string) => `paso({step_index:${n},step_type:'tool',tool_name:'call_mcp_tool',tool_info:{parameters:{ServerName:'vt40x',ToolName:'ajustar'}},${x}});`;
+  const no = "state:'ERROR',error:'not enabled'";
+  assert.equal((await con(`init(BASE);${mal(1, "state:'ACTIVE'")}${mal(1, no)}${mal(2, no)}fin('listo');`)).texto, 'listo');
+  assert.match((await con(`init(BASE);${mal(1, "state:'DONE'")}seguir();`)).detalle!, /vt40x\/ajustar/);
+  assert.match((await con(`init(BASE);${[1, 2, 3, 4].map((n) => mal(n, no)).join('')}seguir();`)).detalle!, /vt40x\/ajustar/);
   assert.equal((await con(`fin('listo');`)).fallo, 'otro', 'sin revisión no vale');
   assert.equal((await con(`init(BASE);fin('','ERROR','Quota exceeded');process.exitCode=1;`)).fallo, 'limite');
   assert.match((await con(`console.error('authentication required');process.exitCode=1;`)).detalle!, /agy login/);

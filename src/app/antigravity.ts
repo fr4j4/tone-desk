@@ -21,6 +21,7 @@ const SIN_LIMITE = 'Antigravity CLI no aceptó los límites de esta app y lo det
 const SERVIDOR = 'ampli', BUSCAR = 'search_web';
 /** No se pueden quitar, y solo alcanzan lo que ofrece nuestra propia puerta o tareas que aquí no existen. */
 const PROPIAS = ['call_mcp_tool', 'list_resources', 'read_resource', 'manage_task'];
+const EQUIVOCADAS = 3;
 const PUENTE = fileURLToPath(new URL('./puente-mcp.js', import.meta.url));
 
 export const reglas = (herramientas: readonly string[]) => ({
@@ -30,13 +31,19 @@ export const reglas = (herramientas: readonly string[]) => ({
   },
 });
 
-export function agente(nombre: string, p: Pick<Pedido, 'instrucciones' | 'web'>, puerta: string): string {
+/** El programa no le dice al modelo cómo se llama el servidor: sin esto lo adivina, y falla. */
+const comoUsarlas = (p: Pick<Pedido, 'herramientas' | 'web'>) => [
+  `Tus herramientas del ampli están en el servidor MCP «${SERVIDOR}», y no hay otro. Úsalas con call_mcp_tool, siempre con ServerName "${SERVIDOR}" y en ToolName uno de estos nombres: ${p.herramientas.join(', ')}.`,
+  ...(p.web ? [`Cuando busques con ${BUSCAR}, escribe en tu respuesta la dirección completa (https://…), sin formato de enlace, de las páginas en que te basaste. Solo direcciones que hayan salido en la búsqueda: no inventes ninguna.`] : []),
+].join('\n');
+
+export function agente(nombre: string, p: Pick<Pedido, 'instrucciones' | 'web' | 'herramientas'>, puerta: string): string {
   const s = JSON.stringify;
   return ['---', `name: ${nombre}`, 'description: Asistente del ampli', 'mainAgent: true', 'subagent: false',
     'excludeDefaultComponents: true', 'inheritMcp: false', 'inheritCustomizations: false', 'commandExecutionPolicy: off',
     `tools: ${s(p.web ? [BUSCAR] : [])}`,
     'mcpServers:', `  - name: ${SERVIDOR}`, `    command: ${s(process.execPath)}`, `    args: ${s([PUENTE, puerta])}`,
-    '---', '', p.instrucciones, ''].join('\n');
+    '---', '', p.instrucciones, '', comoUsarlas(p), ''].join('\n');
 }
 
 export function argumentos(nombre: string, herramientas: readonly string[], modelo: string): string[] {
@@ -96,6 +103,7 @@ export class Antigravity implements Proveedor {
   private async turno(programa: string, nombre: string, p: Pedido, alSuceder: (s: Suceso) => void): Promise<Resultado> {
     const permitida = (t: string) => PROPIAS.includes(t) || (p.web && t === BUSCAR) || p.herramientas.some((h) => t === `mcp_${SERVIDOR}_${h}`);
     let texto = '', parte: unknown, revisado = false, vistas = '';
+    const equivocadas = new Set<unknown>();
     let fin: { status?: string; response?: string; error?: unknown } | null = null;
     const r = await correr(programa, argumentos(nombre, p.herramientas, this.opciones.modelo ?? ''), {
       cwd: this.carpeta, env: entornoBase(this.env), signal: p.signal, limiteMs: this.opciones.limiteMs ?? p.limiteMs ?? 150_000,
@@ -118,7 +126,13 @@ export class Antigravity implements Proveedor {
         } else if (s.step_type === 'tool') {
           const t = String(s.tool_name ?? s.tool_info?.name ?? ''), args = s.tool_info?.parameters ?? {};
           if (!permitida(t)) return deMas(t);
-          if (t === 'call_mcp_tool' && args.ServerName !== undefined && args.ServerName !== SERVIDOR) return deMas(`${args.ServerName}/${args.ToolName}`);
+          if (t === 'call_mcp_tool' && args.ServerName !== undefined && args.ServerName !== SERVIDOR) {
+            // Pidió una de las nuestras con otro servidor, que no existe: el programa la rechaza y el modelo puede corregirse.
+            equivocadas.add(s.step_index);
+            const hecha = s.state === 'DONE' && !(s.error ?? s.tool_info?.error);
+            if (hecha || equivocadas.size > EQUIVOCADAS || !p.herramientas.includes(args.ToolName)) return deMas(`${args.ServerName}/${args.ToolName}`);
+            return;
+          }
           if (t === BUSCAR && s.state === 'DONE') {
             const salida = typeof s.tool_info?.output === 'string' ? s.tool_info.output : JSON.stringify(s.tool_info?.output ?? '');
             for (const url of new Set<string>(salida.match(/https?:\/\/[^\s"'<>()[\]\\]+/g) ?? [])) { const f = fuenteDe(url, '', false); if (f) alSuceder({ tipo: 'fuente', fuente: f }); }
