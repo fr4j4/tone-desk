@@ -264,12 +264,17 @@ body { display: grid; height: var(--alto); overflow: hidden; grid-template: "cab
 #ia-form { display: flex; align-items: flex-end; gap: .4rem; padding: 3px; border: 1px solid var(--borde-2); border-radius: 23px; background: var(--fondo); }
 #ia-form:focus-within { border-color: #fff; }
 #ia-form textarea { flex: 1; min-width: 0; height: 38px; min-height: 38px; resize: none; border: 0; background: none; padding: .45rem .3rem .3rem .85rem; outline: 0; box-shadow: none; line-height: 1.3; scrollbar-width: none; }
+#ia-form textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .enviar { width: 38px; height: 38px; border-radius: 50%; background: var(--claro); color: #17181a; }
 .microfono { width: 38px; height: 38px; border-radius: 50%; }
 .microfono.grabando { background: #c8372d; color: #fff; }
 .voz { flex: 1; min-width: 0; display: flex; align-items: center; gap: .5rem; height: 38px; padding-left: .85rem; }
 .voz > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .voz-nivel { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #e2564b; transition: transform .08s linear; }
+.conversando { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin-bottom: .55rem; padding: .55rem .6rem .5rem .85rem; border-radius: 12px; background: var(--panel-2); }
+.conversando b { flex: 1; font: 600 1rem/1.2 var(--rotulo); }
+.conversando .boton { border-color: var(--borde-2); }
+.conversando .casilla { flex-basis: 100%; margin: 0; font-size: .92rem; }
 #dic-avance { width: 100%; height: 8px; margin-top: .8rem; accent-color: #6fce7f; }
 .detener { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--borde-2); }
 .enviar:hover { background: #fff; }

@@ -9,11 +9,13 @@ const MAXIMO_S = 60, FRECUENCIA = 16000, FRECUENCIA_MAX = 48000;
 const puedeOir = () => window.isSecureContext && !!navigator.mediaDevices?.getUserMedia && !!window.AudioWorkletNode;
 const MOTIVOS = { NotAllowedError: () => _('El navegador no tiene permiso para usar el micrófono. Permítelo en el icono junto a la dirección de la página.'), NotFoundError: () => _('No encuentro ningún micrófono en este PC.'), NotReadableError: () => _('Otro programa está usando el micrófono, o el sistema no deja abrirlo.') };
 
-export function iniciarDictado({ pedir, avisar, abrirConfig, crecer, enviar }) {
+const unir = (bloques, largo) => { const todo = new Int16Array(largo); let i = 0; for (const b of bloques) { todo.set(b, i); i += b.length; } return todo; };
+
+export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, enviar }) {
   const revisar = $('dic-revisar');
   revisar.checked = localStorage.getItem('dictado-revisar') === 'si';
   revisar.addEventListener('change', () => localStorage.setItem('dictado-revisar', revisar.checked ? 'si' : 'no'));
-  let dictado = null, fase = 'reposo', grabacion = null, vez = 0;
+  let dictado = null, conversacion = null, viva = null, fase = 'reposo', grabacion = null, vez = 0;
 
   /** Chrome convierte a 16000 por su cuenta; donde no se pueda, se envía como llega y convierte el servidor. */
   async function escuchar(flujo) {
@@ -42,7 +44,7 @@ export function iniciarDictado({ pedir, avisar, abrirConfig, crecer, enviar }) {
     fase = nueva;
     const activo = fase !== 'reposo', b = $('ia-voz'), graba = fase === 'grabando';
     $('voz').hidden = !activo;
-    $('ia-texto').hidden = $('ia-enviar').hidden = activo;
+    $('ia-texto').hidden = $('ia-enviar').hidden = $('ia-conversar').hidden = activo;
     b.classList.toggle('grabando', graba);
     b.disabled = fase === 'pidiendo' || fase === 'escribiendo';
     b.replaceChildren(ui(graba ? 'parar' : 'microfono'));
@@ -94,9 +96,7 @@ export function iniciarDictado({ pedir, avisar, abrirConfig, crecer, enviar }) {
   async function acabar() {
     const mia = ++vez, g = soltar();
     if (!g?.contexto) return terminar();
-    const frecuencia = g.contexto.sampleRate, todo = new Int16Array(g.muestras);
-    let i = 0;
-    for (const b of g.bloques) { todo.set(b, i); i += b.length; }
+    const frecuencia = g.contexto.sampleRate, todo = unir(g.bloques, g.muestras);
     if (todo.length < frecuencia * 0.3) { terminar(); return avisar(_('Fue muy corto. Toca el micrófono, habla y vuelve a tocarlo al terminar.')); }
     poner('escribiendo');
     let dicho = '', error = null;
@@ -119,9 +119,73 @@ export function iniciarDictado({ pedir, avisar, abrirConfig, crecer, enviar }) {
     if (!antes && !revisar.checked) enviar();
   }
 
+  // ---- Conversación: el micrófono queda abierto y el servidor separa las frases por los silencios. ----
+  const TROZO_S = 0.25;
+  async function conversar(auto) {
+    $('d-conversar').close();
+    if (viva || fase !== 'reposo') return;
+    const c = viva = { id: null, flujo: null, contexto: null, bloques: [], muestras: 0, enviando: false };
+    pintarConversacion();
+    try {
+      c.flujo = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } });
+      if (viva !== c) return callar(c);
+      const { contexto, nodo } = await escuchar(c.flujo);
+      c.contexto = contexto;
+      if (viva !== c) return callar(c);
+      const r = await pedir('conversacion/empezar', { auto, frecuencia: contexto.sampleRate });
+      if (!r) return colgar(c);
+      if (viva !== c) { callar(c); return void pedir('conversacion/terminar', {}); }
+      c.id = r.id;
+      nodo.port.onmessage = ({ data }) => {
+        if (viva !== c) return;
+        c.bloques.push(data);
+        c.muestras += data.length;
+        let pico = 0;
+        for (const x of data) pico = Math.max(pico, Math.abs(x));
+        $('conv-nivel').style.transform = `scale(${(0.6 + Math.sqrt(pico / 32768) * 1.2).toFixed(2)})`;
+        if (c.muestras >= contexto.sampleRate * TROZO_S) void mandar(c);
+      };
+      c.flujo.getAudioTracks()[0].addEventListener('ended', () => { if (viva === c) terminarConversacion(); });
+      pintarConversacion();
+    } catch (e) { if (viva === c) { colgar(c); avisar(MOTIVOS[e.name]?.() ?? _('No se pudo abrir el micrófono.')); } else callar(c); }
+  }
+  /** Un envío a la vez y en orden. Lo que se junta mientras tanto va en el siguiente. */
+  async function mandar(c) {
+    if (c.enviando || viva !== c) return;
+    c.enviando = true;
+    const todo = unir(c.bloques, c.muestras);
+    c.bloques = [];
+    c.muestras = 0;
+    try {
+      const r = await fetch('/api/conversacion/audio', { method: 'POST', headers: { 'Content-Type': 'audio/pcm', 'X-Frecuencia': String(c.contexto.sampleRate), 'X-Conversacion': c.id }, body: todo });
+      if (!r.ok) throw new Error((await r.json()).error);
+    } catch (e) { if (viva === c) { colgar(c); if (e instanceof TypeError) avisar(_('No hay conexión con la app. Revisa que siga abierta en el PC.')); } }
+    c.enviando = false;
+  }
+  function callar(c) { c.flujo?.getTracks().forEach((p) => p.stop()); void c.contexto?.close(); }
+  function colgar(c) { if (viva === c) viva = null; callar(c); pintarConversacion(); }
+  function terminarConversacion() { if (!viva) return; colgar(viva); void pedir('conversacion/terminar', {}); }
+  function pintarConversacion() {
+    const abierta = viva !== null;
+    $('conversando').hidden = !abierta;
+    $('ia-voz').hidden = $('ia-conversar').hidden = abierta || !puedeOir() || dictado?.estado === 'no-disponible';
+    texto($('conv-dice'), !viva?.id ? _('Abriendo…') : conversacion?.hablando ? _('Te oigo…') : _('Te escucho'));
+    $('conv-solo').checked = conversacion?.auto === true;
+    $('conv-solo').disabled = !viva?.id;
+  }
+  $('ia-conversar').addEventListener('click', () => {
+    if (fase !== 'reposo') return;
+    if (dictado?.estado !== 'listo') return void abrirConfig('dictado');
+    abrir('d-conversar');
+  });
+  $('conversar-solo').addEventListener('click', () => conversar(true));
+  $('conversar-preguntar').addEventListener('click', () => conversar(false));
+  $('conv-terminar').addEventListener('click', terminarConversacion);
+  $('conv-solo').addEventListener('change', () => pedir('conversacion/aplicar', { auto: $('conv-solo').checked }));
+
   $('ia-voz').addEventListener('click', () => {
     if (fase === 'grabando') return void acabar();
-    if (fase !== 'reposo') return;
+    if (fase !== 'reposo' || viva) return;
     if (dictado?.estado !== 'listo') return void abrirConfig('dictado');
     void empezar();
   });
@@ -130,13 +194,16 @@ export function iniciarDictado({ pedir, avisar, abrirConfig, crecer, enviar }) {
     if (fase === 'reposo') return;
     if (e.key === 'Escape') { e.preventDefault(); terminar(); }
   });
-  window.addEventListener('pagehide', () => { if (fase !== 'reposo') terminar(); });
+  window.addEventListener('pagehide', () => { if (fase !== 'reposo') terminar(); if (viva) colgar(viva); });
   $('dic-boton').addEventListener('click', () => pedir({ falta: 'dictado/descargar', bajando: 'dictado/cancelar', listo: 'dictado/quitar' }[dictado.estado], {}));
 
-  return function pintar(d) {
+  return function pintar(d, c) {
     dictado = d;
+    conversacion = c;
+    // La terminó el servidor: por la voz, por tiempo o porque el motor se detuvo.
+    if (viva?.id && c?.id !== viva.id) colgar(viva);
     const oye = puedeOir(), { estado, bytes } = d, mb = Math.round(bytes / 1e6);
-    $('ia-voz').hidden = !oye || estado === 'no-disponible';
+    if (fase === 'reposo') pintarConversacion();
     $('dic-ahora').classList.toggle('ok', estado === 'listo');
     $('dic-ahora').hidden = !oye;
     $('dic-telefono').hidden = oye;

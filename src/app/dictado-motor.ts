@@ -3,14 +3,21 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 
 interface Reconocedor { createStream(): { acceptWaveform(o: { samples: Float32Array; sampleRate: number }): void }; decodeAsync(s: unknown): Promise<{ text: string }> }
-type Pedido = { id: number; muestras: Int16Array; frecuencia: number };
+interface Vad { acceptWaveform(m: Float32Array): void; isDetected(): boolean; isEmpty(): boolean; front(externo: boolean): { samples: Float32Array }; pop(): void }
+interface Sherpa {
+  OfflineRecognizer: { createAsync(c: object): Promise<Reconocedor> };
+  Vad: new (c: object, segundos: number) => Vad;
+  LinearResampler: new (de: number, a: number) => { resample(m: Float32Array): Float32Array };
+}
+type Pedido = { id: number; muestras: Int16Array; frecuencia: number } | { escuchar: number } | { trozo: Int16Array } | { callar: true };
+const HZ = 16000, VENTANA = 512;
 
 const [carpeta = '', hilos = '4'] = process.argv.slice(2);
 const en = (f: string) => path.join(carpeta, 'modelo', f);
 
+const sherpa = () => createRequire(import.meta.url)(path.join(carpeta, 'motor', 'sherpa-onnx-node', 'sherpa-onnx.js')) as Sherpa;
 async function cargar(): Promise<Reconocedor> {
-  const { OfflineRecognizer } = createRequire(import.meta.url)(path.join(carpeta, 'motor', 'sherpa-onnx-node', 'sherpa-onnx.js')) as { OfflineRecognizer: { createAsync(c: object): Promise<Reconocedor> } };
-  return OfflineRecognizer.createAsync({
+  return sherpa().OfflineRecognizer.createAsync({
     featConfig: { sampleRate: 16000, featureDim: 80 },
     modelConfig: {
       transducer: { encoder: en('encoder.int8.onnx'), decoder: en('decoder.int8.onnx'), joiner: en('joiner.int8.onnx') },
@@ -22,11 +29,52 @@ async function cargar(): Promise<Reconocedor> {
 
 const motor = cargar();
 motor.then(() => process.send?.({ listo: true }), (e: Error) => { process.send?.({ listo: false, error: e.message }); process.exitCode = 1; process.disconnect?.(); });
+const decimales = (m: Int16Array) => Float32Array.from(m, (x) => x / 32768);
+async function escribir(samples: Float32Array, sampleRate: number): Promise<string> {
+  const r = await motor, s = r.createStream();
+  s.acceptWaveform({ samples, sampleRate });
+  return (await r.decodeAsync(s)).text.trim();
+}
+
+/** Separa las frases por los silencios. Lo que no es voz, como una guitarra, no llega al modelo. */
+class Oreja {
+  private readonly vad: Vad;
+  private readonly convertir: (m: Float32Array) => Float32Array;
+  private resto = new Float32Array(0);
+  private hablando = false;
+  private turno = Promise.resolve();
+  cerrada = false;
+  constructor(frecuencia: number) {
+    const s = sherpa();
+    this.vad = new s.Vad({ sileroVad: { model: path.join(carpeta, 'voz', 'dist', 'silero_vad_v5.onnx'), threshold: 0.5, minSpeechDuration: 0.3, minSilenceDuration: 0.9, maxSpeechDuration: 30, windowSize: VENTANA }, sampleRate: HZ, numThreads: 1, provider: 'cpu', debug: 0 }, 60);
+    if (frecuencia === HZ) this.convertir = (m) => m;
+    else { const c = new s.LinearResampler(frecuencia, HZ); this.convertir = (m) => c.resample(m); }
+  }
+  dar(m: Int16Array): void {
+    const nuevo = this.convertir(decimales(m)), todo = new Float32Array(this.resto.length + nuevo.length);
+    todo.set(this.resto);
+    todo.set(nuevo, this.resto.length);
+    let i = 0;
+    for (; i + VENTANA <= todo.length; i += VENTANA) this.vad.acceptWaveform(todo.slice(i, i + VENTANA));
+    this.resto = todo.slice(i);
+    const si = this.vad.isDetected();
+    if (si !== this.hablando) { this.hablando = si; avisar({ tipo: 'hablando', si }); }
+    while (!this.vad.isEmpty()) {
+      const { samples } = this.vad.front(false);
+      this.vad.pop();
+      this.turno = this.turno.then(async () => { const texto = await escribir(samples, HZ); if (!this.cerrada) avisar({ tipo: 'frase', texto }); }).catch((e: Error) => console.error(`Dictado: ${e.message}`));
+    }
+  }
+}
+const avisar = (oye: object) => process.send?.({ oye });
+let oreja: Oreja | null = null;
+
 process.on('message', (p: Pedido) => void (async () => {
+  if ('escuchar' in p) { oreja = new Oreja(p.escuchar); return; }
+  if ('trozo' in p) return oreja?.dar(p.trozo);
+  if ('callar' in p) { if (oreja) oreja.cerrada = true; oreja = null; return; }
   try {
-    const r = await motor, s = r.createStream();
-    s.acceptWaveform({ samples: Float32Array.from(p.muestras, (x) => x / 32768), sampleRate: p.frecuencia });
-    process.send?.({ id: p.id, texto: (await r.decodeAsync(s)).text.trim() });
+    process.send?.({ id: p.id, texto: await escribir(decimales(p.muestras), p.frecuencia) });
   } catch (e) { process.send?.({ id: p.id, error: (e as Error).message }); }
 })());
 // Si la app se cierra, este proceso también.

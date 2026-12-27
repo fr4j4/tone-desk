@@ -2,7 +2,7 @@
 import { type ChildProcess, execFile, fork } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { EventEmitter } from 'node:events';
-import { createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { createReadStream, createWriteStream, linkSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { Transform } from 'node:stream';
@@ -14,6 +14,9 @@ import { entornoBase } from './programa.js';
 export interface Archivo { url: string; bytes: number; /** Como lo publica npm: «sha512-…» o «sha256-…», en base64. */ suma: string; /** Dónde queda. Un .tgz se abre en esa carpeta. */ destino: string }
 export interface Paquete { version: string; archivos: Archivo[] }
 export type EstadoDictado = { estado: 'no-disponible' | 'falta' | 'listo'; bytes: number } | { estado: 'bajando'; bytes: number; avance: number };
+
+export type Oido = { tipo: 'hablando'; si: boolean } | { tipo: 'frase'; texto: string } | { tipo: 'fin' };
+export interface Escucha { dar(trozo: Int16Array): void; cerrar(): void }
 
 export const SEGUNDOS_MAX = 60;
 const OCIOSO_MS = 5 * 60_000, CARGA_MS = 60_000, TURNO_MS = 60_000;
@@ -28,7 +31,9 @@ const NATIVO: Record<string, Archivo> = {
   'linux-x64': npm('sherpa-onnx-linux-x64', 11_957_555, 'sha512-jN2ZD8zg7WNLJtE9+qBytyQ6okyppEEfnjOZYE2dRQL1fLlfCwpA94y2W1RoF99dI6KxYHanvWILIqs0jsRSBQ=='),
   'linux-arm64': npm('sherpa-onnx-linux-arm64', 14_753_238, 'sha512-iou2bxfwlEhQ+mx5D44dBL3RtpkZGdPmpFUrNEy2wORZRVJHZKSI4o+GyafWw/IkCpRF9eCGGZtFM0K1Nx6eMA=='),
 };
-const VERSION = 'parakeet-tdt-0.6b-v3-int8 sherpa-onnx-2.0.4';
+const VERSION = 'parakeet-tdt-0.6b-v3-int8 sherpa-onnx-2.0.4 silero-vad-5';
+/** Silero VAD (MIT), que distingue la voz de lo demás. Viene dentro de este paquete. */
+const VOZ: Archivo = { url: 'https://registry.npmjs.org/@ricky0123/vad-web/-/vad-web-0.0.31.tgz', bytes: 5471324, suma: 'sha512-ePVq8TvB21sdHSxVMZOEIf9JVa7MAYpaIaNXeGgsPOiMCN8xbPCdF2LS5aYj7VRR3ZxzutedgV9ZplV65IA1Fg==', destino: 'voz' };
 /** Parakeet TDT 0.6B v3, de NVIDIA (CC-BY-4.0), convertido por el proyecto sherpa-onnx. La dirección lleva la versión exacta. */
 const modelo = (nombre: string, bytes: number, suma: string): Archivo => ({ url: `https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/1b9656b62082e659d631466eedad15e7fa75b2e0/${nombre}`, bytes, suma, destino: `modelo/${nombre}` });
 const MODELO: Archivo[] = [
@@ -42,7 +47,7 @@ const MODELO: Archivo[] = [
 /** Lo que baja este PC, o nulo si no hay un motor para él. */
 export function paqueteDe(plataforma: string = process.platform, arq: string = process.arch): Paquete | null {
   const nativo = NATIVO[`${plataforma}-${arq}`];
-  return nativo ? { version: VERSION, archivos: [ENVOLTORIO, nativo, ...MODELO] } : null;
+  return nativo ? { version: VERSION, archivos: [ENVOLTORIO, nativo, VOZ, ...MODELO] } : null;
 }
 
 export class Dictado extends EventEmitter {
@@ -50,6 +55,7 @@ export class Dictado extends EventEmitter {
   private proceso: ChildProcess | null = null;
   private listo: Promise<void> | null = null;
   private espera: { id: number; bien: (t: string) => void; mal: (e: Error) => void } | null = null;
+  private oye: ((s: Oido) => void) | null = null;
   private ocioso: NodeJS.Timeout | undefined;
   private turno = 0;
   private hay: boolean;
@@ -64,11 +70,16 @@ export class Dictado extends EventEmitter {
   private instalado(): boolean {
     try { return readFileSync(path.join(this.carpeta, 'version'), 'utf8') === this.paquete?.version; } catch { return false; }
   }
+  /** Un archivo que ya está, de una versión anterior, no se baja otra vez. */
+  private esta(a: Archivo): boolean {
+    try { return !a.url.endsWith('.tgz') && statSync(path.join(this.carpeta, a.destino)).size === a.bytes; } catch { return false; }
+  }
+  private get falta(): number { return this.paquete!.archivos.filter((a) => !this.esta(a)).reduce((n, a) => n + a.bytes, 0); }
   estado(): EstadoDictado {
     const bytes = this.total;
     if (!this.paquete) return { estado: 'no-disponible', bytes };
     if (this.bajada) return { estado: 'bajando', bytes, avance: Math.min(99, Math.floor(this.bajada.hecho / bytes * 100)) };
-    return { estado: this.hay ? 'listo' : 'falta', bytes };
+    return this.hay ? { estado: 'listo', bytes } : { estado: 'falta', bytes: this.falta };
   }
 
   /** Empieza la descarga y vuelve enseguida. El avance y el final llegan por `cambio`; un fallo, por `fallo`. */
@@ -90,6 +101,7 @@ export class Dictado extends EventEmitter {
       for (const a of p.archivos) {
         const destino = path.join(parcial, a.destino), comprimido = a.url.endsWith('.tgz'), archivo = comprimido ? `${destino}.tgz` : destino;
         mkdirSync(comprimido ? destino : path.dirname(destino), { recursive: true });
+        if (await this.reusar(a, destino)) { b.hecho += a.bytes; this.emit('cambio'); continue; }
         const r = await fetch(a.url, { signal });
         if (!r.ok || !r.body) throw new Error(`${a.url} respondió ${r.status}`);
         const [tipo, ...resto] = a.suma.split('-'), suma = createHash(tipo!);
@@ -119,9 +131,18 @@ export class Dictado extends EventEmitter {
       throw e;
     }
   }
+  private async reusar(a: Archivo, destino: string): Promise<boolean> {
+    if (!this.esta(a)) return false;
+    const [tipo, ...resto] = a.suma.split('-'), suma = createHash(tipo!), viejo = path.join(this.carpeta, a.destino);
+    for await (const d of createReadStream(viejo)) suma.update(d as Buffer);
+    if (suma.digest('base64') !== resto.join('-')) return false;
+    linkSync(viejo, destino);
+    return true;
+  }
   cancelar(): void { this.bajada?.control.abort(); }
   quitar(): void {
     if (this.bajada) throw new Error('El dictado se está descargando. Cancela la descarga primero.');
+    if (this.oye) throw new Error('Termina primero la conversación por voz.');
     this.apagar();
     rmSync(this.carpeta, { recursive: true, force: true });
     this.hay = false;
@@ -138,8 +159,9 @@ export class Dictado extends EventEmitter {
     const listo = new Promise<void>((bien, mal) => {
       const reloj = setTimeout(() => { mal(new Error(SIN_MOTOR)); hijo.kill('SIGKILL'); }, CARGA_MS);
       const falla = (motivo: string) => { clearTimeout(reloj); console.error(`Dictado: ${motivo}`); mal(new Error(SIN_MOTOR)); };
-      hijo.on('message', (m: { listo?: boolean; error?: string; id?: number; texto?: string }) => {
+      hijo.on('message', (m: { oye?: Oido; listo?: boolean; error?: string; id?: number; texto?: string }) => {
         if (m.listo !== undefined) { if (m.listo) { clearTimeout(reloj); bien(); } else falla(m.error ?? ''); return; }
+        if (m.oye) return this.oye?.(m.oye);
         const e = this.espera;
         if (!e || e.id !== m.id) return;
         this.espera = null;
@@ -152,6 +174,7 @@ export class Dictado extends EventEmitter {
         this.proceso = this.listo = null;
         this.espera?.mal(new Error(SIN_RESPUESTA));
         this.espera = null;
+        this.sordo();
       });
     });
     this.listo = listo;
@@ -161,7 +184,7 @@ export class Dictado extends EventEmitter {
   }
   private descansar(): void {
     clearTimeout(this.ocioso);
-    this.ocioso = setTimeout(() => (this.espera ? this.descansar() : this.apagar()), this.ociosoMs);
+    this.ocioso = setTimeout(() => (this.espera || this.oye ? this.descansar() : this.apagar()), this.ociosoMs);
     this.ocioso.unref();
   }
   private apagar(): void {
@@ -171,6 +194,22 @@ export class Dictado extends EventEmitter {
     this.espera?.mal(new Error(SIN_RESPUESTA));
     this.espera = null;
     p?.kill('SIGKILL');
+    this.sordo();
+  }
+  private sordo(): void { const oye = this.oye; this.oye = null; oye?.({ tipo: 'fin' }); }
+
+  /** Escucha sin parar y avisa de cada frase. Una a la vez. */
+  async escuchar(frecuencia: number, alOir: (s: Oido) => void): Promise<Escucha> {
+    if (this.oye) throw new Error('Ya hay una conversación por voz abierta.');
+    this.oye = alOir;
+    try { await this.preparar(); } catch (e) { this.oye = null; throw e; }
+    if (this.oye !== alOir) throw new Error(SIN_RESPUESTA);
+    const p = this.proceso!;
+    p.send({ escuchar: frecuencia });
+    return {
+      dar: (trozo) => { if (this.oye === alOir) p.send({ trozo }); },
+      cerrar: () => { if (this.oye !== alOir) return; this.oye = null; p.send({ callar: true }); this.descansar(); },
+    };
   }
 
   /** El audio queda en memoria: ni se guarda ni sale de este PC. */

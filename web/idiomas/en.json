@@ -758,6 +758,25 @@
     "Se esperaba audio.": "Audio was expected.",
     "Falta la frecuencia del audio.": "The audio's sample rate is missing.",
     "La grabación es demasiado larga.": "The recording is too long.",
-    "El audio llegó incompleto.": "The audio arrived incomplete."
+    "El audio llegó incompleto.": "The audio arrived incomplete.",
+    "Terminar": "End",
+    "Aplicar los cambios solos": "Apply changes on their own",
+    "Conversar por voz": "Talk by voice",
+    "¿Aplico los cambios sin preguntarte?": "Should I apply changes without asking you?",
+    "El micrófono queda abierto hasta que termines la conversación. Cada vez que haces una pausa, lo que dijiste se envía al asistente.": "The microphone stays open until you end the conversation. Each time you pause, what you said is sent to the assistant.",
+    "Aunque digas que sí, te pregunto cuando el sonido puede dar un salto: otro tipo de ampli, un pedal nuevo antes del ampli o una subida grande. Basta con decir «sí, pruébalo». El volumen no lo cambio nunca.": "Even if you say yes, I ask when the sound could jump: another amp type, a new pedal before the amp, or a big rise. Just say “yes, try it”. I never change the volume.",
+    "Sí, aplícalos solos": "Yes, apply them",
+    "No, pregúntame": "No, ask me",
+    "Con el botón de conversar, el micrófono queda abierto y no hace falta tocar nada entre frases. Se cierra al terminar, al salir de la página o tras 10 minutos sin hablar.": "With the talk button, the microphone stays open and you don't need to tap anything between phrases. It closes when you end it, when you leave the page, or after 10 minutes without speaking.",
+    "Te oigo…": "I hear you…",
+    "Te escucho": "Listening",
+    "Ya hay una conversación por voz abierta.": "A voice conversation is already open.",
+    "El asistente no está listo. Revísalo en Configuración.": "The assistant is not ready. Check it in Settings.",
+    "La conversación por voz terminó.": "The voice conversation has ended.",
+    "Termina primero la conversación por voz.": "End the voice conversation first.",
+    "El dictado se detuvo, y la conversación terminó.": "Dictation stopped, and the conversation ended.",
+    "Terminé la conversación por voz: pasaron 10 minutos sin que hablaras.": "I ended the voice conversation: 10 minutes went by without you speaking.",
+    "Hay un sonido sin guardar. Toca Probar en la pantalla para decidir qué hacer con él.": "There is an unsaved sound. Tap Try it on the screen to decide what to do with it.",
+    "Falta decir si los cambios se aplican solos.": "Missing whether changes apply on their own."
   }
 }

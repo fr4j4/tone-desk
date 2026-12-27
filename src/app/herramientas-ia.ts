@@ -20,7 +20,7 @@ const sonido = z.strictObject({
 });
 
 /** `hilo`: null en la conversación principal. */
-export interface Turno { id: string; sinPersona: boolean; hilo: string | null; guardados: number }
+export interface Turno { id: string; sinPersona: boolean; voz?: boolean; hilo: string | null; guardados: number }
 /** Lo que un turno puede hacer con los hilos. Cada hilo solo alcanza a los que él abrió. */
 export interface Hilos {
   ver(de: string | null): unknown;

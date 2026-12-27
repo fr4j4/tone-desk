@@ -47,7 +47,7 @@ const TRAZOS_UI = {
   enchufe: 'M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4',
   campana: 'M6 17v-6a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 21h4', globo: 'M12 3a9 9 0 1 0 .01 0zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18',
   mas: 'M5 12h.01M12 12h.01M19 12h.01', guardar: 'M6 3h12v18l-6-4.5L6 21z', izq: 'M15 5l-7 7 7 7', der: 'M9 5l7 7-7 7', abajo: 'M6 9l6 6 6-6', cerrar: 'M6 6l12 12M18 6L6 18',
-  microfono: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21',
+  conversar: 'M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4', microfono: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21',
   equipo: 'M4 5h16v14H4zM8 9.5h.01M12 9.5h.01M16 9.5h.01M8 15h8', biblioteca: 'M4 6h16M4 12h16M4 18h10', chat: 'M4 5h16v11H11l-5 4v-4H4z', enviar: 'M12 20V5M5 12l7-7 7 7', encender: 'M12 3v8M7 6.5a8 8 0 1 0 10 0', parar: 'M7 7h10v10H7z', menu: 'M4 7h16M4 12h16M4 17h16', deshacer: 'M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3',
 };
 export function ui(nombre) {

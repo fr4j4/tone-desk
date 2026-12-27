@@ -66,6 +66,7 @@ Cada respuesta del asistente que preparó un sonido lo conserva debajo, con «Po
 | `src/app/guardia.ts` | Dueña de la conexión; revisa cada mensaje antes de enviarlo |
 | `src/candado.ts` | Un solo programa usa el ampli a la vez |
 | `src/app/dictado.ts`, `dictado-motor.ts` | Dictado opcional: la descarga, y el proceso que pasa la voz a texto |
+| `src/app/conversacion.ts` | Conversación por voz: qué hacer con cada frase, y cuándo termina |
 | `src/app/cola.ts` | Una operación a la vez; bajar el volumen pasa primero |
 | `src/app/asistente.ts` | Conversación principal, hilos, cola de mensajes, detener, memoria |
 | `src/app/instrucciones.ts` | Lo que se le dice a la IA, incluido cuándo usar hilos |
@@ -148,13 +149,23 @@ Para agregar otro programa, como `codex`, hay que implementar `Proveedor`. Debe 
 
 ## Dictado
 
-Es opcional, y solo en el PC. Configuración → Dictado lo descarga una vez (unos 685 MB) en `~/.local/share/vox-ai/dictado`, y también lo quita. El botón de micrófono junto al cuadro del chat graba hasta que lo tocas otra vez, con un máximo de un minuto, y envía al asistente lo que dijiste. «Revisar el texto antes de enviarlo» lo deja en el cuadro. Si el cuadro ya tenía algo escrito, nada se envía solo.
+Es opcional, y solo en el PC. Configuración → Dictado lo descarga una vez (unos 690 MB) en `~/.local/share/vox-ai/dictado`, y también lo quita. El botón de micrófono junto al cuadro del chat graba hasta que lo tocas otra vez, con un máximo de un minuto, y envía al asistente lo que dijiste. «Revisar el texto antes de enviarlo» lo deja en el cuadro. Si el cuadro ya tenía algo escrito, nada se envía solo.
 
 - Entiende español e inglés sin elegir uno, y una vez descargado funciona sin internet.
 - El audio va de la página a la app en el mismo PC, queda en memoria y se descarta al escribir el texto. Al asistente solo le llega el texto.
 - `src/app/dictado.ts` descarga y revisa cada archivo contra un SHA-256 o SHA-512 fijo, y corre el modelo en un proceso aparte (`dictado-motor.ts`) que se cierra tras 5 minutos sin uso. Ese proceso ocupa unos 1,3 GB de memoria.
 - No toca el ampli ni el volumen.
 - **En el teléfono el botón no aparece:** los navegadores niegan el micrófono sin HTTPS. El dictado del teclado del teléfono sí sirve.
+
+### Conversación por voz
+
+El botón con barras deja el micrófono abierto: cada vez que haces una pausa, esa frase va al asistente, que responde por escrito. Empieza preguntando si aplica los cambios solo. Un panel muestra que está escuchando, deja cambiar esa elección y termina la conversación. También termina si dices «terminar conversación», sales de la página o pasas 10 minutos sin hablar.
+
+- **El permiso** vale solo para lo que dices en esa conversación, y se acaba con ella. El servidor la termina si la página deja de enviar audio por 6 segundos. Lo que escribes sigue el aviso de siempre. Si respondiste «pregúntame», pregunta aunque hubieras apagado ese aviso.
+- **Los saltos siguen preguntando.** `saltos()`, en `estudio.ts`, compara con el sonido del comienzo, o con el último que confirmaste o moviste tú, así los pasos chicos no se acumulan. Esperan a «Probar»: otro tipo de ampli, un pedal que se enciende o cambia antes del ampli, el trémolo, un interruptor como Brillo extra, un eco o una reverb que entra sobre 5, o un control que sube más de 2 puntos.
+- «Sí, pruébalo» y «ahora no» responden a la propuesta que estaba en pantalla cuando empezaste a hablar. La app compara la frase entera; la IA no participa.
+- **El volumen y su bloqueo no se mueven.** La IA no puede guardar en los programas del ampli, ni borrar o reemplazar presets, ni por voz ni de otra forma.
+- **Lo que no es voz:** Silero VAD separa las frases y deja pasar solo la voz. Descartó una guitarra distorsionada artificial; una real no se ha probado. Se descartan las frases en otros alfabetos y las muletillas, y al asistente se le pide no cambiar nada si el pedido no es claro. También oye a otras personas que hablen cerca.
 
 **Por qué este modelo.** Probado el 27 de diciembre de 2026 en un i5-9400F, sin tarjeta gráfica para Parakeet. Los aciertos de Whisper se midieron en una tarjeta gráfica, y sus tiempos en el procesador con solo 6 clips.
 

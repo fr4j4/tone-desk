@@ -15,7 +15,7 @@ import type { Disponible, Fallo, Fuente, Pedido, Proveedor, Resultado, Suceso } 
 export interface Mensaje { id: string; de: 'persona' | 'ia'; texto: string; estado: 'cola' | 'escribiendo' | 'listo' | 'error' | 'cancelado'; haciendo?: string; fuentes?: Fuente[] }
 type EstadoHilo = 'cola' | 'trabajando' | 'esperando' | 'listo' | 'error' | 'detenido';
 interface Hilo { id: string; padre: string | null; nivel: number; titulo: string; encargo: string; estado: EstadoHilo; sesion: string | null; informe: string; fuentes: Fuente[]; cambiado: string; haciendo?: string }
-interface Entrada { texto: string; persona?: Mensaje; fuentes?: Fuente[] }
+interface Entrada { texto: string; persona?: Mensaje; voz?: boolean; fuentes?: Fuente[] }
 interface Activo { turno: Turno; secreto: string; control: AbortController; fin: Promise<void> }
 
 /** Protegen el plan de la persona de un bucle; no limitan el tema ni el uso normal. */
@@ -107,7 +107,8 @@ export class Asistente implements Hilos {
 
   // ---- La persona -------------------------------------------------------------------------
 
-  enviar(texto: string): void {
+  /** `voz`: lo dijo en una conversación por voz. */
+  enviar(texto: string, voz = false): void {
     texto = texto.trim();
     if (!texto) throw new Aviso('Escribe qué quieres cambiar.');
     if (texto.length > 2000) throw new Aviso('El mensaje es muy largo. Usa menos de 2000 letras.');
@@ -116,7 +117,7 @@ export class Asistente implements Hilos {
     const m: Mensaje = { id: randomUUID(), de: 'persona', texto, estado: 'cola' };
     this.mensajes = [...this.mensajes.slice(-MENSAJES), m];
     this.gastados = 0;
-    this.cola(PRINCIPAL).push({ texto, persona: m });
+    this.cola(PRINCIPAL).push({ texto: voz ? `<voz>${sinMarcas(texto)}</voz>` : texto, persona: m, voz });
     this.avanzar();
   }
 
@@ -202,8 +203,8 @@ export class Asistente implements Hilos {
     this.anotar();
   }
   private empezar(id: string, correr: (a: Activo, entradas: Entrada[]) => Promise<void>): void {
-    const entradas = this.cola(id).splice(0), sinPersona = !entradas.some((e) => e.persona);
-    const activo: Activo = { turno: { id: randomUUID(), sinPersona, hilo: id || null, guardados: 0 }, secreto: randomBytes(32).toString('hex'), control: new AbortController(), fin: Promise.resolve() };
+    const entradas = this.cola(id).splice(0), deElla = entradas.filter((e) => e.persona), sinPersona = !deElla.length;
+    const activo: Activo = { turno: { id: randomUUID(), sinPersona, voz: !sinPersona && deElla.every((e) => e.voz === true), hilo: id || null, guardados: 0 }, secreto: randomBytes(32).toString('hex'), control: new AbortController(), fin: Promise.resolve() };
     this.activos.set(id, activo);
     activo.fin = correr(activo, entradas).catch((e: Error) => console.error(`Asistente: ${e.message}`)).finally(() => { this.activos.delete(id); this.avanzar(); });
   }

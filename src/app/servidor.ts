@@ -13,6 +13,7 @@ import { catalogo } from './etiquetas.js';
 import { IDIOMAS, traducirPagina } from './idioma.js';
 import { Aviso, type Detalles, PideConfirmar, PideGuardar, type Estudio } from './estudio.js';
 import { servidorIA } from './herramientas-ia.js';
+import { Conversacion } from './conversacion.js';
 import { type Dictado, SEGUNDOS_MAX } from './dictado.js';
 import type { Proveedores } from './proveedores.js';
 import { ErrorVolumen } from './volumen.js';
@@ -94,6 +95,7 @@ export class ServidorApp {
   private readonly sesiones = new Set<string>();
   private readonly pantallas = new Set<ServerResponse>();
   private readonly estaticos = archivos();
+  private readonly conversacion: Conversacion | null;
   private intentos: number[] = [];
   private latido: NodeJS.Timeout | undefined;
   /** Sin letras ni números que se confundan. */
@@ -105,11 +107,12 @@ export class ServidorApp {
     estudio.on('estado', () => this.difundir('estado', this.estado()));
     estudio.on('texto', (t) => this.difundir('texto', t));
     estudio.on('aviso', (mensaje: string) => this.difundir('aviso', { mensaje }));
+    this.conversacion = dictado && new Conversacion(estudio, asistente, dictado);
     dictado?.on('cambio', () => this.difundir('estado', this.estado()));
     dictado?.on('fallo', (mensaje: string) => this.difundir('aviso', { mensaje }));
   }
 
-  estado() { return { ...this.estudio.estado(), ia: this.asistente.estado(), dictado: this.dictado?.estado() ?? { estado: 'no-disponible', bytes: 0 } }; }
+  estado() { return { ...this.estudio.estado(), ia: this.asistente.estado(), dictado: this.dictado?.estado() ?? { estado: 'no-disponible', bytes: 0 }, conversacion: this.conversacion?.estado() ?? null }; }
 
   async abrir(o: Opciones = {}): Promise<void> {
     const mcp = createServer((req, res) => void this.puertaIA(req, res));
@@ -124,6 +127,7 @@ export class ServidorApp {
 
   async cerrar(): Promise<void> {
     clearInterval(this.latido);
+    this.conversacion?.terminar();
     for (const p of this.pantallas) p.end();
     await Promise.all(this.servidores.map((s) => new Promise<void>((r) => { s.close(() => r()); s.closeAllConnections(); })));
   }
@@ -238,7 +242,14 @@ export class ServidorApp {
       const d = dictado(), { muestras, frecuencia } = await audio(req);
       return this.json(res, 200, { ok: true, resultado: { texto: await d.transcribir(muestras, frecuencia) } });
     }
+    const conversacion = () => { dictado(); return this.conversacion!; };
+    if (ruta === 'conversacion/audio') {
+      const c = conversacion(), { muestras } = await audio(req);
+      c.audio(String(req.headers['x-conversacion'] ?? ''), muestras);
+      return this.json(res, 200, { ok: true, resultado: null });
+    }
     const b = await cuerpo(req);
+    const siNo = (v: unknown): boolean => { if (typeof v !== 'boolean') throw new Rechazo(400, 'Falta decir si los cambios se aplican solos.'); return v; };
     const si = b.confirmado === true, soltar = b.soltar === true;
     const clase = () => { if (!esClase(b.clase)) throw new Rechazo(400, 'Falta decir si es preset o efecto.'); return b.clase; };
     /** El teléfono llega sin cifrar: por ahí no viaja una API key, ni se cambia adónde se envía. */
@@ -289,6 +300,9 @@ export class ServidorApp {
       'dictado/cancelar': () => dictado().cancelar(),
       'dictado/quitar': () => dictado().quitar(),
       'dictado/preparar': () => dictado().preparar(),
+      'conversacion/empezar': () => { const f = numero(b.frecuencia, 'la frecuencia'); if (!Number.isInteger(f) || f < 8000 || f > FRECUENCIA_MAX) throw new Rechazo(400, 'Falta la frecuencia del audio.'); return conversacion().empezar(siNo(b.auto), f); },
+      'conversacion/aplicar': () => conversacion().aplicarSolo(siNo(b.auto)),
+      'conversacion/terminar': () => conversacion().terminar(),
       'ia/enviar': () => this.asistente.enviar(texto(b.texto, 'el mensaje')),
       'ia/detener': () => this.asistente.cancelar(),
       'ia/nueva': () => this.asistente.nueva(),

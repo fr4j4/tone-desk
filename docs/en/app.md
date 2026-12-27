@@ -71,6 +71,7 @@ Each assistant answer that prepared a sound keeps it underneath, with "Use it" a
 | `src/app/guardia.ts` | Owns the connection; checks every message before it is sent |
 | `src/candado.ts` | Lock: only one program uses the amp at a time |
 | `src/app/dictado.ts`, `dictado-motor.ts` | Optional dictation: download, and the process that turns voice into text |
+| `src/app/conversacion.ts` | Voice conversation: what to do with each phrase, and when it ends |
 | `src/app/cola.ts` | One operation at a time; lowering the volume goes first |
 | `src/app/asistente.ts` | Main conversation, threads, message queue, stop, memory |
 | `src/app/instrucciones.ts` | What the AI is told, including when to use threads |
@@ -150,13 +151,23 @@ To add another AI program, implement `Proveedor`. It must allow the same things:
 
 ## Dictation
 
-Optional, and only on the PC. Settings → Dictation downloads it once (about 685 MB) into `~/.local/share/vox-ai/dictado`, and removes it. The microphone button next to the chat box records until you tap it again, up to one minute, and sends what you said to the assistant. "Check the text before sending it" leaves it in the box instead. If the box already had text, nothing is sent on its own.
+Optional, and only on the PC. Settings → Dictation downloads it once (about 690 MB) into `~/.local/share/vox-ai/dictado`, and removes it. The microphone button next to the chat box records until you tap it again, up to one minute, and sends what you said to the assistant. "Check the text before sending it" leaves it in the box instead. If the box already had text, nothing is sent on its own.
 
 - It understands Spanish and English without choosing one, and works without internet once downloaded.
 - The audio goes from the page to the app on the same PC, stays in memory and is dropped after writing the text. The assistant only gets the text.
 - `src/app/dictado.ts` downloads and checks each file against a fixed SHA-256 or SHA-512, and runs the model in a separate process (`dictado-motor.ts`) that closes after 5 minutes without use. That process uses about 1.3 GB of memory.
 - It does not touch the amp or the volume.
 - **On the phone the button does not appear:** browsers refuse the microphone without HTTPS. The phone keyboard's own dictation works.
+
+### Voice conversation
+
+The button with bars keeps the microphone open: each time you pause, that phrase goes to the assistant, which answers in writing. It starts by asking whether to apply changes on their own. A panel shows that it is listening, lets you change that choice, and ends the conversation. It also ends if you say "end conversation", leave the page or don't speak for 10 minutes.
+
+- **The permission** covers only what you say in that conversation, and ends with it. The server ends it when the page stops sending audio for 6 seconds. What you type still follows the usual notice. If you answered "ask me", it asks even if you had turned that notice off.
+- **Jumps still ask.** `saltos()` in `estudio.ts` compares with the sound at the start, or the last one you confirmed or moved yourself, so small steps do not add up. Another amp type, a pedal turned on or changed before the amp, tremolo, a switch such as Bright cap, an echo or reverb that comes in above 5, or a control that rises more than 2 points wait for "Try it".
+- "Yes, try it" and "not now" answer the proposal that was on screen when you started speaking. The app matches the whole phrase; the AI does not take part.
+- **The volume and its lock do not move.** The AI cannot save to the amp's programs or delete or replace presets, by voice or otherwise.
+- **What is not speech:** Silero VAD separates phrases and lets through only speech. A synthetic distorted guitar was discarded; a real one has not been tested. Phrases in other alphabets and fillers are dropped, and the assistant is told not to change anything if the request is unclear. Other people talking nearby are heard too.
 
 **Why this model.** Tested on 27 December 2026 on an i5-9400F, without a graphics card for Parakeet. Whisper's accuracy was measured on a graphics card, and its times on the processor with only 6 clips.
 
