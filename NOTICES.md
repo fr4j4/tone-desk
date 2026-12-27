@@ -47,4 +47,4 @@ Dibuja el código QR en la terminal. Se instala con npm y no se copia en este re
 
 Connects to the Anthropic API when the person chooses it. Installed with npm, not copied into this repository.
 
-Conecta con la API de Anthropic cuando la persona la elige. Se instala con npm y no se copia en este repositorio. Copyright Anthropic, PBC, <https://github.com/anthropics/anthropic-sdk-typescript>, licencia MIT.
+Conecta con la API de Anthropic cuando la persona la elige. Se instala con npm y no se copia en este repositorio. Copyright Anthropic, PBC, <https://github.com/anthropics/anthropic-sdk-typescript>, licencia Apache 2.0, con partes bajo MIT.

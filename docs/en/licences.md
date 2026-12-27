@@ -12,7 +12,7 @@ Can this project be published under the MIT licence? Reviewed on 27 December 202
 |---|---|---|
 | The project's own code and texts | None yet | The copyright holder chooses it |
 | Defaults and model descriptions in `src/spec.ts`, from vox-amp-librarian | MIT | Keep its notice, already in [NOTICES.md](../../NOTICES.md) |
-| 100 runtime packages | MIT, ISC, BSD and 0BSD ([list](#packages)) | npm installs them; they are not copied here. Shipping them inside an installer would mean including their notices |
+| 108 runtime packages | MIT, Apache-2.0, ISC, BSD, 0BSD and Unlicense ([list](#packages)) | npm installs them; they are not copied here. Shipping them inside an installer would mean including their notices |
 | TypeScript and its types | Apache-2.0 and MIT | Development only |
 | RtMidi, compiled inside `@julusian/midi` | MIT-style, its own text | Same as the packages |
 | Icon, flags, graphs and page design | Drawn in the project's code | None |
@@ -60,11 +60,13 @@ These checks find literal copies. They do not detect a translation, a paraphrase
 
 ## Packages
 
-Read from the `package.json` and licence file of each package installed on Linux x64. All agree. `qrcode-generator` declares MIT but ships no licence file.
+Read from the `package.json` and licence file of each package installed on Linux x64. All agree. `qrcode-generator` and `standardwebhooks` declare MIT but ship no licence file.
 
 | Licence | Packages | Names |
 |---|---|---|
-| MIT | 89 | `@hono/node-server`, `@julusian/midi`, `@modelcontextprotocol/sdk`, `accepts`, `ajv-formats`, `ajv`, `body-parser`, `bytes`, `call-bind-apply-helpers`, `call-bound`, `content-disposition`, `content-type`, `cookie-signature`, `cookie`, `cors`, `cross-spawn`, `debug`, `depd`, `dunder-proto`, `ee-first`, `encodeurl`, `es-define-property`, `es-errors`, `es-object-atoms`, `escape-html`, `etag`, `eventsource-parser`, `eventsource`, `express-rate-limit`, `express`, `fast-deep-equal`, `finalhandler`, `forwarded`, `fresh`, `function-bind`, `get-intrinsic`, `get-proto`, `gopd`, `has-symbols`, `hasown`, `hono`, `http-errors`, `iconv-lite`, `ip-address`, `ipaddr.js`, `is-promise`, `jose`, `json-schema-traverse`, `math-intrinsics`, `media-typer`, `merge-descriptors`, `mime-db`, `mime-types`, `ms`, `negotiator`, `node-addon-api`, `object-assign`, `object-inspect`, `on-finished`, `parseurl`, `path-key`, `path-to-regexp`, `pkce-challenge`, `pkg-prebuilds`, `proxy-addr`, `qrcode-generator`, `range-parser`, `raw-body`, `require-from-string`, `router`, `safer-buffer`, `send`, `serve-static`, `shebang-command`, `shebang-regex`, `side-channel-list`, `side-channel-map`, `side-channel-weakmap`, `side-channel`, `statuses`, `toidentifier`, `type-is`, `unpipe`, `vary`, `zod` |
+| MIT | 94 | `@babel/runtime`, `@hono/node-server`, `@julusian/midi`, `@modelcontextprotocol/sdk`, `@stablelib/base64`, `accepts`, `ajv-formats`, `ajv`, `body-parser`, `bytes`, `call-bind-apply-helpers`, `call-bound`, `content-disposition`, `content-type`, `cookie-signature`, `cookie`, `cors`, `cross-spawn`, `debug`, `depd`, `dunder-proto`, `ee-first`, `encodeurl`, `es-define-property`, `es-errors`, `es-object-atoms`, `escape-html`, `etag`, `eventsource-parser`, `eventsource`, `express-rate-limit`, `express`, `fast-deep-equal`, `finalhandler`, `forwarded`, `fresh`, `function-bind`, `get-intrinsic`, `get-proto`, `gopd`, `has-symbols`, `hasown`, `hono`, `http-errors`, `iconv-lite`, `ip-address`, `ipaddr.js`, `is-promise`, `jose`, `json-schema-to-ts`, `json-schema-traverse`, `math-intrinsics`, `media-typer`, `merge-descriptors`, `mime-db`, `mime-types`, `ms`, `negotiator`, `node-addon-api`, `object-assign`, `object-inspect`, `on-finished`, `parseurl`, `path-key`, `path-to-regexp`, `pkce-challenge`, `pkg-prebuilds`, `proxy-addr`, `qrcode-generator`, `range-parser`, `raw-body`, `require-from-string`, `router`, `safer-buffer`, `send`, `serve-static`, `shebang-command`, `shebang-regex`, `side-channel-list`, `side-channel-map`, `side-channel-weakmap`, `side-channel`, `standardwebhooks`, `statuses`, `toidentifier`, `ts-algebra`, `type-is`, `unpipe`, `vary`, `zod` |
+| Apache-2.0 | 2 | `@anthropic-ai/sdk`, `@opentelemetry/api` |
+| Unlicense | 1 | `fast-sha256` |
 | ISC | 7 | `inherits`, `isexe`, `once`, `setprototypeof`, `which`, `wrappy`, `zod-to-json-schema` |
 | BSD-3-Clause | 2 | `fast-uri`, `qs` |
 | BSD-2-Clause | 1 | `json-schema-typed` |
