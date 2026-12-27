@@ -1,0 +1,422 @@
+[
+  {
+    "id": "joe-satriani-solo-instrumental",
+    "nombre": "Solo instrumental",
+    "artista": "Joe Satriani",
+    "cancion": "",
+    "estilo": "Virtuosos",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Solo instrumental: suave, con mucho sustain y eco discreto.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Marshall JVM410 con ganancia 9, graves 3 a 4, medios 3 a 4 y agudos 3 a 4, más un Boss DS-1. El VT40X trae ese ampli y ese tipo de pedal. Aquí la ganancia se reparte entre los dos.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Joe Satriani",
+        "url": "https://www.guitarchalk.com/amp-settings-joe-satriani/"
+      }
+    ],
+    "program": {
+      "name": "SOLO INSTRUMENTA",
+      "amp": {
+        "model": "BRIT_VM",
+        "noiseReduction": 5,
+        "gain": 6.5,
+        "treble": 4.5,
+        "middle": 5,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "ORANGE_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 4.5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 420,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4.5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "steve-vai-for-the-love-of-god",
+    "nombre": "For the Love of God",
+    "artista": "Steve Vai",
+    "cancion": "For the Love of God",
+    "estilo": "Virtuosos",
+    "guitarra": "Doble bobina en el mango",
+    "descripcion": "Melodía larga y dramática, con mucha sala.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para su Carvin Legacy ganancia 6 a 7, agudos 7,5 a 8, medios 5 a 6 y graves 7. No son de esta canción. Uso el JVM; eco y sala son estimados.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Steve Vai",
+        "url": "https://www.guitarchalk.com/steve-vai-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "FOR THE LOVE OF",
+      "amp": {
+        "model": "BRIT_VM",
+        "noiseReduction": 5,
+        "gain": 7,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "ORANGE_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 2.5,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 500,
+          "level": 4.5,
+          "feedback": 3.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 4.5,
+          "time": 6.5,
+          "preDelayMs": 25,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "eric-johnson-cliffs-of-dover",
+    "nombre": "Cliffs of Dover",
+    "artista": "Eric Johnson",
+    "cancion": "Cliffs of Dover",
+    "estilo": "Virtuosos",
+    "guitarra": "Doble bobina en el puente, o Stratocaster",
+    "descripcion": "Solo de violín: suave, sin aspereza.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall 1959 con presencia 0, graves 4, medios 2,5, agudos 0 y volumen 10, un pedal Tube Driver con ganancia 4 y un eco Echoplex. Aquí los agudos suben un poco para que no se apague.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Eric Johnson en Cliffs of Dover",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-eric-johnsons-guitar-tone-on-cliffs-of-dover"
+      }
+    ],
+    "program": {
+      "name": "CLIFFS OF DOVER",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4,
+        "gain": 7.5,
+        "treble": 3,
+        "middle": 4.5,
+        "bass": 4.5,
+        "presence": 1.5,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 4,
+          "level": 6,
+          "treble": 4,
+          "middle": 6,
+          "bass": 4.5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 400,
+          "level": 2.5,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "al-di-meola-race-with-devil-on-spanish-highway",
+    "nombre": "Race with Devil on Spanish Highway",
+    "artista": "Al Di Meola",
+    "cancion": "Race with Devil on Spanish Highway",
+    "estilo": "Virtuosos",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Rápido y oscuro, con muchos medios y graves.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall de 50 W con presencia 0, graves 10, medios 10, agudos 1 y volumen 6, y eco de 165 ms. Los graves van más bajos para que no retumbe. Falta el efecto de octava, que el VT40X no trae.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Al Di Meola en Race with Devil",
+        "url": "https://www.guitarworld.com/artists/the-secrets-behind-al-di-meolas-tone-on-race-with-devil-on-spanish-highway"
+      }
+    ],
+    "program": {
+      "name": "RACE WITH DEVIL",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3,
+        "gain": 6.5,
+        "treble": 2.5,
+        "middle": 9,
+        "bass": 6.5,
+        "presence": 1,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 165,
+          "level": 4,
+          "feedback": 3.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "guthrie-govan-fusion-con-ganancia-media",
+    "nombre": "Fusión con ganancia media",
+    "artista": "Guthrie Govan",
+    "cancion": "",
+    "estilo": "Virtuosos",
+    "guitarra": "Doble bobina, cualquiera",
+    "descripcion": "Ganancia media muy sensible a la mano.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere ganancia 5,5 a 6,5, graves 4 a 4,5, medios 5, agudos 6 a 6,5 y presencia 6, con eco de 430 ms y placa. Son ajustes del sitio, no confirmados por él.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Guthrie Govan",
+        "url": "https://www.guitarchalk.com/guthrie-govan-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "FUSION CON GANAN",
+      "amp": {
+        "model": "BOUTIQUE_OD",
+        "noiseReduction": 4,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 4.5,
+        "presence": 5.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 2,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 430,
+          "level": 3,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4.5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "paul-gilbert-the-echo-song",
+    "nombre": "The Echo Song",
+    "artista": "Paul Gilbert",
+    "cancion": "The Echo Song",
+    "estilo": "Virtuosos",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Juego con el eco: la guitarra se acompaña sola.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World la nombra entre las canciones de eco con puntillo y una repetición. El tiempo es el ejemplo del artículo (308 ms): ajústalo a tu velocidad. El resto es estimado.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: la técnica del eco con puntillo",
+        "url": "https://www.guitarworld.com/lessons/epic-guitar-dotted-8th-echo-technique"
+      }
+    ],
+    "program": {
+      "name": "THE ECHO SONG",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4,
+        "gain": 6,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 4.5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 308,
+          "level": 7,
+          "feedback": 0,
+          "tone": 7,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]

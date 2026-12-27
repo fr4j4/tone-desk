@@ -1,0 +1,842 @@
+[
+  {
+    "id": "nirvana-smells-like-teen-spirit",
+    "nombre": "Smells Like Teen Spirit",
+    "artista": "Nirvana",
+    "cancion": "Smells Like Teen Spirit",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "El estribillo: distorsión directa y sin adornos. Apaga el pedal 1 para la estrofa.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: preamplificador Mesa limpio con agudos 6, graves 3 y medios 8, y un Boss DS-1 con tono 4 y distorsión 7. El nivel original era 10; aquí va moderado.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Kurt Cobain en Smells Like Teen Spirit",
+        "url": "https://www.guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit"
+      }
+    ],
+    "program": {
+      "name": "SMELLS LIKE TEEN",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 5.5,
+        "gain": 3.5,
+        "treble": 6.5,
+        "middle": 6.5,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "ORANGE_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 7,
+          "tone": 4,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "nirvana-come-as-you-are",
+    "nombre": "Come as You Are",
+    "artista": "Nirvana",
+    "cancion": "Come as You Are",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Mango",
+    "descripcion": "Riff acuático con chorus.",
+    "certeza": "aproximado",
+    "equipo": "Usa el chorus que Guitar World documenta para otra canción del grupo, un Small Clone. Todo lo demás es estimado.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Kurt Cobain en Smells Like Teen Spirit",
+        "url": "https://www.guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit"
+      }
+    ],
+    "program": {
+      "name": "COME AS YOU ARE",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 1.4,
+          "depth": 7,
+          "manual": 5,
+          "mix": 6,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "soundgarden-black-hole-sun",
+    "nombre": "Black Hole Sun",
+    "artista": "Soundgarden",
+    "cancion": "Black Hole Sun",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Doble bobina en el puente, sexta cuerda en re",
+    "descripcion": "Pesado y extraño, con giro rápido.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall con presencia 4, graves 5, medios 8 y agudos 6, un Mesa Dual Rectifier con ganancia 5, y un parlante Leslie rápido. El phaser rápido imita el Leslie.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Chris Cornell en Black Hole Sun",
+        "url": "https://www.guitarworld.com/gear/the-secrets-behind-chris-cornells-tone-on-soundgardens-black-hole-sun"
+      }
+    ],
+    "program": {
+      "name": "BLACK HOLE SUN",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 8,
+        "bass": 5,
+        "presence": 4,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "BLK_PHASER",
+        "enabled": true,
+        "params": {
+          "speedHz": 5,
+          "resonance": 3,
+          "manual": 5,
+          "depth": 5
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "smashing-pumpkins-cherub-rock",
+    "nombre": "Cherub Rock",
+    "artista": "Smashing Pumpkins",
+    "cancion": "Cherub Rock",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Stratocaster en el puente",
+    "descripcion": "Pared de fuzz espesa y suave.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Big Muff en un JCM800, con la ganancia del ampli baja. Aquí la distorsión gruesa hace de Big Muff. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "CHERUB ROCK",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 5.5,
+        "gain": 4,
+        "treble": 6,
+        "middle": 5,
+        "bass": 6,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FAT_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 8,
+          "tone": 5.5,
+          "level": 5.5,
+          "treble": 5.5,
+          "middle": 4.5,
+          "bass": 6.5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "rage-against-the-machine-killing-in-the-name",
+    "nombre": "Killing in the Name",
+    "artista": "Rage Against the Machine",
+    "cancion": "Killing in the Name",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Pastilla simple en el mango o doble bobina en el puente",
+    "descripcion": "Riff seco y con golpe.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Telecaster en un JCM800 de 50 W, y flanger solo en la introducción. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "KILLING IN THE N",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4,
+        "gain": 6,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5.5,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "radiohead-my-iron-lung",
+    "nombre": "My Iron Lung",
+    "artista": "Radiohead",
+    "cancion": "My Iron Lung",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Telecaster en el puente",
+    "descripcion": "El estribillo ruidoso.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Telecaster, distorsión Marshall Shredmaster y amplis Fender; la estrofa usa además un pedal de octava que el VT40X no trae. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "MY IRON LUNG",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 5.5,
+        "gain": 4.5,
+        "treble": 6,
+        "middle": 5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "BRIT_LEAD",
+        "enabled": true,
+        "params": {
+          "drive": 7.5,
+          "tone": 6,
+          "level": 5.5,
+          "treble": 6,
+          "middle": 5,
+          "bass": 6
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "queens-of-the-stone-age-no-one-knows",
+    "nombre": "No One Knows",
+    "artista": "Queens of the Stone Age",
+    "cancion": "No One Knows",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Mango",
+    "descripcion": "Medios hinchados, seco y robótico.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar cuenta que usó un ampli Peavey de práctica con los medios muy arriba. El VT40X no lo trae: uso el Orange, ampli que Guitar Chalk le asocia.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar Chalk: Josh Homme",
+        "url": "https://www.guitarchalk.com/josh-homme-queens-of-the-stone-age-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "NO ONE KNOWS",
+      "amp": {
+        "model": "BRIT_OR_MKII",
+        "noiseReduction": 4,
+        "gain": 6.5,
+        "treble": 5.5,
+        "middle": 8.5,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": true,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "foo-fighters-acordes-grandes",
+    "nombre": "Acordes grandes",
+    "artista": "Foo Fighters",
+    "cancion": "",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Acordes grandes y directos.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere ganancia 8, graves 5, medios 6, agudos 7 y presencia 6 en un Mesa. Son ajustes del sitio; aquí la ganancia va más baja, para que se distingan los acordes.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Foo Fighters",
+        "url": "https://www.guitarchalk.com/foo-fighters-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "ACORDES GRANDES",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 5,
+        "gain": 6.5,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-white-stripes-seven-nation-army",
+    "nombre": "Seven Nation Army",
+    "artista": "The White Stripes",
+    "cancion": "Seven Nation Army",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Mango",
+    "descripcion": "El riff que parece bajo. Tócalo en las cuerdas graves.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: ampli Silvertone con volumen 6, graves 5 y agudos 7, Big Muff con tono 7 y sustain 9, y un Whammy que baja una octava. El VT40X no trae octavador: sonará más agudo que el original.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Jack White en Seven Nation Army",
+        "url": "https://www.guitarworld.com/features/the-secrets-behind-jack-whites-guitar-tone-on-the-white-stripes-seven-nation-army"
+      }
+    ],
+    "program": {
+      "name": "SEVEN NATION ARM",
+      "amp": {
+        "model": "TWEED_4X10_NORMAL",
+        "noiseReduction": 5,
+        "gain": 6,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 6.5,
+        "presence": 4,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FAT_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 8,
+          "tone": 5.5,
+          "level": 5.5,
+          "treble": 5.5,
+          "middle": 5,
+          "bass": 7
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "oasis-ritmica-britpop",
+    "nombre": "Rítmica britpop",
+    "artista": "Oasis",
+    "cancion": "",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Rítmica ancha con un poco de grano.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para Noel Gallagher un Vox AC30 con volumen 7, agudos 6 y graves 5. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Noel Gallagher",
+        "url": "https://www.guitarchalk.com/oasis-noel-gallagher-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RITMICA BRITPOP",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 3,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 130,
+          "level": 2,
+          "feedback": 1,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "red-hot-chili-peppers-under-the-bridge",
+    "nombre": "Under the Bridge",
+    "artista": "Red Hot Chili Peppers",
+    "cancion": "Under the Bridge",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Introducción limpia, con compresión y chorus leve.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: canal limpio, compresor de ataque rápido y quizá un chorus Boss CE-1 en la segunda parte. Solo cabe uno: queda el compresor.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "UNDER THE BRIDGE",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 5.5,
+          "level": 5.5,
+          "attack": 3,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "red-hot-chili-peppers-solo-sucio-de-frusciante",
+    "nombre": "Solo sucio de Frusciante",
+    "artista": "Red Hot Chili Peppers",
+    "cancion": "",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Stratocaster en el puente o el mango",
+    "descripcion": "Solos de Frusciante, con mucho medio.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere graves 7, medios 8, agudos 7 y ganancia 7 para el sonido sucio. Son ajustes del sitio; aquí algo más moderados.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: John Frusciante",
+        "url": "https://www.guitarchalk.com/john-frusciante-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SOLO SUCIO DE FR",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3.5,
+        "gain": 6.5,
+        "treble": 6.5,
+        "middle": 7.5,
+        "bass": 5.5,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "ORANGE_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]

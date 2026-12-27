@@ -1,0 +1,420 @@
+[
+  {
+    "id": "limpio-cristalino",
+    "nombre": "Limpio cristalino",
+    "artista": "",
+    "cancion": "",
+    "estilo": "Para practicar",
+    "guitarra": "Cualquiera",
+    "descripcion": "Claro y con aire, para acordes y arpegios.",
+    "certeza": "aproximado",
+    "equipo": "Sonido propio de uso general, armado con lo que trae el ampli. No imita a un artista ni una canción.",
+    "fuentes": [
+      {
+        "titulo": "VOX: manual del VT20X y VT40X (en inglés)",
+        "url": "https://voxamps.com/wp-content/uploads/2019/12/VT20X_VT40X_OM_EFGSJ1_WEB.pdf"
+      }
+    ],
+    "program": {
+      "name": "LIMPIO CRISTALIN",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 2.5,
+        "treble": 6,
+        "middle": 5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "limpio-con-espacio",
+    "nombre": "Limpio con espacio",
+    "artista": "",
+    "cancion": "",
+    "estilo": "Para practicar",
+    "guitarra": "Mango",
+    "descripcion": "Notas lentas que quedan flotando.",
+    "certeza": "aproximado",
+    "equipo": "Sonido propio de uso general, armado con lo que trae el ampli. No imita a un artista ni una canción.",
+    "fuentes": [
+      {
+        "titulo": "VOX: manual del VT20X y VT40X (en inglés)",
+        "url": "https://voxamps.com/wp-content/uploads/2019/12/VT20X_VT40X_OM_EFGSJ1_WEB.pdf"
+      }
+    ],
+    "program": {
+      "name": "LIMPIO CON ESPAC",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 2.5,
+        "treble": 6,
+        "middle": 5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.5,
+          "depth": 4.5,
+          "manual": 5,
+          "mix": 3.5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 520,
+          "level": 5,
+          "feedback": 4.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 2
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 6.5,
+          "time": 8,
+          "preDelayMs": 30,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "funk-seco",
+    "nombre": "Funk seco",
+    "artista": "",
+    "cancion": "",
+    "estilo": "Para practicar",
+    "guitarra": "Pastillas simples, puente y medio juntas",
+    "descripcion": "Rítmica corta y percusiva.",
+    "certeza": "aproximado",
+    "equipo": "Sonido propio de uso general, armado con lo que trae el ampli. No imita a un artista ni una canción.",
+    "fuentes": [
+      {
+        "titulo": "VOX: manual del VT20X y VT40X (en inglés)",
+        "url": "https://voxamps.com/wp-content/uploads/2019/12/VT20X_VT40X_OM_EFGSJ1_WEB.pdf"
+      }
+    ],
+    "program": {
+      "name": "FUNK SECO",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 7,
+        "middle": 4,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 4,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 6,
+          "level": 5.5,
+          "attack": 6,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "ritmica-para-practicar",
+    "nombre": "Rítmica para practicar",
+    "artista": "",
+    "cancion": "",
+    "estilo": "Para practicar",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Distorsión media, para oír cada error.",
+    "certeza": "aproximado",
+    "equipo": "Sonido propio de uso general, armado con lo que trae el ampli. No imita a un artista ni una canción.",
+    "fuentes": [
+      {
+        "titulo": "VOX: manual del VT20X y VT40X (en inglés)",
+        "url": "https://voxamps.com/wp-content/uploads/2019/12/VT20X_VT40X_OM_EFGSJ1_WEB.pdf"
+      }
+    ],
+    "program": {
+      "name": "RITMICA PARA PRA",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4,
+        "gain": 5.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "solo-para-practicar",
+    "nombre": "Solo para practicar",
+    "artista": "",
+    "cancion": "",
+    "estilo": "Para practicar",
+    "guitarra": "Mango o puente",
+    "descripcion": "Sustain y eco discreto, sin tapar los fallos.",
+    "certeza": "aproximado",
+    "equipo": "Sonido propio de uso general, armado con lo que trae el ampli. No imita a un artista ni una canción.",
+    "fuentes": [
+      {
+        "titulo": "VOX: manual del VT20X y VT40X (en inglés)",
+        "url": "https://voxamps.com/wp-content/uploads/2019/12/VT20X_VT40X_OM_EFGSJ1_WEB.pdf"
+      }
+    ],
+    "program": {
+      "name": "SOLO PARA PRACTI",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 2.5,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 400,
+          "level": 2.5,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "metal-apretado",
+    "nombre": "Metal apretado",
+    "artista": "",
+    "cancion": "",
+    "estilo": "Para practicar",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Graves firmes y mucho ataque, sin reverb.",
+    "certeza": "aproximado",
+    "equipo": "Sonido propio de uso general, armado con lo que trae el ampli. No imita a un artista ni una canción.",
+    "fuentes": [
+      {
+        "titulo": "VOX: manual del VT20X y VT40X (en inglés)",
+        "url": "https://voxamps.com/wp-content/uploads/2019/12/VT20X_VT40X_OM_EFGSJ1_WEB.pdf"
+      }
+    ],
+    "program": {
+      "name": "METAL APRETADO",
+      "amp": {
+        "model": "ERUPT_III_CH3",
+        "noiseReduction": 7,
+        "gain": 6.5,
+        "treble": 6.5,
+        "middle": 5,
+        "bass": 5.5,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 0.5,
+          "tone": 6,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  }
+]

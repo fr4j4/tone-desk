@@ -1,0 +1,1376 @@
+[
+  {
+    "id": "yngwie-malmsteen-solo-neoclasico",
+    "nombre": "Solo neoclásico",
+    "artista": "Yngwie Malmsteen",
+    "cancion": "",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, pastilla del mango para solos fluidos y del puente para atacar",
+    "descripcion": "Solo neoclásico de base: mucho sustain, medios llenos y eco detrás.",
+    "certeza": "equipo conocido",
+    "equipo": "Él cuenta que su sonido es una Stratocaster, un overdrive DOD 250 y un Marshall antiguo. Las perillas son estimadas: el empuje va bajo y el nivel más alto, para apretar el ampli sin embarrar.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Malmsteen recuerda Rising Force",
+        "url": "https://www.guitarworld.com/features/yngwie-malmsteen-looks-back-on-rising-force"
+      },
+      {
+        "titulo": "Guitar Player: Malmsteen y su overdrive",
+        "url": "https://www.guitarplayer.com/gear/yngwie-mxr-overdrive"
+      },
+      {
+        "titulo": "Premier Guitar: equipo en vivo",
+        "url": "https://www.premierguitar.com/gear/rig-rundown-yngwie-malmsteen"
+      }
+    ],
+    "program": {
+      "name": "SOLO NEOCLASICO",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4.5,
+        "gain": 8,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 6,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 420,
+          "level": 3.5,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "yngwie-malmsteen-black-star",
+    "nombre": "Black Star",
+    "artista": "Yngwie Malmsteen",
+    "cancion": "Black Star",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, pastilla del mango",
+    "descripcion": "El solo con eco de una sola repetición, que arma escalas a dos voces.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World explica el truco: una repetición cada 308 ms, tan fuerte como la nota, para tocar a unos 146 golpes por minuto. El ampli y el overdrive salen de sus entrevistas; las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: la técnica del eco con puntillo",
+        "url": "https://www.guitarworld.com/lessons/epic-guitar-dotted-8th-echo-technique"
+      },
+      {
+        "titulo": "Guitar World: Malmsteen recuerda Rising Force",
+        "url": "https://www.guitarworld.com/features/yngwie-malmsteen-looks-back-on-rising-force"
+      },
+      {
+        "titulo": "Guitar Player: Malmsteen y su overdrive",
+        "url": "https://www.guitarplayer.com/gear/yngwie-mxr-overdrive"
+      }
+    ],
+    "program": {
+      "name": "BLACK STAR",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4.5,
+        "gain": 7.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5.5,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 308,
+          "level": 7,
+          "feedback": 0,
+          "tone": 7,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "yngwie-malmsteen-far-beyond-the-sun",
+    "nombre": "Far Beyond the Sun",
+    "artista": "Yngwie Malmsteen",
+    "cancion": "Far Beyond the Sun",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, puente para el tema y mango para los pasajes rápidos",
+    "descripcion": "Más filo y ataque que el solo de base, para que cada nota se separe.",
+    "certeza": "equipo conocido",
+    "equipo": "Stratocaster, overdrive DOD 250 y Marshall antiguo, según sus entrevistas. Las perillas y el eco son estimados.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Malmsteen recuerda Rising Force",
+        "url": "https://www.guitarworld.com/features/yngwie-malmsteen-looks-back-on-rising-force"
+      },
+      {
+        "titulo": "Guitar Player: Malmsteen y su overdrive",
+        "url": "https://www.guitarplayer.com/gear/yngwie-mxr-overdrive"
+      }
+    ],
+    "program": {
+      "name": "FAR BEYOND THE S",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4.5,
+        "gain": 8,
+        "treble": 7,
+        "middle": 6,
+        "bass": 4.5,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3.5,
+          "tone": 6.5,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 380,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4.5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "yngwie-malmsteen-ritmica-veloz",
+    "nombre": "Rítmica veloz",
+    "artista": "Yngwie Malmsteen",
+    "cancion": "",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, pastilla del puente",
+    "descripcion": "Riffs veloces, sin eco y con graves controlados.",
+    "certeza": "aproximado",
+    "equipo": "Un foro de guitarristas propone presencia 4 a 6, graves 4 a 5, medios 4 a 6 y agudos 6 a 7 en un Marshall. Lo publica un aficionado, sin confirmar.",
+    "fuentes": [
+      {
+        "titulo": "Rig-Talk: detalles del equipo de Yngwie",
+        "url": "https://www.rig-talk.com/forum/threads/yngwie-detailed-rig-info.111397/"
+      },
+      {
+        "titulo": "Guitar World: Malmsteen recuerda Rising Force",
+        "url": "https://www.guitarworld.com/features/yngwie-malmsteen-looks-back-on-rising-force"
+      },
+      {
+        "titulo": "Guitar Player: Malmsteen y su overdrive",
+        "url": "https://www.guitarplayer.com/gear/yngwie-mxr-overdrive"
+      }
+    ],
+    "program": {
+      "name": "RITMICA VELOZ",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 5,
+        "gain": 7.5,
+        "treble": 6.5,
+        "middle": 5,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 6,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "yngwie-malmsteen-limpio-con-chorus",
+    "nombre": "Limpio con chorus",
+    "artista": "Yngwie Malmsteen",
+    "cancion": "",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, mango o posición intermedia",
+    "descripcion": "Limpio ancho y brillante para arpegios.",
+    "certeza": "equipo conocido",
+    "equipo": "Premier Guitar y Equipboard cuentan que usa un chorus Boss CE-5 en los limpios. El ampli y las perillas son estimados.",
+    "fuentes": [
+      {
+        "titulo": "Premier Guitar: equipo en vivo",
+        "url": "https://www.premierguitar.com/gear/rig-rundown-yngwie-malmsteen"
+      },
+      {
+        "titulo": "Equipboard: Yngwie Malmsteen",
+        "url": "https://equipboard.com/yngwie-malmsteen"
+      }
+    ],
+    "program": {
+      "name": "LIMPIO CON CHORU",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 6,
+        "middle": 5,
+        "bass": 5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.7,
+          "depth": 5,
+          "manual": 5,
+          "mix": 4,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 420,
+          "level": 2.5,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 5,
+          "time": 6,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "rata-blanca-solo-de-walter-giardino",
+    "nombre": "Solo de Walter Giardino",
+    "artista": "Rata Blanca",
+    "cancion": "",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, pastilla del puente",
+    "descripcion": "Solo cantado, con cuerpo y eco, al estilo de Walter Giardino.",
+    "certeza": "equipo conocido",
+    "equipo": "Equipboard reúne su equipo: Marshall JCM800, overdrive Maxon OD808X (antes un DOD 250), compresor MXR y eco Boss RE-20. No publica ajustes: estos son estimados.",
+    "fuentes": [
+      {
+        "titulo": "Equipboard: Walter Giardino",
+        "url": "https://equipboard.com/pros/walter-giardino"
+      }
+    ],
+    "program": {
+      "name": "SOLO DE WALTER G",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4.5,
+        "gain": 7.5,
+        "treble": 6,
+        "middle": 7,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 6,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 430,
+          "level": 3.5,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "rata-blanca-la-leyenda-del-hada-y-el-mago",
+    "nombre": "La leyenda del hada y el mago",
+    "artista": "Rata Blanca",
+    "cancion": "La leyenda del hada y el mago",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, puente para el riff",
+    "descripcion": "Ataque claro para el riff rápido y sustain para las melodías.",
+    "certeza": "equipo conocido",
+    "equipo": "Marshall JCM800 con un overdrive delante, según el equipo reunido en Equipboard. No hay ajustes publicados de esta grabación; las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Equipboard: Walter Giardino",
+        "url": "https://equipboard.com/pros/walter-giardino"
+      }
+    ],
+    "program": {
+      "name": "LA LEYENDA DEL H",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 5,
+        "gain": 7,
+        "treble": 6.5,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 6.5,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 380,
+          "level": 2,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "rata-blanca-mujer-amante",
+    "nombre": "Mujer amante",
+    "artista": "Rata Blanca",
+    "cancion": "Mujer amante",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, pastilla del mango",
+    "descripcion": "Balada: solo redondo y largo, con eco y sala.",
+    "certeza": "equipo conocido",
+    "equipo": "Marshall JCM800, overdrive y eco Boss RE-20 figuran en su equipo. Las perillas y el tiempo del eco son estimados.",
+    "fuentes": [
+      {
+        "titulo": "Equipboard: Walter Giardino",
+        "url": "https://equipboard.com/pros/walter-giardino"
+      }
+    ],
+    "program": {
+      "name": "MUJER AMANTE",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4,
+        "gain": 7,
+        "treble": 5.5,
+        "middle": 7,
+        "bass": 5.5,
+        "presence": 4.5,
+        "resonance": 6.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 480,
+          "level": 4,
+          "feedback": 3.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 4.5,
+          "time": 6,
+          "preDelayMs": 25,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "rata-blanca-limpio-para-baladas",
+    "nombre": "Limpio para baladas",
+    "artista": "Rata Blanca",
+    "cancion": "",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, mango o posición intermedia",
+    "descripcion": "Arpegios limpios con brillo, para introducciones y estrofas.",
+    "certeza": "aproximado",
+    "equipo": "Su equipo incluye compresor MXR Dyna Comp y eco Boss RE-20. Que se usen así, y las perillas, es una suposición.",
+    "fuentes": [
+      {
+        "titulo": "Equipboard: Walter Giardino",
+        "url": "https://equipboard.com/pros/walter-giardino"
+      }
+    ],
+    "program": {
+      "name": "LIMPIO PARA BALA",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 4.5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 400,
+          "level": 3,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 4.5,
+          "time": 5.5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "deep-purple-highway-star",
+    "nombre": "Highway Star",
+    "artista": "Deep Purple",
+    "cancion": "Highway Star",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, pastilla del puente",
+    "descripcion": "Marshall con medios al frente y empuje de agudos. Suena áspero y directo.",
+    "certeza": "equipo conocido",
+    "equipo": "Ritchie Blackmore contaba que usaba un Marshall Major casi sin graves y con muchos medios, con una grabadora Aiwa como empuje y eco, y antes un treble booster Hornby Skewes. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Woody Tone: el sonido de Ritchie Blackmore",
+        "url": "https://www.woodytone.com/?p=569"
+      }
+    ],
+    "program": {
+      "name": "HIGHWAY STAR",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3,
+        "gain": 7,
+        "treble": 6,
+        "middle": 8,
+        "bass": 3,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 300,
+          "level": 1.5,
+          "feedback": 1.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "deep-purple-smoke-on-the-water",
+    "nombre": "Smoke on the Water",
+    "artista": "Deep Purple",
+    "cancion": "Smoke on the Water",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster en el puente; baja un poco el volumen de la guitarra para el riff",
+    "descripcion": "El riff más famoso: seco, con muchos medios.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para un Marshall: presencia 7, graves 6, medios 9 y agudos 6. Son ajustes del sitio, no del artista. Aquí los graves van más bajos, como contaba Blackmore.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Smoke on the Water",
+        "url": "https://www.guitarchalk.com/smoke-on-the-water-amp-settings/"
+      },
+      {
+        "titulo": "Woody Tone: el sonido de Ritchie Blackmore",
+        "url": "https://www.woodytone.com/?p=569"
+      }
+    ],
+    "program": {
+      "name": "SMOKE ON THE WAT",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3,
+        "gain": 6,
+        "treble": 6,
+        "middle": 8.5,
+        "bass": 4,
+        "presence": 6,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "rainbow-stargazer",
+    "nombre": "Stargazer",
+    "artista": "Rainbow",
+    "cancion": "Stargazer",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, mango para el solo",
+    "descripcion": "Riff grande y solo de aire oriental, con eco de cinta.",
+    "certeza": "equipo conocido",
+    "equipo": "Marshall Major con muchos medios y una grabadora de cinta Aiwa como empuje y eco. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Woody Tone: el sonido de Ritchie Blackmore",
+        "url": "https://www.woodytone.com/?p=569"
+      }
+    ],
+    "program": {
+      "name": "STARGAZER",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3.5,
+        "gain": 7.5,
+        "treble": 5.5,
+        "middle": 7.5,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 420,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "ozzy-osbourne-crazy-train",
+    "nombre": "Crazy Train",
+    "artista": "Ozzy Osbourne",
+    "cancion": "Crazy Train",
+    "estilo": "Neoclásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Rítmica cortante de Randy Rhoads, con mucho medio.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Marshall 1959 con presencia 5, graves 2, medios 6, agudos 7 y volumen 6; distorsión MXR con ganancia 4 y un ecualizador que levanta los medios. Aquí la distorsión naranja reemplaza al pedal MXR, y sus propios medios al ecualizador.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Randy Rhoads en Crazy Train",
+        "url": "https://www.guitarworld.com/artists/guitarists/the-secrets-behind-randy-rhoads-guitar-tone-on-ozzy-osbournes-crazy-train-and-how-to-nail-it-on-a-budget"
+      }
+    ],
+    "program": {
+      "name": "CRAZY TRAIN",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 5,
+        "gain": 6,
+        "treble": 7,
+        "middle": 6,
+        "bass": 2.5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "ORANGE_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 5,
+          "level": 6.5,
+          "treble": 4.5,
+          "middle": 7.5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "ozzy-osbourne-mr-crowley",
+    "nombre": "Mr. Crowley",
+    "artista": "Ozzy Osbourne",
+    "cancion": "Mr. Crowley",
+    "estilo": "Neoclásico",
+    "guitarra": "Doble bobina; mango para las partes cantadas",
+    "descripcion": "Solo clásico y dramático, con un chorus muy leve.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un JCM800 con ganancia 7, graves 5, medios 6, agudos 6,5 y presencia 6, overdrive suave y reverb leve. No son ajustes de Randy Rhoads.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Mr. Crowley",
+        "url": "https://www.guitarchalk.com/mr-crowley-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "MR. CROWLEY",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4.5,
+        "gain": 7,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 2,
+          "tone": 6,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 360,
+          "level": 2,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "jason-becker-solo-veloz-y-claro",
+    "nombre": "Solo veloz y claro",
+    "artista": "Jason Becker",
+    "cancion": "",
+    "estilo": "Neoclásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Solo muy definido: las notas rápidas no se pegan.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk cuenta que grabó con un Marshall de 100 W y un overdrive Boss, y propone ganancia 6 a 7, graves 5, medios 7, agudos 6 y presencia 5 a 6, casi sin reverb. Los números son del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Jason Becker",
+        "url": "https://www.guitarchalk.com/jason-becker-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SOLO VELOZ Y CLA",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 7,
+        "bass": 5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 2.5,
+          "tone": 5,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "cacophony-desert-island",
+    "nombre": "Desert Island",
+    "artista": "Cacophony",
+    "cancion": "Desert Island",
+    "estilo": "Neoclásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Eco de una repetición para que la guitarra se responda sola.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World nombra este solo entre los que usan el eco con puntillo, sin repeticiones extra. El tiempo aquí es el del ejemplo del artículo (308 ms): ajústalo a tu velocidad.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: la técnica del eco con puntillo",
+        "url": "https://www.guitarworld.com/lessons/epic-guitar-dotted-8th-echo-technique"
+      },
+      {
+        "titulo": "Guitar Chalk: Jason Becker",
+        "url": "https://www.guitarchalk.com/jason-becker-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "DESERT ISLAND",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 7,
+        "bass": 4.5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 2.5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 308,
+          "level": 7,
+          "feedback": 0,
+          "tone": 7,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "scorpions-the-sails-of-charon",
+    "nombre": "The Sails of Charon",
+    "artista": "Scorpions",
+    "cancion": "The Sails of Charon",
+    "estilo": "Neoclásico",
+    "guitarra": "Stratocaster, pastilla del mango",
+    "descripcion": "Exótico y fluido, al estilo de Uli Jon Roth.",
+    "certeza": "equipo conocido",
+    "equipo": "Uli Jon Roth usó un Marshall Super Lead en sus discos con Scorpions y una Stratocaster casi sin cambios. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Equipboard: Uli Jon Roth",
+        "url": "https://equipboard.com/uli-jon-roth"
+      }
+    ],
+    "program": {
+      "name": "THE SAILS OF CHA",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3.5,
+        "gain": 7,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ORG_PHASER_1",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.3,
+          "resonance": 3,
+          "manual": 5,
+          "depth": 3
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "neoclasico-epico-de-los-80",
+    "nombre": "Neoclásico épico de los 80",
+    "artista": "",
+    "cancion": "",
+    "estilo": "Neoclásico",
+    "guitarra": "Mango para las melodías, puente para los riffs",
+    "descripcion": "Tu sonido de partida: Marshall con cuerpo, eco modulado y placa brillante de los 80.",
+    "certeza": "aproximado",
+    "equipo": "Mezcla propia de lo que las fuentes cuentan de Malmsteen y Blackmore: Marshall, overdrive suave delante y eco de cinta. No imita una grabación.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Malmsteen recuerda Rising Force",
+        "url": "https://www.guitarworld.com/features/yngwie-malmsteen-looks-back-on-rising-force"
+      },
+      {
+        "titulo": "Guitar Player: Malmsteen y su overdrive",
+        "url": "https://www.guitarplayer.com/gear/yngwie-mxr-overdrive"
+      },
+      {
+        "titulo": "Woody Tone: el sonido de Ritchie Blackmore",
+        "url": "https://www.woodytone.com/?p=569"
+      }
+    ],
+    "program": {
+      "name": "NEOCLASICO EPICO",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4.5,
+        "gain": 7.5,
+        "treble": 6.5,
+        "middle": 6.5,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 7,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3.5,
+          "tone": 6,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 440,
+          "level": 4,
+          "feedback": 3.5,
+          "tone": 6,
+          "modSpeed": 2,
+          "modDepth": 3
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 4.5,
+          "time": 6,
+          "preDelayMs": 25,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "power-metal-melodico",
+    "nombre": "Power metal melódico",
+    "artista": "",
+    "cancion": "",
+    "estilo": "Neoclásico",
+    "guitarra": "Doble bobina o Stratocaster en el puente",
+    "descripcion": "Más ganancia y graves firmes, para power metal neoclásico.",
+    "certeza": "aproximado",
+    "equipo": "Sonido propio, pensado para dobles pedales y rítmicas con mucha velocidad. No imita a un artista.",
+    "fuentes": [
+      {
+        "titulo": "VOX: manual del VT20X y VT40X (en inglés)",
+        "url": "https://voxamps.com/wp-content/uploads/2019/12/VT20X_VT40X_OM_EFGSJ1_WEB.pdf"
+      }
+    ],
+    "program": {
+      "name": "POWER METAL MELO",
+      "amp": {
+        "model": "SL_OD",
+        "noiseReduction": 5.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 1.5,
+          "tone": 6,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 400,
+          "level": 2.5,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]
