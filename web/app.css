@@ -268,11 +268,16 @@ body { display: grid; height: var(--alto); overflow: hidden; grid-template: "cab
 .enviar { width: 38px; height: 38px; border-radius: 50%; background: var(--claro); color: #17181a; }
 .microfono { width: 38px; height: 38px; border-radius: 50%; }
 .microfono.grabando { background: #c8372d; color: #fff; }
-.voz { flex: 1; min-width: 0; display: flex; align-items: center; gap: .5rem; height: 38px; padding-left: .85rem; }
-.voz > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#ia-form.dictando { flex-wrap: wrap; }
+#ia-form.dictando textarea { flex-basis: 100%; }
+.voz { flex: 1; display: flex; align-items: center; gap: .5rem; height: 38px; padding-left: .85rem; }
+.voz > span:nth-child(2) { flex: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .voz-nivel { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #e2564b; transition: transform .08s linear; }
 .conversando { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin-bottom: .55rem; padding: .55rem .6rem .5rem .85rem; border-radius: 12px; background: var(--panel-2); }
 .conversando b { flex: 1; font: 600 1rem/1.2 var(--rotulo); }
+.conv-va { order: 1; flex-basis: 100%; margin: 0; line-height: 1.35; overflow-wrap: anywhere; max-height: 6.8em; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.conv-va[hidden] { display: none; }
+.conversando .casilla { order: 2; }
 .conversando .boton { border-color: var(--borde-2); }
 .conversando .casilla { flex-basis: 100%; margin: 0; font-size: .92rem; }
 #dic-avance { width: 100%; height: 8px; margin-top: .8rem; accent-color: #6fce7f; }

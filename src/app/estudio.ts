@@ -96,21 +96,6 @@ export function puedeSonarMasFuerte(de: Program, a: Program): string[] {
   return [...out];
 }
 
-/** Cuánto puede subir una perilla en una conversación sin volver a preguntar, y hasta dónde entra un eco o una reverb. */
-const SALTO = 2, ENTRADA = 5;
-/** De lo que puede sonar más fuerte, lo que puede dar un salto. Eso espera a la persona aunque haya pedido aplicar solo. */
-export function saltos(de: Program, a: Program): string[] {
-  return puedeSonarMasFuerte(de, a).filter((ruta) => {
-    if ((ruta === 'pedal2.type' && a.pedal2.type !== 'TREMOLO') || ruta === 'reverb.type') {
-      const { level, mix } = a[ruta === 'reverb.type' ? 'reverb' : 'pedal2'].params;
-      return Math.max(Number(level ?? 0), Number(mix ?? 0)) > ENTRADA;
-    }
-    const x = valorEn(de, ruta), y = valorEn(a, ruta);
-    // Con decimales, 5 - 3 puede dar un poco más de 2.
-    return typeof x !== 'number' || typeof y !== 'number' || y - x > SALTO + 0.001;
-  });
-}
-
 const motivosDe = (de: Program, a: Program) => puedeSonarMasFuerte(de, a).map(nombreDe);
 
 /** Une dos descripciones parciales. Si cambia el tipo de un pedal, los ajustes anteriores ya no sirven. */
@@ -163,8 +148,8 @@ export class Estudio extends EventEmitter {
   private propuestas: PropuestaInterna[] = [];
   private objetivos = new Map<string, Objetivo>();
   private movidos = new Map<string, { de: Value; a: Value }>();
-  /** La conversación por voz abierta. `base`: el sonido desde el que se miden los saltos; nulo, el de ahora. */
-  private voz: { auto: boolean; base: Program | null } | null = null;
+  /** La conversación por voz abierta, y si la persona pidió aplicar los cambios sin preguntar. */
+  private voz: { auto: boolean } | null = null;
   private bombeando = false;
   private avisado = false;
   private tonos: ReturnType<typeof resumen>[] = [];
@@ -615,14 +600,12 @@ export class Estudio extends EventEmitter {
   fijarTope(a: number, desde: number, confirmado: boolean): void { this.volumen.fijarTope(a, desde, confirmado); this.avisar(); }
 
   /** `null` al terminar la conversación por voz. Solo la persona dice si los cambios se aplican solos. */
-  conversar(auto: boolean | null): void { this.voz = auto === null ? null : { auto, base: null }; }
+  conversar(auto: boolean | null): void { this.voz = auto === null ? null : { auto }; }
+  /** Lo pidió hablando y dijo que se aplique solo: nada vuelve a preguntar. Lo anterior se recupera con Deshacer. */
+  private sinPreguntar(turno: TurnoIA): boolean { return !!turno.voz && !turno.sinPersona && this.voz?.auto === true; }
 
   /** La tarjeta de la propuesta ya es el aviso: tocar «Probar», o decirlo, lo confirma. */
-  aceptarPropuesta(id: string, soltar = false): Promise<void> {
-    if (this.voz) this.voz.base = null;
-    return this.aplicarPropuesta(id, soltar);
-  }
-  private async aplicarPropuesta(id: string, soltar = false): Promise<void> {
+  async aceptarPropuesta(id: string, soltar = false): Promise<void> {
     this.escribible();
     const prop = this.pendiente(id);
     if (prop.tono) this.cuidar(soltar);
@@ -653,16 +636,12 @@ export class Estudio extends EventEmitter {
   async iaCambiar(turno: TurnoIA, parche: PartialProgram, titulo: string, tono: TonoIA | null = null): Promise<ResultadoIA> {
     const r = await this.iaPreparar(turno, parche, titulo, tono);
     // En una conversación por voz manda lo que eligió al empezarla; si no, el aviso.
-    if (!r.esperandoPersona || turno.sinPersona || (turno.voz ? !this.voz?.auto : this.avisos.mostrar('ia'))) return r;
+    if (!r.esperandoPersona || turno.sinPersona || (turno.voz ? !this.sinPreguntar(turno) : this.avisos.mostrar('ia'))) return r;
     // Se aplica de una vez, y se espera a que las perillas lleguen.
     const p = this.propuestas.find((x) => x.turno === turno.id && x.estado === 'pendiente');
-    if (!p || (p.tono && this.sinGuardar())) return r;
-    if (turno.voz) {
-      const ahora = this.listo().program, base = this.voz!.base ??= ahora;
-      const fuertes = saltos(base, decodeProgram(encodeProgram(completeProgram(p.parche, ahora))));
-      if (fuertes.length) return { ...r, nota: [r.nota, `Puede dar un salto por: ${fuertes.map(nombreDe).join(', ')}. Dile que diga «sí, pruébalo» o toque Probar.`].filter(Boolean).join(' ') };
-    }
-    await this.aplicarPropuesta(p.id);
+    const solo = this.sinPreguntar(turno);
+    if (!p || (!solo && p.tono && this.sinGuardar())) return r;
+    await this.aceptarPropuesta(p.id, solo);
     for (let i = 0; i < 200 && this.objetivos.size; i++) await espera(this.ritmoMs);
     return { ...r, aplicado: true, esperandoPersona: false };
   }
@@ -678,7 +657,7 @@ export class Estudio extends EventEmitter {
       const cambios = diferencias(ahora, meta);
       const motivos = puedeSonarMasFuerte(ahora, meta);
       // Otro sonido reemplazaría ajustes sin guardar: decide la persona, al tocar «Probar».
-      const pierde = !!(tono ?? abierta?.tono) && this.sinGuardar();
+      const pierde = !!(tono ?? abierta?.tono) && this.sinGuardar() && !this.sinPreguntar(turno);
       const notas = [...(traeVolumen ? ['El volumen no se tocó: solo lo mueve la persona.'] : []), ...(pierde ? [`«${this.tono!.name}» tiene algo sin guardar. Al tocar Probar, la app le preguntará a la persona si quiere guardarlos.`] : [])];
       const nota = notas.length ? { nota: notas.join(' ') } : {};
       if (!cambios.length) return { aplicado: false, esperandoPersona: false, cambios: [], nota: `El sonido ya está así.${traeVolumen ? ` ${notas[0]}` : ''}` };
@@ -713,8 +692,7 @@ export class Estudio extends EventEmitter {
   async iaDeshacer(turno: TurnoIA): Promise<ResultadoIA> {
     const e = this.ultima();
     const antes = this.listo().program;
-    const directo = turno.voz && this.voz?.auto && !saltos(this.voz.base ??= antes, e.antes).length;
-    if (turno.sinPersona || (!directo && puedeSonarMasFuerte(antes, e.antes).length)) return this.iaCambiar(turno, e.antes, `Deshacer: ${e.titulo}`.slice(0, 80), e.tonoAntes ? { id: e.tonoAntes.id ?? '', name: e.tonoAntes.name } : null);
+    if (turno.sinPersona || (!this.sinPreguntar(turno) && puedeSonarMasFuerte(antes, e.antes).length)) return this.iaCambiar(turno, e.antes, `Deshacer: ${e.titulo}`.slice(0, 80), e.tonoAntes ? { id: e.tonoAntes.id ?? '', name: e.tonoAntes.name } : null);
     await this.deshacer(true);
     this.sonidosIA.quitar(turno.id);
     return { aplicado: true, esperandoPersona: false, cambios: diferencias(antes, this.listo().program).map((c) => c.texto) };
@@ -859,7 +837,6 @@ export class Estudio extends EventEmitter {
 
   /** Une en una entrada los cambios seguidos de una misma perilla o de un mismo turno de la IA. */
   private anotar(quien: Quien, titulo: string, copia: string, despues: Program, clave: string): void {
-    if (quien === 'persona' && this.voz) this.voz.base = null;
     const ultima = this.historial.at(-1);
     const antes = this.store.getSnapshot(copia).program;
     if (ultima && ultima.clave === clave && !ultima.deshecho) {
@@ -875,7 +852,6 @@ export class Estudio extends EventEmitter {
     }];
   }
   private anotarMovido(ruta: string, de: Value, a: Value): void {
-    if (this.voz) this.voz.base = null;
     const previo = this.movidos.get(ruta);
     if (previo?.de === a) this.movidos.delete(ruta);
     else this.movidos.set(ruta, { de: previo?.de ?? de, a });

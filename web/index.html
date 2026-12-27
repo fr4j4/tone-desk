@@ -102,7 +102,7 @@
   <div class="borde borde-der" id="borde-der" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ancho del asistente" title="Arrastra para cambiar el ancho. Doble clic: volver al tamaño normal"></div>
   <div class="pedir">
     <div id="ia-mini" class="ia-mini" hidden><button type="button" id="ia-mini-ver"><span></span></button><div id="ia-mini-botones"></div><button type="button" id="ia-mini-cerrar" class="icono" aria-label="Cerrar respuesta" data-ui="cerrar"></button></div>
-    <div id="conversando" class="conversando" role="status" hidden><span id="conv-nivel" class="voz-nivel" aria-hidden="true"></span><b id="conv-dice"></b><button type="button" id="conv-terminar" class="boton chico">Terminar</button><label class="casilla"><input type="checkbox" id="conv-solo"> <span>Aplicar los cambios solos</span></label></div>
+    <div id="conversando" class="conversando" role="status" hidden><span id="conv-nivel" class="voz-nivel" aria-hidden="true"></span><b id="conv-dice"></b><p id="conv-va" class="conv-va" aria-live="off" hidden></p><button type="button" id="conv-terminar" class="boton chico">Terminar</button><label class="casilla"><input type="checkbox" id="conv-solo"> <span>Aplicar los cambios solos</span></label></div>
     <form id="ia-form">
       <label class="oculto" for="ia-texto">Qué quieres cambiar</label>
       <textarea id="ia-texto" rows="1" maxlength="2000" placeholder="Pide un cambio"></textarea>
@@ -124,7 +124,7 @@
   <dialog id="d-conversar" aria-labelledby="d-conversar-t">
     <h2 id="d-conversar-t" tabindex="-1">¿Aplico los cambios sin preguntarte?</h2>
     <p>El micrófono queda abierto hasta que termines la conversación. Cada vez que haces una pausa, lo que dijiste se envía al asistente.</p>
-    <p>Aunque digas que sí, te pregunto cuando el sonido puede dar un salto: otro tipo de ampli, un pedal nuevo antes del ampli o una subida grande. Basta con decir «sí, pruébalo». El volumen no lo cambio nunca.</p>
+    <p>Si dices que sí, aplico todo lo que pidas hablando, también otro tipo de ampli o más ganancia. Algunos cambios pueden sonar más fuerte de golpe: ten a mano Power Level. El volumen no lo cambio nunca, y puedes deshacer.</p>
     <div class="dialogo-botones"><button type="button" class="boton fuerte" id="conversar-solo">Sí, aplícalos solos</button><button type="button" class="boton" id="conversar-preguntar">No, pregúntame</button></div>
   </dialog>
   <dialog id="d-activar" aria-labelledby="d-activar-t">

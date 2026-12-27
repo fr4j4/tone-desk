@@ -15,7 +15,7 @@ export interface Archivo { url: string; bytes: number; /** Como lo publica npm: 
 export interface Paquete { version: string; archivos: Archivo[] }
 export type EstadoDictado = { estado: 'no-disponible' | 'falta' | 'listo'; bytes: number } | { estado: 'bajando'; bytes: number; avance: number };
 
-export type Oido = { tipo: 'hablando'; si: boolean } | { tipo: 'frase'; texto: string } | { tipo: 'fin' };
+export type Oido = { tipo: 'hablando'; si: boolean } | { tipo: 'parcial' | 'frase'; texto: string } | { tipo: 'fin' };
 export interface Escucha { dar(trozo: Int16Array): void; cerrar(): void }
 
 export const SEGUNDOS_MAX = 60;

@@ -15,6 +15,9 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
   const revisar = $('dic-revisar');
   revisar.checked = localStorage.getItem('dictado-revisar') === 'si';
   revisar.addEventListener('change', () => localStorage.setItem('dictado-revisar', revisar.checked ? 'si' : 'no'));
+  const caja = $('ia-texto'), pide = caja.placeholder;
+  /** Lo que había en el cuadro antes de dictar, y la última vuelta de texto pedida mientras habla. */
+  let previo = '', vuelta = Promise.resolve();
   let dictado = null, conversacion = null, viva = null, fase = 'reposo', grabacion = null, vez = 0;
 
   /** Chrome convierte a 16000 por su cuenta; donde no se pueda, se envía como llega y convierte el servidor. */
@@ -44,7 +47,10 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
     fase = nueva;
     const activo = fase !== 'reposo', b = $('ia-voz'), graba = fase === 'grabando';
     $('voz').hidden = !activo;
-    $('ia-texto').hidden = $('ia-enviar').hidden = $('ia-conversar').hidden = activo;
+    $('ia-form').classList.toggle('dictando', activo);
+    caja.readOnly = activo;
+    caja.placeholder = activo ? _('Habla…') : tr(pide);
+    $('ia-enviar').hidden = $('ia-conversar').hidden = activo;
     b.classList.toggle('grabando', graba);
     b.disabled = fase === 'pidiendo' || fase === 'escribiendo';
     b.replaceChildren(ui(graba ? 'parar' : 'microfono'));
@@ -52,12 +58,37 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
     b.setAttribute('aria-label', nombre);
     b.title = nombre;
     $('voz-nivel').hidden = !graba;
-    texto($('voz-dice'), { reposo: '', pidiendo: _('Abriendo…'), grabando: `0:00 ${_('Habla…')}`, escribiendo: _('Escribiendo…') }[fase]);
+    texto($('voz-dice'), { reposo: '', pidiendo: _('Abriendo…'), grabando: '0:00', escribiendo: _('Escribiendo…') }[fase]);
   }
-  function terminar() { vez++; soltar(); poner('reposo'); $('ia-texto').focus(); }
+  /** Muestra lo dicho detrás de lo que ya estaba escrito. */
+  function mostrar(dicho) {
+    caja.value = `${previo}${previo && dicho ? ' ' : ''}${dicho}`.slice(0, caja.maxLength);
+    crecer();
+    caja.scrollTop = caja.scrollHeight;
+  }
+  function terminar() { vez++; soltar(); if (fase !== 'reposo') mostrar(''); poner('reposo'); caja.focus(); }
+  async function transcribir(g) {
+    const r = await fetch('/api/dictado/transcribir', { method: 'POST', headers: { 'Content-Type': 'audio/pcm', 'X-Frecuencia': String(g.contexto.sampleRate) }, body: unir(g.bloques, g.muestras) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error);
+    return j.resultado.texto;
+  }
+  /** Mientras habla, vuelve a escribir todo lo que va: el modelo corrige lo anterior con lo que sigue. De a una vuelta. */
+  async function adelantar(g) {
+    await vuelta;
+    while (grabacion === g) {
+      if (g.muestras > g.contexto.sampleRate * 0.6 && g.muestras !== g.visto) {
+        g.visto = g.muestras;
+        vuelta = transcribir(g).then((dicho) => { if (grabacion === g && dicho) mostrar(dicho); }, () => undefined);
+        await vuelta;
+      }
+      await new Promise((r) => setTimeout(r, 400));
+    }
+  }
 
   async function empezar() {
     const mia = ++vez;
+    previo = caja.value.trimEnd();
     poner('pidiendo');
     // Va cargando mientras hablas.
     void fetch('/api/dictado/preparar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(() => undefined);
@@ -80,9 +111,10 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
       };
       flujo.getAudioTracks()[0].addEventListener('ended', () => { if (grabacion === g) void acabar(); });
       poner('grabando');
+      void adelantar(g);
       g.reloj = setInterval(() => {
         const s = Math.floor(g.muestras / contexto.sampleRate);
-        texto($('voz-dice'), `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} ${_('Habla…')}`);
+        texto($('voz-dice'), `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
         if (s >= MAXIMO_S) { avisar(_('El dictado llega hasta un minuto. Puedes seguir con otro.')); void acabar(); }
       }, 250);
     } catch (e) {
@@ -96,27 +128,23 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
   async function acabar() {
     const mia = ++vez, g = soltar();
     if (!g?.contexto) return terminar();
-    const frecuencia = g.contexto.sampleRate, todo = unir(g.bloques, g.muestras);
-    if (todo.length < frecuencia * 0.3) { terminar(); return avisar(_('Fue muy corto. Toca el micrófono, habla y vuelve a tocarlo al terminar.')); }
+    if (g.muestras < g.contexto.sampleRate * 0.3) { terminar(); return avisar(_('Fue muy corto. Toca el micrófono, habla y vuelve a tocarlo al terminar.')); }
     poner('escribiendo');
     let dicho = '', error = null;
     try {
-      const r = await fetch('/api/dictado/transcribir', { method: 'POST', headers: { 'Content-Type': 'audio/pcm', 'X-Frecuencia': String(frecuencia) }, body: todo });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error);
-      dicho = j.resultado.texto;
+      // El servidor escribe de a uno.
+      await vuelta;
+      dicho = await transcribir(g);
     } catch (e) { error = e instanceof TypeError ? _('No hay conexión con la app. Revisa que siga abierta en el PC.') : tr(e.message); }
     // Se canceló mientras escribía.
     if (mia !== vez) return;
     terminar();
     if (error) return avisar(error);
     if (!dicho) return avisar(_('No se oyó ninguna palabra. Revisa que el micrófono sea el correcto.'));
-    const caja = $('ia-texto'), antes = caja.value.trimEnd();
-    caja.value = `${antes}${antes ? ' ' : ''}${dicho}`.slice(0, caja.maxLength);
-    crecer();
+    mostrar(dicho);
     caja.setSelectionRange(caja.value.length, caja.value.length);
     // Lo que ya estaba a medio escribir no se envía sin que la persona lo pida.
-    if (!antes && !revisar.checked) enviar();
+    if (!previo && !revisar.checked) enviar();
   }
 
   // ---- Conversación: el micrófono queda abierto y el servidor separa las frases por los silencios. ----
@@ -170,6 +198,8 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
     $('conversando').hidden = !abierta;
     $('ia-voz').hidden = $('ia-conversar').hidden = abierta || !puedeOir() || dictado?.estado === 'no-disponible';
     texto($('conv-dice'), !viva?.id ? _('Abriendo…') : conversacion?.hablando ? _('Te oigo…') : _('Te escucho'));
+    texto($('conv-va'), viva?.id ? conversacion?.va ?? '' : '');
+    $('conv-va').hidden = !$('conv-va').textContent;
     $('conv-solo').checked = conversacion?.auto === true;
     $('conv-solo').disabled = !viva?.id;
   }
@@ -189,6 +219,8 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
     if (dictado?.estado !== 'listo') return void abrirConfig('dictado');
     void empezar();
   });
+  // Lo que se ve mientras habla todavía no es un pedido.
+  $('ia-form').addEventListener('submit', (e) => { if (fase !== 'reposo') { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   $('voz-cancelar').addEventListener('click', terminar);
   document.addEventListener('keydown', (e) => {
     if (fase === 'reposo') return;

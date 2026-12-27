@@ -151,7 +151,7 @@ To add another AI program, implement `Proveedor`. It must allow the same things:
 
 ## Dictation
 
-Optional, and only on the PC. Settings → Dictation downloads it once (about 690 MB) into `~/.local/share/vox-ai/dictado`, and removes it. The microphone button next to the chat box records until you tap it again, up to one minute, and sends what you said to the assistant. "Check the text before sending it" leaves it in the box instead. If the box already had text, nothing is sent on its own.
+Optional, and only on the PC. Settings → Dictation downloads it once (about 690 MB) into `~/.local/share/vox-ai/dictado`, and removes it. The microphone button next to the chat box records until you tap it again, up to one minute, and sends what you said to the assistant. The text appears in the box while you speak, and earlier words may be corrected as you go on. "Check the text before sending it" leaves it in the box instead. If the box already had text, nothing is sent on its own.
 
 - It understands Spanish and English without choosing one, and works without internet once downloaded.
 - The audio goes from the page to the app on the same PC, stays in memory and is dropped after writing the text. The assistant only gets the text.
@@ -161,10 +161,10 @@ Optional, and only on the PC. Settings → Dictation downloads it once (about 69
 
 ### Voice conversation
 
-The button with bars keeps the microphone open: each time you pause, that phrase goes to the assistant, which answers in writing. It starts by asking whether to apply changes on their own. A panel shows that it is listening, lets you change that choice, and ends the conversation. It also ends if you say "end conversation", leave the page or don't speak for 10 minutes.
+The button with bars keeps the microphone open: each time you pause, that phrase goes to the assistant, which answers in writing. The panel shows the phrase while you speak. It starts by asking whether to apply changes on their own. A panel shows that it is listening, lets you change that choice, and ends the conversation. It also ends if you say "end conversation", leave the page or don't speak for 10 minutes.
 
 - **The permission** covers only what you say in that conversation, and ends with it. The server ends it when the page stops sending audio for 6 seconds. What you type still follows the usual notice. If you answered "ask me", it asks even if you had turned that notice off.
-- **Jumps still ask.** `saltos()` in `estudio.ts` compares with the sound at the start, or the last one you confirmed or moved yourself, so small steps do not add up. Another amp type, a pedal turned on or changed before the amp, tremolo, a switch such as Bright cap, an echo or reverb that comes in above 5, or a control that rises more than 2 points wait for "Try it".
+- **With permission, nothing asks again.** If you answered yes, everything you ask for by voice is applied, including another amp type, more gain or another sound over one with unsaved changes. Some changes can suddenly sound louder; the opening question says so. Undo brings back the previous sound.
 - "Yes, try it" and "not now" answer the proposal that was on screen when you started speaking. The app matches the whole phrase; the AI does not take part.
 - **The volume and its lock do not move.** The AI cannot save to the amp's programs or delete or replace presets, by voice or otherwise.
 - **What is not speech:** Silero VAD separates phrases and lets through only speech. In tests with recordings of real guitar, 28 s of distorted guitar gave no phrases and clean guitar gave one false "Hmm.", which conversation mode drops. Speech was understood over a guitar 12 dB quieter; at 6 dB quieter, with distortion, there were errors. It has not been tested in a room with the amp playing. Phrases in other alphabets and fillers are dropped, and the assistant is told not to change anything if the request is unclear. Other people talking nearby are heard too.

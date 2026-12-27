@@ -10,7 +10,7 @@ import { test, type TestContext } from 'node:test';
 import { Asistente } from '../src/app/asistente.js';
 import { Avisos } from '../src/app/avisos.js';
 import { bytesEjemplo } from '../src/app/ejemplos.js';
-import { Estudio, saltos } from '../src/app/estudio.js';
+import { Estudio } from '../src/app/estudio.js';
 import { ProveedorFalso, type Guion } from '../src/app/proveedor-falso.js';
 import { ServidorApp } from '../src/app/servidor.js';
 import { FakeAmp } from '../src/fake-amp.js';
@@ -21,7 +21,7 @@ import { Conversacion, entender } from '../src/app/conversacion.js';
 import { Dictado, type Paquete, paqueteDe } from '../src/app/dictado.js';
 
 /** Un motor de mentira: dice cuántas muestras oyó. Con 1 muestra se cae; con 2, falla. */
-const MOTOR = `process.send({ listo: true }); process.on('message', ({ id, muestras, frecuencia, escuchar, trozo, callar }) => { if (escuchar || callar) return; if (trozo) { const oye = (o) => process.send({ oye: o }); if (trozo.length === 1) process.exit(3); oye({ tipo: 'hablando', si: true }); oye({ tipo: 'hablando', si: false }); return oye({ tipo: 'frase', texto: String.fromCharCode(...trozo) }); } if (muestras.length === 1) process.exit(3); process.send(muestras.length === 2 ? { id, error: 'x' } : { id, texto: [muestras.length, muestras[2], frecuencia, process.pid].join(' ') }); }); process.on('disconnect', () => process.exit());`;
+const MOTOR = `process.send({ listo: true }); process.on('message', ({ id, muestras, frecuencia, escuchar, trozo, callar }) => { if (escuchar || callar) return; if (trozo) { const oye = (o) => process.send({ oye: o }); if (trozo.length === 1) process.exit(3); const texto = String.fromCharCode(...trozo); oye({ tipo: 'hablando', si: true }); oye({ tipo: 'parcial', texto }); if (texto.endsWith('…')) return; oye({ tipo: 'hablando', si: false }); return oye({ tipo: 'frase', texto }); } if (muestras.length === 1) process.exit(3); process.send(muestras.length === 2 ? { id, error: 'x' } : { id, texto: [muestras.length, muestras[2], frecuencia, process.pid].join(' ') }); }); process.on('disconnect', () => process.exit());`;
 const suma = (d: Buffer) => `sha512-${createHash('sha512').update(d).digest('base64')}`;
 
 async function montar(t: TestContext, cambiar: (p: Paquete) => void = () => undefined, ocioso?: number) {
@@ -184,26 +184,29 @@ async function charlar(t: TestContext, guion: Guion, sinAudio = 5000) {
 type Ajuste = [ruta: string, valor: number | string | boolean];
 const seguido = (lista: (Ajuste[] | 'deshacer')[]): Guion => { let n = 0; return async (p, h) => { const x = lista[n++] ?? []; if (x === 'deshacer') await h('deshacer'); else for (const [ruta, valor] of x) await h('ajustar', { ruta, valor }); }; };
 
-test('conversación: con permiso, lo pequeño se aplica solo; un salto espera, aunque llegue en varios pasos', async (t) => {
-  const m = await charlar(t, seguido([[['amp.gain', 4]], [['amp.gain', 6]], [], [['amp.gain', 7.5]], [['amp.model', 'BRIT_1959_TREBLE']]]));
+test('conversación: con permiso se aplica todo sin volver a preguntar, y se puede deshacer', async (t) => {
+  let n = 0;
+  const rock = { amp: { model: 'BRIT_1959_TREBLE', gain: 9 }, pedal1: { enabled: true } };
+  const m = await charlar(t, async (p, h) => {
+    n++;
+    if (n === 1) await h('probar_tono', { nombre: 'Rockero', sonido: rock });
+    if (n === 2) await h('ajustar', { ruta: 'amp.gain', valor: 10 });
+    if (n === 3) await h('probar_tono', { nombre: 'Otro', sonido: { amp: { model: 'VOX_AC30', gain: 8 } } });
+    if (n === 4) await h('deshacer', {});
+  });
   await m.estudio.ajustar('amp.gain', 3, true);
   await hasta(() => m.vivo().amp.gain === 3, 'gain 3');
   m.avisos.poner('ia', true);
+  m.avisos.poner('guardar', true);
   await m.empezar(true);
+  await m.decir('un sonido rockero');
+  assert.deepEqual([m.vivo().amp.model, m.vivo().amp.gain, m.esperando()], ['BRIT_1959_TREBLE', 9, 0]);
   await m.decir('más ganancia');
-  assert.deepEqual([m.vivo().amp.gain, m.esperando()], [4, 0]);
-  await m.decir('más ganancia');
-  assert.deepEqual([m.vivo().amp.gain, m.esperando()], [4, 1], 'de 3 a 6 ya es un salto');
-  m.oir('Sí, pruébalo.');
-  await hasta(() => m.vivo().amp.gain === 6, 'lo confirmó hablando');
-  assert.equal(m.esperando(), 0);
-  await m.decir('hola qué tal');
-  await m.decir('más ganancia');
-  assert.equal(m.vivo().amp.gain, 7.5, 'se mide desde lo que confirmó');
-  await m.decir('otro ampli');
-  assert.equal(m.esperando(), 1);
-  m.oir('ahora no');
-  await hasta(() => m.esperando() === 0, 'lo descartó hablando');
+  assert.deepEqual([m.vivo().amp.gain, m.esperando()], [10, 0]);
+  await m.decir('otro sonido');
+  assert.deepEqual([m.vivo().amp.model, m.vivo().amp.gain, m.esperando()], ['VOX_AC30', 8, 0], 'tampoco pregunta por lo que está sin guardar');
+  await m.decir('deshacer');
+  assert.deepEqual([m.vivo().amp.model, m.vivo().amp.gain, m.esperando()], ['BRIT_1959_TREBLE', 10, 0]);
 });
 
 test('conversación: si pidió que le pregunten, espera aunque ese aviso esté apagado; y al terminar se acaba el permiso', async (t) => {
@@ -226,7 +229,7 @@ test('conversación: si pidió que le pregunten, espera aunque ese aviso esté a
   assert.equal(m.vivo().amp.gain, 4);
 });
 
-test('conversación: lo escrito no usa el permiso, y deshacer algo que suena más fuerte tampoco salta', async (t) => {
+test('conversación: lo escrito no usa el permiso, y deshacer hablando tampoco pregunta', async (t) => {
   const m = await charlar(t, seguido([[['amp.gain', 4]], [['amp.gain', 1]], 'deshacer']));
   await m.estudio.ajustar('amp.gain', 3, true);
   await hasta(() => m.vivo().amp.gain === 3, 'gain 3');
@@ -237,7 +240,7 @@ test('conversación: lo escrito no usa el permiso, y deshacer algo que suena má
   await hasta(() => m.vivo().amp.gain === 1 || m.esperando() === 1, 'bajó');
   assert.equal(m.vivo().amp.gain, 1);
   await m.decir('deshacer');
-  assert.equal(m.vivo().amp.gain, 3, 'volver a 3 no es un salto desde donde empezó');
+  assert.equal(m.vivo().amp.gain, 3);
 });
 
 test('conversación: si la página se va o el motor se cae, termina sola', async (t) => {
@@ -252,22 +255,22 @@ test('conversación: si la página se va o el motor se cae, termina sola', async
   assert.match(m.dichos.join(), /El dictado se detuvo/);
 });
 
+test('conversación: lo que va de la frase se muestra, pero no se pide hasta que termina', async (t) => {
+  const m = await charlar(t, seguido([]));
+  await m.empezar(true);
+  m.oir('sube el del…');
+  await hasta(() => m.c.estado()?.va === 'sube el del…', 'se muestra');
+  assert.equal(m.asistente.estado().mensajes.length, 0);
+  await m.decir('sube el delay');
+  assert.equal(m.c.estado()?.va, '');
+  assert.deepEqual(m.asistente.estado().mensajes.filter((x) => x.de !== 'ia').map((x) => x.texto), ['sube el delay']);
+});
+
 test('conversación: qué entiende de cada frase', () => {
   for (const x of ['Sí, pruébalo.', 'Si', 'Dale', 'Yes, try it.', 'Aplícalo']) assert.equal(entender(x), 'si', x);
   for (const x of ['No.', 'Ahora no', 'Not now.']) assert.equal(entender(x), 'no', x);
   for (const x of ['Terminar conversación', 'End the conversation.']) assert.equal(entender(x), 'fin', x);
-  for (const x of ['', '.', 'Mm.', 'Eh, ah', 'Yeah.', 'Киталоверве.', 'それでない。']) assert.equal(entender(x), 'nada', x);
+  for (const x of ['', '.', 'Mm.', 'Hmm.', 'Eh, ah', 'Yeah.', 'Киталоверве.', 'それでない。']) assert.equal(entender(x), 'nada', x);
   for (const x of ['Sube el delay', 'Sí, pero con más eco', 'No me gusta ese delay', 'Deshacer']) assert.equal(entender(x), 'pedido', x);
 });
 
-test('conversación: qué cuenta como un salto', () => {
-  const p = decodeProgram(bytesEjemplo(0)), con = (x: PartialProgram) => completeProgram(x, p);
-  const de = con({ amp: { gain: 3, tubeBias: 'OFF' }, pedal1: { enabled: false }, pedal2: { type: 'FLANGER', enabled: false }, reverb: { enabled: false, params: { mix: 3 } } });
-  const a = (x: PartialProgram) => saltos(de, completeProgram(x, de));
-  assert.deepEqual(a({ amp: { gain: 5 } }), []);
-  assert.deepEqual(a({ amp: { gain: 5.1 } }), ['amp.gain']);
-  assert.deepEqual(a({ amp: { tubeBias: 'HOT' } }), ['amp.tubeBias']);
-  assert.deepEqual(a({ pedal1: { enabled: true } }), ['pedal1.type']);
-  assert.deepEqual(a({ reverb: { enabled: true } }), []);
-  assert.deepEqual(a({ reverb: { enabled: true, params: { mix: 8 } } }), ['reverb.type']);
-});

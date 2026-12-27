@@ -764,7 +764,7 @@
     "Conversar por voz": "Talk by voice",
     "¿Aplico los cambios sin preguntarte?": "Should I apply changes without asking you?",
     "El micrófono queda abierto hasta que termines la conversación. Cada vez que haces una pausa, lo que dijiste se envía al asistente.": "The microphone stays open until you end the conversation. Each time you pause, what you said is sent to the assistant.",
-    "Aunque digas que sí, te pregunto cuando el sonido puede dar un salto: otro tipo de ampli, un pedal nuevo antes del ampli o una subida grande. Basta con decir «sí, pruébalo». El volumen no lo cambio nunca.": "Even if you say yes, I ask when the sound could jump: another amp type, a new pedal before the amp, or a big rise. Just say “yes, try it”. I never change the volume.",
+    "Si dices que sí, aplico todo lo que pidas hablando, también otro tipo de ampli o más ganancia. Algunos cambios pueden sonar más fuerte de golpe: ten a mano Power Level. El volumen no lo cambio nunca, y puedes deshacer.": "If you say yes, I apply everything you ask for by voice, including another amp type or more gain. Some changes can suddenly sound louder: keep Power Level within reach. I never change the volume, and you can undo.",
     "Sí, aplícalos solos": "Yes, apply them",
     "No, pregúntame": "No, ask me",
     "Con el botón de conversar, el micrófono queda abierto y no hace falta tocar nada entre frases. Se cierra al terminar, al salir de la página o tras 10 minutos sin hablar.": "With the talk button, the microphone stays open and you don't need to tap anything between phrases. It closes when you end it, when you leave the page, or after 10 minutes without speaking.",

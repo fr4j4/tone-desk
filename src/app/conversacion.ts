@@ -27,11 +27,11 @@ export function entender(texto: string): 'nada' | 'si' | 'no' | 'fin' | 'pedido'
 }
 
 export class Conversacion {
-  private abierta: { id: string; auto: boolean; escucha: Escucha; hablando: boolean; /** La propuesta que se veía cuando empezó a hablar. */ propuesta: string | null; ultima: number; reloj: NodeJS.Timeout } | null = null;
+  private abierta: { id: string; auto: boolean; escucha: Escucha; hablando: boolean; /** Lo que va de la frase, para mostrarlo. */ va: string; /** La propuesta que se veía cuando empezó a hablar. */ propuesta: string | null; ultima: number; reloj: NodeJS.Timeout } | null = null;
 
   constructor(private readonly estudio: Estudio, private readonly asistente: Asistente, private readonly dictado: Dictado, private readonly sinAudioMs = SIN_AUDIO_MS) {}
 
-  estado() { const c = this.abierta; return c ? { id: c.id, auto: c.auto, hablando: c.hablando } : null; }
+  estado() { const c = this.abierta; return c ? { id: c.id, auto: c.auto, hablando: c.hablando, va: c.va } : null; }
 
   async empezar(auto: boolean, frecuencia: number): Promise<{ id: string }> {
     if (this.abierta) throw new Aviso('Ya hay una conversación por voz abierta.');
@@ -45,10 +45,12 @@ export class Conversacion {
         this.abierta.hablando = s.si;
         return this.estudio.avisar();
       }
-      void this.oir(s.texto);
+      const va = s.tipo === 'parcial' && entender(s.texto) !== 'nada' ? s.texto : '';
+      if (va !== this.abierta.va) { this.abierta.va = va; this.estudio.avisar(); }
+      if (s.tipo === 'frase') void this.oir(s.texto);
     });
     if (this.abierta) { escucha.cerrar(); throw new Aviso('Ya hay una conversación por voz abierta.'); }
-    this.abierta = { id, auto, escucha, hablando: false, propuesta: null, ultima: Date.now(), reloj: this.plazo() };
+    this.abierta = { id, auto, escucha, hablando: false, va: '', propuesta: null, ultima: Date.now(), reloj: this.plazo() };
     this.estudio.conversar(auto);
     this.estudio.avisar();
     return { id };
