@@ -111,7 +111,7 @@ export class Claude implements Proveedor {
       if (m.type === 'system' && m.subtype === 'init') {
         if (!this.opciones.conClave && m.apiKeySource && m.apiKeySource !== 'none') return parar('sin-sesion', SOLO_CUENTA);
         const extra = (m.tools ?? []).filter((t: string) => !p.herramientas.some((h) => t === `mcp__ampli__${h}`) && !(p.web && WEB.includes(t)));
-        if (extra.length) return parar('otro', `Claude Code ofreció herramientas que esta app no permite (${extra.slice(0, 3).join(', ')}). Se detuvo por seguridad.`);
+        if (extra.length) return parar('otro', `Claude Code trae herramientas que esta app no permite (${extra.slice(0, 3).join(', ')}) y lo detuve por seguridad. Elige otro modelo y envía tu pedido de nuevo.`);
       } else if (m.type === 'stream_event') {
         const d = m.event;
         if (d?.type === 'content_block_start' && d.content_block?.type === 'text' && texto && !texto.endsWith('\n')) { texto += '\n\n'; alSuceder({ tipo: 'texto', texto: '\n\n' }); }

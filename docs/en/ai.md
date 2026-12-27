@@ -52,7 +52,7 @@ Google's official program is Antigravity CLI (`agy`), which replaced Gemini CLI 
 
 1. It runs with an agent of its own that leaves out the program's tools and your other MCP servers.
 2. Rules for that run deny files, commands and web pages. Your own settings file is not changed.
-3. The app reads the list of tools the program announces and every tool it uses. If anything is outside the list, or the agent was not loaded, it stops the program and says so.
+3. The app checks that the agent was loaded and reads every tool the program says it uses. If one is outside the list, it stops the program and says so. It does not go by the list announced at the start: version 1.6.4 names all of its own tools there, even when the agent does not have them.
 
 Three of the program's own tools cannot be removed: `list_resources`, `read_resource` and `manage_task`. With no other server and no commands, they have nothing to reach. It can search the web but not open the pages.
 

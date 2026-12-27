@@ -52,7 +52,7 @@ El programa oficial de Google es Antigravity CLI (`agy`), que reemplazó a Gemin
 
 1. Corre con un agente propio, que deja fuera las herramientas del programa y tus otros servidores MCP.
 2. Unas reglas para esa ejecución niegan archivos, comandos y páginas web. Tu archivo de configuración no cambia.
-3. La app lee la lista de herramientas que anuncia el programa y cada una que usa. Si algo está fuera de la lista, o el agente no se cargó, detiene el programa y lo dice.
+3. La app comprueba que el agente se cargó y lee cada herramienta que el programa dice que usa. Si alguna está fuera de la lista, detiene el programa y lo dice. No se guía por la lista que anuncia al empezar: la versión 1.6.4 nombra ahí todas las suyas, aunque el agente no las tenga.
 
 Tres herramientas del propio programa no se pueden quitar: `list_resources`, `read_resource` y `manage_task`. Sin otro servidor y sin comandos, no tienen nada que alcanzar. Puede buscar en internet, pero no abrir las páginas.
 

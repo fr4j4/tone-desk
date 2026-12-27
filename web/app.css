@@ -219,6 +219,7 @@ body { display: grid; height: var(--alto); overflow: hidden; grid-template: "cab
 .charla-caja { display: flex; flex-direction: column; min-height: 0; background: var(--panel); border-left: 1px solid #000; }
 .charla-cabeza { display: flex; align-items: center; justify-content: space-between; padding: .75rem .9rem; }
 .charla { flex: 1; min-height: 0; overflow-y: auto; padding: 0 .9rem .5rem; scrollbar-width: thin; }
+.ia-fallo { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
 .mensajes { display: flex; flex-direction: column; gap: .6rem; margin-bottom: .8rem; }
 .mensajes p { max-width: 92%; white-space: pre-wrap; overflow-wrap: anywhere; }
 .mensajes .persona { align-self: flex-end; background: var(--panel-2); padding: .5rem .75rem; border-radius: 12px 12px 2px 12px; }

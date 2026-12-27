@@ -3,7 +3,7 @@
  *
  * No tiene una opción para quedarse solo con nuestras herramientas, así que el límite se pone tres veces:
  * un agente propio sin las herramientas del programa, reglas que niegan archivos, comandos y páginas, y una revisión
- * de lo que el programa dice que ofrece y usa. Si aparece algo fuera de la lista, se detiene.
+ * de cada herramienta que el programa dice que usa. Si no tomó el agente, o usa algo fuera de la lista, se detiene.
  */
 import { randomUUID } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ import type { Disponible, Fallo, Pedido, Proveedor, Resultado, Suceso } from './
 
 const SIN_SESION = 'Antigravity CLI no tiene una sesión iniciada. Abre una terminal, escribe «agy login» y entra con tu cuenta de Google. Después vuelve aquí.';
 const SIN_PROGRAMA = 'No encuentro Antigravity CLI en este PC. Puedes instalarlo, o usar otra IA, en «Qué IA usa el asistente».';
-const SIN_LIMITE = 'Antigravity CLI no aceptó los límites de esta app. Se detuvo por seguridad.';
+const SIN_LIMITE = 'Antigravity CLI no aceptó los límites de esta app y lo detuve por seguridad. Elige otro modelo y envía tu pedido de nuevo.';
 
 const SERVIDOR = 'ampli', BUSCAR = 'search_web';
 /** No se pueden quitar, y solo alcanzan lo que ofrece nuestra propia puerta o tareas que aquí no existen. */
@@ -101,12 +101,11 @@ export class Antigravity implements Proveedor {
       cwd: this.carpeta, env: entornoBase(this.env), signal: p.signal, limiteMs: this.opciones.limiteMs ?? p.limiteMs ?? 150_000,
       entrada: `${JSON.stringify({ event: 'user', message: { role: 'user', content: p.mensaje } })}\n`,
     }, (m, parar) => {
-      const deMas = (t: string[]) => parar('otro', `Antigravity CLI ofreció herramientas que esta app no permite (${t.slice(0, 3).join(', ')}). Se detuvo por seguridad.`);
+      const deMas = (t: string) => parar('otro', `Antigravity CLI quiso usar una herramienta que esta app no permite (${t}) y lo detuve por seguridad. Elige otro modelo y envía tu pedido de nuevo.`);
       if (m.event === 'init') {
         // Si no entiende el agente, sigue con el suyo, que sí tiene archivos y comandos.
         if (m.init?.agent !== nombre || !Array.isArray(m.init.tools)) return parar('otro', SIN_LIMITE);
-        const extra = m.init.tools.map(String).filter((t: string) => !permitida(t));
-        if (extra.length) return deMas(extra);
+        // `init.tools` no sirve de límite: nombra todo lo que trae el programa, aunque el agente no lo tenga (visto con la 1.6.4).
         revisado = true;
       } else if (m.event === 'step_update') {
         if (!revisado) return parar('otro', SIN_LIMITE);
@@ -118,8 +117,8 @@ export class Antigravity implements Proveedor {
           alSuceder({ tipo: 'texto', texto: nueva + s.text_delta });
         } else if (s.step_type === 'tool') {
           const t = String(s.tool_name ?? s.tool_info?.name ?? ''), args = s.tool_info?.parameters ?? {};
-          if (!permitida(t)) return deMas([t]);
-          if (t === 'call_mcp_tool' && args.ServerName !== undefined && args.ServerName !== SERVIDOR) return deMas([`${args.ServerName}/${args.ToolName}`]);
+          if (!permitida(t)) return deMas(t);
+          if (t === 'call_mcp_tool' && args.ServerName !== undefined && args.ServerName !== SERVIDOR) return deMas(`${args.ServerName}/${args.ToolName}`);
           if (t === BUSCAR && s.state === 'DONE') {
             const salida = typeof s.tool_info?.output === 'string' ? s.tool_info.output : JSON.stringify(s.tool_info?.output ?? '');
             for (const url of new Set<string>(salida.match(/https?:\/\/[^\s"'<>()[\]\\]+/g) ?? [])) { const f = fuenteDe(url, '', false); if (f) alSuceder({ tipo: 'fuente', fuente: f }); }

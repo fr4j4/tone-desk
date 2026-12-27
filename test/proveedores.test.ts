@@ -368,10 +368,14 @@ paso({step_index:50,step_type:'agent_response',text_delta:r.join(' ')});fin(r.jo
   assert.deepEqual(readdirSync(path.join(dir, 'agy-carpeta', '.agents', 'agents')), [], 'no deja agentes');
 });
 
-test('antigravity: se detiene si ofrece o usa algo más, o si no toma el agente de la app', async () => {
+test('antigravity: se detiene si usa algo más, o si no toma el agente de la app', async () => {
   const con = (js: string, x = {}, o = {}) => { const { f, dir } = agy(js); return new Antigravity(dir, { programa: f, ...o }).responder(pedido(x), () => undefined); };
-  assert.match((await con(`init([...BASE,'run_command']);seguir();`)).detalle!, /\(run_command\)/);
-  assert.match((await con(`init([...BASE,'search_web']);seguir();`, { web: false })).detalle!, /search_web/);
+  // La lista del inicio nombra todo lo que trae el programa: por sí sola no detiene, usarlo sí.
+  const TODO = `init([...BASE,'search_web','run_command','ask_permission','ask_custom_permission','ask_question']);`;
+  assert.equal((await con(`${TODO}fin('listo');`)).fallo, undefined);
+  for (const t of ['run_command', 'ask_permission', 'ask_custom_permission', 'ask_question', 'browser_click_element', 'view_file']) assert.match((await con(`${TODO}paso({step_index:1,step_type:'tool',tool_name:'${t}',state:'ACTIVE'});seguir();`)).detalle!, new RegExp(`\\(${t}\\)`));
+  assert.match((await con(`${TODO}paso({step_index:1,step_type:'tool',tool_name:'search_web'});seguir();`, { web: false })).detalle!, /search_web/);
+  assert.match((await con(`${TODO}paso({step_index:1,step_type:'tool'});seguir();`)).detalle!, /no permite/, 'sin nombre tampoco');
   assert.match((await con(`init(BASE,undefined);seguir();`.replace('undefined', "'default'"))).detalle!, /no aceptó los límites/);
   assert.match((await con(`paso({step_index:1,step_type:'agent_response',text_delta:'x'});seguir();`)).detalle!, /no aceptó los límites/);
   assert.match((await con(`init(BASE);paso({step_index:1,step_type:'tool',tool_name:'write_file'});seguir();`)).detalle!, /write_file/);

@@ -876,6 +876,14 @@ function pintarSonidos() {
 const alFinal = () => { $('charla').scrollTop = $('charla').scrollHeight; };
 /** Sigue lo nuevo, salvo que la persona haya subido a leer. */
 const siguiendo = () => $('charla').scrollHeight - $('charla').scrollTop - $('charla').clientHeight < 60;
+/** Lo que pidió la persona, si la última respuesta falló: así no tiene que escribirlo otra vez. */
+function porReenviar() {
+  const { mensajes, ocupado } = estado.ia, m = mensajes.at(-1);
+  if (ocupado || m?.de !== 'ia' || m.estado !== 'error') return '';
+  const pedido = [];
+  for (let i = mensajes.length - 2; i >= 0 && mensajes[i].de === 'persona'; i--) pedido.unshift(mensajes[i].texto);
+  return pedido.join('\n\n').slice(0, 2000);
+}
 const pedirIA = async (t) => { miniCerrado = null; return pedir('ia/enviar', { texto: t }); };
 
 // En el teléfono, la última respuesta aparece sobre el cuadro de texto sin salir de donde estás.
@@ -911,6 +919,8 @@ function pintarAsistente() {
   const clave = JSON.stringify(ia.mensajes);
   if (caja.dataset.clave !== clave) { caja.dataset.clave = clave; ia.mensajes.forEach(pintarMensaje); if (sigue) alFinal(); }
   if (pintarSonidos() && sigue) alFinal();
+  const falta = porReenviar();
+  if ($('ia-fallo').hidden !== !falta) { $('ia-fallo').hidden = !falta; if (sigue) alFinal(); }
   $('ia-inicio').hidden = ia.mensajes.length > 0;
   for (const x of $('sugerencias').children) x.disabled = !ia.disponible;
   $('ia-problema').hidden = ia.disponible;
@@ -958,6 +968,8 @@ $('ia-form').addEventListener('submit', async (e) => {
   if (t && await pedirIA(t)) { $('ia-texto').value = ''; crecer(); }
 });
 $('ia-texto').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ia-form').requestSubmit(); } });
+$('ia-reenviar').addEventListener('click', () => { const t = porReenviar(); if (t) void pedirIA(t); });
+$('ia-otro-modelo').addEventListener('click', () => { if (estado.ia.servicio) { mostrarModelos(true); $('ia-cual').focus(); } else void abrirConfig('ia'); });
 $('ia-detener').addEventListener('click', () => pedir('ia/detener', {}));
 $('ia-nueva').addEventListener('click', () => pedir('ia/nueva', {}));
 $('ia-comprobar').addEventListener('click', () => pedir('ia/comprobar', {}));

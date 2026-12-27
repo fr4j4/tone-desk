@@ -25,7 +25,7 @@ const PRINCIPAL = '';
 const TEXTO_FALLO: Record<Fallo, string> = {
   'sin-programa': 'No encuentro el programa del asistente en este PC.',
   'sin-sesion': 'El asistente no tiene una sesión iniciada.',
-  limite: 'Llegaste al límite de uso de tu plan de Claude. Espera a que se renueve y vuelve a intentarlo. Los controles siguen funcionando.',
+  limite: 'Llegaste al límite de uso de tu plan. Espera a que se renueve o elige otro modelo. Los controles siguen funcionando.',
   tiempo: 'El asistente tardó demasiado y lo detuve. Prueba con un pedido más corto.',
   cancelado: 'Detenido.',
   'sin-conversacion': 'No pude retomar la conversación. Vuelve a intentarlo.',
