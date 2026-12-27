@@ -205,7 +205,10 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
       console.warn('El micrófono dejó de entregar sonido: lo abro otra vez.');
       try {
         callar(c);
-        c.flujo = await aTiempo(navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } }));
+        const pedido = navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } });
+        // Si llega después de rendirse, no queda abierto.
+        const soltar = () => void pedido.then((f) => f.getTracks().forEach((p) => p.stop()), () => undefined);
+        c.flujo = await aTiempo(pedido).catch((e) => { soltar(); throw e; });
         const { contexto, nodo } = await escuchar(c.flujo);
         c.contexto = contexto;
         if (viva !== c) return callar(c);
