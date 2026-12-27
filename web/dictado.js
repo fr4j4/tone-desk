@@ -7,7 +7,11 @@ const texto = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 const MAXIMO_S = 60, FRECUENCIA = 16000, FRECUENCIA_MAX = 48000;
 /** Los navegadores solo dan el micrófono en una página segura: este PC cuenta como tal, y el teléfono sin cifrar no. */
 const puedeOir = () => window.isSecureContext && !!navigator.mediaDevices?.getUserMedia && !!window.AudioWorkletNode;
-const MOTIVOS = { NotAllowedError: () => _('El navegador no tiene permiso para usar el micrófono. Permítelo en el icono junto a la dirección de la página.'), NotFoundError: () => _('No encuentro ningún micrófono en este PC.'), NotReadableError: () => _('Otro programa está usando el micrófono, o el sistema no deja abrirlo.') };
+const MOTIVOS = { NotAllowedError: () => _('El navegador no tiene permiso para usar el micrófono. Permítelo en el icono junto a la dirección de la página.'), NotFoundError: () => _('No encuentro ningún micrófono en este PC.'), TimeoutError: () => _('El micrófono no respondió. Prueba otra vez; si sigue igual, recarga la página.'), NotReadableError: () => _('Otro programa está usando el micrófono, o el sistema no deja abrirlo.') };
+
+/** El sistema de sonido a veces no contesta nunca: mejor un error que quedarse esperando. */
+const ESPERA_MS = 5000;
+const aTiempo = (promesa) => { let reloj; return Promise.race([promesa, new Promise((_bien, mal) => { reloj = setTimeout(() => mal(new DOMException('', 'TimeoutError')), ESPERA_MS); })]).finally(() => clearTimeout(reloj)); };
 
 const unir = (bloques, largo) => { const todo = new Int16Array(largo); let i = 0; for (const b of bloques) { todo.set(b, i); i += b.length; } return todo; };
 
@@ -23,12 +27,13 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
   /** Chrome convierte a 16000 por su cuenta; donde no se pueda, se envía como llega y convierte el servidor. */
   async function escuchar(flujo) {
     const abrir = async (opciones) => {
-      const contexto = new AudioContext(opciones);
+      // Sin salida de sonido: solo escucha, así no depende de que los parlantes respondan.
+      const contexto = new AudioContext({ ...opciones, sinkId: { type: 'none' } });
       try {
-        await contexto.audioWorklet.addModule('/microfono.js');
+        await aTiempo(contexto.audioWorklet.addModule('/microfono.js'));
         const nodo = new AudioWorkletNode(contexto, 'microfono', { numberOfOutputs: 0, channelCount: 1, channelCountMode: 'explicit' });
         contexto.createMediaStreamSource(flujo).connect(nodo);
-        await contexto.resume();
+        await aTiempo(contexto.resume());
         return { contexto, nodo };
       } catch (e) { void contexto.close(); throw e; }
     };
@@ -154,8 +159,10 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
     if (viva || fase !== 'reposo') return;
     const c = viva = { id: null, flujo: null, contexto: null, bloques: [], muestras: 0, enviando: false };
     pintarConversacion();
+    const reloj = setTimeout(() => { c.lenta = !c.flujo; pintarConversacion(); }, 2500);
     try {
       c.flujo = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } });
+      c.lenta = false;
       if (viva !== c) return callar(c);
       const { contexto, nodo } = await escuchar(c.flujo);
       c.contexto = contexto;
@@ -175,7 +182,7 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
       };
       c.flujo.getAudioTracks()[0].addEventListener('ended', () => { if (viva === c) terminarConversacion(); });
       pintarConversacion();
-    } catch (e) { if (viva === c) { colgar(c); avisar(MOTIVOS[e.name]?.() ?? _('No se pudo abrir el micrófono.')); } else callar(c); }
+    } catch (e) { if (viva === c) { colgar(c); avisar(MOTIVOS[e.name]?.() ?? _('No se pudo abrir el micrófono.')); } else callar(c); } finally { clearTimeout(reloj); }
   }
   /** Un envío a la vez y en orden. Lo que se junta mientras tanto va en el siguiente. */
   async function mandar(c) {
@@ -185,9 +192,10 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
     c.bloques = [];
     c.muestras = 0;
     try {
-      const r = await fetch('/api/conversacion/audio', { method: 'POST', headers: { 'Content-Type': 'audio/pcm', 'X-Frecuencia': String(c.contexto.sampleRate), 'X-Conversacion': c.id }, body: todo });
-      if (!r.ok) throw new Error((await r.json()).error);
-    } catch (e) { if (viva === c) { colgar(c); if (e instanceof TypeError) avisar(_('No hay conexión con la app. Revisa que siga abierta en el PC.')); } }
+      const r = await fetch('/api/conversacion/audio', { method: 'POST', headers: { 'Content-Type': 'audio/pcm', 'X-Frecuencia': String(c.contexto.sampleRate), 'X-Conversacion': c.id }, body: todo, signal: AbortSignal.timeout(ESPERA_MS) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error);
+    } catch (e) { if (viva === c) { colgar(c); if (e instanceof TypeError || e.name === 'TimeoutError') avisar(_('No hay conexión con la app. Revisa que siga abierta en el PC.')); } }
     c.enviando = false;
   }
   function callar(c) { c.flujo?.getTracks().forEach((p) => p.stop()); void c.contexto?.close(); }
@@ -197,7 +205,7 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
     const abierta = viva !== null;
     $('conversando').hidden = !abierta;
     $('ia-voz').hidden = $('ia-conversar').hidden = abierta || !puedeOir() || dictado?.estado === 'no-disponible';
-    texto($('conv-dice'), !viva?.id ? _('Abriendo…') : conversacion?.hablando ? _('Te oigo…') : _('Te escucho'));
+    texto($('conv-dice'), !viva?.id ? (viva?.lenta ? _('Permite el micrófono en el navegador') : _('Abriendo…')) : conversacion?.hablando ? _('Te oigo…') : _('Te escucho'));
     texto($('conv-va'), viva?.id ? conversacion?.va ?? '' : '');
     $('conv-va').hidden = !$('conv-va').textContent;
     $('conv-solo').checked = conversacion?.auto === true;

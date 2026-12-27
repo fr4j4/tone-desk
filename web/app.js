@@ -878,9 +878,18 @@ const charla = $('charla'), porVer = () => charla.scrollHeight - charla.scrollTo
 let siguiendo = true, estaba = 0;
 function seguir(si) { siguiendo = si; $('charla-bajar').hidden = si; if (si) $('charla-bajar').classList.remove('nuevo'); }
 const alFinal = () => { if (siguiendo) charla.scrollTop = charla.scrollHeight; };
+// Al redibujar, el chat se achica un instante y el navegador lo mueve solo. Por eso solo cuenta lo que viene de un gesto.
+let gesto = 0, barra = false;
+const conGesto = () => { gesto = Date.now(); };
+charla.addEventListener('wheel', (e) => { if (e.deltaY < 0) conGesto(); }, { passive: true });
+charla.addEventListener('touchmove', conGesto, { passive: true });
+charla.addEventListener('keydown', (e) => { if (['ArrowUp', 'PageUp', 'Home', 'Tab', ' '].includes(e.key)) conGesto(); });
+charla.addEventListener('pointerdown', (e) => { barra = e.target === charla; });
+for (const x of ['pointerup', 'pointermove']) window.addEventListener(x, (e) => { if (!e.buttons) barra = false; });
 charla.addEventListener('scroll', () => {
   if (!charla.clientHeight) return;
-  if (porVer() < 40) seguir(true); else if (charla.scrollTop < estaba) seguir(false);
+  const subio = charla.scrollTop < estaba && (barra || Date.now() - gesto < 1000);
+  if (porVer() < 40) seguir(true); else if (subio) seguir(false); else alFinal();
   estaba = charla.scrollTop;
 });
 $('charla-bajar').addEventListener('click', () => { seguir(true); alFinal(); charla.focus({ preventScroll: true }); });
@@ -951,6 +960,7 @@ function pintarAsistente() {
     $('investigando').replaceChildren(...ia.investigando.map((h) => { const li = el('li', {}, el('b', { textContent: h.titulo }), el('span', { textContent: tr(h.haciendo) })); if (h.nivel > 1) li.className = 'sub'; return li; }));
   }
   $('aviso-propuesta').hidden = !propuestas.length;
+  alFinal();
   pintarMini();
   const cp = JSON.stringify(propuestas);
   if ($('propuestas').dataset.clave === cp) return;
@@ -1242,6 +1252,7 @@ function conectar() {
     p.dataset.crudo = (p.dataset.crudo ?? '') + t;
     p.classList.remove('haciendo');
     p.textContent = limpio(p.dataset.crudo).trim();
+    alFinal();
     if ($('ia-mini').dataset.clave === id) texto($('ia-mini-ver').firstChild, p.textContent);
   });
   s.addEventListener('aviso', (e) => avisar(tr(JSON.parse(e.data).mensaje)));
