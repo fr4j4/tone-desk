@@ -2,7 +2,7 @@
 
 [English](../en/licences.md) · Español · [Inicio](../../README.es.md)
 
-¿Se puede publicar este proyecto con la licencia MIT? Revisado el 27 de diciembre de 2026. Es una revisión técnica de archivos y términos publicados, **no asesoría legal**.
+Este proyecto tiene [licencia MIT](../../LICENSE). Esta página registra la revisión de qué cubre y qué no, hecha el 27 de diciembre de 2026. Es una revisión técnica de archivos y términos publicados, **no asesoría legal**.
 
 **En resumen:** no encontramos nada en el código ni en sus dependencias que impida usar MIT para el código propio. MIT no cubre las letras, las marcas ni los términos de los proveedores de IA, y nadie ha revisado legalmente los presets.
 
@@ -10,7 +10,7 @@
 
 | Elemento | Licencia | Condición |
 |---|---|---|
-| El código y los textos propios | Todavía ninguna | La elige quien tiene los derechos |
+| El código y los textos propios | MIT | Mantener [LICENSE](../../LICENSE) en las copias |
 | Valores por defecto y descripciones de modelos en `src/spec.ts`, de vox-amp-librarian | MIT | Mantener su aviso, que ya está en [NOTICES.md](../../NOTICES.md) |
 | 108 paquetes que usa la app | MIT, Apache-2.0, ISC, BSD, 0BSD y Unlicense ([lista](#paquetes)) | Los instala npm; no se copian aquí. Si se repartieran dentro de un instalador, habría que incluir sus avisos |
 | TypeScript y sus tipos | Apache-2.0 y MIT | Solo desarrollo |

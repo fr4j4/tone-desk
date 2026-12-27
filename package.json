@@ -2,6 +2,7 @@
   "name": "vox-ai",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Control a VOX Valvetronix VT20X/VT40X/VT100X amp over USB: app with presets and an AI assistant, and an MCP server",
   "type": "module",
   "engines": {

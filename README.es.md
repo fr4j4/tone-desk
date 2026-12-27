@@ -4,28 +4,92 @@
 
 Un controlador para el ampli VOX Valvetronix VT40X (VT20X y VT100X sin probar), desde Linux por USB. Ajústalo desde una página en el PC o el teléfono, carga 238 presets y crea y guarda los tuyos. Un [asistente de IA](#el-asistente) opcional también puede proponer cambios.
 
-![La app, con el simulador](docs/capturas/es/escritorio.png)
+**Ir a:** [Instalar con una IA](#instalar-con-una-ia) · [Instalar a mano](#instalar-a-mano) · [Usar tu ampli](#usar-tu-ampli)
 
 Puedes probar todo sin un ampli: parte con un simulador.
 
 ## Antes de conectar un ampli
 
-**Un cambio de tono puede sonar mucho más fuerte de golpe.** Baja POWER LEVEL al mínimo antes de conectar, cargar un preset o cambiar de programa, y después súbelo de a poco. El volumen viene bloqueado, pero el programa no mide el sonido, y elegir un programa en el ampli carga el volumen que tenga guardado.
+> [!WARNING]
+> **Un cambio de tono puede sonar mucho más fuerte de golpe.** Baja POWER LEVEL al mínimo antes de conectar, cargar un preset o cambiar de programa, y después súbelo de a poco. El volumen viene bloqueado, pero el programa no mide el sonido, y elegir un programa en el ampli carga el volumen que tenga guardado.
 
-## Instalar
+## Instalar con una IA
 
-Necesitas [Node.js](https://nodejs.org) 20 o posterior y Git.
+Copia todo este bloque y pégalo en un agente de programación que pueda ejecutar comandos en tu computador, como Claude Code. No hay que editar nada.
+
+```text
+Instala tone-desk en este computador y déjalo funcionando con su simulador.
+Controla un amplificador de guitarra, pero ahora no uses un ampli real.
+
+1. Revisa que estén instalados Node.js 20 o posterior, npm y Git. Si falta
+   alguno, dime cómo instalarlo y espera. No uses sudo ni instales paquetes del
+   sistema sin preguntarme.
+2. Ejecuta: git clone https://github.com/fr4j4/tone-desk.git
+3. En la carpeta tone-desk, ejecuta: npm ci
+4. En la misma carpeta, ejecuta "npm run app" en segundo plano y comprueba que
+   http://127.0.0.1:4040 responda. Si el puerto está ocupado, usa:
+   npm run app -- --puerto 4041
+5. Dime qué dirección abrir y cómo detener la app.
+
+Reglas de seguridad: un ampli puede sonar tan fuerte que dañe el oído. Nunca
+agregues --ampli ni --red, nunca cambies el volumen del ampli, no uses las
+herramientas MCP del ampli y no guardes nada en él. Si un paso falla, muéstrame
+el error. El archivo AGENTS.md del proyecto tiene más detalle.
+```
+
+## Instalar a mano
+
+Necesitas [Node.js](https://nodejs.org) 20 o posterior (incluye npm) y [Git](https://git-scm.com/downloads). Ejecuta estos comandos en una terminal, de a uno.
+
+**1. Revisa lo que tienes.** El primer número debe ser 20 o más.
+
+```sh
+node --version
+```
+
+```sh
+git --version
+```
+
+**2. Descarga el proyecto.**
 
 ```sh
 git clone https://github.com/fr4j4/tone-desk.git
+```
+
+**3. Entra a su carpeta.**
+
+```sh
 cd tone-desk
+```
+
+**4. Instala lo que necesita.**
+
+```sh
 npm ci
+```
+
+**5. Abre la app con el simulador.**
+
+```sh
 npm run app
 ```
 
-Abre <http://127.0.0.1:4040> y elige tu idioma. En **Ajustes** (la rueda) están el idioma, el asistente y tus copias. La app se cierra con Ctrl+C.
+**6. Abre <http://127.0.0.1:4040>** en tu navegador y elige tu idioma. En **Ajustes** (la rueda) están el idioma, el asistente y tus copias.
 
-**¿Prefieres que lo instale una IA?** Pásale esto a tu agente: *«Instala https://github.com/fr4j4/tone-desk siguiendo su AGENTS.md. Usa solo el simulador.»*
+La app se cierra con Ctrl+C. Para abrirla otra vez, entra a la carpeta `tone-desk` y ejecuta `npm run app`.
+
+### Si algo falla
+
+| Lo que ves | Qué hacer |
+|---|---|
+| `command not found` en `node` o `git` | Instálalo desde los enlaces de arriba y abre una terminal nueva |
+| `node --version` muestra menos de 20 | Instala un Node.js más nuevo |
+| `El puerto 4040 está ocupado` | Puede que la app ya esté abierta. Si no, ejecuta `npm run app -- --puerto 4041` y abre el puerto 4041 |
+| npm avisa que un script de instalación no fue aprobado | Puedes ignorarlo si la app abre |
+| Cualquier otra cosa | Copia el mensaje completo y dáselo a una IA, o abre un issue |
+
+![La app, con el simulador](docs/capturas/es/escritorio.png)
 
 ## Usar tu ampli
 
@@ -84,6 +148,6 @@ Tus presets y copias quedan en `data/` (`data-simulador/` con el simulador). Git
 
 ## Licencia
 
-Todavía no tiene, así que no se ha dado permiso para reutilizar el código. Los avisos de terceros están en [NOTICES.md](NOTICES.md).
+[MIT](LICENSE). Cubre el código y los textos propios del proyecto. Las letras y el código de terceros mantienen sus licencias: ver [NOTICES.md](NOTICES.md).
 
 Proyecto independiente, sin relación con VOX, KORG, Anthropic, Google, OpenAI ni los artistas que nombran los presets, y sin su aval. Los nombres y marcas son de sus dueños, y solo describen compatibilidad o a qué se parece un sonido.

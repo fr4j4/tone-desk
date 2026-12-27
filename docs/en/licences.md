@@ -2,7 +2,7 @@
 
 English · [Español](../es/licencias.md) · [Home](../../README.md)
 
-Can this project be published under the MIT licence? Reviewed on 27 December 2026. This is a technical review of files and published terms, **not legal advice**.
+This project is under the [MIT licence](../../LICENSE). This page records the review of what it can and cannot cover, made on 27 December 2026. This is a technical review of files and published terms, **not legal advice**.
 
 **In short:** we found nothing in the code or its dependencies that prevents using MIT for the project's own code. MIT does not cover the typefaces, trademarks or the terms of AI providers, and nobody has reviewed the presets legally.
 
@@ -10,7 +10,7 @@ Can this project be published under the MIT licence? Reviewed on 27 December 202
 
 | Item | Licence | Condition |
 |---|---|---|
-| The project's own code and texts | None yet | The copyright holder chooses it |
+| The project's own code and texts | MIT | Keep [LICENSE](../../LICENSE) in copies |
 | Defaults and model descriptions in `src/spec.ts`, from vox-amp-librarian | MIT | Keep its notice, already in [NOTICES.md](../../NOTICES.md) |
 | 108 runtime packages | MIT, Apache-2.0, ISC, BSD, 0BSD and Unlicense ([list](#packages)) | npm installs them; they are not copied here. Shipping them inside an installer would mean including their notices |
 | TypeScript and its types | Apache-2.0 and MIT | Development only |

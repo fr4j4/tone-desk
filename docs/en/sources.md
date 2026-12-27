@@ -21,7 +21,7 @@ Licences were read in each repository's licence file on 26 December 2026.
 | [OsciTronix](https://github.com/Houston4444/OsciTronix) | Confirming in its code that it sends `40` and `4C` | GPL-2.0 (COPYING file) | No, reference only |
 | [toneroom-presets](https://github.com/marcosmoura/toneroom-presets) | Nothing yet. They are tones in `.vtxprog` format | Beerware | No |
 
-vox-preset-cli and OsciTronix set their own conditions. Do not copy code from them without first checking how it affects this project's licence, which is still undecided.
+vox-preset-cli and OsciTronix set their own conditions. Do not copy code from them without first checking how it affects this project's MIT licence.
 
 The sources of each preset are listed inside the preset itself. See [presets](presets.md).
 

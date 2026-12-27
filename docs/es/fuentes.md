@@ -23,7 +23,7 @@ Las licencias se leyeron en el archivo de licencia de cada repositorio el 26 de 
 | [OsciTronix](https://github.com/Houston4444/OsciTronix) | Confirmar en su código que envía `40` y `4C` | GPL-2.0 (archivo COPYING) | No, solo referencia |
 | [toneroom-presets](https://github.com/marcosmoura/toneroom-presets) | Nada todavía. Son tonos en formato `.vtxprog` | Beerware | No |
 
-vox-preset-cli y OsciTronix imponen condiciones propias. No se debe copiar código de ellos sin revisar antes cómo afecta a la licencia de este proyecto, que está pendiente.
+vox-preset-cli y OsciTronix imponen condiciones propias. No se debe copiar código de ellos sin revisar antes cómo afecta a la licencia MIT de este proyecto.
 
 ## Dependencias directas
 
