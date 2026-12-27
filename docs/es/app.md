@@ -165,7 +165,7 @@ El botón con barras deja el micrófono abierto: cada vez que haces una pausa, e
 - **Los saltos siguen preguntando.** `saltos()`, en `estudio.ts`, compara con el sonido del comienzo, o con el último que confirmaste o moviste tú, así los pasos chicos no se acumulan. Esperan a «Probar»: otro tipo de ampli, un pedal que se enciende o cambia antes del ampli, el trémolo, un interruptor como Brillo extra, un eco o una reverb que entra sobre 5, o un control que sube más de 2 puntos.
 - «Sí, pruébalo» y «ahora no» responden a la propuesta que estaba en pantalla cuando empezaste a hablar. La app compara la frase entera; la IA no participa.
 - **El volumen y su bloqueo no se mueven.** La IA no puede guardar en los programas del ampli, ni borrar o reemplazar presets, ni por voz ni de otra forma.
-- **Lo que no es voz:** Silero VAD separa las frases y deja pasar solo la voz. Descartó una guitarra distorsionada artificial; una real no se ha probado. Se descartan las frases en otros alfabetos y las muletillas, y al asistente se le pide no cambiar nada si el pedido no es claro. También oye a otras personas que hablen cerca.
+- **Lo que no es voz:** Silero VAD separa las frases y deja pasar solo la voz. En pruebas con grabaciones de guitarra real, 28 s de guitarra distorsionada no dieron ninguna frase y la guitarra limpia dio un «Hmm.» falso, que el modo conversación descarta. Entendió la voz sobre una guitarra 12 dB más baja; a 6 dB, con distorsión, hubo errores. No se ha probado en una habitación con el ampli sonando. Se descartan las frases en otros alfabetos y las muletillas, y al asistente se le pide no cambiar nada si el pedido no es claro. También oye a otras personas que hablen cerca.
 
 **Por qué este modelo.** Probado el 27 de diciembre de 2026 en un i5-9400F, sin tarjeta gráfica para Parakeet. Los aciertos de Whisper se midieron en una tarjeta gráfica, y sus tiempos en el procesador con solo 6 clips.
 
@@ -174,7 +174,7 @@ El botón con barras deja el micrófono abierto: cada vez que haces una pausa, e
 | Palabras mal, voces reales en español (20 clips de FLEURS) | 2,8 % | 7,9 % | 6,9 % |
 | Palabras mal, voces reales en inglés (20 clips de FLEURS) | 3,9 % | 6,0 % | 4,8 % |
 | Frases en español con palabras de guitarra en inglés, todas esas palabras bien (65, voces sintéticas) | 17 | 11 (34 con lista de palabras) | 17 (36 con lista de palabras) |
-| Tiempo por frase, mediana | 0,2 s | unos 10 s | sin medida fiable |
+| Tiempo por frase, mediana | 0,2 s | 6,8 s | sin medida fiable |
 | 2 segundos de silencio o ruido | no escribe nada | inventa símbolos | inventa «Thank you.» |
 
 Su punto débil son las palabras de guitarra dichas en medio del español: «phaser» sale como «faser», y «Malmsteen» de varias formas. Al asistente se le avisa que un nombre puede llegar mal oído. Las voces sintéticas no siempre eran claras, y no se ha medido con la voz de un guitarrista.
