@@ -359,6 +359,66 @@ function visibles(c = clase, filtrar = true) {
   return de.filter((t) => (!filtrar || !soloFavoritos || t.favorito) && `${t.name} ${t.song ?? ''} ${t.slot ? tipoDe(t.slot, t.type).nombre : nombreModelo(t.modelo)}`.toLowerCase().includes(q)).sort(porNombre);
 }
 const cargar = (c, id) => pedir(c, { id });
+
+// Presets: vienen con la app y no cambian, así que se piden una sola vez.
+let presets = null, estilo = '';
+const plano = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const filasPreset = new Map(), titulosEstilo = new Map();
+const estilos = el('select', { className: 'estilos' });
+estilos.setAttribute('aria-label', 'Estilo');
+estilos.addEventListener('change', () => { estilo = estilos.value; pintarBiblioteca(); $('lista').scrollTop = 0; });
+const deQuien = (x) => [x.artista, x.cancion].filter(Boolean).join(' · ') || x.estilo;
+async function traerPresets() {
+  presets = [];
+  presets = (await pedir('presets')) ?? null;
+  if (!presets) return;
+  const orden = [...new Set(presets.map((x) => x.estilo))].sort((a, b) => a.localeCompare(b, 'es'));
+  estilos.replaceChildren(el('option', { value: '', textContent: 'Todos los estilos' }), ...orden.map((e) => el('option', { value: e, textContent: e })));
+  presets.sort((a, b) => a.estilo.localeCompare(b.estilo, 'es') || deQuien(a).localeCompare(deQuien(b), 'es'));
+  for (const x of presets) x.busca = plano(`${x.nombre} ${x.artista} ${x.cancion} ${x.estilo} ${nombreModelo(x.modelo)}`);
+  pintarBiblioteca();
+}
+function filaPreset(x) {
+  let f = filasPreset.get(x.id);
+  if (!f) {
+    const muestra = el('i', { className: 'muestra' }, el('u'), el('u'), el('u'));
+    vestirAmpli(muestra, x.modelo);
+    ['pedal1', 'pedal2', 'reverb'].forEach((s, i) => muestra.children[i].style.setProperty('--cuerpo', x.efectos[s] ? PEDALES[x.efectos[s]].cuerpo : 'transparent'));
+    const abrirla = el('button', { type: 'button', className: 'fila-abrir' }, muestra, el('span', {}, el('b', { textContent: x.nombre }), el('small', { textContent: deQuien(x) })));
+    abrirla.addEventListener('click', () => cargar('preset', x.id));
+    const info = el('button', { type: 'button', className: 'icono' }, ui('mas'));
+    info.setAttribute('aria-label', `De dónde sale: ${x.nombre}`);
+    info.addEventListener('click', () => verPreset(x));
+    f = { li: el('div', { className: 'fila' }, abrirla, info), abrirla };
+    filasPreset.set(x.id, f);
+  }
+  attr(f.abrirla, 'aria-pressed', estado.tono?.preset === x.id);
+  return f.li;
+}
+const CERTEZA = { 'ajustes publicados': 'Los ajustes salen de una publicación, adaptados a este ampli.', 'equipo conocido': 'El equipo está documentado; los ajustes son una adaptación a este ampli.', aproximado: 'Es una aproximación: hay poca información del equipo original.' };
+let presetVisto = null;
+function verPreset(x) {
+  presetVisto = x;
+  texto($('d-preset-t'), x.nombre);
+  const parte = (t, v) => (v ? [el('h3', { textContent: t }), el('p', { textContent: v })] : []);
+  $('preset-cuerpo').replaceChildren(el('p', { className: 'de-quien', textContent: deQuien(x) }), el('p', { textContent: x.descripcion }), ...parte('Con tu guitarra', x.guitarra), ...parte('El equipo original', x.equipo), ...parte('Qué tan cerca está', CERTEZA[x.certeza] ?? x.certeza),
+    ...(x.fuentes.length ? [el('h3', { textContent: 'Fuentes' }), el('ul', {}, ...x.fuentes.map((f) => el('li', {}, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer', textContent: f.titulo }))))] : []));
+  abrir('d-preset');
+}
+$('preset-probar').addEventListener('click', () => { cerrar(); cargar('preset', presetVisto.id); });
+$('preset-guardar').addEventListener('click', async () => { const r = await pedir('preset/guardar', { id: presetVisto.id }); if (r) { cerrar(); avisar(`Guardado en tus tonos: ${r.nombre}`); } });
+function nodosPreset() {
+  if (!presets) { void traerPresets(); return []; }
+  const q = plano($('buscar').value.trim()).split(/\s+/);
+  const hay = presets.filter((x) => (!estilo || x.estilo === estilo) && q.every((w) => x.busca.includes(w)));
+  let antes = null;
+  return hay.flatMap((x) => {
+    if (x.estilo === antes) return [filaPreset(x)];
+    antes = x.estilo;
+    if (!titulosEstilo.has(antes)) titulosEstilo.set(antes, el('h3', { textContent: antes }));
+    return [titulosEstilo.get(antes), filaPreset(x)];
+  });
+}
 function fila(c, t) {
   let f = filas.get(`${c}-${t.id}`);
   if (!f) {
@@ -391,10 +451,13 @@ function fila(c, t) {
 const titulos = Object.fromEntries(Object.entries(LUGAR).map(([s, t]) => [s, el('h3', { textContent: t })]));
 const vacio = el('p', { className: 'vacio' });
 function pintarBiblioteca() {
-  const hay = visibles();
+  const hay = clase === 'preset' ? [] : visibles();
   let nodos;
-  if (clase === 'tono') nodos = hay.map((t) => fila('tono', t));
+  $('solo-favoritos').hidden = clase === 'preset';
+  if (clase === 'preset') nodos = [estilos, ...nodosPreset()];
+  else if (clase === 'tono') nodos = hay.map((t) => fila('tono', t));
   else nodos = Object.keys(LUGAR).flatMap((s) => { const de = hay.filter((x) => x.slot === s); return de.length ? [titulos[s], ...de.map((t) => fila('efecto', t))] : []; });
+  if (nodos.length === 1 && nodos[0] === estilos) { texto(vacio, presets?.length ? 'Nada coincide con esa búsqueda.' : 'Todavía no hay presets.'); nodos.push(vacio); }
   if (!nodos.length) {
     const total = clase === 'tono' ? estado.tonos.length : estado.efectos.length;
     texto(vacio, total ? 'Nada coincide con esa búsqueda.' : clase === 'tono' ? 'Todavía no hay tonos. Usa Guardar, arriba.' : 'Todavía no hay efectos guardados. Ajusta un efecto y toca el marcador junto a su nombre: queda aquí para usarlo con cualquier tono.');
@@ -402,7 +465,8 @@ function pintarBiblioteca() {
   }
   ordenar($('lista'), nodos);
   const t = estado.tonos.length, e = estado.efectos.length;
-  texto($('lista-pie'), `En este PC: ${t} ${t === 1 ? 'tono' : 'tonos'} y ${e} ${e === 1 ? 'efecto' : 'efectos'}`);
+  if (clase === 'preset') texto($('lista-pie'), `${presets?.length ?? 0} presets que vienen con la app`);
+  else texto($('lista-pie'), `En este PC: ${t} ${t === 1 ? 'tono' : 'tonos'} y ${e} ${e === 1 ? 'efecto' : 'efectos'}`);
 }
 document.querySelectorAll('[data-clase]').forEach((b) => b.addEventListener('click', () => {
   clase = b.dataset.clase;
@@ -659,8 +723,8 @@ function pintar() {
   const c = estado.conexion, real = c.modo === 'ampli';
   texto($('tono'), estado.tono?.nombre ?? 'Sin tono');
   texto($('modificado'), estado.tono?.modificado ? 'Con cambios sin guardar' : 'Tono guardado');
-  if (estado.tono && !estado.tono.id && !estado.tono.modificado) texto($('modificado'), 'Sin guardar en el PC');
-  $('ir-tonos').classList.toggle('modificado', !!estado.tono && (estado.tono.modificado || !estado.tono.id));
+  if (estado.tono && !estado.tono.id && !estado.tono.modificado) texto($('modificado'), estado.tono.preset ? 'Preset de la app' : 'Sin guardar en el PC');
+  $('ir-tonos').classList.toggle('modificado', !!estado.tono && (estado.tono.modificado || !(estado.tono.id || estado.tono.preset)));
   $('conexion').classList.toggle('real', real);
   $('conexion').classList.toggle('ok', c.ok);
   texto($('insignia'), !c.ok ? 'SIN CONEXIÓN' : real ? 'AMPLI REAL' : 'SIMULADOR');

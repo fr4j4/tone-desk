@@ -94,6 +94,12 @@ body { display: grid; height: var(--alto); overflow: hidden; grid-template: "cab
 .lista { flex: 1; min-height: 0; overflow-y: auto; padding: 0 .4rem; scrollbar-width: thin; }
 .lista h3 { padding: .8rem .4rem .3rem; }
 .lista h3:first-child { padding-top: .2rem; }
+.estilos { width: calc(100% - .4rem); margin: 0 .2rem .4rem; min-height: 38px; padding: 0 .6rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--fondo); color: inherit; font: inherit; }
+.preset-cuerpo h3 { margin-top: .9rem; }
+.preset-cuerpo h3 + p { margin-top: .2rem; }
+.preset-cuerpo .de-quien { color: var(--tenue); margin-top: .2rem; }
+.preset-cuerpo ul { margin-top: .3rem; padding-left: 1.1rem; overflow-wrap: anywhere; }
+.preset-cuerpo a { color: var(--claro); text-underline-offset: 2px; }
 .vacio { padding: .5rem; color: var(--tenue); font-size: .95rem; }
 .lista-pie { padding: .55rem .9rem; border-top: 1px solid var(--borde); font-size: .82rem; color: var(--tenue); }
 .fila { display: flex; align-items: center; border-radius: 8px; }
@@ -361,7 +367,7 @@ dialog li + li { margin-top: .35rem; }
   .icono { width: 44px; height: 44px; }
   .fila .icono { width: 42px; }
   .fila-abrir { min-height: 54px; }
-  .segmentos button, input { min-height: 44px; }
+  .segmentos button, input, .estilos { min-height: 44px; }
   .boton, .volumen .boton { min-height: 44px; }
   .velo { inset: 56px 0 0; }
 

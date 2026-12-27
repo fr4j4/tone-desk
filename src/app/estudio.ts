@@ -10,6 +10,7 @@ import { toHex, toneBytes, type Effect, type Store, type Tone } from '../store.j
 import type { Transport } from '../transport.js';
 import { Avisos, type NombreAviso } from './avisos.js';
 import { Cola } from './cola.js';
+import { cargarPresets, type Preset } from '../presets.js';
 import { Favoritos, type Clase } from './favoritos.js';
 import { diferencias, nombreDe, textoValor, type Cambio } from './etiquetas.js';
 import { Guardia, LecturaVieja, type Registro } from './guardia.js';
@@ -22,7 +23,7 @@ export class PideConfirmar extends Error {
   constructor(readonly motivos: string[], /** El aviso que se puede apagar. */ readonly aviso: NombreAviso) { super('Puede sonar más fuerte. Confirma antes de seguir.'); }
 }
 const SOLO_LECTURA = 'La app está en solo lectura: no cambia nada en el ampli. La persona puede tocar «Activar cambios» en la página.';
-export interface OpcionesEstudio { real?: boolean; avisos?: Avisos; registro?: Registro; /** Motivo para no usar el ampli, como otro programa abierto. */ impedimento?: () => string | null }
+export interface OpcionesEstudio { real?: boolean; avisos?: Avisos; registro?: Registro; /** Motivo para no usar el ampli, como otro programa abierto. */ impedimento?: () => string | null; presets?: Preset[] }
 
 export type Quien = 'persona' | 'ia' | 'ampli';
 export interface Entrada {
@@ -33,7 +34,7 @@ export interface Propuesta { id: string; titulo: string; cambios: Cambio[]; moti
 /** `sinPersona`: la IA siguió sola, al volver una investigación. Entonces nada se aplica: solo propone. */
 export interface TurnoIA { id: string; sinPersona: boolean }
 interface PropuestaInterna extends Propuesta { turno: string; parche: PartialProgram; tono: { id: string; name: string } | null }
-interface TonoActual { id: string | null; name: string; program: Program }
+interface TonoActual { id: string | null; name: string; program: Program; preset?: string }
 interface Objetivo { valor: number; quien: Quien; clave: string; titulo: string }
 export interface ResultadoIA { aplicado: boolean; esperandoPersona: boolean; cambios: string[]; nota?: string }
 
@@ -134,6 +135,7 @@ export class Estudio extends EventEmitter {
 
   constructor(readonly store: Store, abrir: () => Transport, private readonly ritmoMs = 60, private readonly opciones: OpcionesEstudio = {}) {
     super();
+    this.presets = opciones.presets ?? cargarPresets();
     this.guardia = new Guardia(abrir, opciones.registro);
     this.guardia.soloLectura = this.soloLectura = opciones.real === true;
     this.avisos = opciones.avisos ?? new Avisos();
@@ -193,7 +195,7 @@ export class Estudio extends EventEmitter {
     return {
       conexion: { modo: this.opciones.real ? 'ampli' as const : 'simulador' as const, ok: !!v && !this.error, error: this.error, soloLectura: this.soloLectura, motivo: this.motivo, programa: v?.mode ?? null },
       programa: v?.program ?? null, objetivos: pendientes,
-      tono: this.tono && v ? { id: this.tono.id, nombre: this.tono.name, modificado: diferencias(this.tono.program, v.program).length > 0 } : null,
+      tono: this.tono && v ? { id: this.tono.id, preset: this.tono.preset ?? null, nombre: this.tono.name, modificado: diferencias(this.tono.program, v.program).length > 0 } : null,
       volumen: { actual: v?.volumen ?? null, tope: this.volumen.tope, paso: PASO, pasoTope: PASO_TOPE, subiendo: this.volumen.subiendo, bloqueado: this.volumen.bloqueado },
       historial: this.historial.slice(-12).reverse().map(publica),
       puedeDeshacer: this.historial.some((e) => !e.deshecho),
@@ -353,6 +355,44 @@ export class Estudio extends EventEmitter {
   iaCargarEfecto(turno: TurnoIA, id: string): Promise<ResultadoIA> {
     const x = this.store.getEffect(id);
     return this.iaCambiar(turno, this.parcheDe(x), `Efecto «${x.name}»`);
+  }
+
+  // Presets: sonidos que vienen con la app. No traen volumen, y nadie los cambia ni los borra.
+  readonly presets: readonly Preset[];
+  private preset(id: string): Preset {
+    const x = this.presets.find((p) => p.id === id);
+    if (!x) throw new Aviso('Ese preset no existe.');
+    return x;
+  }
+  async cargarPreset(id: string, confirmado = false): Promise<void> {
+    this.escribible();
+    const x = this.preset(id), parche = sinVolumen(x.program), p = this.listo().program;
+    this.confirmar(confirmado, motivosDe(p, completeProgram(parche, p)), 'tonos', true);
+    this.objetivos.clear();
+    await this.enviar(async () => {
+      await this.aplicar(parche, 'persona', `preset «${x.nombre}»`);
+      this.tono = { id: null, preset: id, name: x.nombre, program: this.listo().program };
+      this.movidos.clear();
+    });
+    this.avisar();
+  }
+  /** Una copia propia, que sí se puede cambiar. El volumen que guarda es el de ahora; cargarla no lo usa. */
+  guardarPreset(id: string): { id: string; nombre: string } {
+    const x = this.preset(id), p = this.listo().program;
+    const nuevo = idDe(x.nombre, new Set(this.store.listTones().map((t) => t.id)));
+    this.store.saveTone({ id: nuevo, name: x.nombre, song: [x.artista, x.cancion].filter(Boolean).join(', ').slice(0, 80), guitar: x.guitarra, comments: x.descripcion }, encodeProgram(completeProgram(sinVolumen(x.program), p)));
+    this.recargarTonos();
+    this.avisar();
+    return { id: nuevo, nombre: x.nombre };
+  }
+  buscarPresets(q: string) {
+    const limpio = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const palabras = limpio(q).split(/\s+/).filter(Boolean);
+    return this.presets.filter((x) => { const en = limpio(`${x.nombre} ${x.artista} ${x.cancion} ${x.estilo} ${x.descripcion}`); return palabras.every((w) => en.includes(w)); });
+  }
+  iaCargarPreset(turno: TurnoIA, id: string): Promise<ResultadoIA> {
+    const x = this.preset(id);
+    return this.iaCambiar(turno, x.program, `Preset «${x.nombre}»`, { id: '', name: x.nombre });
   }
 
   // Orden de la biblioteca: solo la persona.

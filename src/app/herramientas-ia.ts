@@ -5,9 +5,9 @@ import type { PartialProgram } from '../program.js';
 import { catalogo } from './etiquetas.js';
 import type { Estudio } from './estudio.js';
 
-export const NOMBRES_IA = ['ver_estado', 'ver_opciones', 'ver_tonos', 'ver_tono', 'ajustar', 'probar_tono', 'guardar_tono', 'ver_efectos', 'probar_efecto', 'guardar_efecto', 'deshacer'] as const;
+export const NOMBRES_IA = ['ver_estado', 'ver_opciones', 'ver_tonos', 'ver_tono', 'ajustar', 'probar_tono', 'guardar_tono', 'ver_efectos', 'probar_efecto', 'guardar_efecto', 'buscar_presets', 'probar_preset', 'deshacer'] as const;
 /** Lo que tiene un hilo: mirar y pensar. El ampli lo toca solo la conversación principal, así nunca hay dos cambiándolo a la vez. */
-export const LECTURA_IA = ['ver_estado', 'ver_opciones', 'ver_tonos', 'ver_tono', 'ver_efectos'] as const;
+export const LECTURA_IA = ['ver_estado', 'ver_opciones', 'ver_tonos', 'ver_tono', 'ver_efectos', 'buscar_presets'] as const;
 export const HILOS_IA = ['ver_hilos', 'leer_hilo', 'abrir_hilo', 'escribir_hilo', 'detener_hilo'] as const;
 /** Tonos que puede guardar en un mismo turno. */
 const MAX_GUARDADOS = 3;
@@ -49,6 +49,10 @@ export function servidorIA(estudio: Estudio, turno: Turno, hilos: Hilos): McpSer
     return tono;
   }));
   server.registerTool('ver_efectos', { description: 'Lista los efectos sueltos que la persona guardó, con su lugar (pedal1, pedal2 o reverb).', annotations: lee }, () => responder(() => estudio.estado().efectos));
+  server.registerTool('buscar_presets', {
+    description: 'Busca en los presets que vienen con la app: sonidos de canciones, guitarristas y estilos, con sus fuentes. Devuelve hasta 8, con todos sus ajustes.', annotations: lee,
+    inputSchema: { texto: z.string().max(80).describe('Una o dos palabras: artista, canción o estilo') },
+  }, (a) => responder(() => { const hay = estudio.buscarPresets(a.texto); return { total: hay.length, presets: hay.slice(0, 8) }; }));
 
   const id = z.string().max(80);
   server.registerTool('ver_hilos', { description: 'Lista tus hilos de trabajo, con su estado y un resumen de lo que encontraron.', annotations: lee }, () => responder(() => hilos.ver(turno.hilo)));
@@ -91,6 +95,7 @@ export function servidorIA(estudio: Estudio, turno: Turno, hilos: Hilos): McpSer
     turno.guardados++;
     return estudio.guardarEfecto(a.slot, a.nombre);
   }));
+  server.registerTool('probar_preset', { description: `Pone un preset de la app (id de buscar_presets).${PROPUESTA}`, annotations: cambia, inputSchema: { id } }, (a) => responder(() => estudio.iaCargarPreset(turno, a.id)));
   server.registerTool('deshacer', { description: `Deshace el último cambio de sonido.${PROPUESTA}`, annotations: cambia }, () => responder(() => estudio.iaDeshacer(turno)));
   return server;
 }

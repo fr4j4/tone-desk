@@ -27,6 +27,7 @@
       <div class="segmentos" role="group" aria-label="Qué mostrar">
         <button type="button" data-clase="tono" aria-pressed="true">Tonos</button>
         <button type="button" data-clase="efecto" aria-pressed="false">Efectos</button>
+        <button type="button" data-clase="preset" aria-pressed="false">Presets</button>
       </div>
       <div class="buscador">
         <input id="buscar" type="search" placeholder="Buscar" aria-label="Buscar en la biblioteca" autocomplete="off">
@@ -155,6 +156,8 @@
       <div class="dialogo-botones"><button type="submit" class="boton fuerte">Guardar efecto</button></div>
     </form>
   </dialog>
+  <dialog id="d-preset" aria-labelledby="d-preset-t"><h2 id="d-preset-t"></h2><div id="preset-cuerpo" class="preset-cuerpo"></div>
+    <div class="dialogo-botones"><button type="button" class="boton fuerte" id="preset-probar">Probar</button><button type="button" class="boton" id="preset-guardar">Guardar en mis tonos</button></div></dialog>
   <dialog id="d-item" aria-labelledby="d-item-t">
     <h2 id="d-item-t"></h2>
     <form id="f-item">

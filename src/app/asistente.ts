@@ -33,7 +33,7 @@ const TEXTO_FALLO: Record<Fallo, string> = {
 };
 const HACIENDO: Record<string, string> = {
   ver_estado: 'Mirando el sonido actual', ver_opciones: 'Revisando las opciones', ver_tonos: 'Mirando tus tonos', ver_tono: 'Leyendo un tono',
-  ajustar: 'Ajustando', probar_tono: 'Preparando el sonido', guardar_tono: 'Guardando el tono', ver_efectos: 'Mirando tus efectos', probar_efecto: 'Preparando el efecto', guardar_efecto: 'Guardando el efecto', deshacer: 'Deshaciendo',
+  ajustar: 'Ajustando', probar_tono: 'Preparando el sonido', guardar_tono: 'Guardando el tono', ver_efectos: 'Mirando tus efectos', probar_efecto: 'Preparando el efecto', guardar_efecto: 'Guardando el efecto', buscar_presets: 'Buscando en los presets', probar_preset: 'Preparando el preset', deshacer: 'Deshaciendo',
   ver_hilos: 'Repasando lo que ya averigüé', leer_hilo: 'Repasando lo que ya averigüé', abrir_hilo: 'Empezando a investigar', escribir_hilo: 'Siguiendo una investigación', detener_hilo: 'Deteniendo una investigación',
 };
 const haciendo = (s: Suceso & { tipo: 'herramienta' }) => {

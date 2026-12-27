@@ -189,6 +189,7 @@ export class ServidorApp {
       if (ruta === 'estado') return this.json(res, 200, this.estado());
       if (ruta === 'opciones') return this.json(res, 200, catalogo());
       if (ruta === 'copias') return this.json(res, 200, e.copias());
+      if (ruta === 'presets') return this.json(res, 200, e.presets.map(({ program: p, ...x }) => ({ ...x, modelo: p.amp?.model, efectos: { pedal1: p.pedal1?.enabled ? p.pedal1.type : null, pedal2: p.pedal2?.enabled ? p.pedal2.type : null, reverb: p.reverb?.enabled ? p.reverb.type : null } })));
       if (ruta === 'hilos') return this.json(res, 200, this.asistente.investigaciones());
       if (ruta === 'eventos') {
         res.writeHead(200, { ...CABECERAS, 'Content-Type': 'text/event-stream; charset=utf-8', Connection: 'keep-alive' });
@@ -213,6 +214,8 @@ export class ServidorApp {
       'tono/actualizar': () => e.actualizarTono(texto(b.id, 'el tono')),
       'efecto/guardar': () => e.guardarEfecto(texto(b.slot, 'el efecto'), texto(b.nombre, 'el nombre')),
       efecto: () => e.cargarEfecto(texto(b.id, 'el efecto'), si),
+      preset: () => e.cargarPreset(texto(b.id, 'el preset'), si),
+      'preset/guardar': () => e.guardarPreset(texto(b.id, 'el preset')),
       favorito: () => { if (typeof b.favorito !== 'boolean') throw new Rechazo(400, 'Falta la marca.'); return e.marcarFavorito(clase(), texto(b.id, 'cuál'), b.favorito); },
       renombrar: () => e.renombrar(clase(), texto(b.id, 'cuál'), texto(b.nombre, 'el nombre'), typeof b.cancion === 'string' ? b.cancion : undefined),
       borrar: () => e.borrar(clase(), texto(b.id, 'cuál')),

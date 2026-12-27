@@ -1004,3 +1004,38 @@ test('claude: con internet solo suma buscar y leer, y junta las fuentes', async 
   const sin = programa(`di({type:'system',subtype:'init',apiKeySource:'none',tools:['WebSearch']});setInterval(()=>{},1000);`);
   assert.match((await new Claude(sin.dir, { programa: sin.f }).responder(pedidoDe(), () => undefined)).detalle!, /WebSearch/, 'sin permiso para internet, se detiene');
 });
+
+test('presets: se cargan y se copian sin tocar el volumen, y se marcan en la biblioteca', async (t) => {
+  const { post, amp, estudio, store, quieto } = await montar(t);
+  const x = estudio.presets.find((p) => p.program.amp!.model !== decodeProgram(amp.live).amp.model)!;
+  assert.equal((await post('preset', { id: x.id, confirmado: true })).codigo, 200);
+  await quieto();
+  const p = decodeProgram(amp.live);
+  for (const [k, v] of Object.entries(x.program.amp!)) assert.equal(p.amp[k], v, k);
+  assert.equal(p.pedal2.type, x.program.pedal2!.type);
+  assert.deepEqual([vol(amp), volumenes(amp), estudio.estado().tono!.preset, estudio.estado().tono!.modificado], [3, [], x.id, false]);
+  const antes = store.listTones().length;
+  const { id } = (await post('preset/guardar', { id: x.id })).resultado;
+  assert.notEqual((await post('preset/guardar', { id: x.id })).resultado.id, id, 'no reemplaza');
+  assert.equal(store.listTones().length, antes + 2);
+  assert.equal(store.getTone(id).program.amp.model, x.program.amp!.model);
+  assert.equal((await post('preset', { id: '../x' })).codigo, 409);
+  await post('deshacer', { confirmado: true });
+  assert.equal(vol(amp), 3);
+});
+
+test('presets: aunque uno trajera volumen, no llega al ampli; la IA los busca y los propone', async (t) => {
+  const vistos: string[] = [];
+  const m = await montar(t, async (_p, llamar) => {
+    vistos.push((await llamar('buscar_presets', { texto: m.estudio.presets[0]!.estilo.toUpperCase() })).texto);
+    vistos.push((await llamar('probar_preset', { id: m.estudio.presets[0]!.id })).texto);
+  });
+  (m.estudio as unknown as { presets: unknown[] }).presets = m.estudio.presets.map((x) => ({ ...x, program: { ...x.program, amp: { ...x.program.amp, volume: 10 } } }));
+  await m.pedirIA('pon uno');
+  assert.ok(JSON.parse(vistos[0]!).total > 0);
+  assert.doesNotMatch(vistos[1]!, /no existe/);
+  await m.post('preset', { id: m.estudio.presets[1]!.id, confirmado: true });
+  await m.quieto();
+  assert.equal(vol(m.amp), 3);
+  assert.deepEqual(volumenes(m.amp), []);
+});
