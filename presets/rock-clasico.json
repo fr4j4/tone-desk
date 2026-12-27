@@ -1128,10 +1128,10 @@
   {
     "id": "queen-tie-your-mother-down",
     "nombre": "Tie Your Mother Down",
-    "artista": "Queen",
+    "artista": "Queen (Brian May)",
     "cancion": "Tie Your Mother Down",
     "estilo": "Rock clásico",
-    "guitarra": "Puente y medio juntas; baja el volumen de la guitarra para limpiar",
+    "guitarra": "Red Special: puente y medio juntas. Guitarra común: doble bobina en el puente. Baja el volumen de la guitarra para limpiar",
     "descripcion": "Vox al máximo con empuje de agudos: rasposo y elegante.",
     "certeza": "ajustes publicados",
     "equipo": "Guitar World: Vox AC30 con volumen 10 y el corte de agudos en 0, y un Rangemaster siempre encendido en 10. Aquí el empuje va más bajo para que el salto de volumen sea menor.",
@@ -1198,17 +1198,21 @@
   {
     "id": "queen-brighton-rock",
     "nombre": "Brighton Rock",
-    "artista": "Queen",
+    "artista": "Queen (Brian May)",
     "cancion": "Brighton Rock",
     "estilo": "Rock clásico",
-    "guitarra": "Puente y medio juntas",
+    "guitarra": "Red Special: puente y medio juntas. Guitarra común: doble bobina en el puente",
     "descripcion": "El solo a varias voces: eco fuerte, de casi un segundo.",
     "certeza": "equipo conocido",
-    "equipo": "Guitar World: AC30, treble booster y eco de unos 800 ms, con una repetición fuerte. Las demás perillas son estimadas.",
+    "equipo": "Guitar World: AC30, treble booster y eco de unos 800 ms, con una repetición fuerte. En vivo sumaba un segundo eco de 1600 ms, que el VT40X no puede agregar. Las demás perillas son estimadas.",
     "fuentes": [
       {
         "titulo": "Guitar World: 50 momentos con efectos",
         "url": "https://www.guitarworld.com/features/greatest-guitar-effects-moments"
+      },
+      {
+        "titulo": "Reverb: Queen con pedales",
+        "url": "https://reverb.com/news/video-how-to-sound-like-queen-with-pedals"
       },
       {
         "titulo": "Guitar World: Brian May en Tie Your Mother Down",
@@ -1262,6 +1266,1144 @@
         "params": {
           "mix": 2,
           "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-bohemian-rhapsody-solo",
+    "nombre": "Bohemian Rhapsody (solo)",
+    "artista": "Queen (Brian May)",
+    "cancion": "Bohemian Rhapsody",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: mango y medio, en contrafase. Les Paul: las dos pastillas juntas. Stratocaster: mango",
+    "descripcion": "El solo cantado: nasal, dulce y con mucho sustain.",
+    "certeza": "equipo conocido",
+    "equipo": "Brian May cuenta en Guitar World que usó mango y medio en contrafase, con Vox AC30 y treble booster. La contrafase quita graves, así que el preset también los recorta. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Brian May habla de Bohemian Rhapsody",
+        "url": "https://www.guitarworld.com/features/brian-may-goes-deep-on-bohemian-rhapsody-the-gear-the-solo-and-the-magic-of-freddie-mercurys-finest-hour"
+      },
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "BOHEMIAN RHAPSOD",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 3.5,
+        "gain": 7.5,
+        "treble": 6,
+        "middle": 7.5,
+        "bass": 3.5,
+        "presence": 5,
+        "resonance": 4.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-bohemian-rhapsody-riff",
+    "nombre": "Bohemian Rhapsody (riff)",
+    "artista": "Queen (Brian May)",
+    "cancion": "Bohemian Rhapsody",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: puente y medio juntas. Guitarra común: doble bobina en el puente",
+    "descripcion": "La parte pesada: acordes y riff con más cuerpo que el solo.",
+    "certeza": "aproximado",
+    "equipo": "Guitar World: Vox AC30 al máximo con un treble booster delante. La fuente no dice qué pastillas usó en este riff, y las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Brian May habla de Bohemian Rhapsody",
+        "url": "https://www.guitarworld.com/features/brian-may-goes-deep-on-bohemian-rhapsody-the-gear-the-solo-and-the-magic-of-freddie-mercurys-finest-hour"
+      },
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "BOHEMIAN RHAPSOD",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 4,
+        "gain": 8,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 5.5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 5.5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-we-will-rock-you",
+    "nombre": "We Will Rock You",
+    "artista": "Queen (Brian May)",
+    "cancion": "We Will Rock You",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: puente y medio juntas. Guitarra común: doble bobina en el puente",
+    "descripcion": "El solo final: áspero, al frente y con un leve giro.",
+    "certeza": "equipo conocido",
+    "equipo": "Un sitio de aficionados cuenta que en esta canción usó un phaser Foxx; el resto es su equipo habitual, Vox AC30 y treble booster. Las pastillas y las perillas son estimadas. Apaga el pedal 2 si prefieres el sonido directo.",
+    "fuentes": [
+      {
+        "titulo": "Brian May Central: efectos (sitio de aficionados)",
+        "url": "https://www.oocities.org/sunsetstrip/venue/6448/sounds.html"
+      },
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "WE WILL ROCK YOU",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 4,
+        "gain": 8,
+        "treble": 6.5,
+        "middle": 7,
+        "bass": 5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 6,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ORG_PHASER_1",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.2,
+          "resonance": 2.5,
+          "manual": 5,
+          "depth": 2
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-killer-queen",
+    "nombre": "Killer Queen",
+    "artista": "Queen (Brian May)",
+    "cancion": "Killer Queen",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: mango en la segunda mitad del solo. Guitarra común: mango, con la guitarra a volumen medio",
+    "descripcion": "Solo elegante y redondo, como voces.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Red Special y un Vox AC30 modificado, con más ganancia y medios, y un eco corto sin repeticiones que imita la sala. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 25 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/25-of-the-greatest-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "KILLER QUEEN",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 3,
+        "gain": 6.5,
+        "treble": 5.5,
+        "middle": 7.5,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 3.5,
+          "tone": 4.5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 70,
+          "level": 3,
+          "feedback": 0,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-we-are-the-champions",
+    "nombre": "We Are the Champions",
+    "artista": "Queen (Brian May)",
+    "cancion": "We Are the Champions",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: mango y medio, en contrafase. Les Paul: las dos pastillas juntas. Stratocaster: mango",
+    "descripcion": "Solo de estadio: agudo, largo y con sala.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World da las pastillas de este solo. El equipo es su Vox AC30 al máximo con un treble booster delante. Las perillas y la sala son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "WE ARE THE CHAMP",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 4,
+        "gain": 8,
+        "treble": 6,
+        "middle": 7,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 5.5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-don-t-stop-me-now",
+    "nombre": "Don't Stop Me Now",
+    "artista": "Queen (Brian May)",
+    "cancion": "Don't Stop Me Now",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: mango y medio juntas, en fase. Les Paul: mango. Stratocaster: medio y mango",
+    "descripcion": "Solo suave y lleno, sin filo.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World da las pastillas de este solo y dice que en una Les Paul se parece a la del mango. El Vox y el empuje son su equipo habitual; las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "DON'T STOP ME NO",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 3.5,
+        "gain": 7.5,
+        "treble": 5,
+        "middle": 7,
+        "bass": 5,
+        "presence": 4,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 4.5,
+          "tone": 4.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-hammer-to-fall",
+    "nombre": "Hammer to Fall",
+    "artista": "Queen (Brian May)",
+    "cancion": "Hammer to Fall",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: puente y medio juntas. Guitarra común: doble bobina en el puente",
+    "descripcion": "Rítmica grande de los 80, para acordes abiertos.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: Vox AC30 al máximo con un treble booster delante, con puente y medio en fase para este riff. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "HAMMER TO FALL",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 4,
+        "gain": 7.5,
+        "treble": 6.5,
+        "middle": 6.5,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 5,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-now-i-m-here",
+    "nombre": "Now I'm Here",
+    "artista": "Queen (Brian May)",
+    "cancion": "Now I'm Here",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: solo la del puente. Guitarra común: puente",
+    "descripcion": "Crujido seco y con chasquido, menos sucio que los solos.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World dice que partes del riff usan solo la pastilla del puente. Las perillas son estimadas, con menos ganancia para que se oiga el ataque.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "NOW I'M HERE",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 3,
+        "gain": 6.5,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 4.5,
+        "presence": 5.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5.5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-keep-yourself-alive",
+    "nombre": "Keep Yourself Alive",
+    "artista": "Queen (Brian May)",
+    "cancion": "Keep Yourself Alive",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: puente y mango, en contrafase. Guitarra común: las dos pastillas juntas",
+    "descripcion": "Riff delgado y metálico, con phaser.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: pastillas en contrafase, treble booster, phaser Foxx y Vox AC30. El preset recorta los graves para acercarse a la contrafase. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 sonidos del rock clásico",
+        "url": "https://www.guitarworld.com/features/the-25-greatest-classic-rock-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "KEEP YOURSELF AL",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 3.5,
+        "gain": 6.5,
+        "treble": 7,
+        "middle": 6,
+        "bass": 3,
+        "presence": 6,
+        "resonance": 4,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 6,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ORG_PHASER_1",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.35,
+          "resonance": 4,
+          "manual": 5,
+          "depth": 4
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-stone-cold-crazy",
+    "nombre": "Stone Cold Crazy",
+    "artista": "Queen (Brian May)",
+    "cancion": "Stone Cold Crazy",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: puente y mango, en contrafase. Guitarra común: puente",
+    "descripcion": "Veloz y cortante, casi metal.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World da las pastillas de este riff. El Vox y el empuje son su equipo habitual; las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "STONE COLD CRAZY",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 4.5,
+        "gain": 8,
+        "treble": 7,
+        "middle": 6.5,
+        "bass": 3.5,
+        "presence": 6,
+        "resonance": 4.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 5.5,
+          "tone": 6,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-under-pressure",
+    "nombre": "Under Pressure",
+    "artista": "Queen (Brian May)",
+    "cancion": "Under Pressure",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: puente y medio juntas. Guitarra común: puente y mango juntas",
+    "descripcion": "Arpegio limpio y brillante.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World da las pastillas del sonido limpio, y explica que Brian May limpia bajando el volumen de la guitarra. Aquí el ampli ya viene limpio, para no tocar esa perilla. Los ajustes son estimados.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "UNDER PRESSURE",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 6.5,
+        "middle": 5,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 4.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-another-one-bites-the-dust",
+    "nombre": "Another One Bites the Dust",
+    "artista": "Queen (Brian May)",
+    "cancion": "Another One Bites the Dust",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: las tres, con la del mango en contrafase. Stratocaster: puente y medio juntas",
+    "descripcion": "Funk limpio, delgado y muy rítmico.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World da la combinación de pastillas. El compresor y las perillas son estimados.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "ANOTHER ONE BITE",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 2,
+        "gain": 2.5,
+        "treble": 7,
+        "middle": 4.5,
+        "bass": 3,
+        "presence": 5,
+        "resonance": 4,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-i-want-to-break-free",
+    "nombre": "I Want to Break Free",
+    "artista": "Queen (Brian May)",
+    "cancion": "I Want to Break Free",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: puente y mango juntas, en fase. Les Paul: las dos pastillas juntas",
+    "descripcion": "El solo como lo tocaba en vivo: abierto y cantado.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World da las pastillas del solo en vivo. Las perillas y el eco son estimados.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      }
+    ],
+    "program": {
+      "name": "I WANT TO BREAK",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 3.5,
+        "gain": 7.5,
+        "treble": 5.5,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 4.5,
+          "tone": 4.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 400,
+          "level": 2.5,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-crazy-little-thing-called-love",
+    "nombre": "Crazy Little Thing Called Love",
+    "artista": "Queen (Brian May)",
+    "cancion": "Crazy Little Thing Called Love",
+    "estilo": "Rock clásico",
+    "guitarra": "Telecaster en el puente; aquí Brian May no usó la Red Special",
+    "descripcion": "Rockabilly con chasquido y eco corto.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World cuenta que tocó una Fender Esquire de Roger Taylor, parecida a una Telecaster. No dice el ampli: el Fender, el eco y las perillas son estimados.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: el equipo de Brian May",
+        "url": "https://www.guitarworld.com/features/brian-mays-guitar-gear-how-to-sound-like-the-iconic-queen-guitarist"
+      }
+    ],
+    "program": {
+      "name": "CRAZY LITTLE THI",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 2,
+        "gain": 5,
+        "treble": 6.5,
+        "middle": 5.5,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 120,
+          "level": 3,
+          "feedback": 1,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-sonido-base-de-brian-may",
+    "nombre": "Sonido base de Brian May",
+    "artista": "Queen (Brian May)",
+    "cancion": "",
+    "estilo": "Rock clásico",
+    "guitarra": "Red Special: puente y medio juntas. Guitarra común: doble bobina en el puente. Usa el volumen de la guitarra: 10 para solos, 7 para rítmica, 4 para limpio",
+    "descripcion": "Un solo sonido para todo: se limpia con la perilla de volumen de la guitarra, como hace él.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: Vox AC30 al máximo con un treble booster delante; en lugar de cambiar de canal, baja el volumen de la guitarra. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: sonidos de la Red Special con Stratocaster o Les Paul",
+        "url": "https://www.guitarworld.com/lessons/how-to-get-brian-mays-red-special-tones-from-a-strat-or-les-paul"
+      },
+      {
+        "titulo": "Guitar Chalk: Brian May",
+        "url": "https://www.guitarchalk.com/brian-may-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SONIDO BASE DE B",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 3,
+        "gain": 7,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "queen-orquesta-de-guitarras",
+    "nombre": "Orquesta de guitarras",
+    "artista": "Queen (Brian May)",
+    "cancion": "",
+    "estilo": "Rock clásico",
+    "guitarra": "Cualquiera, en el mango. Graba o toca varias voces para armar la orquesta",
+    "descripcion": "La «orquesta de guitarras»: pequeña, nasal y muy suave, casi un violín.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World cuenta que las partes orquestales de «Killer Queen» y «Lily of the Valley» salían del Deacy, un ampli casero de John Deacon. El VT40X no lo trae: lo imito con un Vox sin graves ni brillo. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: el equipo de Brian May",
+        "url": "https://www.guitarworld.com/features/brian-mays-guitar-gear-how-to-sound-like-the-iconic-queen-guitarist"
+      }
+    ],
+    "program": {
+      "name": "ORQUESTA DE GUIT",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 4.5,
+        "gain": 8.5,
+        "treble": 3.5,
+        "middle": 9,
+        "bass": 2,
+        "presence": 2,
+        "resonance": 2.5,
+        "brightCap": false,
+        "lowCut": true,
+        "midBoost": true,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 3.5,
+          "level": 5.5,
+          "treble": 3.5,
+          "middle": 7,
+          "bass": 3
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
           "preDelayMs": 10,
           "lowDamp": 4,
           "highDamp": 4
