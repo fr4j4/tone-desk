@@ -42,11 +42,15 @@ const haciendo = (s: Suceso & { tipo: 'herramienta' }) => {
   if (s.nombre === 'WebFetch') return d ? `Leyendo ${d}` : 'Leyendo una página';
   return HACIENDO[s.nombre] ?? 'Trabajando';
 };
-/** Primero las que abrió. Sin repetir. */
+const sitioDe = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+/** Primero las que abrió. Sin repetir, y con el título de la página si alguna búsqueda lo trajo. */
 const juntar = (...listas: (Fuente[] | undefined)[]): Fuente[] => {
   const por = new Map<string, Fuente>();
-  for (const f of listas.flatMap((l) => l ?? [])) { const y = por.get(f.url); por.set(f.url, y ? { ...y, titulo: y.leida ? f.titulo : y.titulo, leida: y.leida || f.leida } : f); }
-  return [...por.values()].sort((a, b) => Number(b.leida) - Number(a.leida)).slice(0, 12);
+  for (const f of listas.flatMap((l) => l ?? [])) {
+    const y = por.get(f.url);
+    por.set(f.url, y ? { ...y, titulo: y.titulo === sitioDe(y.url) ? f.titulo : y.titulo, leida: y.leida || f.leida } : f);
+  }
+  return [...por.values()].sort((a, b) => Number(b.leida) - Number(a.leida)).slice(0, 80);
 };
 const enCurso = (h: Hilo) => h.estado === 'cola' || h.estado === 'trabajando' || h.estado === 'esperando';
 const sinMarcas = (t: string) => t.replace(/[<>]/g, ' ');
@@ -258,7 +262,7 @@ export class Asistente implements Hilos {
         return;
       }
     } else {
-      h.informe = r.texto.trim() || h.informe;
+      h.informe = (r.final ?? r.texto).trim() || h.informe;
       if (this.cola(h.id).length) { this.marcar(h, 'cola'); return; }
       // Sus subhilos siguen: cuando terminen, este hilo sigue y entonces informa.
       if (this.hijos(h.id).some(enCurso)) { this.marcar(h, 'esperando'); return; }

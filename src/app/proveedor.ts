@@ -19,7 +19,8 @@ export interface Pedido {
 /** Una página de internet. `leida`: se abrió; si no, solo apareció en la búsqueda. */
 export interface Fuente { url: string; titulo: string; leida: boolean }
 export type Suceso = { tipo: 'texto'; texto: string } | { tipo: 'herramienta'; nombre: string; detalle?: string } | { tipo: 'fuente'; fuente: Fuente };
-export interface Resultado { sesion: string | null; texto: string; fallo?: Fallo; detalle?: string }
+/** `texto`: todo lo que dijo. `final`: solo su último mensaje. */
+export interface Resultado { sesion: string | null; texto: string; final?: string; fallo?: Fallo; detalle?: string }
 export interface Disponible { ok: boolean; fallo?: Fallo; mensaje?: string }
 
 export interface Proveedor {

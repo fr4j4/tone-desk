@@ -688,7 +688,7 @@ test('claude: argumentos cerrados, mensaje por stdin, y sin API keys en el entor
   const env = { ...process.env, ANTHROPIC_API_KEY: 'k', ANTHROPIC_AUTH_TOKEN: 'k', CLAUDE_CODE_USE_BEDROCK: '1', OTRA_CLAVE: 'k' };
   const trozos: string[] = [];
   const r = await new Claude(path.join(dir, 'vacia'), { programa: f, env }).responder(pedidoDe(), (s) => { if (s.tipo === 'texto') trozos.push(s.texto); });
-  assert.deepEqual(r, { sesion: 'abc', texto: 'Hola' });
+  assert.deepEqual(r, { sesion: 'abc', texto: 'Hola', final: 'Hola' });
   assert.deepEqual(trozos, ['Ho', 'la']);
   const v = JSON.parse(readFileSync(path.join(dir, 'visto.json'), 'utf8'));
   assert.equal(v.entrada, 'hola; rm -rf $HOME');
@@ -989,6 +989,8 @@ test('claude: con internet solo suma buscar y leer, y junta las fuentes', async 
     di({type:'assistant',message:{content:[{type:'tool_use',id:'2',name:'WebFetch',input:{url:'https://a.example/m',prompt:'p'}},{type:'tool_use',id:'3',name:'WebFetch',input:{url:'https://b.example/'}}]}});
     di({type:'user',message:{content:[{type:'tool_result',tool_use_id:'2',content:'ok'}]}});
     di({type:'user',message:{content:[{type:'tool_result',tool_use_id:'3',is_error:true,content:'404'}]}});
+    di({type:'assistant',message:{content:[{type:'tool_use',id:'4',name:'WebFetch',input:{url:'https://b.example/'}}]}});
+    di({type:'user',message:{content:[{type:'tool_result',tool_use_id:'4',content:'403'}]},tool_use_result:{code:403}});
     di({type:'result',subtype:'success',is_error:false,result:'Hola',session_id:'abc'});`);
   const sucesos: unknown[] = [];
   const r = await new Claude(path.join(dir, 'v'), { programa: f }).responder({ ...pedidoDe(), web: true }, (s) => sucesos.push(s));
@@ -996,6 +998,7 @@ test('claude: con internet solo suma buscar y leer, y junta las fuentes', async 
   assert.deepEqual(sucesos, [
     { tipo: 'herramienta', nombre: 'WebSearch', detalle: 'marshall 1959' }, { tipo: 'fuente', fuente: { url: 'https://a.example/m', titulo: 'Marshall', leida: false } },
     { tipo: 'herramienta', nombre: 'WebFetch', detalle: 'a.example' }, { tipo: 'herramienta', nombre: 'WebFetch', detalle: 'b.example' }, { tipo: 'fuente', fuente: { url: 'https://a.example/m', titulo: 'a.example', leida: true } },
+    { tipo: 'herramienta', nombre: 'WebFetch', detalle: 'b.example' },
   ]);
   const args = JSON.parse(readFileSync(path.join(dir, 'args.json'), 'utf8')) as string[];
   assert.equal(args[args.indexOf('--tools') + 1], 'WebSearch,WebFetch');

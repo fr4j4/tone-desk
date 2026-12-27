@@ -156,6 +156,9 @@ export class Claude implements Proveedor {
           for (const c of m.message.content) {
             const w = c?.type === 'tool_result' && !c.is_error ? web.get(c.tool_use_id) : undefined;
             if (!w) continue;
+            // Una página que respondió con error no cuenta como leída.
+            const codigo = m.tool_use_result?.code;
+            if (w.nombre === 'WebFetch' && typeof codigo === 'number' && (codigo < 200 || codigo > 299)) continue;
             const halladas = w.nombre === 'WebFetch' ? [fuenteDe(w.url, '', true)] : enlacesDe(m.tool_use_result, typeof c.content === 'string' ? c.content : JSON.stringify(c.content));
             for (const f of halladas) if (f) alSuceder({ tipo: 'fuente', fuente: f });
           }
@@ -180,7 +183,7 @@ export class Claude implements Proveedor {
         cerrar();
         if (resto.trim()) linea(resto);
         if (!fallo && (codigo !== 0 || final === null)) { fallo = clasificar(errores); detalle = fallo === 'sin-sesion' ? SIN_SESION : undefined; }
-        resolve({ sesion, texto: texto.trim() || (fallo ? '' : final ?? ''), ...(fallo ? { fallo } : {}), ...(detalle ? { detalle } : {}) });
+        resolve({ sesion, texto: texto.trim() || (fallo ? '' : final ?? ''), ...(final !== null && !fallo ? { final } : {}), ...(fallo ? { fallo } : {}), ...(detalle ? { detalle } : {}) });
       });
     });
   }
