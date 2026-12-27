@@ -1,5 +1,7 @@
 # El protocolo MIDI
 
+[English](../en/protocol.md) · Español · [Inicio](../../README.es.md)
+
 > **Cómo leer las marcas.** **[VT40X]** comprobado en un VT40X real. **[Oficial]** según documentación de VOX. **[Terceros]** según otro proyecto; aquí no se comprobó. **[Sin probar]** suposición, deducción o función que falta probar en un ampli.
 
 La fuente principal es el documento oficial de VOX, versión 1.0 del 31 de julio de 2015 ([fuentes](fuentes.md)). Salvo que se indique otra cosa, lo que sigue es **[Oficial]**. Los números de mensajes y posiciones están en hexadecimal.
@@ -85,7 +87,7 @@ Los valores de 0 a 100 se muestran como 0.0 a 10.0.
 | Delay (2 tipos) | time 30–1200 ms | level | feedback | tone | mod speed | mod depth |
 | Reverb (4 tipos) | mix | time | pre-delay 0–70 ms | low damp | high damp | |
 
-La lista de modelos y tipos, en el orden de sus números, está en [`src/spec.ts`](../src/spec.ts). Cinco modelos no tienen bright cap: Deluxe CL Normal, Tweed 4x10 Normal, Brit 1959 Normal, Erupt III CH2 y Boutique Metal.
+La lista de modelos y tipos, en el orden de sus números, está en [`src/spec.ts`](../../src/spec.ts). Cinco modelos no tienen bright cap: Deluxe CL Normal, Tweed 4x10 Normal, Brit 1959 Normal, Erupt III CH2 y Boutique Metal.
 
 ## Diferencias entre las fuentes
 
@@ -125,7 +127,15 @@ Dos observaciones en un VT40X apoyan los índices oficiales del Phaser: el ampli
 - **Chorus:** sus valores quedan en sus propios bytes.
 - **Al final,** el sonido original volvió idéntico y los 8 programas no cambiaron.
 
-El nombre en vivo (`41 00`) y los valores fuera de rango no se probaron.
+## Volumen en vivo en un VT40X
+
+El mismo día se cambió solo el volumen del programa con `41 04 04`, a pedido de la persona: de 1.8 a 5 y de 5 a 8, en escalones de 0.1, y de 8 a 2 en un solo mensaje. Cada lectura devolvió el valor pedido. En las subidas se compararon los 62 bytes: solo cambió la posición `17`. **[VT40X]**
+
+También se pidió un tono con otro volumen a través de las herramientas MCP, y el ampli conservó el suyo. **[VT40X]**
+
+## Lo que no se probó
+
+El nombre en vivo (`41 00`) y los valores fuera de rango no se probaron. **[Sin probar]**
 
 ## Comportamientos que hay que cuidar
 

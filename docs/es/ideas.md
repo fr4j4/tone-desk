@@ -1,5 +1,7 @@
 # Ideas
 
+[English](../en/ideas.md) · Español · [Inicio](../../README.es.md)
+
 > **Cómo leer las marcas.** **[VT40X]** comprobado en un VT40X real. **[Oficial]** según documentación de VOX. **[Terceros]** según otro proyecto; aquí no se comprobó. **[Sin probar]** suposición, deducción o función que falta probar en un ampli.
 
 Nada de esto está hecho, salvo donde se indica. Todo es **[Sin probar]** si no lleva otra marca.

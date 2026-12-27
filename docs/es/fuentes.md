@@ -1,5 +1,7 @@
 # Fuentes y licencias
 
+[English](../en/sources.md) · Español · [Inicio](../../README.es.md)
+
 > **Cómo leer las marcas.** **[VT40X]** comprobado en un VT40X real. **[Oficial]** según documentación de VOX. **[Terceros]** según otro proyecto; aquí no se comprobó. **[Sin probar]** suposición, deducción o función que falta probar en un ampli.
 
 Las licencias se leyeron en el archivo de licencia de cada repositorio el 26 de diciembre de 2026.
@@ -15,7 +17,7 @@ Las licencias se leyeron en el archivo de licencia de cada repositorio el 26 de 
 
 | Fuente | Qué se usó | Licencia | ¿Se reutilizó algo? |
 |---|---|---|---|
-| [vox-amp-librarian](https://github.com/tmarsteel/vox-amp-librarian) | Protocolo, formato VTXPROG y manejo de la ráfaga | MIT | **Sí:** valores por defecto y descripciones de modelos en `src/spec.ts`. Aviso en [AVISOS.md](../AVISOS.md) |
+| [vox-amp-librarian](https://github.com/tmarsteel/vox-amp-librarian) | Protocolo, formato VTXPROG y manejo de la ráfaga | MIT | **Sí:** valores por defecto y descripciones de modelos en `src/spec.ts`. Aviso en [NOTICES.md](../../NOTICES.md) |
 | [vox-preset-cli](https://github.com/fran2007-k/vox-preset-cli) | Observaciones en un VT40X. Se ejecutó, aparte, para el primer respaldo | MIT con Commons Clause, que restringe la venta | No, solo referencia |
 | [pi-velvetronix](https://github.com/TomKalina/pi-velvetronix) | Notas de protocolo y pruebas en un VT100X | MIT | No, solo referencia |
 | [OsciTronix](https://github.com/Houston4444/OsciTronix) | Confirmar en su código que envía `40` y `4C` | GPL-2.0 (archivo COPYING) | No, solo referencia |
@@ -29,6 +31,7 @@ vox-preset-cli y OsciTronix imponen condiciones propias. No se debe copiar códi
 |---|---|---|---|
 | `@julusian/midi` | 3.8.1 | MIT | Puerto MIDI |
 | `@modelcontextprotocol/sdk` | 1.32.3 | MIT | Servidor MCP |
+| `qrcode-generator` | 2.0.4 | MIT | Código QR para entrar desde el teléfono |
 | `zod` | 4.6.7 | MIT | Validar los datos de entrada |
 | `typescript` | 7.1.2 | Apache-2.0 | Solo desarrollo |
 | `@types/node` | 22.20.8 | MIT | Solo desarrollo |

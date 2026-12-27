@@ -1,70 +1,78 @@
 # vox-ai
 
-Maneja un VOX VT20X, VT40X o VT100X desde Linux por USB: lee sus tonos, prueba otros, los ajusta y guarda una biblioteca en el PC. Incluye un servidor MCP para pedirle los cambios a una IA.
+English · [Español](README.es.md)
 
-> **Estado:** leer, probar tonos, ajustar parámetros y restaurar están comprobados en un VT40X. **Guardar en un espacio del ampli solo se ha probado contra un simulador.** Empieza siempre con POWER LEVEL bajo: un tono puede sonar mucho más fuerte que otro.
+Control a VOX Valvetronix VT20X, VT40X or VT100X amp over USB: adjust it from a page on your PC or phone, load 238 presets, keep as many tones as you like, and ask an AI assistant for changes such as "less gain, more body".
 
-## Instalar
+![The app, with the simulator](docs/capturas/en/desktop.png)
 
-Necesitas Node 20 o posterior, y el ampli encendido y conectado por USB. En Linux no hace falta instalar un controlador.
+You can try everything without an amp: it starts with a simulator.
 
-```sh
-npm install
-npm test
-```
+## Before you connect an amp
 
-## Usar con Claude Code
+**A tone change can suddenly sound much louder.** Turn POWER LEVEL to minimum before you connect, load a preset or change program, then raise it little by little. The volume is locked by default, but the program does not measure sound, and selecting a program on the amp loads whatever volume is stored in it.
 
-Compila una vez con `npm run build` y abre Claude Code en esta carpeta. El archivo `.mcp.json` registra el servidor `vox-ai`; Claude Code te pedirá aprobarlo la primera vez. Después puedes pedir, por ejemplo:
+## Install
 
-- «¿Cómo está sonando el ampli ahora?»
-- «Prueba un tono limpio con un poco de reverb.»
-- «Menos ganancia y más medios.»
-- «Vuelve a como estaba antes.»
-- «Guarda este tono en la biblioteca como "limpio para practicar".»
-
-| Herramienta | Qué hace | ¿Cambia el ampli? |
-|---|---|---|
-| `read_current_tone`, `read_slot` | Leen el sonido actual o un espacio | No |
-| `list_options` | Modelos, pedales, parámetros y rangos | No |
-| `list_tones`, `get_tone`, `save_tone` | Biblioteca en el PC | No |
-| `try_tone` | Hace sonar un tono, sin guardarlo | Solo el sonido actual |
-| `adjust_parameter` | Cambia un parámetro, sin guardarlo | Solo el sonido actual |
-| `list_snapshots`, `restore_live` | Ver las copias y volver a un sonido anterior | `restore_live`, solo el sonido actual |
-| `save_to_slot` | Sobrescribe un espacio (A1 a B4), con confirmación | **Sí, de forma permanente** |
-
-Para impedir cualquier cambio en el ampli, define la variable de entorno `VOX_READ_ONLY=1` para el servidor.
-
-## App gráfica
+You need [Node.js](https://nodejs.org) 20 or later and Git.
 
 ```sh
-npm run app              # con un simulador
-npm run app -- --ampli   # con el ampli real; parte en solo lectura
+git clone https://github.com/fr4j4/vox-valvetronix-ai.git
+cd vox-valvetronix-ai
+npm ci
+npm run app
 ```
 
-Perillas, tonos y un asistente que usa tu sesión de Claude Code, sin API keys. Ver [la app](docs/app.md).
+Open <http://127.0.0.1:4040> and choose your language. Close it with Ctrl+C. Terminal messages are in Spanish for now.
 
-## Otros comandos
+**Rather have an AI install it?** Give your agent this: *"Install https://github.com/fr4j4/vox-valvetronix-ai following its AGENTS.md. Use only the simulator."*
 
-`<carpeta>` contiene respuestas originales del ampli, de `A1.syx` a `B4.syx`. La comprobación necesita además `live.syx`.
+## Use your amp
+
+Linux only. Close any other editor, turn POWER LEVEL to minimum, switch the amp on and connect it by USB. No driver is needed.
 
 ```sh
-npm run seed -- <carpeta>       # carga un respaldo en la biblioteca
-npm run check:amp -- <carpeta>  # compara el ampli con un respaldo, solo lectura
+mkdir -p data
+npm run app -- --ampli
 ```
 
-## Tus datos
+It starts read-only. To change the sound, tap **Turn on changes**. To use it from your phone as well, add `--red` after `--ampli`, only on a network you trust.
 
-La biblioteca y las copias quedan en `data/`, y los respaldos propios en `personal/`. Git ignora ambas carpetas, así que **haz tu propia copia de ellas**.
+## The assistant
 
-## Documentación
+Optional: the knobs, presets and library work without it. It uses [Claude Code](https://claude.com/claude-code) as installed on your PC, with **your own Claude account**. It needs no API key, and each message counts against your plan's limits. To sign in, run `claude auth login`.
 
-- [Biblioteca de presets](docs/presets.md): sonidos de artistas y canciones, con sus fuentes.
-- [El ampli](docs/ampli.md)
-- [El protocolo](docs/protocolo.md)
-- [Diseño y seguridad](docs/diseno.md)
-- [App gráfica y asistente](docs/app.md)
-- [Ideas](docs/ideas.md)
-- [Fuentes y licencias](docs/fuentes.md)
+It cannot move the volume or write to the amp's programs. We have not yet confirmed with Anthropic that its terms allow distributing an app that works this way.
 
-El proyecto todavía no tiene licencia. Proyecto independiente, sin relación con VOX ni KORG.
+You can also use the amp from Claude Code or another MCP client: see [AGENTS.md](AGENTS.md#mcp-server).
+
+## What has been tested
+
+| | Status |
+|---|---|
+| VT40X on Linux (CachyOS): reading, live changes, loading and restoring sounds | Tested on a real amp |
+| App with the real amp | Gain and loading whole sounds; the rest only with the simulator |
+| Saving to the amp's programs (A1 to B4), available only through MCP | **Simulator only** |
+| Presets | Validated, **not checked by ear** |
+| VT20X and VT100X | Not tested. VOX documents the same protocol |
+| Other Linux distributions | Not tested |
+| Windows and macOS | Not tested. The real amp does not work there |
+
+## Your data
+
+Your tones and copies live in `data/` (`data-simulador/` with the simulator). Git ignores both, so **make your own backup**.
+
+## Documentation
+
+- [The app and its assistant](docs/en/app.md)
+- [Presets and their sources](docs/en/presets.md)
+- [The amp](docs/en/amp.md) and [its MIDI protocol](docs/en/protocol.md)
+- [Design and safety](docs/en/design.md)
+- [Ideas](docs/en/ideas.md)
+- [Sources and licences](docs/en/sources.md)
+
+## Licence
+
+None yet, so no permission to reuse the code has been granted. Third-party notices are in [NOTICES.md](NOTICES.md).
+
+An independent project. It is not affiliated with or endorsed by VOX, KORG, Anthropic or the artists mentioned in the presets. Names and trademarks belong to their owners and only describe compatibility or what a sound resembles.

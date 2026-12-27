@@ -1,6 +1,8 @@
-# Avisos de terceros
+# Third-party notices · Avisos de terceros
 
 ## vox-amp-librarian
+
+The default parameter values and the model descriptions in `src/spec.ts` were taken from <https://github.com/tmarsteel/vox-amp-librarian>, distributed under the licence below.
 
 Los valores por defecto de los parámetros y las descripciones de los modelos en `src/spec.ts` se tomaron de <https://github.com/tmarsteel/vox-amp-librarian>, que se distribuye con esta licencia:
 
@@ -29,10 +31,14 @@ SOFTWARE.
 
 ```
 
-## Barlow y Barlow Semi Condensed
+## Barlow & Barlow Semi Condensed
+
+Typefaces used by the graphical app, in `web/fuentes/`. Full licence text in `web/fuentes/OFL.txt`.
 
 Letras de la app gráfica, en `web/fuentes/`. Copyright 2017 The Barlow Project Authors (<https://github.com/jpt/barlow>). SIL Open Font License 1.1, con el texto completo en `web/fuentes/OFL.txt`.
 
 ## qrcode-generator
+
+Draws the QR code in the terminal. Installed with npm, not copied into this repository.
 
 Dibuja el código QR en la terminal. Se instala con npm y no se copia en este repositorio. Copyright (c) 2009 Kazuhiko Arase, <https://github.com/kazuhikoarase/qrcode-generator>, licencia MIT.

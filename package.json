@@ -2,7 +2,7 @@
   "name": "vox-ai",
   "version": "0.1.0",
   "private": true,
-  "description": "Control del VOX VT20X/VT40X/VT100X por MIDI: nucleo, biblioteca de tonos y servidor MCP",
+  "description": "Control a VOX Valvetronix VT20X/VT40X/VT100X amp over USB: app with presets and an AI assistant, and an MCP server",
   "type": "module",
   "engines": {
     "node": ">=20"

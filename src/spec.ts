@@ -4,7 +4,7 @@
  *
  * Primary source: "VOX Valvetronix X MIDI IMPLEMENTATION", version 1.0 (31 Jul 2015).
  * Default values and descriptions: https://github.com/tmarsteel/vox-amp-librarian
- * (MIT, (c) 2023 Tobias Marstaller). See docs/protocolo.md for where they disagree.
+ * (MIT, (c) 2023 Tobias Marstaller). See docs/en/protocol.md for where they disagree.
  */
 export const PROGRAM_SIZE = 0x3e;
 

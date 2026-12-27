@@ -1,5 +1,7 @@
 # Biblioteca de presets
 
+[English](../en/presets.md) · Español · [Inicio](../../README.es.md)
+
 Sonidos de artistas y canciones que vienen con el proyecto, aparte de los tonos de cada persona. Están en `presets/`, un archivo por estilo. `src/presets.ts` los lee y los valida.
 
 > **Ninguno se ha escuchado en un ampli real. [Sin probar]** Se validaron contra las especificaciones y el simulador. Son puntos de partida: el parlante, la guitarra y el volumen cambian mucho el resultado.

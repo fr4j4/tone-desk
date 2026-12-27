@@ -1,9 +1,11 @@
 # La app gráfica y su asistente
 
+[English](../en/app.md) · Español · [Inicio](../../README.es.md)
+
 > **Estado:** funciona con un simulador y se conecta a un ampli real con `--ampli`. En un ampli real se probaron la ganancia y cargar sonidos completos; el resto, solo con el simulador.
 
 ```sh
-npm install
+npm ci
 npm run app            # abre http://127.0.0.1:4040
 npm run app -- --red   # además, para el teléfono: muestra dirección, código y QR
 ```
@@ -12,11 +14,11 @@ Otras opciones: `--puerto 4041`, `--datos <carpeta>` y `--copiar-biblioteca <car
 
 El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rechaza cualquier carpeta llamada `data`, donde está la biblioteca real.
 
-![En el PC](capturas/escritorio.png)
+![En el PC](../capturas/es/escritorio.png)
 
 | Equipo | Un efecto | Biblioteca | Asistente |
 |---|---|---|---|
-| ![](capturas/telefono.png) | ![](capturas/telefono-efecto.png) | ![](capturas/telefono-biblioteca.png) | ![](capturas/telefono-asistente.png) |
+| ![](../capturas/es/telefono.png) | ![](../capturas/es/telefono-efecto.png) | ![](../capturas/es/telefono-biblioteca.png) | ![](../capturas/es/telefono-asistente.png) |
 
 ## Interfaz
 
@@ -145,8 +147,11 @@ Para agregar otro programa, como `agy` o `codex`, hay que implementar `Proveedor
 ## Con el ampli real
 
 ```sh
+mkdir -p data           # solo la primera vez: la carpeta de tu biblioteca
 npm run app -- --ampli
 ```
+
+- Solo funciona en Linux. Si no existe `data/`, la app no arranca.
 
 - **Antes de abrir**, se niega a arrancar si otro programa tiene el ampli (`src/candado.ts`) o si hay un servidor MCP `vox-ai` anterior al candado. También hace una copia de `data/` en `~/.local/state/vox-ai/respaldos/`.
 - Usa la biblioteca real, `data/`. En una copia de trabajo de Git, usa la de la carpeta principal. Un tono solo se reemplaza o se borra si la persona lo pide, y la versión anterior queda en la papelera.
@@ -171,12 +176,12 @@ El mensaje de sonido completo siempre incluye un volumen, así que la app hace e
 
 Cada aviso tiene «No volver a mostrar»: activar cambios, controles sueltos que pueden sonar más fuerte, tonos completos y tipo de ampli, y propuestas del asistente. Se recuerda en `~/.local/state/vox-ai/avisos.json` (el simulador usa el suyo) y se vuelve a encender en «Avisos». Sin el de activar, la app permite cambios sola tras leer el ampli, al abrir y al reconectar; abrir sigue sin escribir nada. Subir el tope siempre confirma. La IA no puede tocar esto.
 
-### Candado en la copia principal
+### Un solo programa a la vez
 
-El candado funciona entre programas que lo usan. La copia principal de `vox-ai` todavía no lo tiene. Para agregarlo hay que llevar `src/candado.ts`, los cambios de `src/server.ts` y `src/check-readonly.ts`, y que `Service` acepte un `open` que devuelva una promesa. Después hay que compilar y reiniciar los Claude Code abiertos. Un servidor anterior que se abra con la app en marcha la devuelve a solo lectura en la siguiente lectura, cada 4 segundos.
+La app y el servidor MCP comparten un candado (`src/candado.ts`), así que no pueden usar el ampli al mismo tiempo. Otros editores no lo conocen: ciérralos antes. Las versiones de `vox-ai` anteriores al candado tampoco lo respetan. Si la app encuentra uno de esos servidores abierto, no arranca, y si aparece después, vuelve a solo lectura.
 
 ## Licencias y publicación
 
-- Letras Barlow y Barlow Semi Condensed: SIL OFL 1.1, en `web/fuentes/OFL.txt`. Código QR: `qrcode-generator`, MIT. Ver [AVISOS](../AVISOS.md).
+- Letras Barlow y Barlow Semi Condensed: SIL OFL 1.1, en `web/fuentes/OFL.txt`. Código QR: `qrcode-generator`, MIT. Ver [NOTICES](../../NOTICES.md).
 - El arnés es propio. No se copió código de otro.
 - **Antes de publicar** una app que usa Claude Code con la cuenta de cada persona, hay que confirmar con Anthropic que sus términos lo permiten. Este proyecto no lo ha confirmado. Tampoco tiene licencia todavía.
