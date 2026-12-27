@@ -29,7 +29,14 @@ const NATIVO: Record<string, Archivo> = {
   'linux-arm64': npm('sherpa-onnx-linux-arm64', 14_753_238, 'sha512-iou2bxfwlEhQ+mx5D44dBL3RtpkZGdPmpFUrNEy2wORZRVJHZKSI4o+GyafWw/IkCpRF9eCGGZtFM0K1Nx6eMA=='),
 };
 const VERSION = 'parakeet-tdt-0.6b-v3-int8 sherpa-onnx-2.0.4';
-const MODELO: Archivo[] = [];
+/** Parakeet TDT 0.6B v3, de NVIDIA (CC-BY-4.0), convertido por el proyecto sherpa-onnx. La dirección lleva la versión exacta. */
+const modelo = (nombre: string, bytes: number, suma: string): Archivo => ({ url: `https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/1b9656b62082e659d631466eedad15e7fa75b2e0/${nombre}`, bytes, suma, destino: `modelo/${nombre}` });
+const MODELO: Archivo[] = [
+  modelo('encoder.int8.onnx', 653_312_901, 'sha256-dXRtfYw8OG6xLkqFP5e8ghxXfyY1q6B4d37TRmxd/S8='),
+  modelo('decoder.int8.onnx', 11_845_274, 'sha256-AiKoYUcpnU3ukO35W20Tgn7bQq2LfJzwslgvAwk3wLU='),
+  modelo('joiner.int8.onnx', 6_355_277, 'sha256-y9AvNpbplElwER+0OdnD/TZagDdFZfE/K5xwB9JT/Jg='),
+  modelo('tokens.txt', 93_939, 'sha256-1YVEZ56kvGrFY9H1Ret9R0vWz6Rn8KbiwdwcfTfjw10='),
+];
 
 
 /** Lo que baja este PC, o nulo si no hay un motor para él. */

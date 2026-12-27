@@ -48,3 +48,9 @@ Dibuja el código QR en la terminal. Se instala con npm y no se copia en este re
 Connects to the Anthropic API when the person chooses it. Installed with npm, not copied into this repository.
 
 Conecta con la API de Anthropic cuando la persona la elige. Se instala con npm y no se copia en este repositorio. Copyright Anthropic, PBC, <https://github.com/anthropics/anthropic-sdk-typescript>, licencia Apache 2.0, con partes bajo MIT.
+
+## sherpa-onnx · Parakeet TDT 0.6B v3
+
+Optional dictation. Downloaded to the PC only when the person asks; neither is copied into this repository. The engine is `sherpa-onnx-node` 2.0.4, Apache 2.0, <https://github.com/k2-fsa/sherpa-onnx>. The speech model is Parakeet TDT 0.6B v3 by NVIDIA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), <https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3>, converted to ONNX and int8 by the sherpa-onnx project.
+
+Dictado opcional. Se descarga al PC solo cuando la persona lo pide, y no se copia en este repositorio. El motor es `sherpa-onnx-node` 2.0.4, Apache 2.0. El modelo de voz es Parakeet TDT 0.6B v3, de NVIDIA, con licencia CC BY 4.0, convertido a ONNX e int8 por el proyecto sherpa-onnx.

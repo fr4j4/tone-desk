@@ -81,7 +81,7 @@ Cuando le escribes al asistente, esto va a la IA que elegiste. Con Claude Code, 
 
 Si la IA busca en internet, el texto de la búsqueda va al buscador de Claude Code, Antigravity CLI, Anthropic u OpenAI, y ese servicio abre las páginas, salvo Antigravity CLI, que solo busca. Las instrucciones le dicen a la IA que no ponga datos tuyos en una búsqueda. Eso es una instrucción, no un bloqueo técnico.
 
-**No se envía:** audio, porque el USB del ampli no lo trae, ni otros archivos de tu PC, porque la IA no tiene una herramienta para leerlos.
+**No se envía:** el audio del ampli, porque su USB no lo trae; tu voz, porque el [dictado](app.md#dictado) la pasa a texto en el PC; ni otros archivos de tu PC, porque la IA no tiene una herramienta para leerlos.
 
 ## Qué queda en tu PC
 

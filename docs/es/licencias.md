@@ -23,6 +23,7 @@ Este proyecto tiene [licencia MIT](../../LICENSE). Esta página registra la revi
 | Elemento | Por qué no le aplica MIT |
 |---|---|
 | Letras Barlow en `web/fuentes/` | SIL OFL 1.1. Pueden ir con el proyecto, pero **siguen con OFL**: hay que mantener `OFL.txt` y no venderlas por separado |
+| El modelo de voz del dictado, Parakeet TDT 0.6B v3 | CC BY 4.0, de NVIDIA. Se descarga solo cuando la persona lo pide y no se incluye aquí. La app y [NOTICES.md](../../NOTICES.md) lo mencionan. Su motor, sherpa-onnx, es Apache-2.0 |
 | Claude Code, y el programa de cualquier otro proveedor | Se rige por los términos de su proveedor. No se incluye aquí, y no debe incluirse |
 | Los documentos PDF de VOX | Licencia sin verificar. Se enlazan, no se copian. De ahí se tomaron, como datos, los números de mensajes y los rangos |
 

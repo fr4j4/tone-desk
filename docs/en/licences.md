@@ -23,6 +23,7 @@ This project is under the [MIT licence](../../LICENSE). This page records the re
 | Item | Why MIT does not apply |
 |---|---|
 | Barlow typefaces in `web/fuentes/` | SIL OFL 1.1. They can ship with the project, but **they stay under OFL**: keep `OFL.txt` and do not sell them on their own |
+| Dictation's speech model, Parakeet TDT 0.6B v3 | CC BY 4.0, by NVIDIA. Downloaded only when the person asks, not included here. The app and [NOTICES.md](../../NOTICES.md) credit it. Its engine, sherpa-onnx, is Apache-2.0 |
 | Claude Code, and any other provider's program | Governed by its provider's terms. It is not included here, and must not be |
 | VOX's PDF documents | Licence not verified. They are linked, not copied. Message numbers and ranges were taken from them as facts |
 

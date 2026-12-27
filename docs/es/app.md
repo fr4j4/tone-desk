@@ -65,6 +65,7 @@ Cada respuesta del asistente que preparó un sonido lo conserva debajo, con «Po
 | `src/app/volumen.ts` | El único código que mueve el volumen |
 | `src/app/guardia.ts` | Dueña de la conexión; revisa cada mensaje antes de enviarlo |
 | `src/candado.ts` | Un solo programa usa el ampli a la vez |
+| `src/app/dictado.ts`, `dictado-motor.ts` | Dictado opcional: la descarga, y el proceso que pasa la voz a texto |
 | `src/app/cola.ts` | Una operación a la vez; bajar el volumen pasa primero |
 | `src/app/asistente.ts` | Conversación principal, hilos, cola de mensajes, detener, memoria |
 | `src/app/instrucciones.ts` | Lo que se le dice a la IA, incluido cuándo usar hilos |
@@ -144,6 +145,28 @@ La IA decide cuándo abrir un hilo: una conversación aparte, con su propia memo
 - «Configuración → Asistente → Ver lo que investigó» muestra los informes y sus fuentes.
 
 Para agregar otro programa, como `codex`, hay que implementar `Proveedor`. Debe permitir lo mismo: quitar las herramientas propias y usar solo las nuestras. No se ha comprobado que ese programa lo permita.
+
+## Dictado
+
+Es opcional, y solo en el PC. Configuración → Dictado lo descarga una vez (unos 685 MB) en `~/.local/share/vox-ai/dictado`, y también lo quita. El botón de micrófono junto al cuadro del chat graba hasta que lo tocas otra vez, con un máximo de un minuto, y envía al asistente lo que dijiste. «Revisar el texto antes de enviarlo» lo deja en el cuadro. Si el cuadro ya tenía algo escrito, nada se envía solo.
+
+- Entiende español e inglés sin elegir uno, y una vez descargado funciona sin internet.
+- El audio va de la página a la app en el mismo PC, queda en memoria y se descarta al escribir el texto. Al asistente solo le llega el texto.
+- `src/app/dictado.ts` descarga y revisa cada archivo contra un SHA-256 o SHA-512 fijo, y corre el modelo en un proceso aparte (`dictado-motor.ts`) que se cierra tras 5 minutos sin uso. Ese proceso ocupa unos 1,3 GB de memoria.
+- No toca el ampli ni el volumen.
+- **En el teléfono el botón no aparece:** los navegadores niegan el micrófono sin HTTPS. El dictado del teclado del teléfono sí sirve.
+
+**Por qué este modelo.** Probado el 27 de diciembre de 2026 en un i5-9400F, sin tarjeta gráfica para Parakeet. Los aciertos de Whisper se midieron en una tarjeta gráfica, y sus tiempos en el procesador con solo 6 clips.
+
+| | Parakeet TDT 0.6B v3 int8 | Whisper small | Whisper large-v3-turbo q5 |
+|---|---|---|---|
+| Palabras mal, voces reales en español (20 clips de FLEURS) | 2,8 % | 7,9 % | 6,9 % |
+| Palabras mal, voces reales en inglés (20 clips de FLEURS) | 3,9 % | 6,0 % | 4,8 % |
+| Frases en español con palabras de guitarra en inglés, todas esas palabras bien (65, voces sintéticas) | 17 | 11 (34 con lista de palabras) | 17 (36 con lista de palabras) |
+| Tiempo por frase, mediana | 0,2 s | unos 10 s | sin medida fiable |
+| 2 segundos de silencio o ruido | no escribe nada | inventa símbolos | inventa «Thank you.» |
+
+Su punto débil son las palabras de guitarra dichas en medio del español: «phaser» sale como «faser», y «Malmsteen» de varias formas. Al asistente se le avisa que un nombre puede llegar mal oído. Las voces sintéticas no siempre eran claras, y no se ha medido con la voz de un guitarrista.
 
 ## Acceso
 

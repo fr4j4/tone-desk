@@ -81,7 +81,7 @@ When you write to the assistant, this goes to the AI you chose. With Claude Code
 
 If the AI searches the web, its search text goes to the search of Claude Code, Antigravity CLI, Anthropic or OpenAI, and that service opens the pages, except Antigravity CLI, which only searches. The instructions tell the AI not to put your personal data in a search. That is an instruction, not a technical block.
 
-**Not sent:** audio, because the amp's USB does not carry any, and other files on your PC, because the AI has no tool to read them.
+**Not sent:** the amp's audio, because its USB does not carry any; your voice, because [dictation](app.md#dictation) turns it into text on the PC; and other files on your PC, because the AI has no tool to read them.
 
 ## What stays on your PC
 

@@ -70,6 +70,7 @@ Each assistant answer that prepared a sound keeps it underneath, with "Use it" a
 | `src/app/volumen.ts` | The only code that moves the volume |
 | `src/app/guardia.ts` | Owns the connection; checks every message before it is sent |
 | `src/candado.ts` | Lock: only one program uses the amp at a time |
+| `src/app/dictado.ts`, `dictado-motor.ts` | Optional dictation: download, and the process that turns voice into text |
 | `src/app/cola.ts` | One operation at a time; lowering the volume goes first |
 | `src/app/asistente.ts` | Main conversation, threads, message queue, stop, memory |
 | `src/app/instrucciones.ts` | What the AI is told, including when to use threads |
@@ -146,6 +147,28 @@ The AI decides when to open a thread: a separate conversation, with its own memo
 - The conversation and threads are remembered in `<data>/asistente.json`, on this PC only.
 
 To add another AI program, implement `Proveedor`. It must allow the same things: removing its own tools and using only ours.
+
+## Dictation
+
+Optional, and only on the PC. Settings → Dictation downloads it once (about 685 MB) into `~/.local/share/vox-ai/dictado`, and removes it. The microphone button next to the chat box records until you tap it again, up to one minute, and sends what you said to the assistant. "Check the text before sending it" leaves it in the box instead. If the box already had text, nothing is sent on its own.
+
+- It understands Spanish and English without choosing one, and works without internet once downloaded.
+- The audio goes from the page to the app on the same PC, stays in memory and is dropped after writing the text. The assistant only gets the text.
+- `src/app/dictado.ts` downloads and checks each file against a fixed SHA-256 or SHA-512, and runs the model in a separate process (`dictado-motor.ts`) that closes after 5 minutes without use. That process uses about 1.3 GB of memory.
+- It does not touch the amp or the volume.
+- **On the phone the button does not appear:** browsers refuse the microphone without HTTPS. The phone keyboard's own dictation works.
+
+**Why this model.** Tested on 27 December 2026 on an i5-9400F, without a graphics card for Parakeet. Whisper's accuracy was measured on a graphics card, and its times on the processor with only 6 clips.
+
+| | Parakeet TDT 0.6B v3 int8 | Whisper small | Whisper large-v3-turbo q5 |
+|---|---|---|---|
+| Wrong words, real voices in Spanish (20 FLEURS clips) | 2.8 % | 7.9 % | 6.9 % |
+| Wrong words, real voices in English (20 FLEURS clips) | 3.9 % | 6.0 % | 4.8 % |
+| Spanish phrases with English guitar words, all of those words right (65, synthetic voices) | 17 | 11 (34 with a word list) | 17 (36 with a word list) |
+| Time per phrase, median | 0.2 s | about 10 s | not measured well |
+| 2 seconds of silence or noise | writes nothing | invents symbols | invents "Thank you." |
+
+Its weak point is guitar words said in the middle of Spanish: "phaser" comes out as "faser", and "Malmsteen" in several ways. The assistant is told that a name may arrive misheard. The synthetic voices were not always clear, and it has not been measured with a guitarist's own voice.
 
 ## Access
 
