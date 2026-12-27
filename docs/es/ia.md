@@ -10,7 +10,7 @@
 |---|---|---|---|
 | Sin IA | Funciona | Nada | Ninguno |
 | El asistente de la app, con Claude Code (lo normal) | Funciona | [Claude Code](https://claude.com/claude-code) instalado y con la sesión de tu cuenta de claude.ai | Gasta de los límites de tu plan |
-| El asistente de la app, con una API key o un programa de tu PC | Funciona en pruebas con un servicio simulado; ninguno real probado todavía | Ver [elegir la IA](#elegir-la-ia) | Los precios de ese servicio |
+| El asistente de la app, con una API key o un programa de tu PC | Funciona en pruebas con un servicio simulado; de los reales, solo Antigravity CLI | Ver [elegir la IA](#elegir-la-ia) | Los precios de ese servicio |
 | Tu propio cliente MCP con el servidor de este proyecto | Funciona con Claude Code; otros clientes, sin probar | Un cliente MCP. Ver [AGENTS.md](../../AGENTS.md#mcp-server) (en inglés) | Lo que cueste ese cliente |
 
 ## Elegir la IA
@@ -20,7 +20,7 @@ Abre «Configuración» (el engranaje) → «Asistente». Las direcciones y las 
 | Servicio | Necesita | Búsqueda en internet | Comprobado |
 |---|---|---|---|
 | Claude Code, con tu cuenta | El programa instalado y con tu sesión | Sí | Usado de verdad |
-| Antigravity CLI, con tu cuenta de Google | El programa instalado y con tu sesión | Sí, sin abrir páginas | Solo con un programa simulado |
+| Antigravity CLI, con tu cuenta de Google | El programa instalado y con tu sesión | Sí, sin abrir páginas | Programa real, con un ampli simulado |
 | Anthropic, con API key | Una clave de su consola | Sí, se cobra aparte | Solo con un servicio simulado |
 | OpenAI, con API key | Una clave de su plataforma | Sí, se cobra aparte | Solo con un servicio simulado |
 | Google Gemini, con API key | Una clave de Google AI Studio | No | Solo con un servicio simulado |
@@ -56,7 +56,7 @@ El programa oficial de Google es Antigravity CLI (`agy`), que reemplazó a Gemin
 
 Tres herramientas del propio programa no se pueden quitar: `list_resources`, `read_resource` y `manage_task`. Sin otro servidor y sin comandos, no tienen nada que alcanzar. Puede buscar en internet, pero no abrir las páginas.
 
-**Todavía sin probar con el programa real**, solo con uno simulado que sigue [su documentación](https://antigravity.google/docs/cli/headless) (en inglés). Si el real no acepta los límites, el asistente se detiene en vez de seguir sin ellos. Hay usuarios que [informan](https://wpnews.pro/news/google-antigravity-acp-using-custom-agent-consumes-4x-quota-per-token) (en inglés) que Google cuenta los pedidos hechos con un agente propio con un gasto mayor, de unas cuatro veces, contra los límites del plan.
+**Probado con el programa real** (versión 1.6.4, un solo modelo) y un ampli simulado: preparó un sonido y lo retocó, y no leyó un archivo, no corrió un comando, no abrió una página ni movió el volumen cuando se le pidió. Las reglas que niegan leer archivos y correr comandos se probaron también sin el agente propio, y los bloquearon. Que la app lo detenga al usar otra herramienta solo se probó con un programa simulado que sigue [su documentación](https://antigravity.google/docs/cli/headless) (en inglés). Al buscar, el programa no entrega la lista de páginas: los enlaces los escribe el modelo, y pueden ser direcciones largas de Google. Hay usuarios que [informan](https://wpnews.pro/news/google-antigravity-acp-using-custom-agent-consumes-4x-quota-per-token) (en inglés) que Google cuenta los pedidos hechos con un agente propio con un gasto mayor, de unas cuatro veces, contra los límites del plan.
 
 Para prepararlo, instálalo con [la guía de Google](https://antigravity.google/docs/getting-started/) (en inglés) o con el botón de la app, y escribe `agy login`. El programa guarda su propia copia de cada conversación en `~/.gemini/antigravity-cli`.
 

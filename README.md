@@ -111,7 +111,7 @@ Optional: the knobs, presets and library work without it. You choose which AI it
 | Option | What you need | What has been tested |
 |---|---|---|
 | Claude Code (preselected) | The program, signed in with your Claude account | Used for real |
-| Antigravity CLI | Google's program, signed in with your Google account | Simulated program only |
+| Antigravity CLI | Google's program, signed in with your Google account | Real program, with a simulated amp |
 | API key: Anthropic, OpenAI, Google Gemini or OpenRouter | A key from that service, billed by them | Simulated service only |
 | Ollama or LM Studio | A model on your PC that can use tools | Simulated service only |
 | Another service | An OpenAI-compatible address | Simulated service only |

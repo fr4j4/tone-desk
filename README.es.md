@@ -111,7 +111,7 @@ Es opcional: las perillas, los presets y la biblioteca funcionan sin él. Eliges
 | Opción | Qué necesitas | Qué se ha probado |
 |---|---|---|
 | Claude Code (viene preseleccionado) | El programa, con tu cuenta de Claude | Usado de verdad |
-| Antigravity CLI | El programa de Google, con tu cuenta de Google | Solo con un programa simulado |
+| Antigravity CLI | El programa de Google, con tu cuenta de Google | Programa real, con un ampli simulado |
 | API key: Anthropic, OpenAI, Google Gemini u OpenRouter | Una key de ese servicio, que ellos cobran | Solo con un servicio simulado |
 | Ollama o LM Studio | Un modelo en tu PC que sepa usar herramientas | Solo con un servicio simulado |
 | Otro servicio | Una dirección compatible con OpenAI | Solo con un servicio simulado |

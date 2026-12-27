@@ -34,6 +34,7 @@ export const reglas = (herramientas: readonly string[]) => ({
 /** El programa no le dice al modelo cómo se llama el servidor: sin esto lo adivina, y falla. */
 const comoUsarlas = (p: Pick<Pedido, 'herramientas' | 'web'>) => [
   `Tus herramientas del ampli están en el servidor MCP «${SERVIDOR}», y no hay otro. Úsalas con call_mcp_tool, siempre con ServerName "${SERVIDOR}" y en ToolName uno de estos nombres: ${p.herramientas.join(', ')}.`,
+  ...(p.herramientas.includes('ajustar') ? ['«ajustar» cambia un solo control por llamada. Ejemplo de Arguments: {"ruta":"pedal2.feedback","valor":2.5}.'] : []),
   ...(p.web ? [`Cuando busques con ${BUSCAR}, escribe en tu respuesta la dirección completa (https://…), sin formato de enlace, de las páginas en que te basaste. Solo direcciones que hayan salido en la búsqueda: no inventes ninguna.`] : []),
 ].join('\n');
 
