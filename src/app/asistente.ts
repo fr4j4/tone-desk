@@ -32,8 +32,8 @@ const TEXTO_FALLO: Record<Fallo, string> = {
   otro: 'El asistente tuvo un problema y no terminó. Vuelve a intentarlo.',
 };
 const HACIENDO: Record<string, string> = {
-  ver_estado: 'Mirando el sonido actual', ver_opciones: 'Revisando las opciones', ver_tonos: 'Mirando tus tonos', ver_tono: 'Leyendo un tono',
-  ajustar: 'Ajustando', probar_tono: 'Preparando el sonido', guardar_tono: 'Guardando el tono', ver_efectos: 'Mirando tus efectos', probar_efecto: 'Preparando el efecto', guardar_efecto: 'Guardando el efecto', buscar_presets: 'Buscando en los presets', probar_preset: 'Preparando el preset', deshacer: 'Deshaciendo',
+  ver_estado: 'Mirando el sonido actual', ver_opciones: 'Revisando las opciones', ver_tonos: 'Mirando tus presets', ver_tono: 'Leyendo un preset',
+  ajustar: 'Ajustando', probar_tono: 'Preparando el sonido', guardar_tono: 'Guardando el preset', ver_efectos: 'Mirando tus efectos', probar_efecto: 'Preparando el efecto', guardar_efecto: 'Guardando el efecto', buscar_presets: 'Buscando en los presets', probar_preset: 'Preparando el preset', deshacer: 'Deshaciendo',
   ver_hilos: 'Repasando lo que ya averigüé', leer_hilo: 'Repasando lo que ya averigüé', abrir_hilo: 'Empezando a investigar', escribir_hilo: 'Siguiendo una investigación', detener_hilo: 'Deteniendo una investigación',
 };
 const haciendo = (s: Suceso & { tipo: 'herramienta' }) => {
@@ -215,7 +215,8 @@ export class Asistente implements Hilos {
     const nuevos = new Set(entradas.map((e) => e.persona));
     for (const e of entradas) if (e.persona) e.persona.estado = 'listo';
     const antes = this.mensajes.filter((x) => !nuevos.has(x) && x.estado === 'listo').slice(-12);
-    const m: Mensaje = { id: randomUUID(), de: 'ia', texto: '', estado: 'escribiendo', haciendo: a.turno.sinPersona ? 'Juntando lo que encontré' : 'Pensando' };
+    // Lleva el id del turno: así cada respuesta encuentra el sonido que preparó.
+    const m: Mensaje = { id: a.turno.id, de: 'ia', texto: '', estado: 'escribiendo', haciendo: a.turno.sinPersona ? 'Juntando lo que encontré' : 'Pensando' };
     this.mensajes = [...this.mensajes, m];
     this.estudio.avisar();
     let fuentes = juntar(...entradas.map((e) => e.fuentes));

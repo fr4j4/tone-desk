@@ -13,14 +13,15 @@
   <header class="cabecera">
     <p id="conexion" class="conexion"><span class="piloto" aria-hidden="true"></span><strong id="insignia">SIMULADOR</strong><span id="conexion-texto" class="oculto">Conectando…</span></p>
     <div class="tono">
-      <button type="button" id="anterior" class="icono" aria-label="Tono anterior" data-ui="izq"></button>
-      <button type="button" id="ir-tonos" class="tono-nombre"><h1 id="tono">Conectando…</h1><small id="modificado">Sin cambios</small></button>
-      <button type="button" id="siguiente" class="icono" aria-label="Tono siguiente" data-ui="der"></button>
+      <button type="button" id="anterior" class="icono" aria-label="Preset anterior" data-ui="izq"></button>
+      <button type="button" id="ir-tonos" class="tono-nombre" title="Cambiar el nombre y los datos"><h1 id="tono">Conectando…</h1><small id="modificado">Sin cambios</small></button>
+      <button type="button" id="siguiente" class="icono" aria-label="Preset siguiente" data-ui="der"></button>
+      <button type="button" id="guardar" class="boton" data-ui="guardar"><span>Guardar</span></button>
+      <button type="button" id="mas-sonido" class="icono" aria-label="Más opciones de este sonido" title="Más opciones de este sonido" data-ui="mas"></button>
     </div>
     <div class="acciones">
     <button type="button" id="chip-volumen" class="chip-volumen"><span id="chip-candado"></span><span class="chip-palabra">Volumen</span> <b id="chip-vol">–</b><span id="chip-estado" class="oculto"></span></button>
-    <button type="button" id="guardar" class="boton fuerte" data-ui="guardar"><span>Guardar</span></button>
-    <button type="button" id="mas" class="icono" aria-label="Más opciones" data-ui="mas"></button>
+    <button type="button" id="mas" class="boton" data-ui="ajustes"><span>Configuración</span></button>
     <button type="button" id="cambiar-idioma" class="icono bandera" aria-label="Cambiar el idioma" title="Cambiar el idioma"><img alt="" width="24" height="16"></button>
     </div>
   </header>
@@ -28,15 +29,19 @@
   <aside class="biblioteca" aria-label="Biblioteca">
     <div class="biblio-cabeza">
       <div class="segmentos" role="group" aria-label="Qué mostrar">
-        <button type="button" data-clase="tono" aria-pressed="true">Tonos</button>
+        <button type="button" data-clase="preset" aria-pressed="true">Presets</button>
         <button type="button" data-clase="efecto" aria-pressed="false">Efectos</button>
-        <button type="button" data-clase="preset" aria-pressed="false">Presets</button>
       </div>
       <div class="buscador">
         <input id="buscar" type="search" placeholder="Buscar" aria-label="Buscar en la biblioteca" autocomplete="off">
         <button type="button" id="solo-favoritos" class="icono" aria-pressed="false" aria-label="Mostrar solo favoritos" data-ui="estrella"></button>
       </div>
+      <div id="filtros" class="filtros">
+        <div class="segmentos" role="group" aria-label="Mostrar"><button type="button" data-de="todos" aria-pressed="true">Todos</button><button type="button" data-de="mios" aria-pressed="false">Míos</button></div>
+        <select id="estilos" class="estilos" aria-label="Categoría"></select>
+      </div>
     </div>
+    <button type="button" id="nuevo" class="boton nuevo" data-ui="sumar"><span>Crear un preset nuevo</span></button>
     <div id="lista" class="lista"></div>
     <p id="lista-pie" class="lista-pie"></p>
   </aside>
@@ -103,16 +108,6 @@
 
   <div id="velo" class="velo" hidden></div>
   <dialog id="d-elegir" class="ancho" aria-labelledby="d-elegir-t"><h2 id="d-elegir-t" tabindex="-1"></h2><div id="elegir"></div></dialog>
-  <dialog id="d-mas" aria-labelledby="d-mas-t">
-    <h2 id="d-mas-t">Más opciones</h2>
-    <div class="menu">
-      <button type="button" id="copias" class="boton">Copias anteriores<small>volver a un sonido de antes</small></button>
-      <button type="button" id="traer" class="boton">Copiar los 8 programas del ampli<small>los guarda en este PC, sin cambiar el ampli</small></button>
-      <button type="button" id="ver-hilos" class="boton">Lo que investigó el asistente<small>qué encontró y en qué páginas</small></button>
-      <button type="button" id="ver-ia" class="boton">Qué IA usa el asistente<small>Claude, Antigravity, OpenAI u otra</small></button>
-      <button type="button" id="ver-avisos" class="boton">Avisos<small>qué te pregunta la app antes de un cambio</small></button>
-    </div>
-  </dialog>
   <dialog id="d-activar" aria-labelledby="d-activar-t">
     <h2 id="d-activar-t">Activar cambios en tu ampli</h2>
     <ol>
@@ -141,41 +136,98 @@
     </form>
   </dialog>
   <dialog id="d-idioma" aria-labelledby="d-idioma-t"><h2 id="d-idioma-t"></h2><div id="lista-idiomas" class="idiomas"></div></dialog>
-  <dialog id="d-avisos" aria-labelledby="d-avisos-t">
-    <h2 id="d-avisos-t">Avisos antes de un cambio</h2>
-    <p>Un aviso apagado deja pasar el cambio sin preguntar. Se recuerda al cerrar la app.</p>
-    <div id="lista-avisos"></div>
+  <dialog id="d-config" class="config" aria-labelledby="d-config-t">
+    <h2 id="d-config-t" data-ui="ajustes">Configuración</h2>
+    <nav class="config-nav" aria-label="Secciones de la configuración">
+      <button type="button" data-config="ia" data-ui="chat" aria-current="true"><span>Asistente</span></button>
+      <button type="button" data-config="avisos" data-ui="campana"><span>Avisos</span></button>
+      <button type="button" data-config="copias-tonos" data-ui="deshacer"><span>Copias</span></button>
+      <button type="button" data-config="idioma" data-ui="globo"><span>Idioma</span></button>
+    </nav>
+    <div id="config-cuerpo" class="config-cuerpo">
+      <section id="config-ia">
+        <h3>Asistente</h3>
+        <p class="config-intro">Es la inteligencia artificial que responde en el chat y prepara sonidos. No puede mover el volumen.</p>
+        <div class="config-ahora"><span class="piloto" aria-hidden="true"></span><p><b id="ia-ahora"></b><small id="ia-ahora-detalle"></small></p><button type="button" id="ver-hilos" class="boton">Ver lo que investigó</button></div>
+        <p id="ia-solo-pc" class="nota-ia">La IA se elige solo en el PC, porque la conexión del teléfono no va cifrada.</p>
+        <form id="f-ia" autocomplete="off">
+          <div id="ia-servicios" role="radiogroup" aria-label="Elige qué IA usar"></div>
+          <div id="ia-detalle" class="ia-detalle">
+            <h4 id="ia-detalle-t" tabindex="-1"></h4>
+            <div id="ia-programa">
+              <p id="ia-que"></p>
+              <ol class="pasos">
+                <li><b id="ia-instalado"></b>
+                  <div id="ia-instalar">
+                    <p>La app puede descargar y correr el instalador oficial. Hace esto:</p>
+                    <code id="ia-orden"></code>
+                    <button type="button" class="boton" id="ia-instalar-si">Descargar e instalar</button>
+                    <p><a id="ia-guia" target="_blank" rel="noopener noreferrer">Guía oficial de instalación</a></p>
+                  </div>
+                </li>
+                <li><b>Entra con tu cuenta</b><p>Solo la primera vez: escribe esto en una terminal de este PC. La app nunca ve tu contraseña.</p><code id="ia-entrar"></code></li>
+                <li><b>Elige el modelo, prueba la conexión y úsalo</b>
+                  <label id="ia-modelo-claude">Modelo <select name="modeloClaude"></select></label>
+                  <label id="ia-modelo-agy">Modelo <input name="modeloAgy" maxlength="200" list="ia-modelos" spellcheck="false" autocomplete="off"></label>
+                  <label class="casilla" id="ia-con-clave"><input type="checkbox" name="conClave"> <span>Permitir que Claude Code use una API key u otro servicio que ya configuré en él. Se paga aparte, por uso.</span></label>
+                </li>
+              </ol>
+            </div>
+            <div id="ia-api">
+              <p id="ia-costo"></p>
+              <label>Dirección (endpoint) <input name="url" type="url" maxlength="300" spellcheck="false" autocomplete="off"></label>
+              <label>API key <input name="clave" type="password" maxlength="500" spellcheck="false" autocomplete="off"></label>
+              <p class="bajo-campo"><a id="ia-claves" target="_blank" rel="noopener noreferrer">Conseguir una API key</a> <button type="button" class="boton chico" id="ia-olvidar">Borrar la clave guardada</button></p>
+              <label>Modelo <input name="modelo" maxlength="200" list="ia-modelos" spellcheck="false" autocomplete="off"></label>
+              <datalist id="ia-modelos"></datalist>
+              <p class="tenue">La clave se guarda solo en este PC y no se vuelve a mostrar. Lo que le escribas al asistente, y los presets que mire, se envían a este servicio.</p>
+            </div>
+            <p id="ia-prueba" class="nota-ia" role="status" hidden></p>
+            <div class="dialogo-botones"><button type="submit" class="boton fuerte" id="ia-usar"></button><button type="button" class="boton" id="ia-probar">Probar la conexión</button></div>
+          </div>
+        </form>
+      </section>
+      <section id="config-avisos" hidden>
+        <h3>Avisos</h3>
+        <p class="config-intro">Lo que la app te pregunta antes de un cambio. Un aviso apagado deja pasar el cambio sin preguntar.</p>
+        <div id="lista-avisos"></div>
+      </section>
+      <section id="config-copias-tonos" hidden>
+        <h3>Copias</h3>
+        <p class="config-intro">Tus sonidos se guardan en este PC. Nada de esto cambia las memorias del ampli.</p>
+        <div class="config-accion"><p><b>Copias anteriores</b><small>La app guarda una antes de cada cambio. Sirven para volver a un sonido de antes.</small></p><button type="button" id="copias" class="boton">Ver copias</button></div>
+        <div class="config-accion"><p><b>Los 8 programas del ampli</b><small>Los copia a tus presets. En el ampli solo los lee.</small></p><button type="button" id="traer" class="boton">Copiar a este PC</button></div>
+      </section>
+      <section id="config-idioma" hidden>
+        <h3>Idioma</h3>
+        <p class="config-intro">Vale para toda la app, en todas las pantallas, y para las respuestas del asistente.</p>
+        <div id="config-idiomas" class="idiomas"></div>
+      </section>
+    </div>
   </dialog>
-  <dialog id="d-ia" aria-labelledby="d-ia-t">
-    <h2 id="d-ia-t">Qué IA usa el asistente</h2>
-    <p>Sin ninguna IA, el resto de la app funciona igual. Elijas la que elijas, no puede mover el volumen.</p>
-    <p id="ia-solo-pc" class="nota-ia">La IA se elige solo en el PC, porque la conexión del teléfono no va cifrada.</p>
-    <form id="f-ia" autocomplete="off">
-      <label>Servicio <select name="servicio"></select></label>
-      <div id="ia-programa">
-        <p id="ia-que"></p>
-        <div id="ia-instalar" class="nota-ia">
-          <p><b>No está instalado.</b> La app puede descargar y correr el instalador oficial. Hace esto:</p>
-          <code id="ia-orden"></code>
-          <button type="button" class="boton" id="ia-instalar-si">Descargar e instalar</button>
-          <p><a id="ia-guia" target="_blank" rel="noopener noreferrer">Guía oficial de instalación</a></p>
-        </div>
-        <div class="nota-ia"><p>Para entrar con tu cuenta, escribe esto en una terminal. La app nunca ve tu contraseña.</p><code id="ia-entrar"></code></div>
-        <label id="ia-modelo-claude">Modelo <select name="modeloClaude"></select></label>
-        <label id="ia-modelo-agy">Modelo <input name="modeloAgy" maxlength="200" list="ia-modelos" spellcheck="false" autocomplete="off"></label>
-        <label class="casilla" id="ia-con-clave"><input type="checkbox" name="conClave"> <span>Permitir que Claude Code use una API key u otro servicio que ya configuré en él. Se paga aparte, por uso.</span></label>
-      </div>
-      <div id="ia-api">
-        <p id="ia-costo"></p>
-        <label>Dirección (endpoint) <input name="url" type="url" maxlength="300" spellcheck="false" autocomplete="off"></label>
-        <label>API key <input name="clave" type="password" maxlength="500" spellcheck="false" autocomplete="off"></label>
-        <p class="bajo-campo"><a id="ia-claves" target="_blank" rel="noopener noreferrer">Conseguir una API key</a> <button type="button" class="boton chico" id="ia-olvidar">Borrar la clave guardada</button></p>
-        <label>Modelo <input name="modelo" maxlength="200" list="ia-modelos" spellcheck="false" autocomplete="off"></label>
-        <datalist id="ia-modelos"></datalist>
-        <p class="tenue">La clave se guarda solo en este PC y no se vuelve a mostrar. Lo que le escribas al asistente, y los tonos que mire, se envían a este servicio.</p>
-      </div>
-      <p id="ia-prueba" class="nota-ia" role="status" hidden></p>
-      <div class="dialogo-botones"><button type="submit" class="boton fuerte" id="ia-usar">Usar esta IA</button><button type="button" class="boton" id="ia-probar">Probar la conexión</button></div>
+  <dialog id="d-sonido" aria-labelledby="d-sonido-t">
+    <h2 id="d-sonido-t"></h2>
+    <div class="menu">
+      <button type="button" id="sonido-nombre" class="boton" data-ui="lapiz"><span>Cambiar el nombre y los datos</span></button>
+      <button type="button" id="sonido-copia" class="boton" data-ui="guardar"><span>Guardar una copia</span></button>
+      <button type="button" id="sonido-favorito" class="boton" data-ui="estrella"><span></span></button>
+      <button type="button" id="sonido-volver" class="boton" data-ui="deshacer"><span>Descartar los cambios<small>vuelve a como estaba guardado</small></span></button>
+      <button type="button" id="sonido-origen" class="boton" data-ui="biblioteca"><span>De dónde sale este preset</span></button>
+      <button type="button" id="sonido-nuevo" class="boton" data-ui="sumar"><span>Crear un preset nuevo</span></button>
+      <button type="button" id="sonido-borrar" class="boton peligro" data-ui="cerrar"><span>Borrar este preset</span></button>
+    </div>
+  </dialog>
+  <datalist id="categorias"></datalist>
+  <dialog id="d-nuevo" aria-labelledby="d-nuevo-t">
+    <h2 id="d-nuevo-t">Crear un preset nuevo</h2>
+    <form id="f-nuevo">
+      <label>Nombre <input name="nombre" required maxlength="60" autocomplete="off"></label>
+      <fieldset class="opciones"><legend>Empezar desde</legend>
+        <label><input type="radio" name="desde" value="cero" checked> <span><b>Cero</b><small>un ampli limpio y sin efectos, para armarlo a tu gusto</small></span></label>
+        <label><input type="radio" name="desde" value="actual"> <span><b>Lo que suena ahora</b><small>una copia para seguir cambiándola</small></span></label>
+      </fieldset>
+      <p class="tenue">Después eliges el ampli y los efectos, mueves las perillas y tocas Guardar. El volumen no cambia.</p>
+      <div class="dialogo-botones"><button type="submit" class="boton fuerte">Crear</button><button type="button" class="boton" data-cerrar>Cancelar</button></div>
     </form>
   </dialog>
   <dialog id="d-hilos" class="ancho" aria-labelledby="d-hilos-t"><h2 id="d-hilos-t">Lo que investigó el asistente</h2><div id="lista-hilos" class="lista-hilos"></div></dialog>
@@ -188,13 +240,12 @@
     <div class="dialogo-botones"><button type="button" class="boton" id="tope-subir"></button><button type="button" class="boton" id="tope-bajar"></button></div>
   </dialog>
   <dialog id="d-guardar" aria-labelledby="d-guardar-t">
-    <h2 id="d-guardar-t">Guardar tono</h2>
-    <p>Se guarda en este PC, con todos sus efectos. No usa las memorias del ampli.</p>
+    <h2 id="d-guardar-t">Guardar preset</h2>
+    <p id="d-guardar-que">Se guarda en este PC, con todos sus efectos. No usa las memorias del ampli.</p>
     <div id="actualizar-caja"><button type="button" class="boton ancho-todo" id="actualizar"></button><p class="separador">o guárdalo como uno nuevo</p></div>
     <form id="f-guardar">
       <label>Nombre <input name="nombre" required maxlength="60" autocomplete="off"></label>
-      <label>Canción (opcional) <input name="cancion" maxlength="80" autocomplete="off"></label>
-      <div class="dialogo-botones"><button type="submit" class="boton fuerte">Guardar tono nuevo</button></div>
+      <div class="dialogo-botones"><button type="submit" class="boton fuerte">Guardar preset nuevo</button></div>
     </form>
   </dialog>
   <dialog id="d-guardar-efecto" aria-labelledby="d-guardar-efecto-t">
@@ -206,13 +257,12 @@
     </form>
   </dialog>
   <dialog id="d-preset" aria-labelledby="d-preset-t"><h2 id="d-preset-t"></h2><div id="preset-cuerpo" class="preset-cuerpo"></div>
-    <div class="dialogo-botones"><button type="button" class="boton fuerte" id="preset-probar">Probar</button><button type="button" class="boton" id="preset-guardar">Guardar en mis tonos</button></div></dialog>
+    <div class="dialogo-botones"><button type="button" class="boton fuerte" id="preset-probar">Probar</button><button type="button" class="boton" id="preset-guardar">Guardar en mis presets</button></div></dialog>
   <dialog id="d-item" aria-labelledby="d-item-t">
     <h2 id="d-item-t"></h2>
     <form id="f-item">
       <label>Nombre <input name="nombre" required maxlength="60" autocomplete="off"></label>
-      <label id="item-cancion">Canción <input name="cancion" maxlength="80" autocomplete="off"></label>
-      <div class="dialogo-botones"><button type="submit" class="boton fuerte">Guardar nombre</button><button type="button" class="boton peligro" id="item-borrar">Borrar</button></div>
+      <div class="dialogo-botones"><button type="submit" class="boton fuerte">Guardar los datos</button><button type="button" class="boton peligro" id="item-borrar">Borrar</button></div>
     </form>
   </dialog>
   <dialog id="d-copias" aria-labelledby="d-copias-t">

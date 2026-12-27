@@ -2,7 +2,7 @@
 
 English · [Español](README.es.md)
 
-Control a VOX Valvetronix VT20X, VT40X or VT100X amp over USB: adjust it from a page on your PC or phone, load 238 presets, keep as many tones as you like, and ask an AI assistant for changes such as "less gain, more body".
+Control a VOX Valvetronix VT20X, VT40X or VT100X amp over USB: adjust it from a page on your PC or phone, load 238 presets, create and save your own, and ask an AI assistant for changes such as "less gain, more body".
 
 ![The app, with the simulator](docs/capturas/en/desktop.png)
 
@@ -60,7 +60,7 @@ You can also use the amp from Claude Code or another MCP client: see [AGENTS.md]
 
 ## Your data
 
-Your tones and copies live in `data/` (`data-simulador/` with the simulator). Git ignores both, so **make your own backup**.
+Your presets and copies live in `data/` (`data-simulador/` with the simulator). Git ignores both, so **make your own backup**.
 
 ## Documentation
 

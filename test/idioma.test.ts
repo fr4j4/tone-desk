@@ -55,7 +55,7 @@ test('idioma en: los textos armados en el servidor se entienden, y los nombres d
     'Ganancia: 5,5 → 6': 'Gain: 5.5 → 6', 'Pedal 1: empuje': 'Pedal 1: drive', 'Pedal 2: tiempo: 300 ms → 420 ms': 'Pedal 2: time: 300 ms → 420 ms',
     'Reverb: apagado → encendido': 'Reverb: off → on', 'Pedal 2: velocidad: 0,5 por segundo → 2 por segundo': 'Pedal 2: speed: 0.5 per second → 2 per second',
     'Tipo de ampli: Marshall 1959, canal Treble → Marshall JCM800': 'Amp type: Marshall 1959, Treble channel → Marshall JCM800',
-    'Pedal 1: tipo: Fuzz → Solo británico': 'Pedal 1: type: Fuzz → British lead', 'tono «Graves y Medios»': 'tone “Graves y Medios”',
+    'Pedal 1: tipo: Fuzz → Solo británico': 'Pedal 1: type: Fuzz → British lead', 'preset «Graves y Medios»': 'preset “Graves y Medios”',
     'El ampli no aceptó todo: Ganancia, Pedal 1: empuje.': 'The amp did not accept everything: Gain, Pedal 1: drive.',
     'El ampli cambió de programa. Se detuvo lo que estaba pendiente.': 'The amp switched programs. Pending changes were stopped.',
     'Mi solo épico': 'Mi solo épico',

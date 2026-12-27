@@ -1118,6 +1118,93 @@ test('sin guardar: un sonido nuevo de la IA también pregunta, hasta que se guar
   assert.equal((await post('preset', { id: x.id })).codigo, 200);
 });
 
+test('sonidos del asistente: se guardan o se ponen aunque ya suene otro', async (t) => {
+  const graves = [2, 1, 9];
+  const m = await montar(t, async (_p, llamar) => { const bass = graves.shift()!; await llamar('probar_tono', { titulo: `Graves ${bass}`, sonido: { amp: { bass, volume: 9 } } }); });
+  const { post, estudio, quieto, amp, store } = m;
+  const antes = vol(amp), de = (id: string) => estudio.estado().sonidosIA.find((x) => x.id === id);
+  const a = await m.pedirIA('uno');
+  if (!estudio.estado().tono!.nombre.startsWith('Graves')) await post('propuesta/probar', { id: estudio.estado().propuestas[0]!.id, soltar: true });
+  await quieto();
+  assert.deepEqual(de(a.id), { id: a.id, nombre: 'Graves 2', guardado: null, puesto: true });
+
+  // El segundo espera a la persona: mientras tanto no se ofrece aparte. Sin probarlo también se puede guardar.
+  const b = await m.pedirIA('otro');
+  assert.equal(de(b.id), undefined);
+  await post('propuesta/descartar', { id: estudio.estado().propuestas[0]!.id });
+  assert.deepEqual(de(b.id), { id: b.id, nombre: 'Graves 1', guardado: null, puesto: false });
+
+  // Con el aviso apagado se pasa a otro sin preguntar, y el primero no se pierde.
+  await post('avisos', { aviso: 'guardar', mostrar: false });
+  await post('tono', { id: 'metal-firme' });
+  const vivo = Buffer.from(amp.live).toString('hex');
+  assert.equal((await post('sonido/guardar', { id: a.id, nombre: ' ' })).codigo, 409);
+  const g = await post('sonido/guardar', { id: a.id, nombre: 'El primero' });
+  assert.equal(Buffer.from(amp.live).toString('hex'), vivo, 'guardar no toca el ampli');
+  assert.equal(estudio.estado().tono!.id, 'metal-firme', 'sigue sonando el otro');
+  assert.equal(store.getTone(g.resultado.id).program.amp.bass, 2);
+  assert.equal(store.getTone(g.resultado.id).program.amp.volume, antes);
+  assert.equal(de(a.id)!.guardado, 'El primero');
+
+  await post('sonido/poner', { id: b.id });
+  assert.equal(amp.live[AMP_FIELDS.bass!.offset], 10);
+  assert.equal(vol(amp), antes, 'el volumen no se mueve');
+  assert.equal(estudio.estado().tono!.nombre, 'Graves 1');
+  await post('sonido/guardar', { id: b.id, nombre: 'El segundo' });
+  assert.equal(estudio.estado().tono!.id, 'el-segundo', 'si es lo que suena, ya no queda pendiente');
+  assert.equal((await post('sonido/poner', { id: 'no-hay' })).codigo, 409);
+
+  const otra = new Estudio(store, () => amp, 5);
+  t.after(() => otra.cerrar());
+  await otra.iniciar();
+  assert.equal(otra.estado().sonidosIA.length, 2, 'se recuerdan al reabrir');
+});
+
+test('crear a mano: desde cero o desde lo que suena, con sus datos, y sin mover el volumen', async (t) => {
+  const { post, estudio, amp, store, quieto } = await montar(t);
+  const antes = vol(amp);
+  await post('ajustar', { ruta: 'amp.bass', valor: 1.5 });
+  await quieto();
+  const datos = { nombre: 'Mi limpio', desdeCero: true, estilo: 'Para practicar', artista: 'Yo', guitarra: 'Pastilla del mástil' };
+  assert.equal((await post('sonido/crear', { nombre: 'x' })).codigo, 400);
+  assert.ok((await post('sonido/crear', datos)).sinGuardar, 'avisa antes de perder los ajustes');
+  assert.equal((await post('sonido/crear', { ...datos, soltar: true })).codigo, 200);
+  const e = estudio.estado();
+  assert.deepEqual([e.tono!.nombre, e.tono!.id, e.programa!.amp.model, e.programa!.pedal1.enabled, e.programa!.pedal2.enabled, e.programa!.reverb.enabled], ['Mi limpio', null, 'ORIGINAL_CL', false, false, false]);
+  assert.equal(vol(amp), antes);
+  assert.ok((await post('tono', { id: 'metal-firme' })).sinGuardar, 'nuevo y sin guardar');
+
+  await post('sonido/nombrar', { nombre: 'Mi limpio 2', cancion: 'Una mía' });
+  const { resultado } = await post('guardar', { nombre: 'Mi limpio 2' });
+  const g = store.getTone(resultado.id);
+  assert.deepEqual([g.name, g.song, g.artist, g.style, g.guitar], ['Mi limpio 2', 'Una mía', 'Yo', 'Para practicar', 'Pastilla del mástil']);
+  assert.equal((await post('sonido/nombrar', { nombre: 'x' })).codigo, 409, 'el guardado se edita en la biblioteca');
+  await post('renombrar', { clase: 'tono', id: resultado.id, nombre: 'Otro', estilo: 'Blues', comentarios: 'Notas' });
+  assert.deepEqual([store.getTone(resultado.id).style, store.getTone(resultado.id).artist], ['Blues', 'Yo'], 'lo que no se manda queda igual');
+
+  const vivo = Buffer.from(amp.live).toString('hex');
+  assert.equal((await post('sonido/crear', { nombre: 'Copia', desdeCero: false })).codigo, 200);
+  assert.equal(Buffer.from(amp.live).toString('hex'), vivo, 'partir de lo que suena no toca el ampli');
+
+  // Una copia de un preset de la app hereda sus datos. También se pueden marcar como favoritos.
+  const x = estudio.presets[0]!;
+  await post('preset', { id: x.id, soltar: true });
+  await post('favorito', { clase: 'preset', id: x.id, favorito: true });
+  assert.deepEqual(estudio.estado().presetsFavoritos, [x.id]);
+  const c = store.getTone((await post('guardar', { nombre: 'Copia de la app' })).resultado.id);
+  assert.deepEqual([c.artist, c.style], [x.artista, x.estilo]);
+});
+
+test('crear a mano en el ampli real: nada cambia en solo lectura, y después se confirma', async (t) => {
+  const { post, amp } = await montar(t, undefined, false, true);
+  const vivo = Buffer.from(amp.live).toString('hex');
+  assert.equal((await post('sonido/crear', { nombre: 'Nuevo', desdeCero: true })).codigo, 409);
+  await post('activar', { confirmado: true });
+  assert.ok((await post('sonido/crear', { nombre: 'Nuevo', desdeCero: true })).confirmar);
+  assert.equal(Buffer.from(amp.live).toString('hex'), vivo);
+  assert.equal((await post('sonido/crear', { nombre: 'Nuevo', desdeCero: true, confirmado: true })).codigo, 200);
+});
+
 test('idioma: se elige una vez, se recuerda, y vale para la página, los presets y la IA', async (t) => {
   const pedidos: string[] = [];
   const m = await montar(t, async (p) => { pedidos.push(p.instrucciones); });

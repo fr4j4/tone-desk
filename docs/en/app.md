@@ -37,15 +37,20 @@ The simulator keeps its tones and copies in `data-simulador/`, which Git ignores
 
 ## Library on the PC
 
-- **Presets:** 238 sounds that ship with the app, by style, with their sources and how close they are to the original. See [presets](presets.md). Loading one does not change the volume.
-- No limit on how many tones you keep, against the amp's 8 programs.
-- **Whole tones and single effects.** An effect is saved with its settings in `<data>/effects/`, and can be used with any tone, always in its own position.
-- Favourites, search, rename, update a tone, and delete. When you delete or update, the previous version stays in `<data>/papelera/`; nothing is really erased.
-- "Copy the amp's 8 programs" only reads them, and skips the ones you already have.
+- **One list, "Presets".** Yours carry a **U** and come first; the "Mine" filter shows only those. The app's own presets never change: saving one makes a copy of yours.
+- **Creating one by hand:** "Create a new preset" starts from scratch (clean amp, no effects) or from what is playing. Only the name is required; category, artist, song, guitar and notes are optional, can be edited later, and are searchable.
+- **Save** is always next to the name of what is playing, and turns yellow when something is not saved. The three-dot menu has the rest: edit details, save a copy, discard changes, delete.
+- **App presets:** 238 sounds that ship with the app, by style, with their sources and how close they are to the original. See [presets](presets.md). Loading one does not change the volume.
+- No limit on how many presets you keep, against the amp's 8 programs.
+- **Single effects.** An effect is saved with its settings in `<data>/effects/`, and can be used with any preset, always in its own position.
+- Favourites, search, filter by category, edit details, update, and delete. When you delete or update, the previous version stays in `<data>/papelera/`; nothing is really erased.
+- "Settings → Copies → The amp's 8 programs" only reads them, and skips the ones you already have.
 
 ## Unsaved changes
 
-If the sound has unsaved adjustments, or the assistant created it and it was never saved, and you pick another one (a tone, a preset, a copy or a proposal from the assistant), the app asks: save and switch, switch without saving, or stay. With nothing pending it does not ask, and the notice can be turned off. The server enforces it (`PideGuardar`), so it applies to every screen. The assistant never replaces pending adjustments on its own: it leaves a proposal. This does not cover a program change made on the amp itself.
+If the sound has unsaved adjustments, or you or the assistant created it and it was never saved, and you pick another one (a preset, a copy or a proposal from the assistant), the app asks: save and switch, switch without saving, or stay. With nothing pending it does not ask, and the notice can be turned off. The server enforces it (`PideGuardar`), so it applies to every screen. The assistant never replaces pending adjustments on its own: it leaves a proposal. This does not cover a program change made on the amp itself.
+
+Each assistant answer that prepared a sound keeps it underneath, with "Use it" and "Save", even if another sound is playing or you never tried it. The last 60 are kept, in `<data>/sonidos-ia.json`.
 
 ## Languages
 
@@ -178,7 +183,7 @@ The whole-sound message always includes a volume, so the app does this:
 
 ### Notices
 
-Each notice has "Don't show again": enabling changes, unsaved adjustments, single controls that may sound louder, whole tones and amp type, and assistant proposals. This is remembered in `~/.local/state/vox-ai/avisos.json` (the simulator uses its own) and can be turned back on. Without the enabling notice, the app allows changes by itself after reading the amp, on opening and on reconnecting; opening still writes nothing. Raising the ceiling always asks. The AI cannot touch this.
+Each notice has "Don't show again": enabling changes, unsaved adjustments, single controls that may sound louder, presets and amp type, and assistant proposals. This is remembered in `~/.local/state/vox-ai/avisos.json` (the simulator uses its own) and can be turned back on. Without the enabling notice, the app allows changes by itself after reading the amp, on opening and on reconnecting; opening still writes nothing. Raising the ceiling always asks. The AI cannot touch this.
 
 ### One program at a time
 

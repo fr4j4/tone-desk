@@ -15,7 +15,7 @@ English · [Español](../es/ia.md) · [Home](../../README.md)
 
 ## Choosing the AI
 
-Open "More options → Which AI the assistant uses", or click the AI's name under the assistant's title. This works only on the PC: the phone's connection is not encrypted, so it can see which AI is in use but not change it.
+Open "Settings" (the gear) → "Assistant", or click the AI's name under the assistant's title. This works only on the PC: the phone's connection is not encrypted, so it can see which AI is in use but not change it.
 
 | Service | Needs | Web search | Checked |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Open "More options → Which AI the assistant uses", or click the AI's name unde
 Fill in the address (endpoint), the API key and the model. The address and a model come filled in for known services. **Test the connection** lists the service's models and checks that the chosen one can use tools, without touching the amp. That test is a real request, so it may cost a very small amount.
 
 - **An API key is billed by the service at its own prices.** A Claude, ChatGPT or Gemini chat subscription does not cover it.
-- **The key stays on your PC**, in `~/.local/state/vox-ai/ia.json`, readable only by your user but not encrypted. The page never shows it again, and it is not written to messages or tones. "Delete the saved key" removes it.
+- **The key stays on your PC**, in `~/.local/state/vox-ai/ia.json`, readable only by your user but not encrypted. The page never shows it again, and it is not written to messages or presets. "Delete the saved key" removes it.
 - A saved key is used only with the service and site it was typed for. The app requires https, except for programs on this PC or, without a key, on your home network.
 - With Anthropic, the app uses `claude-opus-5-6` unless you change it, and turns on the service's own fallback: if a request is declined by a safety filter, another Claude model may answer.
 
@@ -66,7 +66,7 @@ Long research uses more of your plan: see [threads](app.md#threads).
 When you write to the assistant, this goes to the AI you chose. With Claude Code, the program on your PC sends it to Anthropic; with Antigravity CLI, to Google. With an API key, the app sends it to the address you set. With Ollama or LM Studio it goes to that program on your PC, which decides where the model runs.
 
 - your message, the conversation so far and the app's instructions;
-- what the AI looks up with its tools: the current sound, the controls you just moved, any pending proposal, your saved tones and effects, with the names, songs, guitar and comments you wrote, and the presets.
+- what the AI looks up with its tools: the current sound, the controls you just moved, any pending proposal, your saved presets and effects, with the names and details you wrote, and the app's presets.
 
 If the AI searches the web, its search text goes to the search of Claude Code, Antigravity CLI, Anthropic or OpenAI, and that service opens the pages, except Antigravity CLI, which only searches. The instructions tell the AI not to put your personal data in a search. That is an instruction, not a technical block.
 
@@ -83,6 +83,6 @@ If you turned off Claude Code's telemetry with `DISABLE_TELEMETRY` or a similar 
 
 ## What the AI cannot do
 
-It cannot move the volume, write to the amp's programs, or delete or replace your tones. No tool exists for any of that. Changes that may sound louder wait for you to tap "Try it", unless you turn that notice off. Details in [the app](app.md#the-assistant).
+It cannot move the volume, write to the amp's programs, or delete or replace your presets. No tool exists for any of that. Changes that may sound louder wait for you to tap "Try it", unless you turn that notice off. Details in [the app](app.md#the-assistant).
 
 It cannot hear the amp either. It works from the settings and from what you tell it.

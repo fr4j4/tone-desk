@@ -43,8 +43,8 @@ export function servidorIA(estudio: Estudio, turno: Turno, hilos: Hilos): McpSer
 
   server.registerTool('ver_estado', { description: 'Cómo está el sonido ahora, qué controles movió la persona y si hay una propuesta esperando.', annotations: lee }, () => responder(() => estudio.paraIA()));
   server.registerTool('ver_opciones', { description: 'Tipos de ampli, efectos, controles y rangos.', annotations: lee }, () => responder(catalogo));
-  server.registerTool('ver_tonos', { description: 'Lista los tonos guardados.', annotations: lee }, () => responder(() => estudio.estado().tonos));
-  server.registerTool('ver_tono', { description: 'Muestra todos los valores de un tono guardado.', annotations: lee, inputSchema: { id: z.string().max(80) } }, (a) => responder(() => {
+  server.registerTool('ver_tonos', { description: 'Lista los presets propios de la persona: los que guardó ella o le guardaste tú.', annotations: lee }, () => responder(() => estudio.estado().tonos));
+  server.registerTool('ver_tono', { description: 'Muestra todos los valores de un preset propio.', annotations: lee, inputSchema: { id: z.string().max(80) } }, (a) => responder(() => {
     const { raw: _r, ...tono } = estudio.store.getTone(a.id);
     return tono;
   }));
@@ -70,7 +70,7 @@ export function servidorIA(estudio: Estudio, turno: Turno, hilos: Hilos): McpSer
     annotations: cambia, inputSchema: { ruta: z.string().max(60), valor },
   }, (a) => responder(() => estudio.iaAjustar(turno, a.ruta, a.valor)));
   server.registerTool('probar_tono', {
-    description: `Prueba un tono guardado (id) o uno descrito por ti (sonido). Lo que no indiques en sonido queda como está.${PROPUESTA}`,
+    description: `Prueba un preset propio (id de ver_tonos) o uno descrito por ti (sonido). Lo que no indiques en sonido queda como está.${PROPUESTA}`,
     annotations: cambia, inputSchema: { id: z.string().max(80).optional(), titulo: z.string().max(60).optional(), sonido: sonido.optional() },
   }, (a) => responder(() => {
     if ((a.id === undefined) === (a.sonido === undefined)) throw new Error('Indica id o sonido, uno de los dos.');
@@ -79,10 +79,10 @@ export function servidorIA(estudio: Estudio, turno: Turno, hilos: Hilos): McpSer
     return estudio.iaCambiar(turno, a.sonido as PartialProgram, titulo, { id: '', name: titulo });
   }));
   server.registerTool('guardar_tono', {
-    description: 'Guarda el sonido actual en la biblioteca del PC con un nombre nuevo. Úsala solo si la persona lo pide. Nunca reemplaza otro tono.',
-    annotations: cambia, inputSchema: { nombre: z.string().min(1).max(60), cancion: z.string().max(80).default(''), comentarios: z.string().max(300).default('') },
+    description: 'Guarda el sonido actual como un preset propio de la persona, con un nombre nuevo. Úsala solo si lo pide. Nunca reemplaza otro. Llena los datos que ya sepas.',
+    annotations: cambia, inputSchema: { nombre: z.string().min(1).max(60), cancion: z.string().max(80).optional(), artista: z.string().max(80).optional(), estilo: z.string().max(40).optional().describe('Categoría, como las de buscar_presets'), guitarra: z.string().max(120).optional().describe('Qué guitarra o pastilla le va'), comentarios: z.string().max(300).optional() },
   }, (a) => responder(() => {
-    if (turno.guardados >= MAX_GUARDADOS) throw new Error('Ya guardaste varios tonos en este turno. Pregunta antes de guardar más.');
+    if (turno.guardados >= MAX_GUARDADOS) throw new Error('Ya guardaste varios presets en este turno. Pregunta antes de guardar más.');
     turno.guardados++;
     return estudio.guardarTono(a);
   }));

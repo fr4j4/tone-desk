@@ -2,7 +2,7 @@
 
 [English](README.md) · Español
 
-Maneja un ampli VOX Valvetronix VT20X, VT40X o VT100X por USB: ajústalo desde una página en el PC o el teléfono, carga 238 presets, guarda todos los tonos que quieras y pídele cambios a un asistente de IA, como «menos ganancia, más cuerpo».
+Maneja un ampli VOX Valvetronix VT20X, VT40X o VT100X por USB: ajústalo desde una página en el PC o el teléfono, carga 238 presets, crea y guarda los tuyos y pídele cambios a un asistente de IA, como «menos ganancia, más cuerpo».
 
 ![La app, con el simulador](docs/capturas/es/escritorio.png)
 
@@ -60,7 +60,7 @@ También puedes manejar el ampli desde Claude Code u otro cliente MCP: ver [AGEN
 
 ## Tus datos
 
-Tus tonos y copias quedan en `data/` (`data-simulador/` con el simulador). Git ignora ambas carpetas, así que **haz tu propio respaldo**.
+Tus presets y copias quedan en `data/` (`data-simulador/` con el simulador). Git ignora ambas carpetas, así que **haz tu propio respaldo**.
 
 ## Documentación
 

@@ -32,15 +32,20 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 
 ## Biblioteca del PC
 
-- **Presets:** 238 sonidos que vienen con la app, por estilo, con sus fuentes y qué tan cerca están del original. Ver [presets](presets.md). Cargar uno no cambia el volumen.
+- **Una sola lista, «Presets».** Los tuyos llevan una **U** y van primero; el filtro «Míos» deja solo esos. Los de la app no se cambian: al guardar uno queda una copia tuya.
+- **Crear uno a mano:** «Crear un preset nuevo» parte de cero (ampli limpio, sin efectos) o de lo que suena. Solo el nombre es obligatorio; categoría, artista, canción, guitarra y notas son opcionales, se pueden cambiar después y sirven para buscar.
+- **Guardar** está siempre junto al nombre de lo que suena, y se pone amarillo cuando hay algo sin guardar. El menú de tres puntos tiene el resto: cambiar los datos, guardar una copia, descartar los cambios, borrar.
+- **Presets de la app:** 238 sonidos que vienen con la app, por estilo, con sus fuentes y qué tan cerca están del original. Ver [presets](presets.md). Cargar uno no cambia el volumen.
 - Sin límite de cantidad, frente a los 8 programas del ampli.
-- **Tonos completos y efectos sueltos.** Un efecto se guarda con sus ajustes en `<datos>/effects/` y se puede usar con cualquier tono, siempre en su mismo lugar (antes del ampli, después o al final).
-- Favoritos, buscar, cambiar el nombre, actualizar un tono y borrar. Al borrar o actualizar, la versión anterior queda en `<datos>/papelera/`; nada se elimina.
-- «Copiar los 8 programas del ampli» solo los lee y no repite los que ya están.
+- **Efectos sueltos.** Un efecto se guarda con sus ajustes en `<datos>/effects/` y se puede usar con cualquier preset, siempre en su mismo lugar (antes del ampli, después o al final).
+- Favoritos, buscar, filtrar por categoría, cambiar los datos, actualizar y borrar. Al borrar o actualizar, la versión anterior queda en `<datos>/papelera/`; nada se elimina.
+- «Configuración → Copias → Los 8 programas del ampli» solo los lee y no repite los que ya están.
 
 ## Cambios sin guardar
 
-Si el sonido tiene ajustes sin guardar, o lo creó el asistente y nunca se guardó, y se elige otro (un tono, un preset, una copia o una propuesta del asistente), la app pregunta: guardar y cambiar, cambiar sin guardar, o quedarse. Sin ajustes pendientes no pregunta, y el aviso se puede apagar. El servidor lo exige (`PideGuardar`), así que vale para cualquier pantalla. El asistente no reemplaza ajustes pendientes por su cuenta: deja una propuesta. No cubre un cambio de programa hecho en el propio ampli.
+Si el sonido tiene ajustes sin guardar, o lo creó el asistente o la persona y nunca se guardó, y se elige otro (un preset, una copia o una propuesta del asistente), la app pregunta: guardar y cambiar, cambiar sin guardar, o quedarse. Sin ajustes pendientes no pregunta, y el aviso se puede apagar. El servidor lo exige (`PideGuardar`), así que vale para cualquier pantalla. El asistente no reemplaza ajustes pendientes por su cuenta: deja una propuesta. No cubre un cambio de programa hecho en el propio ampli.
+
+Cada respuesta del asistente que preparó un sonido lo conserva debajo, con «Ponerlo» y «Guardar», aunque ya suene otro o no se haya probado. Son los últimos 60, en `<datos>/sonidos-ia.json`.
 
 ## Idiomas
 
@@ -136,7 +141,7 @@ La IA decide cuándo abrir un hilo: una conversación aparte, con su propia memo
 - Cada hilo solo alcanza a los que él abrió, y no ve la conversación de la persona.
 - Topes contra un bucle que gaste el plan: 3 trabajando a la vez, 3 niveles y 12 hilos abiertos o seguidos por mensaje de la persona. Si se acaba el plan, se detiene todo y se avisa.
 - La conversación y los hilos se recuerdan en `<datos>/asistente.json`, solo en este PC. Si Claude Code ya olvidó la suya, la app sigue con un repaso.
-- «Más opciones → Lo que investigó el asistente» muestra los informes y sus fuentes.
+- «Configuración → Asistente → Ver lo que investigó» muestra los informes y sus fuentes.
 
 Para agregar otro programa, como `agy` o `codex`, hay que implementar `Proveedor`. Debe permitir lo mismo: quitar las herramientas propias, usar solo las nuestras y funcionar sin API keys. No se ha comprobado que esos programas lo permitan.
 
@@ -177,7 +182,7 @@ El mensaje de sonido completo siempre incluye un volumen, así que la app hace e
 
 ### Avisos
 
-Cada aviso tiene «No volver a mostrar»: activar cambios, controles sueltos que pueden sonar más fuerte, tonos completos y tipo de ampli, y propuestas del asistente. Se recuerda en `~/.local/state/vox-ai/avisos.json` (el simulador usa el suyo) y se vuelve a encender en «Avisos». Sin el de activar, la app permite cambios sola tras leer el ampli, al abrir y al reconectar; abrir sigue sin escribir nada. Subir el tope siempre confirma. La IA no puede tocar esto.
+Cada aviso tiene «No volver a mostrar»: activar cambios, controles sueltos que pueden sonar más fuerte, presets y tipo de ampli, y propuestas del asistente. Se recuerda en `~/.local/state/vox-ai/avisos.json` (el simulador usa el suyo) y se vuelve a encender en «Configuración → Avisos». Sin el de activar, la app permite cambios sola tras leer el ampli, al abrir y al reconectar; abrir sigue sin escribir nada. Subir el tope siempre confirma. La IA no puede tocar esto.
 
 ### Un solo programa a la vez
 

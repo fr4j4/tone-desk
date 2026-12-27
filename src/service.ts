@@ -1,7 +1,7 @@
 import { Amp, withVolumeOf, type ApplyResult, type LiveState } from './amp.js';
 import { completeProgram, decodeProgram, encodeProgram, type PartialProgram, type Program } from './program.js';
 import { PEDAL_SLOTS, type PedalSlot, type Slot, type Value } from './spec.js';
-import { Store, toneBytes } from './store.js';
+import { Store, toneBytes, type Tone } from './store.js';
 import type { Transport } from './transport.js';
 
 /** Where a tone comes from: the library, an inline description, a safety copy, or the amp itself. */
@@ -80,7 +80,7 @@ export class Service {
     });
   }
 
-  saveTone(meta: { id: string; name: string; song: string; guitar: string; comments: string }, source: Source, overwrite = false) {
+  saveTone(meta: Omit<Tone, 'raw' | 'program'>, source: Source, overwrite = false) {
     const save = (data: Uint8Array) => this.store.saveTone(meta, data, overwrite);
     if (source.live) return this.withAmp(async (amp) => save(await this.resolve(source, amp)));
     return this.resolve(source, undefined as never).then(save);

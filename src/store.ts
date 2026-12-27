@@ -10,10 +10,15 @@ export interface Tone {
   song: string;
   guitar: string;
   comments: string;
+  artist?: string;
+  /** A preset category, or one the person typed. */
+  style?: string;
   program: Program;
   /** The 62 program bytes, in hex. Keeps what `program` does not describe. */
   raw: string;
 }
+/** What the person may write about a tone. */
+export type ToneNotes = Partial<Pick<Tone, 'song' | 'artist' | 'style' | 'guitar' | 'comments'>>;
 /** One effect with its settings, on its own. It only fits the amp section it came from. */
 export interface Effect { id: string; name: string; slot: PedalSlot; type: string; params: Pedal['params'] }
 export interface Snapshot { id: string; takenAt: string; reason: string; mode: string; program: Program; raw: string }
@@ -60,10 +65,10 @@ export class Store {
   }
 
   listTones(): Tone[] { return this.ids(this.libraryDir).map((id) => this.getTone(id)); }
-  getTone(id: string): Tone { return this.read<Tone>(this.libraryDir, id, 'el tono'); }
+  getTone(id: string): Tone { return this.read<Tone>(this.libraryDir, id, 'el preset'); }
   saveTone(tone: Omit<Tone, 'raw' | 'program'>, data: Uint8Array, overwrite = false): string {
     if (!overwrite && existsSync(this.file(this.libraryDir, tone.id))) {
-      throw new Error(`Ya existe el tono "${tone.id}". Usa otro id, o overwrite: true para reemplazarlo.`);
+      throw new Error(`Ya existe el preset "${tone.id}". Usa otro id, o overwrite: true para reemplazarlo.`);
     }
     return this.write(this.libraryDir, tone.id, { ...tone, program: decodeProgram(data), raw: toHex(data) }, overwrite);
   }
@@ -107,9 +112,9 @@ export class Store {
     renameSync(`${file}.nuevo`, file);
   }
   updateTone(id: string, data: Uint8Array): void { this.replace('tone', id, { ...this.getTone(id), program: decodeProgram(data), raw: toHex(data) }); }
-  rename(what: 'tone' | 'effect', id: string, name: string, song?: string): void {
+  rename(what: 'tone' | 'effect', id: string, name: string, notes: ToneNotes = {}): void {
     const now = what === 'tone' ? this.getTone(id) : this.getEffect(id);
-    this.replace(what, id, { ...now, name, ...(song !== undefined && what === 'tone' ? { song } : {}) });
+    this.replace(what, id, { ...now, name, ...(what === 'tone' ? notes : {}) });
   }
 
   private get snapshotDir(): string { return path.join(this.dataDir, 'snapshots'); }

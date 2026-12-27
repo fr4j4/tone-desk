@@ -11,7 +11,7 @@ import type { Asistente } from './asistente.js';
 import { esClase } from './favoritos.js';
 import { catalogo } from './etiquetas.js';
 import { IDIOMAS, traducirPagina } from './idioma.js';
-import { Aviso, PideConfirmar, PideGuardar, type Estudio } from './estudio.js';
+import { Aviso, type Detalles, PideConfirmar, PideGuardar, type Estudio } from './estudio.js';
 import { servidorIA } from './herramientas-ia.js';
 import type { Proveedores } from './proveedores.js';
 import { ErrorVolumen } from './volumen.js';
@@ -206,7 +206,7 @@ export class ServidorApp {
     }
     const b = await cuerpo(req);
     const si = b.confirmado === true, soltar = b.soltar === true;
-    const clase = () => { if (!esClase(b.clase)) throw new Rechazo(400, 'Falta decir si es tono o efecto.'); return b.clase; };
+    const clase = () => { if (!esClase(b.clase)) throw new Rechazo(400, 'Falta decir si es preset o efecto.'); return b.clase; };
     /** El teléfono llega sin cifrar: por ahí no viaja una API key, ni se cambia adónde se envía. */
     const ia = () => {
       if (!local) throw new Rechazo(403, 'La IA se elige solo en el PC, porque la conexión del teléfono no va cifrada.');
@@ -214,6 +214,7 @@ export class ServidorApp {
       return this.ia;
     };
     const ajustesIA = () => ({ servicio: texto(b.servicio, 'el servicio'), url: String(b.url ?? ''), modelo: String(b.modelo ?? ''), clave: String(b.clave ?? ''), conClave: b.conClave === true });
+    const detalles = (): Detalles => Object.fromEntries((['cancion', 'artista', 'estilo', 'guitarra', 'comentarios'] as const).flatMap((k) => (typeof b[k] === 'string' ? [[k, b[k]]] : [])));
     const acciones: Record<string, () => unknown> = {
       ajustar: () => {
         const v = b.valor;
@@ -221,14 +222,18 @@ export class ServidorApp {
         return e.ajustar(texto(b.ruta, 'el control'), v, si);
       },
       tono: () => e.cargarTono(texto(b.id, 'el tono'), si, soltar),
-      guardar: () => e.guardarTono({ nombre: texto(b.nombre, 'el nombre'), cancion: String(b.cancion ?? ''), comentarios: String(b.comentarios ?? '') }),
+      guardar: () => e.guardarTono({ nombre: texto(b.nombre, 'el nombre'), ...detalles() }),
       'tono/actualizar': () => e.actualizarTono(texto(b.id, 'el tono')),
       'efecto/guardar': () => e.guardarEfecto(texto(b.slot, 'el efecto'), texto(b.nombre, 'el nombre')),
       efecto: () => e.cargarEfecto(texto(b.id, 'el efecto'), si),
       preset: () => e.cargarPreset(texto(b.id, 'el preset'), si, soltar),
       'preset/guardar': () => e.guardarPreset(texto(b.id, 'el preset')),
-      favorito: () => { if (typeof b.favorito !== 'boolean') throw new Rechazo(400, 'Falta la marca.'); return e.marcarFavorito(clase(), texto(b.id, 'cuál'), b.favorito); },
-      renombrar: () => e.renombrar(clase(), texto(b.id, 'cuál'), texto(b.nombre, 'el nombre'), typeof b.cancion === 'string' ? b.cancion : undefined),
+      'sonido/crear': () => { if (typeof b.desdeCero !== 'boolean') throw new Rechazo(400, 'Falta el punto de partida.'); return e.crearSonido(texto(b.nombre, 'el nombre'), b.desdeCero, detalles(), si, soltar); },
+      'sonido/nombrar': () => e.nombrarActual(texto(b.nombre, 'el nombre'), detalles()),
+      'sonido/poner': () => e.ponerSonidoIA(texto(b.id, 'el sonido'), si, soltar),
+      'sonido/guardar': () => e.guardarSonidoIA(texto(b.id, 'el sonido'), texto(b.nombre, 'el nombre'), detalles()),
+      favorito: () => { if (typeof b.favorito !== 'boolean') throw new Rechazo(400, 'Falta la marca.'); return e.marcarFavorito(b.clase === 'preset' ? 'preset' : clase(), texto(b.id, 'cuál'), b.favorito); },
+      renombrar: () => e.renombrar(clase(), texto(b.id, 'cuál'), texto(b.nombre, 'el nombre'), detalles()),
       borrar: () => e.borrar(clase(), texto(b.id, 'cuál')),
       recuperar: () => e.recuperar(clase(), texto(b.id, 'cuál'), texto(b.llave, 'la llave')),
       'ampli/traer': () => e.traerDelAmpli(),

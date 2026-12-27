@@ -32,6 +32,7 @@ function abrir(id) {
   const venia = document.activeElement;
   document.querySelectorAll('dialog[open]').forEach((d) => { if (d.id !== id) d.close(); });
   volver = venia;
+  for (const p of [...$('avisos').children]) if (!p.querySelector('button')) p.remove();
   $('velo').hidden = false;
   if (!$(id).open) $(id).show();
 }
@@ -66,7 +67,7 @@ function avisar(mensaje, accion) {
 }
 
 // ---- Pedidos al servidor ----
-const NO_MOSTRAR = { sueltos: _('No volver a mostrar para controles y efectos sueltos'), tonos: _('No volver a mostrar para tonos completos y tipo de ampli') };
+const NO_MOSTRAR = { sueltos: _('No volver a mostrar para controles y efectos sueltos'), tonos: _('No volver a mostrar para presets y tipo de ampli') };
 let responder = null;
 function confirmar({ motivos, aviso }) {
   responder?.(false);
@@ -414,13 +415,18 @@ $('activar').addEventListener('click', () => { $('activar-no').checked = false; 
 $('activar-si').addEventListener('click', async () => { if (!await pedir('activar', { confirmado: true })) return; if ($('activar-no').checked) await noMostrar('activar'); $('d-activar').close(); });
 
 // ---- Biblioteca ----
-let clase = 'tono', soloFavoritos = false;
+let clase = 'preset', soloFavoritos = false, soloMios = false;
 const filas = new Map();
 const porNombre = (a, b) => b.favorito - a.favorito || a.name.localeCompare(b.name, idioma);
 function visibles(c = clase, filtrar = true) {
-  const q = filtrar ? $('buscar').value.trim().toLowerCase() : '';
+  const q = filtrar ? plano($('buscar').value.trim()).split(/\s+/) : [];
   const de = c === 'tono' ? estado.tonos : estado.efectos;
-  return de.filter((t) => (!filtrar || !soloFavoritos || t.favorito) && `${t.name} ${t.song ?? ''} ${t.slot ? tipoDe(t.slot, t.type).nombre : nombreModelo(t.modelo)}`.toLowerCase().includes(q)).sort(porNombre);
+  return de.filter((t) => {
+    if (!filtrar) return true;
+    if (soloFavoritos && !t.favorito || c === 'tono' && estilo && t.style !== estilo) return false;
+    const busca = plano(`${t.name} ${t.slot ? tipoDe(t.slot, t.type).nombre : `${t.artist} ${t.song} ${t.style} ${tr(t.style)} ${nombreModelo(t.modelo)}`}`);
+    return q.every((w) => busca.includes(w));
+  }).sort(porNombre);
 }
 const cargar = (c, id) => pedir(c, { id });
 
@@ -428,8 +434,7 @@ const cargar = (c, id) => pedir(c, { id });
 let presets = null, estilo = '';
 const plano = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const filasPreset = new Map(), titulosEstilo = new Map();
-const estilos = el('select', { className: 'estilos' });
-estilos.setAttribute('aria-label', _('Estilo'));
+const estilos = $('estilos');
 estilos.addEventListener('change', () => { estilo = estilos.value; pintarBiblioteca(); $('lista').scrollTop = 0; });
 const deQuien = (x) => [x.artista, x.cancion === x.nombre ? '' : x.cancion].filter(Boolean).join(' · ') || tr(x.estilo);
 async function traerPresets() {
@@ -437,12 +442,23 @@ async function traerPresets() {
   presets = (await pedir('presets')) ?? null;
   if (!presets) return;
   const porEstilo = (a, b) => (b === 'Neoclásico') - (a === 'Neoclásico') || tr(a).localeCompare(tr(b), idioma);
-  const orden = [...new Set(presets.map((x) => x.estilo))].sort(porEstilo);
-  estilos.replaceChildren(el('option', { value: '', textContent: _('Todos los estilos') }), ...orden.map((e) => el('option', { value: e, textContent: tr(e) })));
   presets.sort((a, b) => porEstilo(a.estilo, b.estilo) || deQuien(a).localeCompare(deQuien(b), idioma));
   for (const x of presets) x.busca = plano(`${x.nombre} ${x.artista} ${x.cancion} ${x.estilo} ${tr(x.estilo)} ${nombreModelo(x.modelo)}`);
   pintarBiblioteca();
 }
+/** Las categorías de la app y las que la persona inventó. */
+function pintarEstilos() {
+  const todas = [...new Set([...(presets ?? []).map((x) => x.estilo), ...estado.tonos.map((t) => t.style).filter(Boolean)])].sort((a, b) => tr(a).localeCompare(tr(b), idioma));
+  const clave = todas.join('|');
+  if (estilos.dataset.clave === clave) return;
+  estilos.dataset.clave = clave;
+  if (!todas.includes(estilo)) estilo = '';
+  estilos.replaceChildren(el('option', { value: '', textContent: _('Categoría') }), ...todas.map((e) => el('option', { value: e, textContent: tr(e) })));
+  estilos.value = estilo;
+  $('categorias').replaceChildren(...todas.map((e) => el('option', { value: tr(e) })));
+}
+/** Si escribe una categoría de la app en su idioma, se guarda la misma, no una nueva. */
+const claveEstilo = (t) => [...estilos.options].find((o) => o.value && plano(o.textContent) === plano(t.trim()))?.value ?? t.trim();
 function filaPreset(x) {
   let f = filasPreset.get(x.id);
   if (!f) {
@@ -454,10 +470,14 @@ function filaPreset(x) {
     const info = el('button', { type: 'button', className: 'icono' }, ui('mas'));
     info.setAttribute('aria-label', _('De dónde sale: {0}', x.nombre));
     info.addEventListener('click', () => verPreset(x));
-    f = { li: el('div', { className: 'fila' }, abrirla, info), abrirla };
+    const estrella = el('button', { type: 'button', className: 'icono estrella' }, ui('estrella'));
+    estrella.setAttribute('aria-label', _('Favorito: {0}', x.nombre));
+    estrella.addEventListener('click', () => pedir('favorito', { clase: 'preset', id: x.id, favorito: estrella.getAttribute('aria-pressed') !== 'true' }));
+    f = { li: el('div', { className: 'fila' }, abrirla, estrella, info), abrirla, estrella };
     filasPreset.set(x.id, f);
   }
   attr(f.abrirla, 'aria-pressed', estado.tono?.preset === x.id);
+  attr(f.estrella, 'aria-pressed', estado.presetsFavoritos.includes(x.id));
   return f.li;
 }
 const CERTEZA = { 'ajustes publicados': _('Los ajustes salen de una publicación, adaptados a este ampli.'), 'equipo conocido': _('El equipo está documentado; los ajustes son una adaptación a este ampli.'), aproximado: _('Es una aproximación: hay poca información del equipo original.') };
@@ -471,11 +491,12 @@ function verPreset(x) {
   abrir('d-preset');
 }
 $('preset-probar').addEventListener('click', () => { cerrar(); cargar('preset', presetVisto.id); });
-$('preset-guardar').addEventListener('click', async () => { const r = await pedir('preset/guardar', { id: presetVisto.id }); if (r) { cerrar(); avisar(_('Guardado en tus tonos: {0}', r.nombre)); } });
+$('preset-guardar').addEventListener('click', async () => { const r = await pedir('preset/guardar', { id: presetVisto.id }); if (r) { cerrar(); avisar(_('Guardado en tus presets: {0}', r.nombre)); } });
 function nodosPreset() {
   if (!presets) { void traerPresets(); return []; }
+  if (soloMios) return [];
   const q = plano($('buscar').value.trim()).split(/\s+/);
-  const hay = presets.filter((x) => (!estilo || x.estilo === estilo) && q.every((w) => x.busca.includes(w)));
+  const hay = presets.filter((x) => (!estilo || x.estilo === estilo) && (!soloFavoritos || estado.presetsFavoritos.includes(x.id)) && q.every((w) => x.busca.includes(w)));
   let antes = null;
   return hay.flatMap((x) => {
     if (x.estilo === antes) return [filaPreset(x)];
@@ -489,6 +510,7 @@ function fila(c, t) {
   if (!f) {
     const muestra = c === 'tono' ? el('i', { className: 'muestra' }, el('u'), el('u'), el('u')) : el('i', { className: 'pastilla' });
     const abrirla = el('button', { type: 'button', className: 'fila-abrir' }, muestra, el('span', {}, el('b'), el('small')));
+    if (c === 'tono') { const u = el('em', { className: 'insignia-u', textContent: _('U'), title: _('Creado por ti') }); u.append(el('span', { className: 'oculto', textContent: ` (${_('Creado por ti')})` })); muestra.after(u); }
     abrirla.addEventListener('click', () => cargar(c, t.id));
     const estrella = el('button', { type: 'button', className: 'icono estrella' }, ui('estrella'));
     estrella.addEventListener('click', () => pedir('favorito', { clase: c, id: t.id, favorito: estrella.getAttribute('aria-pressed') !== 'true' }));
@@ -510,33 +532,38 @@ function fila(c, t) {
   attr(f.abrirla, 'aria-pressed', c === 'tono' ? estado.tono?.id === t.id : t.puesto);
   attr(f.estrella, 'aria-pressed', t.favorito);
   attr(f.estrella, 'aria-label', _('Favorito: {0}', t.name));
-  attr(f.mas, 'aria-label', _('Cambiar nombre o borrar: {0}', t.name));
+  attr(f.mas, 'aria-label', c === 'tono' ? _('Cambiar los datos o borrar: {0}', t.name) : _('Cambiar nombre o borrar: {0}', t.name));
   return f.li;
 }
 const titulos = Object.fromEntries(Object.entries(LUGAR).map(([s, t]) => [s, el('h3', { textContent: t })]));
+const tituloMios = el('h3', { textContent: _('Míos') });
 const vacio = el('p', { className: 'vacio' });
 function pintarBiblioteca() {
-  const hay = clase === 'preset' ? [] : visibles();
+  const hay = visibles(clase === 'preset' ? 'tono' : 'efecto');
+  pintarEstilos();
   let nodos;
-  $('solo-favoritos').hidden = clase === 'preset';
-  if (clase === 'preset') nodos = [estilos, ...nodosPreset()];
-  else if (clase === 'tono') nodos = hay.map((t) => fila('tono', t));
+  $('nuevo').hidden = $('filtros').hidden = clase === 'efecto';
+  if (clase === 'preset') nodos = [...(hay.length && !soloMios ? [tituloMios] : []), ...hay.map((t) => fila('tono', t)), ...nodosPreset()];
   else nodos = Object.keys(LUGAR).flatMap((s) => { const de = hay.filter((x) => x.slot === s); return de.length ? [titulos[s], ...de.map((t) => fila('efecto', t))] : []; });
-  if (nodos.length === 1 && nodos[0] === estilos) { texto(vacio, presets?.length ? _('Nada coincide con esa búsqueda.') : _('Todavía no hay presets.')); nodos.push(vacio); }
   if (!nodos.length) {
-    const total = clase === 'tono' ? estado.tonos.length : estado.efectos.length;
-    texto(vacio, total ? _('Nada coincide con esa búsqueda.') : clase === 'tono' ? _('Todavía no hay tonos. Usa Guardar, arriba.') : _('Todavía no hay efectos guardados. Ajusta un efecto y toca el marcador junto a su nombre: queda aquí para usarlo con cualquier tono.'));
+    const total = clase === 'efecto' ? estado.efectos.length : soloMios ? estado.tonos.length : 1;
+    texto(vacio, total ? _('Nada coincide con esa búsqueda.') : clase === 'preset' ? _('Todavía no tienes presets propios. Crea uno, o toca Guardar junto al nombre de lo que suena.') : _('Todavía no hay efectos guardados. Ajusta un efecto y toca el marcador junto a su nombre: queda aquí para usarlo con cualquier preset.'));
     nodos = [vacio];
   }
   ordenar($('lista'), nodos);
   const t = estado.tonos.length, e = estado.efectos.length;
-  if (clase === 'preset') texto($('lista-pie'), _('{0} presets que vienen con la app', presets?.length ?? 0));
-  else texto($('lista-pie'), _('En este PC: {0} y {1}', t === 1 ? _('1 tono') : _('{0} tonos', t), e === 1 ? _('1 efecto') : _('{0} efectos', e)));
+  texto($('lista-pie'), clase === 'preset' ? _('{0} presets, {1} tuyos', (presets?.length ?? 0) + t, t) : e === 1 ? _('1 efecto guardado') : _('{0} efectos guardados', e));
 }
 document.querySelectorAll('[data-clase]').forEach((b) => b.addEventListener('click', () => {
   clase = b.dataset.clase;
   document.querySelectorAll('[data-clase]').forEach((x) => attr(x, 'aria-pressed', x === b));
   if (estado) pintarBiblioteca();
+}));
+document.querySelectorAll('[data-de]').forEach((b) => b.addEventListener('click', () => {
+  soloMios = b.dataset.de === 'mios';
+  document.querySelectorAll('[data-de]').forEach((x) => attr(x, 'aria-pressed', x === b));
+  if (estado) pintarBiblioteca();
+  $('lista').scrollTop = 0;
 }));
 $('buscar').addEventListener('input', () => estado && pintarBiblioteca());
 $('solo-favoritos').addEventListener('click', () => { soloFavoritos = !soloFavoritos; attr($('solo-favoritos'), 'aria-pressed', soloFavoritos); if (estado) pintarBiblioteca(); });
@@ -562,7 +589,22 @@ const saltar = (paso) => () => {
 };
 $('anterior').addEventListener('click', saltar(-1));
 $('siguiente').addEventListener('click', saltar(1));
-$('ir-tonos').addEventListener('click', () => { document.querySelector('[data-clase="tono"]').click(); ir('biblioteca'); });
+
+// Los mismos datos opcionales al crear, guardar y editar un preset propio.
+const DATOS = [['estilo', 'style'], ['artista', 'artist'], ['cancion', 'song'], ['guitarra', 'guitar'], ['comentarios', 'comments']];
+for (const id of ['f-nuevo', 'f-guardar', 'f-item']) {
+  const campo = (nombre, texto, extra) => el('label', {}, `${texto} `, el('input', { name: nombre, autocomplete: 'off', ...extra }));
+  const categoria = campo('estilo', _('Categoría'), { maxLength: 40, placeholder: _('Por ejemplo, Blues o Para practicar') });
+  categoria.lastChild.setAttribute('list', 'categorias');
+  $(id).querySelector('.dialogo-botones').before(el('details', { className: 'mas-datos' }, el('summary', { textContent: _('Más datos (opcional)') }), categoria,
+    el('div', { className: 'dos' }, campo('artista', _('Artista'), { maxLength: 80 }), campo('cancion', _('Canción'), { maxLength: 80 })), campo('guitarra', _('Guitarra o pastilla'), { maxLength: 120 }),
+    el('label', {}, `${_('Notas')} `, el('textarea', { name: 'comentarios', maxLength: 300, rows: 2 }))));
+}
+function ponerDatos(f, notas = {}, abierto = false) {
+  for (const [campo, de] of DATOS) f.elements[campo].value = campo === 'estilo' ? tr(notas[de] ?? '') : notas[de] ?? '';
+  f.querySelector('.mas-datos').open = abierto;
+}
+const leerDatos = (f) => Object.fromEntries(DATOS.map(([campo]) => [campo, campo === 'estilo' ? claveEstilo(f.elements[campo].value) : f.elements[campo].value]));
 
 let editando = null;
 function editar(c, id) {
@@ -571,44 +613,94 @@ function editar(c, id) {
   editando = { clase: c, id, name: t.name };
   texto($('d-item-t'), t.name);
   $('f-item').nombre.value = t.name;
-  $('f-item').cancion.value = t.song ?? '';
-  $('item-cancion').hidden = c !== 'tono';
+  ponerDatos($('f-item'), t, true);
+  $('f-item').querySelector('.mas-datos').hidden = c !== 'tono';
+  $('item-borrar').hidden = false;
   abrir('d-item');
 }
+/** El nombre de lo que suena. Si todavía no está guardado, cambia solo el nombre. */
+function nombrarActual() {
+  if (!estado?.tono) return;
+  if (estado.tono.id) return editar('tono', estado.tono.id);
+  editando = null;
+  texto($('d-item-t'), _('Nombre y datos'));
+  $('f-item').nombre.value = nombreTono();
+  ponerDatos($('f-item'), estado.tono.notas, true);
+  $('f-item').querySelector('.mas-datos').hidden = false;
+  $('item-borrar').hidden = true;
+  abrir('d-item');
+}
+$('ir-tonos').addEventListener('click', nombrarActual);
+$('sonido-nombre').addEventListener('click', nombrarActual);
 $('f-item').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!editando) { if (await pedir('sonido/nombrar', { nombre: e.target.nombre.value, ...leerDatos(e.target) })) $('d-item').close(); return; }
   const { clase: c, id } = editando;
-  if (await pedir('renombrar', { clase: c, id, nombre: e.target.nombre.value, ...(c === 'tono' ? { cancion: e.target.cancion.value } : {}) })) $('d-item').close();
+  if (await pedir('renombrar', { clase: c, id, nombre: e.target.nombre.value, ...(c === 'tono' ? leerDatos(e.target) : {}) })) $('d-item').close();
 });
-$('item-borrar').addEventListener('click', async () => {
-  const { clase: c, id, name } = editando;
+async function borrar({ clase: c, id, name }) {
   const r = await pedir('borrar', { clase: c, id });
   if (!r) return;
-  $('d-item').close();
+  cerrar();
   avisar(_('Borrado: {0}', name), { texto: _('Recuperar'), hacer: () => pedir('recuperar', { clase: c, id, llave: r.llave }) });
+}
+$('item-borrar').addEventListener('click', () => borrar(editando));
+
+// ---- El sonido actual: su menú, y crear uno a mano ----
+$('mas-sonido').addEventListener('click', () => {
+  if (!estado?.tono) return;
+  const { id, preset, modificado } = estado.tono, t = estado.tonos.find((x) => x.id === id);
+  texto($('d-sonido-t'), nombreTono());
+  $('sonido-favorito').hidden = $('sonido-borrar').hidden = !t;
+  $('sonido-volver').hidden = !(t && modificado);
+  $('sonido-origen').hidden = !preset;
+  texto($('sonido-favorito').lastElementChild, t?.favorito ? _('Quitar de favoritos') : _('Marcar como favorito'));
+  abrir('d-sonido');
+});
+$('sonido-copia').addEventListener('click', () => abrirGuardar(null, true));
+$('sonido-favorito').addEventListener('click', () => { const t = estado.tonos.find((x) => x.id === estado.tono.id); cerrar(); if (t) void pedir('favorito', { clase: 'tono', id: t.id, favorito: !t.favorito }); });
+$('sonido-volver').addEventListener('click', () => { cerrar(); void pedir('tono', { id: estado.tono.id, soltar: true }); });
+$('sonido-origen').addEventListener('click', async () => { if (!presets) await traerPresets(); const x = presets?.find((p) => p.id === estado.tono.preset); if (x) verPreset(x); });
+$('sonido-borrar').addEventListener('click', () => { const t = estado.tonos.find((x) => x.id === estado.tono.id); if (t) void borrar({ clase: 'tono', id: t.id, name: t.name }); });
+const crearNuevo = () => { $('f-nuevo').reset(); ponerDatos($('f-nuevo')); abrir('d-nuevo'); $('f-nuevo').nombre.focus(); };
+for (const id of ['nuevo', 'sonido-nuevo']) $(id).addEventListener('click', crearNuevo);
+$('f-nuevo').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!await pedir('sonido/crear', { nombre: e.target.nombre.value, desdeCero: e.target.desde.value === 'cero', ...leerDatos(e.target) })) return;
+  cerrar();
+  ir('equipo');
+  avisar(_('Elige el ampli y los efectos, mueve las perillas y toca Guardar.'));
 });
 
 // ---- Guardar ----
-$('guardar').addEventListener('click', () => {
+/** `sonido`: uno que preparó el asistente en una respuesta. Sin él, se guarda lo que suena ahora. */
+let sonidoGuardar = null;
+function abrirGuardar(sonido = null, copia = false) {
   if (!estado) return;
-  const t = estado.tono, puede = !!t?.id && t.modificado;
+  sonidoGuardar = sonido;
+  const t = estado.tono, puede = !sonido && !copia && !!t?.id && t.modificado;
   $('f-guardar').reset();
+  // Un sonido que todavía no es de la persona ya trae su nombre: guardarlo es un toque más.
+  $('f-guardar').nombre.value = sonido ? tr(sonido.nombre) : !t?.id && t?.nombre !== 'Sin nombre' ? nombreTono() ?? '' : '';
   $('actualizar-caja').hidden = !puede;
+  ponerDatos($('f-guardar'), sonido ? {} : t?.notas);
   if (puede) texto($('actualizar'), _('Guardar los cambios en «{0}»', t.nombre));
   abrir('d-guardar');
-});
-$('actualizar').addEventListener('click', async () => { const r = await pedir('tono/actualizar', { id: estado.tono.id }); if (r) { $('d-guardar').close(); avisar(_('Tono actualizado: {0}', r.nombre)); } });
+}
+$('guardar').addEventListener('click', () => abrirGuardar());
+$('actualizar').addEventListener('click', async () => { const r = await pedir('tono/actualizar', { id: estado.tono.id }); if (r) { $('d-guardar').close(); avisar(_('Preset actualizado: {0}', r.nombre)); } });
 $('f-guardar').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const r = await pedir('guardar', Object.fromEntries(new FormData(e.target)));
-  if (r) { $('d-guardar').close(); avisar(_('Tono guardado: {0}', r.nombre)); }
+  const datos = { nombre: e.target.nombre.value, ...leerDatos(e.target) };
+  const r = await (sonidoGuardar ? pedir('sonido/guardar', { id: sonidoGuardar.id, ...datos }) : pedir('guardar', datos));
+  if (r) { $('d-guardar').close(); avisar(_('Preset guardado: {0}', r.nombre)); }
 });
 let slotGuardar = null;
 function guardarEfecto(slot) {
   if (!estado?.programa) return;
   slotGuardar = slot;
   $('f-guardar-efecto').reset();
-  texto($('d-guardar-efecto-que'), _('Guarda {0} con sus ajustes, para usarlo con cualquier tono.', tipoDe(slot, estado.programa[slot].type).nombre));
+  texto($('d-guardar-efecto-que'), _('Guarda {0} con sus ajustes, para usarlo con cualquier preset.', tipoDe(slot, estado.programa[slot].type).nombre));
   abrir('d-guardar-efecto');
 }
 $('f-guardar-efecto').addEventListener('submit', async (e) => {
@@ -617,9 +709,14 @@ $('f-guardar-efecto').addEventListener('submit', async (e) => {
   if (r) { $('d-guardar-efecto').close(); avisar(_('Efecto guardado: {0}', r.nombre)); }
 });
 
-// ---- Más opciones ----
-$('mas').addEventListener('click', () => abrir('d-mas'));
-$('ver-avisos').addEventListener('click', () => abrir('d-avisos'));
+// ---- Configuración ----
+function verSeccion(cual) {
+  document.querySelectorAll('[data-config]').forEach((b) => (b.dataset.config === cual ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+  for (const s of $('config-cuerpo').children) s.hidden = s.id !== `config-${cual}`;
+  $('config-cuerpo').scrollTop = 0;
+}
+document.querySelectorAll('[data-config]').forEach((b) => b.addEventListener('click', () => verSeccion(b.dataset.config)));
+async function abrirConfig() { verSeccion(await cargarIA() ? 'ia' : 'avisos'); abrir('d-config'); }
 $('traer').addEventListener('click', async () => {
   $('traer').disabled = true;
   const r = await pedir('ampli/traer', {});
@@ -656,7 +753,7 @@ const interruptoresAviso = new Map([
   ['activar', _('Activar cambios'), _('pregunta al abrir la app y al reconectar')],
   ['guardar', _('Cambios sin guardar'), _('pregunta antes de cambiar a otro sonido')],
   ['sueltos', _('Controles y efectos sueltos'), _('cuando uno puede sonar más fuerte')],
-  ['tonos', _('Tonos completos y tipo de ampli'), _('cada vez que cargas uno')],
+  ['tonos', _('Presets y tipo de ampli'), _('cada vez que cargas uno')],
   ['ia', _('Propuestas del asistente'), _('espera tu permiso si puede sonar más fuerte')],
 ].map(([k, nombre, explica]) => {
   const b = el('button', { type: 'button', className: 'llave' }, el('i'), el('span', {}, el('b', { textContent: nombre }), el('small', { textContent: explica })));
@@ -694,6 +791,27 @@ function pintarMensaje(m) {
   document.querySelector(`[data-f="${m.id}"]`)?.remove();
   if (m.fuentes?.length) { const d = fuentesDe(m.fuentes); d.dataset.f = m.id; p.after(d); }
 }
+/** Debajo de cada respuesta que preparó un sonido: guardarlo o ponerlo, aunque ya suene otro. */
+function filaSonido(s) {
+  const poner = el('button', { type: 'button', className: 'boton', textContent: _('Ponerlo') });
+  poner.addEventListener('click', () => pedir('sonido/poner', { id: s.id }));
+  const guardar = el('button', { type: 'button', className: 'boton', textContent: _('Guardar') });
+  guardar.addEventListener('click', () => abrirGuardar(s));
+  const d = el('div', { className: 'sonido-ia' }, el('span', {}, el('b', { textContent: tr(s.nombre) }), el('small', { textContent: s.guardado ? _('Guardado en tus presets') : _('Sin guardar en el PC') })), ...(s.puesto ? [] : [poner]), ...(s.guardado ? [] : [guardar]));
+  d.dataset.s = s.id;
+  return d;
+}
+function pintarSonidos() {
+  const caja = $('mensajes'), clave = JSON.stringify([estado.sonidosIA, estado.ia.mensajes.map((m) => [m.id, m.estado])]);
+  if (caja.dataset.sonidos === clave) return false;
+  caja.dataset.sonidos = clave;
+  caja.querySelectorAll('[data-s]').forEach((x) => x.remove());
+  for (const s of estado.sonidosIA) {
+    const m = estado.ia.mensajes.find((x) => x.id === s.id);
+    if (m && m.estado !== 'escribiendo') (caja.querySelector(`[data-f="${s.id}"]`) ?? caja.querySelector(`[data-m="${s.id}"]`))?.after(filaSonido(s));
+  }
+  return true;
+}
 const alFinal = () => { $('charla').scrollTop = $('charla').scrollHeight; };
 /** Sigue lo nuevo, salvo que la persona haya subido a leer. */
 const siguiendo = () => $('charla').scrollHeight - $('charla').scrollTop - $('charla').clientHeight < 60;
@@ -728,14 +846,18 @@ function pintarAsistente() {
   const sigue = siguiendo();
   const caja = $('mensajes');
   const ids = new Set(ia.mensajes.map((m) => m.id));
-  for (const p of [...caja.children]) if (!ids.has(p.dataset.m ?? p.dataset.f)) p.remove();
+  for (const p of [...caja.children]) if (!ids.has(p.dataset.m ?? p.dataset.f ?? p.dataset.s)) p.remove();
   const clave = JSON.stringify(ia.mensajes);
   if (caja.dataset.clave !== clave) { caja.dataset.clave = clave; ia.mensajes.forEach(pintarMensaje); if (sigue) alFinal(); }
+  if (pintarSonidos() && sigue) alFinal();
   $('ia-inicio').hidden = ia.mensajes.length > 0;
   for (const x of $('sugerencias').children) x.disabled = !ia.disponible;
   $('ia-problema').hidden = ia.disponible;
   $('ia-sin-web').hidden = ia.web;
   texto($('ia-cual'), _('Usa {0}', ia.nombre));
+  texto($('ia-ahora'), _('Ahora usa {0}', ia.nombre));
+  texto($('ia-ahora-detalle'), ia.disponible ? _('Listo para responder') : tr(ia.motivo ?? ''));
+  $('ia-ahora').closest('.config-ahora').classList.toggle('ok', ia.disponible);
   texto($('ia-problema').firstElementChild, tr(ia.motivo ?? ''));
   const trabaja = ia.ocupado || ia.investigando.length > 0;
   $('ia-enviar').disabled = !ia.disponible;
@@ -784,6 +906,7 @@ const fIA = $('f-ia').elements;
 const MODELOS = { sonnet: _('Sonnet, el normal'), opus: _('Opus, más capaz y gasta más'), haiku: _('Haiku, más rápido y gasta menos') };
 let ia = null;
 const servicioIA = () => ia.servicios.find((s) => s.id === fIA.servicio.value);
+const nombreIA = (s) => (s.id === 'otro' ? _('Otro servicio') : s.nombre);
 const datosIA = () => ({ servicio: fIA.servicio.value, url: fIA.url.value, clave: fIA.clave.value, conClave: fIA.conClave.checked, modelo: (fIA.servicio.value === 'claude-code' ? fIA.modeloClaude : fIA.servicio.value === 'antigravity' ? fIA.modeloAgy : fIA.modelo).value });
 function resultadoIA(mensaje, bien) {
   $('ia-prueba').hidden = !mensaje;
@@ -794,11 +917,15 @@ function pintarServicio() {
   const s = servicioIA(), programa = s.formato === 'programa';
   $('ia-programa').hidden = !programa;
   $('ia-api').hidden = programa;
+  texto($('ia-detalle-t'), nombreIA(s));
+  texto($('ia-usar'), s.id === ia.servicio ? _('Guardar estos ajustes') : _('Usar {0}', nombreIA(s)));
   const oficial = ia.programas[s.id], claude = s.id === 'claude-code';
   if (oficial) {
     texto($('ia-que'), claude ? _('Usa el programa oficial de Anthropic instalado en este PC, con tu cuenta de Claude. Gasta de los límites de tu plan. Tiene búsqueda en internet.')
       : _('Usa el programa oficial de Google instalado en este PC, con tu cuenta de Google. Gasta de los límites de tu plan, y puede gastar más rápido que en el propio programa. Tiene búsqueda en internet, pero no abre las páginas.'));
     $('ia-instalar').hidden = oficial.instalado;
+    texto($('ia-instalado'), oficial.instalado ? _('Ya está instalado en este PC') : _('Instala el programa'));
+    $('ia-instalado').classList.toggle('hecho', oficial.instalado);
     $('ia-instalar-si').hidden = !ia.puedeInstalar;
     texto($('ia-orden'), oficial.orden);
     texto($('ia-entrar'), oficial.entrar);
@@ -823,10 +950,19 @@ function pintarServicio() {
     s.formato === 'chat' ? _('No tiene búsqueda en internet en esta app.') : _('Tiene búsqueda en internet, que el servicio cobra aparte.')].join(' '));
   resultadoIA('');
 }
-async function abrirIA() {
+/** Una tarjeta por servicio, agrupadas por cómo se paga. */
+function tarjetasIA() {
+  const grupos = [[_('Con tu cuenta'), _('gasta de tu plan, sin API key'), (s) => s.formato === 'programa'], [_('Con API key'), _('se paga por uso en cada servicio'), (s) => s.formato !== 'programa' && !s.local && s.id !== 'otro'], [_('En este PC o en otro servicio'), _('para quien ya tiene uno funcionando'), (s) => s.local || s.id === 'otro']];
+  const marca = (s) => (s.id === ia.servicio ? _('En uso') : ia.programas[s.id] ? (ia.programas[s.id].instalado ? _('Instalado') : _('Sin instalar')) : s.tieneClave ? _('Clave guardada') : '');
+  $('ia-servicios').replaceChildren(...grupos.map(([nombre, explica, es]) => el('div', {}, el('h4', {}, nombre, el('small', { textContent: explica })), el('div', { className: 'ia-tarjetas' }, ...ia.servicios.filter(es).map((s) => {
+    const m = marca(s), l = el('label', { className: s.id === ia.servicio ? 'en-uso' : '' }, el('input', { type: 'radio', name: 'servicio', value: s.id }), el('span', {}, el('b', { textContent: nombreIA(s) }), ...(m ? [el('small', { textContent: m })] : [])));
+    return l;
+  })))));
+}
+async function cargarIA() {
   ia = await pedir('ia/config');
-  if (!ia) return;
-  fIA.servicio.replaceChildren(...ia.servicios.map((s) => el('option', { value: s.id, textContent: s.id === 'otro' ? _('Otro servicio') : s.formato === 'programa' ? _('{0}, con tu cuenta', s.nombre) : s.local ? _('{0}, en este PC', s.nombre) : _('{0}, con API key', s.nombre) })));
+  if (!ia) return false;
+  tarjetasIA();
   fIA.servicio.value = ia.servicio;
   const claude = ia.servicios.find((s) => s.id === 'claude-code');
   fIA.modeloClaude.replaceChildren(...[...new Set([...ia.modelosClaude, claude.modelo])].map((m) => el('option', { value: m, textContent: MODELOS[m] ?? m })));
@@ -835,17 +971,17 @@ async function abrirIA() {
   $('ia-solo-pc').hidden = ia.editable;
   $('f-ia').hidden = !ia.editable;
   pintarServicio();
-  abrir('d-ia');
+  return true;
 }
 /** Mientras espera, los botones no se pueden repetir. */
 async function esperandoIA(mensaje, hacer) {
-  const botones = [...$('f-ia').querySelectorAll('button, select')];
+  const botones = [...$('f-ia').querySelectorAll('button, select, input[type="radio"]')];
   botones.forEach((b) => { b.disabled = true; });
   resultadoIA(mensaje);
   try { return await hacer(); } finally { botones.forEach((b) => { b.disabled = false; }); if ($('ia-prueba').textContent === mensaje) resultadoIA(''); }
 }
-for (const id of ['ver-ia', 'ia-cual', 'ia-configurar']) $(id).addEventListener('click', abrirIA);
-fIA.servicio.addEventListener('change', pintarServicio);
+for (const id of ['mas', 'ia-cual', 'ia-configurar']) $(id).addEventListener('click', abrirConfig);
+$('ia-servicios').addEventListener('change', () => { pintarServicio(); $('ia-detalle').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
 $('ia-probar').addEventListener('click', () => esperandoIA(_('Probando…'), async () => {
   const r = await pedir('ia/probar', datosIA());
   if (!r) return;
@@ -871,10 +1007,13 @@ $('ia-olvidar').addEventListener('click', async () => {
 $('ia-instalar-si').addEventListener('click', () => esperandoIA(_('Instalando {0}. Puede tardar unos minutos…', servicioIA().nombre), async () => {
   if (!await pedir('ia/instalar', { confirmado: true, servicio: fIA.servicio.value })) return;
   ia.programas[fIA.servicio.value].instalado = true;
-  $('ia-instalar').hidden = true;
+  const cual = fIA.servicio.value;
+  tarjetasIA();
+  fIA.servicio.value = cual;
+  pintarServicio();
   resultadoIA(_('{0} quedó instalado. Falta entrar con tu cuenta, si no lo has hecho.', servicioIA().nombre));
 }));
-$('d-ia').addEventListener('close', () => { fIA.clave.value = ''; });
+$('d-config').addEventListener('close', () => { fIA.clave.value = ''; });
 
 // ---- Página ----
 function ir(vista) {
@@ -889,7 +1028,7 @@ visualViewport?.addEventListener('resize', alto);
 
 // Deshacer va en la cabecera del PC, y en el teléfono junto a lo último que cambió.
 const enPC = matchMedia('(min-width: 1240px)');
-const ubicar = () => (enPC.matches ? $('guardar').before($('deshacer')) : $('ultimo').after($('deshacer')));
+const ubicar = () => (enPC.matches ? $('mas').before($('deshacer')) : $('ultimo').after($('deshacer')));
 enPC.addEventListener('change', ubicar);
 ubicar();
 
@@ -897,10 +1036,11 @@ ubicar();
 const nombreTono = () => (['Sin nombre', 'Copia anterior'].includes(estado.tono?.nombre) ? tr(estado.tono.nombre) : estado.tono?.nombre);
 function pintar() {
   const c = estado.conexion, real = c.modo === 'ampli';
-  texto($('tono'), nombreTono() ?? _('Sin tono'));
-  texto($('modificado'), estado.tono?.modificado ? _('Con cambios sin guardar') : _('Tono guardado'));
+  texto($('tono'), nombreTono() ?? _('Sin preset'));
+  texto($('modificado'), estado.tono?.modificado ? _('Con cambios sin guardar') : _('Guardado en este PC'));
   if (estado.tono && !estado.tono.id && !estado.tono.modificado) texto($('modificado'), estado.tono.preset ? _('Preset de la app') : _('Sin guardar en el PC'));
   $('ir-tonos').classList.toggle('modificado', !!estado.tono && (estado.tono.modificado || !(estado.tono.id || estado.tono.preset)));
+  $('guardar').classList.toggle('pendiente', $('ir-tonos').classList.contains('modificado'));
   $('conexion').classList.toggle('real', real);
   $('conexion').classList.toggle('ok', c.ok);
   texto($('insignia'), !c.ok ? _('SIN CONEXIÓN') : real ? _('AMPLI REAL') : _('SIMULADOR'));
@@ -914,12 +1054,14 @@ function armarIdiomas() {
   $('cambiar-idioma').firstChild.src = `/idiomas/${idioma}.svg`;
   // Se pregunta en todos los idiomas a la vez: todavía no se sabe cuál entiende.
   texto($('d-idioma-t'), opciones.idiomas.map((x) => x.pregunta).join(' · '));
-  $('lista-idiomas').replaceChildren(...opciones.idiomas.map(({ id, nombre }) => {
+  const fichas = () => opciones.idiomas.map(({ id, nombre }) => {
     const b = el('button', { type: 'button', className: 'ficha', lang: id }, el('img', { src: `/idiomas/${id}.svg`, alt: '', width: 48, height: 32 }), el('b', { textContent: nombre }));
     b.setAttribute('aria-pressed', id === idioma);
     b.addEventListener('click', async () => { if (await pedir('idioma', { idioma: id })) { cerrar(); seguirIdioma(id); } });
     return b;
-  }));
+  });
+  $('lista-idiomas').replaceChildren(...fichas());
+  $('config-idiomas').replaceChildren(...fichas());
 }
 function seguirIdioma(elegido) {
   if (!elegido || elegido === idioma) return;

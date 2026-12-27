@@ -6,7 +6,7 @@ import { Amp, type LiveState } from '../amp.js';
 import { completeProgram, decodeProgram, encodeProgram, type PartialProgram, type Program } from '../program.js';
 import { changeFor, louderSettings, Service } from '../service.js';
 import { AMP_FIELDS, PEDALS, PEDAL_SLOTS, SLOTS, type FieldSpec, type PedalSlot, type Value } from '../spec.js';
-import { toHex, toneBytes, type Effect, type Store, type Tone } from '../store.js';
+import { toHex, toneBytes, type Effect, type Store, type Tone, type ToneNotes } from '../store.js';
 import type { Transport } from '../transport.js';
 import { Avisos, type NombreAviso } from './avisos.js';
 import { Cola } from './cola.js';
@@ -15,6 +15,7 @@ import { Idioma } from './idioma.js';
 import { Favoritos, type Clase } from './favoritos.js';
 import { diferencias, nombreDe, textoValor, type Cambio } from './etiquetas.js';
 import { Guardia, LecturaVieja, type Registro } from './guardia.js';
+import { SonidosIA, type SonidoIA } from './sonidos-ia.js';
 import { PASO, PASO_TOPE, Volumen } from './volumen.js';
 
 /** Error con un mensaje pensado para la persona. */
@@ -23,7 +24,7 @@ export class Aviso extends Error {}
 export class PideConfirmar extends Error {
   constructor(readonly motivos: string[], /** El aviso que se puede apagar. */ readonly aviso: NombreAviso) { super('Puede sonar más fuerte. Confirma antes de seguir.'); }
 }
-/** Hay algo sin guardar y el cambio pedido lo reemplaza. `tono`: el tono propio que se puede actualizar. `nuevo`: un sonido creado por la IA que nunca se guardó. */
+/** Hay algo sin guardar y el cambio pedido lo reemplaza. `tono`: el tono propio que se puede actualizar. `nuevo`: un sonido creado por la IA o a mano que nunca se guardó. */
 export class PideGuardar extends Error {
   constructor(readonly nombre: string, readonly tono: string | null, readonly nuevo: boolean) { super('Hay cambios sin guardar. Guárdalos o confirma que quieres seguir sin ellos.'); }
 }
@@ -41,8 +42,13 @@ export interface TurnoIA { id: string; sinPersona: boolean }
 interface PropuestaInterna extends Propuesta { turno: string; parche: PartialProgram; tono: TonoIA | null }
 /** El sonido que propone la IA. `id` vacío: no es un tono guardado. */
 interface TonoIA { id: string; name: string; preset?: string }
-/** `nuevo`: lo creó la IA y no está guardado en ninguna parte. */
-interface TonoActual { id: string | null; name: string; program: Program; preset?: string; nuevo?: boolean }
+/** `nuevo`: lo creó la IA o la persona, y no está guardado en ninguna parte. */
+interface TonoActual { id: string | null; name: string; program: Program; preset?: string; nuevo?: boolean; notas?: ToneNotes }
+/** Datos opcionales de un preset propio, como llegan de la página o de la IA. */
+export interface Detalles { cancion?: string; artista?: string; estilo?: string; guitarra?: string; comentarios?: string }
+const notasDe = (d: Detalles): ToneNotes => Object.fromEntries(([['cancion', 'song', 80], ['artista', 'artist', 80], ['estilo', 'style', 40], ['guitarra', 'guitar', 120], ['comentarios', 'comments', 300]] as const)
+  .flatMap(([de, a, largo]) => (d[de] === undefined ? [] : [[a, d[de].trim().slice(0, largo)]])));
+const SIN_NOTAS = { song: '', guitar: '', comments: '' };
 const deIA = (t: TonoIA, program: Program): TonoActual => ({ id: t.id || null, name: t.name, program, ...(t.preset ? { preset: t.preset } : {}), ...(t.id || t.preset ? {} : { nuevo: true }) });
 interface Objetivo { valor: number; quien: Quien; clave: string; titulo: string }
 export interface ResultadoIA { aplicado: boolean; esperandoPersona: boolean; cambios: string[]; nota?: string }
@@ -105,8 +111,8 @@ const sinVolumen = (p: PartialProgram): PartialProgram => {
   const { volume: _v, ...amp } = p.amp ?? {};
   return { ...p, amp };
 };
-const resumen = ({ id, name, song, comments, program }: Tone) => ({
-  id, name, song, comments, modelo: program.amp.model as string,
+const resumen = ({ id, name, song, artist = '', style = '', guitar, comments, program }: Tone) => ({
+  id, name, song, artist, style, guitar, comments, modelo: program.amp.model as string,
   efectos: Object.fromEntries(PEDAL_SLOTS.map((s) => [s, program[s].enabled ? program[s].type : null])) as Record<PedalSlot, string | null>,
 });
 /** Nombre de archivo a partir de un nombre escrito por la persona. */
@@ -117,6 +123,11 @@ const idDe = (nombre: string, hay: Set<string>, base = 'tono'): string => {
   return id;
 };
 const conNombre = (v: string, que: string): string => { const n = v.trim().slice(0, 60); if (!n) throw new Aviso(`Ponle un nombre al ${que}.`); return n; };
+/** Punto de partida para crear a mano: ampli limpio, ajustes al medio y nada encendido. No trae volumen. */
+const DESDE_CERO: PartialProgram = {
+  amp: { model: 'ORIGINAL_CL', noiseReduction: 3, gain: 3, treble: 5, middle: 5, bass: 5, presence: 2, resonance: 5, brightCap: false, lowCut: false, midBoost: false, tubeBias: 'OFF', ampClass: 'A' },
+  ...Object.fromEntries(PEDAL_SLOTS.map((s) => { const t = PEDALS[s].types[0]!; return [s, { type: t.id, enabled: false, params: Object.fromEntries(Object.entries(t.params).map(([k, f]) => [k, k === 'mix' && s === 'reverb' ? 3 : f.default])) }]; })),
+};
 const publica = ({ id, quien, titulo, cambios, cuando, deshecho, masFuerte }: EntradaInterna): Entrada => ({ id, quien, titulo, cambios, cuando, deshecho, masFuerte });
 
 export class Estudio extends EventEmitter {
@@ -141,6 +152,9 @@ export class Estudio extends EventEmitter {
   private tonos: ReturnType<typeof resumen>[] = [];
   private efectos: Effect[] = [];
   private readonly favoritos: Favoritos;
+  private readonly sonidosIA: SonidosIA;
+  /** Sonido del asistente -> tono de la biblioteca que es igual. */
+  private guardados = new Map<string, { id: string; name: string }>();
   private vigia: NodeJS.Timeout | undefined;
 
   constructor(readonly store: Store, abrir: () => Transport, private readonly ritmoMs = 60, private readonly opciones: OpcionesEstudio = {}) {
@@ -152,6 +166,7 @@ export class Estudio extends EventEmitter {
     this.guardia.soloLectura = this.soloLectura = opciones.real === true;
     this.avisos = opciones.avisos ?? new Avisos();
     this.favoritos = new Favoritos(path.join(store.dataDir, 'favoritos.json'));
+    this.sonidosIA = new SonidosIA(path.join(store.dataDir, 'sonidos-ia.json'));
     this.guardia.bloqueado = () => this.volumen.bloqueado;
     this.guardia.alVolumen = (v) => { if (this.vivo) { this.vivo.volumen = v; this.vivo.program.amp.volume = v; this.avisar(); } };
     this.guardia.puedeSubir = (v) => !this.volumen.bloqueado && this.volumen.tope !== null && v <= this.volumen.tope;
@@ -207,12 +222,15 @@ export class Estudio extends EventEmitter {
     return {
       conexion: { modo: this.opciones.real ? 'ampli' as const : 'simulador' as const, ok: !!v && !this.error, error: this.error, soloLectura: this.soloLectura, motivo: this.motivo, programa: v?.mode ?? null },
       programa: v?.program ?? null, objetivos: pendientes,
-      tono: this.tono && v ? { id: this.tono.id, preset: this.tono.preset ?? null, nombre: this.tono.name, modificado: diferencias(this.tono.program, v.program).length > 0 } : null,
+      tono: this.tono && v ? { id: this.tono.id, preset: this.tono.preset ?? null, nombre: this.tono.name, notas: this.notasActuales(), modificado: diferencias(this.tono.program, v.program).length > 0 } : null,
       volumen: { actual: v?.volumen ?? null, tope: this.volumen.tope, paso: PASO, pasoTope: PASO_TOPE, subiendo: this.volumen.subiendo, bloqueado: this.volumen.bloqueado },
       historial: this.historial.slice(-12).reverse().map(publica),
       puedeDeshacer: this.historial.some((e) => !e.deshecho),
       propuestas: this.propuestas.filter((p) => p.estado === 'pendiente').map(({ id, titulo, cambios, motivos, estado }): Propuesta => ({ id, titulo, cambios, motivos, estado })),
+      sonidosIA: this.sonidosIA.todos().filter((x) => !this.propuestas.some((p) => p.turno === x.id && p.estado === 'pendiente'))
+        .map((x) => ({ id: x.id, nombre: x.nombre, guardado: this.guardados.get(x.id)?.name ?? null, puesto: !!v && !diferencias(x.program, v.program).length })),
       tonos: this.tonos.map((t) => ({ ...t, favorito: this.favoritos.tiene('tono', t.id) })),
+      presetsFavoritos: this.favoritos.lista('preset'),
       efectos: this.efectos.map((x) => ({ id: x.id, name: x.name, slot: x.slot, type: x.type, favorito: this.favoritos.tiene('efecto', x.id), puesto: !!v && this.esElMismo(x, v.program) })),
       avisos: this.avisos.todos(),
       idioma: this.idioma.elegido,
@@ -281,7 +299,7 @@ export class Estudio extends EventEmitter {
     await this.enviar(async () => {
       const tono = this.store.getTone(id);
       const r = await this.poner(toneBytes(tono), 'antes-de-probar');
-      this.anotar('persona', `tono «${tono.name}»`, r.snapshotId, r.program, `tono-${randomUUID()}`);
+      this.anotar('persona', `preset «${tono.name}»`, r.snapshotId, r.program, `tono-${randomUUID()}`);
       this.fijarPrograma(r.program);
       this.tono = { id, name: tono.name, program: r.program };
       this.movidos.clear();
@@ -322,18 +340,50 @@ export class Estudio extends EventEmitter {
     this.avisar();
   }
 
+  /** Un sonido propio, hecho a mano. Queda sin guardar hasta que la persona lo guarde. Sin `desdeCero`, parte de lo que suena y no toca el ampli. */
+  async crearSonido(nombre: string, desdeCero: boolean, detalles: Detalles = {}, confirmado = false, soltar = false): Promise<void> {
+    const name = conNombre(nombre, 'sonido');
+    if (desdeCero) {
+      this.escribible();
+      const p = this.listo().program;
+      this.cuidar(soltar);
+      this.confirmar(confirmado, motivosDe(p, completeProgram(DESDE_CERO, p)), 'tonos', true);
+      this.objetivos.clear();
+    }
+    await this.cola.hacer(async () => {
+      if (desdeCero) await this.vigilado(this.aplicar(DESDE_CERO, 'persona', `sonido «${name}»`));
+      this.tono = { id: null, name, program: this.listo().program, nuevo: true, notas: notasDe(detalles) };
+      this.movidos.clear();
+    });
+    this.avisar();
+  }
+  /** Cambia el nombre de lo que suena cuando todavía no es un tono guardado. */
+  nombrarActual(nombre: string, detalles: Detalles = {}): void {
+    if (!this.tono || this.tono.id) throw new Aviso('Ese sonido ya está guardado. Cambia su nombre en la biblioteca.');
+    this.tono = { id: null, name: conNombre(nombre, 'sonido'), program: this.tono.program, nuevo: true, notas: { ...this.notasActuales(), ...notasDe(detalles) } };
+    this.avisar();
+  }
+
   /** Guarda el sonido actual con un nombre nuevo. Nunca reemplaza otro tono. */
-  async guardarTono(meta: { nombre: string; cancion?: string; comentarios?: string }): Promise<{ id: string; nombre: string }> {
-    const nombre = conNombre(meta.nombre, 'tono');
+  async guardarTono(meta: { nombre: string } & Detalles): Promise<{ id: string; nombre: string }> {
+    const nombre = conNombre(meta.nombre, 'preset');
     let id = '';
     await this.cola.hacer(async () => {
       id = idDe(nombre, new Set(this.store.listTones().map((t) => t.id)));
-      await this.service.saveTone({ id, name: nombre, song: (meta.cancion ?? '').trim().slice(0, 80), guitar: '', comments: (meta.comentarios ?? '').trim().slice(0, 300) }, { live: true });
+      await this.service.saveTone({ ...SIN_NOTAS, ...this.notasActuales(), ...notasDe(meta), id, name: nombre }, { live: true });
       this.tono = { id, name: nombre, program: this.listo().program };
       this.recargarTonos();
     });
     this.avisar();
     return { id, nombre };
+  }
+
+  /** Lo que ya se sabe del sonido actual. Una copia lo hereda, salvo lo que la persona cambie. */
+  private notasActuales(): ToneNotes {
+    const t = this.tono, x = t?.preset ? this.presets.find((p) => p.id === t.preset) : undefined, propio = t?.id ? this.tonos.find((p) => p.id === t.id) : undefined;
+    if (x) return { artist: x.artista, song: x.cancion, style: x.estilo, guitar: x.guitarra, comments: x.descripcion };
+    if (propio) return { artist: propio.artist, song: propio.song, style: propio.style, guitar: propio.guitar, comments: propio.comments };
+    return t?.notas ?? {};
   }
 
   /** Pone el sonido actual en un tono que ya existe. La versión anterior queda en la papelera. */
@@ -406,10 +456,48 @@ export class Estudio extends EventEmitter {
   guardarPreset(id: string): { id: string; nombre: string } {
     const x = this.preset(id), p = this.listo().program;
     const nuevo = idDe(x.nombre, new Set(this.store.listTones().map((t) => t.id)));
-    this.store.saveTone({ id: nuevo, name: x.nombre, song: [x.artista, x.cancion].filter(Boolean).join(', ').slice(0, 80), guitar: x.guitarra, comments: x.descripcion }, encodeProgram(completeProgram(sinVolumen(x.program), p)));
+    this.store.saveTone({ id: nuevo, name: x.nombre, song: x.cancion, artist: x.artista, style: x.estilo, guitar: x.guitarra, comments: x.descripcion }, encodeProgram(completeProgram(sinVolumen(x.program), p)));
     this.recargarTonos();
     this.avisar();
     return { id: nuevo, nombre: x.nombre };
+  }
+  // Lo que preparó el asistente en cada respuesta, aunque ya suene otra cosa.
+  private sonidoIA(id: string): SonidoIA {
+    const x = this.sonidosIA.buscar(id);
+    if (!x) throw new Aviso('Ese sonido ya no está disponible.');
+    return x;
+  }
+  private recordarSonidoIA(turno: string, nombre: string, program: Program): void {
+    this.sonidosIA.poner({ id: turno, nombre: nombre.slice(0, 60), program });
+    this.compararSonidosIA();
+  }
+  private compararSonidosIA(): void {
+    const hay = this.sonidosIA.todos().length ? this.store.listTones() : [];
+    this.guardados = new Map(this.sonidosIA.todos().flatMap((x) => { const t = hay.find((y) => !diferencias(y.program, x.program).length); return t ? [[x.id, { id: t.id, name: t.name }] as const] : []; }));
+  }
+  /** Lo guarda sin ponerlo en el ampli. El volumen que guarda es el de ahora; cargarlo no lo usa. */
+  guardarSonidoIA(id: string, nombre: string, detalles: Detalles = {}): { id: string; nombre: string } {
+    const x = this.sonidoIA(id), n = conNombre(nombre, 'preset'), p = this.listo().program;
+    const nuevo = idDe(n, new Set(this.store.listTones().map((t) => t.id)));
+    this.store.saveTone({ ...SIN_NOTAS, ...notasDe(detalles), id: nuevo, name: n }, encodeProgram(completeProgram(sinVolumen(x.program), p)));
+    if (!this.objetivos.size && !diferencias(x.program, p).length) this.tono = { id: nuevo, name: n, program: p };
+    this.recargarTonos();
+    this.avisar();
+    return { id: nuevo, nombre: n };
+  }
+  async ponerSonidoIA(id: string, confirmado = false, soltar = false): Promise<void> {
+    this.escribible();
+    const x = this.sonidoIA(id), parche = sinVolumen(x.program), p = this.listo().program;
+    this.cuidar(soltar);
+    this.confirmar(confirmado, motivosDe(p, completeProgram(parche, p)), 'tonos', true);
+    this.objetivos.clear();
+    await this.enviar(async () => {
+      await this.aplicar(parche, 'persona', `sonido «${x.nombre}»`);
+      const t = this.guardados.get(id);
+      this.tono = deIA({ id: t?.id ?? '', name: t?.name ?? x.nombre }, this.listo().program);
+      this.movidos.clear();
+    });
+    this.avisar();
   }
   buscarPresets(q: string) {
     const limpio = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -422,14 +510,14 @@ export class Estudio extends EventEmitter {
   }
 
   // Orden de la biblioteca: solo la persona.
-  marcarFavorito(clase: Clase, id: string, si: boolean): void {
-    if (clase === 'tono') this.store.getTone(id); else this.store.getEffect(id);
+  marcarFavorito(clase: Clase | 'preset', id: string, si: boolean): void {
+    if (clase === 'preset') this.preset(id); else if (clase === 'tono') this.store.getTone(id); else this.store.getEffect(id);
     this.favoritos.poner(clase, id, si);
     this.avisar();
   }
-  renombrar(clase: Clase, id: string, nombre: string, cancion?: string): void {
-    const n = conNombre(nombre, clase);
-    this.store.rename(clase === 'tono' ? 'tone' : 'effect', id, n, cancion?.trim().slice(0, 80));
+  renombrar(clase: Clase, id: string, nombre: string, detalles: Detalles = {}): void {
+    const n = conNombre(nombre, clase === 'tono' ? 'preset' : clase);
+    this.store.rename(clase === 'tono' ? 'tone' : 'effect', id, n, notasDe(detalles));
     if (clase === 'tono' && this.tono?.id === id) this.tono = { ...this.tono, name: n };
     this.recargarTonos();
     this.avisar();
@@ -482,9 +570,10 @@ export class Estudio extends EventEmitter {
     try {
       await this.enviar(async () => {
         const ahora = this.listo().program;
-        const meta = completeProgram(prop.parche, ahora);
+        const meta = decodeProgram(encodeProgram(completeProgram(prop.parche, ahora)));
         const cambios = diferencias(ahora, meta);
         const clave = `propuesta-${id}`;
+        this.recordarSonidoIA(prop.turno, prop.tono?.name ?? this.tono?.name ?? prop.titulo, meta);
         if (!prop.tono && cambios.every((c) => typeof c.a === 'number')) {
           for (const c of cambios) this.objetivos.set(c.ruta, { valor: c.a as number, quien: 'ia', clave, titulo: prop.titulo });
           void this.bombear();
@@ -526,6 +615,7 @@ export class Estudio extends EventEmitter {
       const notas = [...(traeVolumen ? ['El volumen no se tocó: solo lo mueve la persona.'] : []), ...(pierde ? [`«${this.tono!.name}» tiene algo sin guardar. Al tocar Probar, la app le preguntará a la persona si quiere guardarlos.`] : [])];
       const nota = notas.length ? { nota: notas.join(' ') } : {};
       if (!cambios.length) return { aplicado: false, esperandoPersona: false, cambios: [], nota: `El sonido ya está así.${traeVolumen ? ` ${notas[0]}` : ''}` };
+      this.recordarSonidoIA(turno.id, (tono ?? abierta?.tono ?? this.tono)?.name ?? titulo, meta);
       if (abierta || motivos.length || pierde || turno.sinPersona) {
         const datos = { titulo: titulo.slice(0, 80), cambios, motivos: motivos.map(nombreDe), parche: total, tono: tono ?? abierta?.tono ?? null };
         if (abierta) Object.assign(abierta, datos);
@@ -550,7 +640,7 @@ export class Estudio extends EventEmitter {
 
   iaCargarTono(turno: TurnoIA, id: string): Promise<ResultadoIA> {
     const t = this.store.getTone(id);
-    return this.iaCambiar(turno, t.program, `Tono «${t.name}»`, { id, name: t.name });
+    return this.iaCambiar(turno, t.program, `Preset «${t.name}»`, { id, name: t.name });
   }
 
   async iaDeshacer(turno: TurnoIA): Promise<ResultadoIA> {
@@ -558,6 +648,7 @@ export class Estudio extends EventEmitter {
     const antes = this.listo().program;
     if (turno.sinPersona || puedeSonarMasFuerte(antes, e.antes).length) return this.iaCambiar(turno, e.antes, `Deshacer: ${e.titulo}`.slice(0, 80), e.tonoAntes ? { id: e.tonoAntes.id ?? '', name: e.tonoAntes.name } : null);
     await this.deshacer(true);
+    this.sonidosIA.quitar(turno.id);
     return { aplicado: true, esperandoPersona: false, cambios: diferencias(antes, this.listo().program).map((c) => c.texto) };
   }
 
@@ -662,7 +753,7 @@ export class Estudio extends EventEmitter {
     if (!e) throw new Aviso('No hay nada que deshacer.');
     return e;
   }
-  private recargarTonos(): void { this.tonos = this.store.listTones().map(resumen); this.efectos = this.store.listEffects(); }
+  private recargarTonos(): void { this.tonos = this.store.listTones().map(resumen); this.efectos = this.store.listEffects(); this.compararSonidosIA(); }
   private async conAmp<T>(trabajo: (amp: Amp) => Promise<T>): Promise<T> {
     const amp = new Amp(this.guardia.abrir('sonido'), { few: POCOS });
     try { return await trabajo(amp); } finally { amp.close(); }

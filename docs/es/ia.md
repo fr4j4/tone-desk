@@ -15,7 +15,7 @@
 
 ## Elegir la IA
 
-Abre «Más opciones → Qué IA usa el asistente», o toca el nombre de la IA bajo el título del asistente. Solo se puede en el PC: la conexión del teléfono no va cifrada, así que ahí se ve cuál se usa, pero no se cambia.
+Abre «Configuración» (el engranaje) → «Asistente», o toca el nombre de la IA bajo el título del asistente. Solo se puede en el PC: la conexión del teléfono no va cifrada, así que ahí se ve cuál se usa, pero no se cambia.
 
 | Servicio | Necesita | Búsqueda en internet | Comprobado |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Abre «Más opciones → Qué IA usa el asistente», o toca el nombre de la IA b
 Completa la dirección (endpoint), la API key y el modelo. En los servicios conocidos, la dirección y un modelo ya vienen puestos. **Probar la conexión** muestra los modelos del servicio y revisa que el elegido sepa usar herramientas, sin tocar el ampli. Esa prueba es un pedido real, así que puede costar una cantidad muy pequeña.
 
 - **El servicio cobra la API key con sus propios precios.** Una suscripción al chat de Claude, ChatGPT o Gemini no la cubre.
-- **La clave queda en tu PC**, en `~/.local/state/vox-ai/ia.json`, que solo tu usuario puede leer, pero sin cifrar. La página no la vuelve a mostrar, y no se escribe en los mensajes ni en los tonos. «Borrar la clave guardada» la elimina.
+- **La clave queda en tu PC**, en `~/.local/state/vox-ai/ia.json`, que solo tu usuario puede leer, pero sin cifrar. La página no la vuelve a mostrar, y no se escribe en los mensajes ni en los presets. «Borrar la clave guardada» la elimina.
 - Una clave guardada se usa solo con el servicio y el sitio para los que se escribió. La app exige https, salvo para programas de este PC o, sin clave, de la red de tu casa.
 - Con Anthropic, la app usa `claude-opus-5-6` si no lo cambias, y activa el respaldo del propio servicio: si un filtro de seguridad rechaza un pedido, puede responder otro modelo de Claude.
 
@@ -66,7 +66,7 @@ Las investigaciones largas gastan más de tu plan: ver [hilos](app.md#hilos).
 Cuando le escribes al asistente, esto va a la IA que elegiste. Con Claude Code, el programa de tu PC lo envía a Anthropic; con Antigravity CLI, a Google. Con una API key, la app lo envía a la dirección que pusiste. Con Ollama o LM Studio va a ese programa de tu PC, que decide dónde corre el modelo.
 
 - tu mensaje, la conversación hasta ahí y las instrucciones de la app;
-- lo que la IA consulta con sus herramientas: el sonido actual, los controles que acabas de mover, la propuesta pendiente, tus tonos y efectos guardados, con los nombres, canciones, guitarra y comentarios que escribiste, y los presets.
+- lo que la IA consulta con sus herramientas: el sonido actual, los controles que acabas de mover, la propuesta pendiente, tus presets y efectos guardados, con los nombres y datos que escribiste, y los presets de la app.
 
 Si la IA busca en internet, el texto de la búsqueda va al buscador de Claude Code, Antigravity CLI, Anthropic u OpenAI, y ese servicio abre las páginas, salvo Antigravity CLI, que solo busca. Las instrucciones le dicen a la IA que no ponga datos tuyos en una búsqueda. Eso es una instrucción, no un bloqueo técnico.
 
@@ -83,6 +83,6 @@ Si apagaste la telemetría de Claude Code con `DISABLE_TELEMETRY` o una variable
 
 ## Qué no puede hacer la IA
 
-No puede mover el volumen, escribir en los programas del ampli, ni borrar o reemplazar tus tonos. No existe una herramienta para nada de eso. Los cambios que podrían sonar más fuerte esperan a que toques «Probar», salvo que apagues ese aviso. Más detalles en [la app](app.md#el-asistente).
+No puede mover el volumen, escribir en los programas del ampli, ni borrar o reemplazar tus presets. No existe una herramienta para nada de eso. Los cambios que podrían sonar más fuerte esperan a que toques «Probar», salvo que apagues ese aviso. Más detalles en [la app](app.md#el-asistente).
 
 Tampoco puede oír el ampli. Trabaja con los ajustes y con lo que tú le cuentas.
