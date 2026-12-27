@@ -1,6 +1,7 @@
-import { iniciarTamanos, reajustar } from '/tamanos.js';
+import { iniciarTamanos } from '/tamanos.js';
 import { crearPerilla, numero } from '/perilla.js';
-import { GRUPOS, PEDALES, ampli, crearDibujo, icono, ui, vestirAmpli, vestirPedal } from '/equipo.js';
+import { GRUPOS, PEDALES, ampli, cara, ui, vestirAmpli, vestirPedal } from '/equipo.js';
+import { HACEN, claseDe, curvaAmpli, grafico, miniatura, seMueve } from '/graficos.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e; };
@@ -9,7 +10,7 @@ const attr = (e, k, v) => { if (e.getAttribute(k) !== String(v)) e.setAttribute(
 const texto = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 const PRINCIPALES = ['gain', 'treble', 'middle', 'bass', 'presence', 'resonance', 'noiseReduction'];
 const ELECCIONES = { OFF: 'Normal', COLD: 'Fría', HOT: 'Caliente', A: 'A', AB: 'AB', ONE: '1', TWO: '2', THREE: '3' };
-const LUGAR = { pedal1: 'Antes del ampli', pedal2: 'Después del ampli', reverb: 'Espacio, al final' };
+const LUGAR = { pedal1: 'Antes del ampli', pedal2: 'Después del ampli', reverb: 'Reverb, al final' };
 const CADENA = ['pedal1', 'amp', 'pedal2', 'reverb'];
 let opciones, estado;
 const controles = new Map(); // ruta -> { recibir }
@@ -110,6 +111,7 @@ const enVuelo = new Map();
 const pedidos = new Map(); // ruta -> valor que se ve mientras el servidor contesta
 async function ajustar(ruta, valor) {
   pedidos.set(ruta, valor);
+  if (estado?.programa) graficar(ruta.split('.')[0]);
   if (enVuelo.has(ruta)) { enVuelo.set(ruta, { valor }); return; }
   enVuelo.set(ruta, null);
   await pedir('ajustar', { ruta, valor }, () => {
@@ -161,62 +163,98 @@ function perilla(ruta, c) {
 }
 const control = (ruta, c) => (c.kind === 'bool' ? llave(ruta, c) : c.kind === 'choice' ? eleccion(ruta, c) : perilla(ruta, c));
 
-const pedales = {}, eslabones = {};
+const pedales = {}, eslabones = {}, SITIO = { ...LUGAR, amp: 'Ampli', reverb: 'Reverb' };
 function armar() {
   $('modelo').append(ui('abajo'));
   $('modelo').addEventListener('click', elegirAmpli);
-  $('perillas').append(...PRINCIPALES.map((k) => control(`amp.${k}`, opciones.amp[k])));
+  const volumen = $('fila-volumen');
+  volumen.querySelector('.dial').append(...cara());
+  volumen.before(...PRINCIPALES.map((k) => control(`amp.${k}`, opciones.amp[k])));
   $('interruptores').append(...Object.keys(opciones.amp).filter((k) => !PRINCIPALES.includes(k)).map((k) => control(`amp.${k}`, opciones.amp[k])));
+  const punta = (t) => el('span', { className: 'punta', textContent: t }), cable = () => el('i', { className: 'cable' });
+  $('cadena').append(punta('Guitarra'));
   for (const slot of CADENA) {
-    const d = crearDibujo(52), led = el('i', { className: 'led' }), nombre = el('b');
-    const b = el('button', { type: 'button', className: 'eslabon' }, slot === 'amp' ? ui('equipo') : d.svg, nombre, led);
-    b.addEventListener('click', () => irUnidad(slot));
-    eslabones[slot] = { b, d, nombre };
-    $('cadena').append(b);
+    const nombre = el('b');
+    const b = el('button', { type: 'button', className: 'eslabon' }, el('small', { textContent: SITIO[slot] }), nombre);
+    b.addEventListener('click', () => { irUnidad(slot); senalar(slot); });
+    eslabones[slot] = { b, nombre };
+    $('cadena').append(cable(), b);
     if (slot === 'amp') continue;
-    const visor = crearDibujo(200);
+    const lienzo = el('canvas'), que = el('figcaption');
+    attr(lienzo, 'aria-hidden', true);
     const elegir = el('button', { type: 'button', className: 'elegir' }, el('span'), ui('abajo'));
     elegir.addEventListener('click', () => elegirEfecto(slot));
     const guardar = el('button', { type: 'button', className: 'icono' }, ui('guardar'));
     guardar.setAttribute('aria-label', `Guardar este efecto (${LUGAR[slot].toLowerCase()})`);
     guardar.title = 'Guardar este efecto en el PC';
     guardar.addEventListener('click', () => guardarEfecto(slot));
-    const pie = el('button', { type: 'button', className: 'pisar' }, el('i', { className: 'led' }), el('span'), el('em'));
+    const pie = el('button', { type: 'button', className: 'encender' }, el('i', { className: 'led' }), ui('encender'));
     pie.setAttribute('role', 'switch');
     pie.addEventListener('click', () => ajustar(`${slot}.enabled`, pie.getAttribute('aria-checked') !== 'true'));
     controles.set(`${slot}.enabled`, { recibir: (v) => attr(pie, 'aria-checked', v) });
-    const caja = el('article', { className: 'pedal unidad' }, el('div', { className: 'visor' }, el('small', { textContent: LUGAR[slot] }), visor.svg),
-      el('div', { className: 'pedal-nombre' }, elegir, guardar), el('div', { className: 'perillas' }), pie);
+    const caja = el('article', { className: 'pedal unidad' }, el('header', {}, pie, elegir, guardar), el('figure', { className: 'visor' }, lienzo, que), el('div', { className: 'perillas' }));
+    attr(caja, 'aria-label', LUGAR[slot]);
     caja.dataset.unidad = slot;
-    pedales[slot] = { caja, visor, elegir, pie };
+    pedales[slot] = { caja, lienzo, que, elegir, pie };
     $('efectos').append(caja);
   }
+  $('cadena').append(cable(), punta('Parlante'));
   irUnidad('amp');
+  const todos = () => { if (estado?.programa) CADENA.forEach((s) => graficar(s, true)); };
+  new ResizeObserver(todos).observe(document.querySelector('.centro'));
+  document.fonts?.ready.then(todos);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animar);
 }
 function irUnidad(slot) {
   document.body.dataset.unidad = slot;
   for (const [s, e] of Object.entries(eslabones)) attr(e.b, 'aria-pressed', s === slot);
+  if (estado?.programa) requestAnimationFrame(() => graficar(slot, true));
+}
+/** En el PC todo está a la vista: tocar un paso del camino solo muestra cuál es. */
+function senalar(slot) {
+  const u = slot === 'amp' ? $('amp') : pedales[slot].caja;
+  u.classList.remove('senalado');
+  void u.offsetWidth;
+  u.classList.add('senalado');
+}
+
+// ---- Gráficos: siguen el valor que se ve en cada control ----
+const vistos = {};
+let reloj = 0;
+const valorDe = (ruta, real) => pedidos.get(ruta) ?? estado.objetivos[ruta] ?? real;
+function graficar(slot, siempre = false) {
+  const p = estado.programa, de = slot === 'amp' ? p.amp : p[slot].params;
+  const v = Object.fromEntries(Object.entries(de).map(([k, x]) => [k, valorDe(`${slot}.${k}`, x)]));
+  const on = slot === 'amp' || valorDe(`${slot}.enabled`, p[slot].enabled);
+  const clave = JSON.stringify([p[slot].type, on, v]);
+  if (!siempre && vistos[slot] === clave) return;
+  vistos[slot] = clave;
+  if (slot === 'amp') curvaAmpli($('curva'), v, '#e9dcc0'); else grafico(pedales[slot].lienzo, p[slot].type, v, on, reloj);
+}
+function animar(ms) {
+  reloj = ms / 1000;
+  if (estado?.programa) for (const s of ['pedal1', 'pedal2']) if (estado.programa[s].enabled && seMueve(estado.programa[s].type)) graficar(s, true);
+  requestAnimationFrame(animar);
 }
 
 function pintarEfecto(slot, e) {
-  const { caja, visor, elegir, pie } = pedales[slot], k = eslabones[slot], t = tipoDe(slot, e.type);
+  const { caja, que, elegir, pie } = pedales[slot], k = eslabones[slot], t = tipoDe(slot, e.type);
   caja.classList.toggle('apagado', !e.enabled);
   k.b.classList.toggle('apagado', !e.enabled);
-  texto(pie.children[1], e.enabled ? 'Encendido' : 'Apagado');
-  visor.pintar(e.type, e.params);
   if (caja.dataset.tipo === e.type) return;
   caja.dataset.tipo = e.type;
   for (const x of [caja, k.b]) vestirPedal(x, e.type);
-  k.d.pintar(e.type, {});
-  texto(k.nombre, PEDALES[e.type].corto);
+  texto(k.nombre, t.nombre);
+  texto(que, HACEN[claseDe(e.type, e.params)]);
   texto(elegir.firstChild, t.nombre);
   attr(elegir, 'aria-label', `${t.nombre}. Cambiar el efecto`);
-  attr(pie, 'aria-label', t.nombre);
+  attr(pie, 'aria-label', `${t.nombre}: encendido`);
   for (const r of [...controles.keys()]) if (r.startsWith(`${slot}.`) && !r.endsWith('.enabled')) controles.delete(r);
-  // Siempre seis lugares: cambiar de tipo no cambia el alto del pedal.
-  const celdas = Object.entries(t.params).map(([c, f]) => control(`${slot}.${c}`, f));
-  while (celdas.length < 6) celdas.push(el('div'));
-  caja.querySelector('.perillas').replaceChildren(...celdas);
+  // Primero las perillas; los interruptores van juntos en el último lugar.
+  const grupo = (si) => Object.entries(t.params).filter(([, f]) => (f.kind === 'bool' || f.kind === 'choice') === si).map(([c, f]) => control(`${slot}.${c}`, f));
+  const giran = grupo(false), otros = grupo(true), caben = caja.querySelector('.perillas');
+  caben.dataset.n = giran.length + (otros.length ? 1 : 0);
+  caben.replaceChildren(...giran, ...(otros.length ? [el('div', { className: 'ajustes' }, ...otros)] : []));
 }
 
 function pintarControles() {
@@ -228,13 +266,14 @@ function pintarControles() {
     vestirAmpli($('amp'), p.amp.model);
     vestirAmpli(eslabones.amp.b, p.amp.model);
     texto($('modelo').firstChild, nombreModelo(p.amp.model));
-    texto(eslabones.amp.nombre, 'Ampli');
+    texto(eslabones.amp.nombre, nombreModelo(p.amp.model).replace(/, canal.*/, ''));
   }
   for (const [ruta, c] of controles) {
     const [d, k] = ruta.split('.');
     const real = d === 'amp' ? p.amp[k] : k === 'enabled' ? p[d].enabled : p[d].params[k];
-    c.recibir(pedidos.get(ruta) ?? estado.objetivos[ruta] ?? real, real);
+    c.recibir(valorDe(ruta, real), real);
   }
+  CADENA.forEach((s) => graficar(s));
 }
 
 // ---- Elegir ampli o efecto ----
@@ -261,7 +300,7 @@ function elegirAmpli() {
     return ficha(nombre, canal.join(', '), estado.programa?.amp.model === id, () => ajustar('amp.model', id), muestra);
   })]));
 }
-const pastilla = (tipo) => { const i = el('i', { className: 'pastilla' }, icono(tipo)); vestirPedal(i, tipo); return i; };
+const pastilla = (tipo) => { const i = el('i', { className: 'pastilla' }, miniatura(tipo)); vestirPedal(i, tipo); return i; };
 function elegirEfecto(slot) {
   const actual = estado.programa?.[slot].type;
   mostrarElegir(`Elige el efecto · ${LUGAR[slot].toLowerCase()}`, [
@@ -275,9 +314,8 @@ function pintarVolumen() {
   const v = estado.volumen, lee = estado.conexion.soloLectura, actual = v.actual === null ? '–' : numero(v.actual);
   texto($('vol'), actual); texto($('chip-vol'), actual);
   texto($('tope'), v.tope === null || v.bloqueado ? '' : `tope ${numero(v.tope)}`);
-  $('fila-volumen').style.setProperty('--v', (v.actual ?? 0) / 10);
-  $('fila-volumen').style.setProperty('--t', (v.tope ?? 0) / 10);
-  $('fila-volumen').classList.toggle('bloqueado', v.bloqueado);
+  for (const k of ['--p', '--m']) $('fila-volumen').style.setProperty(k, (v.actual ?? 0) / 10);
+  $('amp').classList.toggle('bloqueado', v.bloqueado);
   attr($('bloqueo'), 'aria-checked', v.bloqueado);
   if ($('chip-candado').dataset.b !== String(v.bloqueado)) { $('chip-candado').dataset.b = v.bloqueado; $('chip-candado').replaceChildren(ui(v.bloqueado ? 'candado' : 'abierto')); }
   $('chip-volumen').classList.toggle('abierto', !v.bloqueado);
@@ -285,7 +323,7 @@ function pintarVolumen() {
   $('bajar').disabled = $('cero').disabled = v.bloqueado || lee || !v.actual;
   $('subir').disabled = v.bloqueado || lee || v.subiendo || v.actual === null || v.actual >= v.tope;
   $('cambiar-tope').disabled = v.bloqueado || v.tope === null;
-  texto($('volumen-nota'), v.bloqueado ? 'La app no lo cambia. Muévelo en el ampli.' : 'Para silenciar rápido: Power Level, en el ampli.');
+  texto($('volumen-nota'), v.bloqueado ? 'La app no lo cambia. Muévelo en el ampli.' : 'Para silenciar rápido usa Power Level, en el ampli.');
   texto($('d-tope-actual'), numero(v.tope ?? 0));
   const sube = Math.min(10, v.tope + v.pasoTope), baja = Math.max(0, v.tope - v.pasoTope);
   texto($('tope-subir'), `Sí, subir el tope a ${numero(sube)}`);
@@ -301,7 +339,7 @@ $('cero').addEventListener('click', () => pedir('volumen/bajar', { cuanto: 10 })
 $('subir').addEventListener('click', () => pedir('volumen/subir', {}));
 $('bloqueo').addEventListener('click', () => pedir('volumen/bloquear', { bloqueado: !estado.volumen.bloqueado }));
 $('cambiar-tope').addEventListener('click', () => abrir('d-tope'));
-$('chip-volumen').addEventListener('click', () => { cerrar(); ir('equipo'); irUnidad('amp'); $('fila-volumen').scrollIntoView({ block: 'nearest' }); $('bloqueo').focus({ preventScroll: true }); });
+$('chip-volumen').addEventListener('click', () => { cerrar(); ir('equipo'); irUnidad('amp'); $('bloqueo').scrollIntoView({ block: 'nearest' }); $('bloqueo').focus({ preventScroll: true }); });
 const tope = (signo) => async () => {
   const { tope: desde, pasoTope } = estado.volumen;
   await pedir('volumen/tope', { desde, a: Math.min(10, Math.max(0, Math.round((desde + signo * pasoTope) * 10) / 10)), confirmado: signo > 0 });
@@ -384,7 +422,7 @@ function filaPreset(x) {
   if (!f) {
     const muestra = el('i', { className: 'muestra' }, el('u'), el('u'), el('u'));
     vestirAmpli(muestra, x.modelo);
-    ['pedal1', 'pedal2', 'reverb'].forEach((s, i) => muestra.children[i].style.setProperty('--cuerpo', x.efectos[s] ? PEDALES[x.efectos[s]].cuerpo : 'transparent'));
+    ['pedal1', 'pedal2', 'reverb'].forEach((s, i) => muestra.children[i].style.setProperty('--luz', x.efectos[s] ? PEDALES[x.efectos[s]].luz : '#34363a'));
     const abrirla = el('button', { type: 'button', className: 'fila-abrir' }, muestra, el('span', {}, el('b', { textContent: x.nombre }), el('small', { textContent: deQuien(x) })));
     abrirla.addEventListener('click', () => cargar('preset', x.id));
     const info = el('button', { type: 'button', className: 'icono' }, ui('mas'));
@@ -438,10 +476,10 @@ function fila(c, t) {
   if (c === 'tono') {
     texto(detalle, t.song || nombreModelo(t.modelo));
     vestirAmpli(f.muestra, t.modelo);
-    ['pedal1', 'pedal2', 'reverb'].forEach((s, i) => { f.muestra.children[i].style.setProperty('--cuerpo', t.efectos[s] ? PEDALES[t.efectos[s]].cuerpo : 'transparent'); });
+    ['pedal1', 'pedal2', 'reverb'].forEach((s, i) => { f.muestra.children[i].style.setProperty('--luz', t.efectos[s] ? PEDALES[t.efectos[s]].luz : '#34363a'); });
   } else {
     texto(detalle, tipoDe(t.slot, t.type).nombre);
-    if (f.muestra.dataset.tipo !== t.type) { f.muestra.dataset.tipo = t.type; f.muestra.replaceChildren(icono(t.type)); vestirPedal(f.muestra, t.type); }
+    if (f.muestra.dataset.tipo !== t.type) { f.muestra.dataset.tipo = t.type; f.muestra.replaceChildren(miniatura(t.type)); vestirPedal(f.muestra, t.type); }
   }
   attr(f.abrirla, 'aria-pressed', c === 'tono' ? estado.tono?.id === t.id : t.puesto);
   attr(f.estrella, 'aria-pressed', t.favorito);
@@ -484,7 +522,7 @@ function pintarRapidos() {
   ordenar($('rapidos'), (fav.length ? fav : todos.slice(0, 8)).map(([c, t]) => {
     let b = rapidos.get(`${c}-${t.id}`);
     if (!b) { b = el('button', { type: 'button' }, el('i'), el('span')); b.addEventListener('click', () => cargar(c, t.id)); rapidos.set(`${c}-${t.id}`, b); }
-    b.firstChild.style.setProperty('--cuerpo', c === 'tono' ? ampli(t.modelo).cuerpo : PEDALES[t.type].cuerpo);
+    b.firstChild.style.setProperty('--placa', c === 'tono' ? ampli(t.modelo).placa : PEDALES[t.type].placa);
     texto(b.lastChild, t.name);
     attr(b, 'aria-pressed', c === 'tono' ? estado.tono?.id === t.id : t.puesto);
     return b;
@@ -720,6 +758,12 @@ document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click'
 const alto = () => document.documentElement.style.setProperty('--alto', `${Math.round(visualViewport.height)}px`);
 visualViewport?.addEventListener('resize', alto);
 
+// Deshacer va en la cabecera del PC, y en el teléfono junto a lo último que cambió.
+const enPC = matchMedia('(min-width: 1240px)');
+const ubicar = () => (enPC.matches ? $('guardar').before($('deshacer')) : $('ultimo').after($('deshacer')));
+enPC.addEventListener('change', ubicar);
+ubicar();
+
 function pintar() {
   const c = estado.conexion, real = c.modo === 'ampli';
   texto($('tono'), estado.tono?.nombre ?? 'Sin tono');
@@ -736,7 +780,7 @@ function pintar() {
 
 function conectar() {
   const s = new EventSource('/api/eventos');
-  s.addEventListener('estado', (e) => { const primera = !estado?.programa; estado = JSON.parse(e.data); pintar(); if (primera) reajustar(); });
+  s.addEventListener('estado', (e) => { const primera = !estado?.programa; estado = JSON.parse(e.data); pintar(); if (primera && estado.programa) CADENA.forEach((s) => graficar(s, true)); });
   s.addEventListener('texto', (e) => {
     const { id, texto: t } = JSON.parse(e.data);
     const p = document.querySelector(`[data-m="${id}"]`);

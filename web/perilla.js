@@ -1,3 +1,4 @@
+import { cara } from '/equipo.js';
 // Una perilla: arrastrar, rueda (con la perilla seleccionada), teclado y tacto.
 const ENVIO_MS = 70;
 export const numero = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
@@ -16,7 +17,7 @@ export function crearPerilla(ruta, c, enviar, ayudar) {
   caja.className = 'perilla';
   const dial = document.createElement('div');
   dial.className = 'dial';
-  dial.append(document.createElement('span'));
+  dial.append(...cara());
   const salida = document.createElement('output');
   const nombre = document.createElement('b');
   nombre.textContent = CORTO[c.nombre] ?? c.nombre;

@@ -14,20 +14,23 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 
 ![En el PC](capturas/escritorio.png)
 
-| Equipo | Un efecto, con una propuesta | Biblioteca | Asistente |
+| Equipo | Un efecto | Biblioteca | Asistente |
 |---|---|---|---|
 | ![](capturas/telefono.png) | ![](capturas/telefono-efecto.png) | ![](capturas/telefono-biblioteca.png) | ![](capturas/telefono-asistente.png) |
 
 ## Interfaz
 
 - **PC** (desde 1240 px de ancho): biblioteca, ampli con sus tres efectos y asistente, todo en una pantalla y sin desplazar la página.
-- En el PC todo crece hasta llenar la ventana (`web/tamanos.js`). Los bordes de la biblioteca, del asistente y entre el ampli y los efectos se arrastran; doble clic los devuelve a su lugar. Cada navegador recuerda los suyos.
+- **Ancho de los costados:** los bordes de la biblioteca y del asistente se arrastran (`web/tamanos.js`); una marca muestra dónde. Doble clic los devuelve a su ancho normal, y cada navegador recuerda los suyos. El ampli y los efectos se acomodan al espacio que queda.
+- En una pantalla grande las perillas y los textos crecen poco: el espacio extra es para los gráficos y la biblioteca.
 - **Teléfono y tableta:** una franja muestra el camino completo del sonido y se toca lo que se quiere ajustar. El cuadro para pedir cambios está siempre abajo, y la respuesta aparece ahí mismo.
-- Cada uno de los 21 efectos tiene su color, su forma y un dibujo que sigue a sus perillas (`web/equipo.js`). Los amplis también cambian de color. Los dibujos son una ayuda visual: no miden el sonido.
-- Nada cambia de alto cuando cambia un efecto o aparece un mensaje. La explicación de cada control sale en la línea fija de arriba.
+- Arriba, el camino del sonido en su orden real. Debajo, el panel del ampli y los tres efectos, en los tres lugares que tiene el ampli.
+- Cada uno de los 21 efectos tiene su color (`web/equipo.js`) y un gráfico que sigue a sus perillas mientras se mueven (`web/graficos.js`): repeticiones en segundos, cómo se apaga la reverb, cómo se recorta la onda. Son una ayuda visual: no miden el sonido.
+- Nada cambia de alto cuando cambia un efecto o aparece un mensaje. La explicación de cada control sale en una línea fija: abajo en el PC, arriba en el teléfono.
 
 ## Biblioteca del PC
 
+- **Presets:** 149 sonidos que vienen con la app, por estilo, con sus fuentes y qué tan cerca están del original. Ver [presets](presets.md). Cargar uno no cambia el volumen.
 - Sin límite de cantidad, frente a los 8 programas del ampli.
 - **Tonos completos y efectos sueltos.** Un efecto se guarda con sus ajustes en `<datos>/effects/` y se puede usar con cualquier tono, siempre en su mismo lugar (antes del ampli, después o al final).
 - Favoritos, buscar, cambiar el nombre, actualizar un tono y borrar. Al borrar o actualizar, la versión anterior queda en `<datos>/papelera/`; nada se elimina.

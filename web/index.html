@@ -17,9 +17,11 @@
       <button type="button" id="ir-tonos" class="tono-nombre"><h1 id="tono">Conectando…</h1><small id="modificado">Sin cambios</small></button>
       <button type="button" id="siguiente" class="icono" aria-label="Tono siguiente" data-ui="der"></button>
     </div>
+    <div class="acciones">
     <button type="button" id="chip-volumen" class="chip-volumen"><span id="chip-candado"></span><span class="chip-palabra">Volumen</span> <b id="chip-vol">–</b><span id="chip-estado" class="oculto"></span></button>
     <button type="button" id="guardar" class="boton fuerte" data-ui="guardar"><span>Guardar</span></button>
     <button type="button" id="mas" class="icono" aria-label="Más opciones" data-ui="mas"></button>
+    </div>
   </header>
 
   <aside class="biblioteca" aria-label="Biblioteca">
@@ -49,21 +51,23 @@
 
     <section id="amp" class="amp unidad" data-unidad="amp" aria-labelledby="modelo">
       <div class="amp-cabeza"><button type="button" id="modelo" class="elegir"><span></span></button><small id="modelo-ayuda">Tipo de ampli</small></div>
-      <div id="perillas" class="perillas"></div>
-      <div id="interruptores" class="ajustes"></div>
-      <div class="volumen" id="fila-volumen">
+      <div class="cara">
+        <div id="perillas" class="perillas"><div id="fila-volumen" class="perilla volumen-perilla" title="Solo se mueve en el ampli o con los botones de abajo"><b>Volumen</b><div class="dial"></div><output id="vol">–</output></div></div>
+        <div id="interruptores" class="ajustes"></div>
+      </div>
+      <figure class="visor"><canvas id="curva" aria-hidden="true"></canvas><figcaption>Ecualización, orientativa</figcaption></figure>
+      <div class="volumen">
         <button type="button" id="bloqueo" class="llave" role="switch" aria-checked="true"><i></i><span>Bloquear volumen</span></button>
-        <div class="medidor"><p>Volumen <output id="vol">–</output> <span id="tope"></span></p><div class="barra" aria-hidden="true"><span></span><i></i></div></div>
+        <p id="volumen-nota" class="volumen-nota"></p>
         <div class="volumen-botones">
+          <span id="tope"></span>
           <button type="button" id="bajar" class="boton">Bajar 1</button>
           <button type="button" id="cero" class="boton">A cero</button>
           <button type="button" id="subir" class="boton">Subir 0,5</button>
           <button type="button" id="cambiar-tope" class="boton">Tope</button>
         </div>
-        <p id="volumen-nota" class="volumen-nota"></p>
       </div>
     </section>
-    <div class="borde borde-medio" id="borde-medio" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Tamaño del ampli y de los efectos" title="Arrastra para agrandar el ampli o los efectos. Doble clic: volver al tamaño normal"></div>
     <section id="efectos" class="efectos" aria-label="Efectos"></section>
     <section class="rapidos" aria-labelledby="t-rapidos"><h2 id="t-rapidos">Cambio rápido</h2><div id="rapidos"></div></section>
   </main>
