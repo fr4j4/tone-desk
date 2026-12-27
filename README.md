@@ -40,7 +40,7 @@ It starts read-only. To change the sound, tap **Turn on changes**. To use it fro
 
 ## The assistant
 
-Optional: the knobs, presets and library work without it. It uses [Claude Code](https://claude.com/claude-code) as installed on your PC, with **your own Claude account**. Each message counts against your plan's limits. To sign in, run `claude auth login`. You can also use an API key from Anthropic, OpenAI, Gemini or another service, or a model on your PC: see [choosing the AI](docs/en/ai.md#choosing-the-ai).
+Optional: the knobs, presets and library work without it. It uses [Claude Code](https://claude.com/claude-code) as installed on your PC, with **your own Claude account**. Each message counts against your plan's limits. To sign in, run `claude auth login`. You can also use Google's Antigravity CLI, not tested with the real program yet, an API key from Anthropic, OpenAI, Gemini or another service, or a model on your PC: see [choosing the AI](docs/en/ai.md#choosing-the-ai).
 
 It cannot move the volume or write to the amp's programs. See [what it sends and what it costs](docs/en/ai.md). We have not yet confirmed with Anthropic that its terms allow [distributing an app that works this way](docs/en/licences.md#before-publishing-the-ai-providers-terms).
 

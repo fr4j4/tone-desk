@@ -65,7 +65,8 @@ Si el sonido tiene ajustes sin guardar, o lo creó el asistente y nunca se guard
 | `src/app/instrucciones.ts` | Lo que se le dice a la IA, incluido cuándo usar hilos |
 | `src/app/herramientas-ia.ts` | Lo único que la IA puede hacer |
 | `src/app/proveedor.ts`, `claude.ts`, `proveedor-falso.ts` | Interfaz para proveedores de IA, Claude Code y uno de prueba |
-| `src/app/proveedores.ts`, `ia-config.ts` | La IA elegida, su configuración y clave, y el instalador de Claude Code |
+| `src/app/proveedores.ts`, `ia-config.ts` | La IA elegida, su configuración y clave, y los instaladores oficiales |
+| `src/app/programa.ts`, `antigravity.ts`, `puente-mcp.ts` | Cómo corren los programas oficiales, Antigravity CLI, y el puente que le da las herramientas del ampli |
 | `src/app/proveedor-api.ts`, `anthropic.ts`, `openai.ts` | IA con API key: las mismas herramientas y límites, para Anthropic y para servicios del estilo de OpenAI |
 | `src/fake-amp.ts` | Simulador, compartido con las pruebas |
 | `src/app/favoritos.ts` | Favoritos de la biblioteca |
@@ -123,7 +124,7 @@ Los nombres y comentarios de los tonos se tratan como datos. Las instrucciones a
 
 ### Internet
 
-Usa la búsqueda y la lectura de páginas de Claude Code, Anthropic u OpenAI. Los demás servicios no la tienen, y al asistente se le avisa. La página muestra debajo de cada respuesta qué páginas abrió y cuáles solo aparecieron en la búsqueda. Una página puede traer instrucciones engañosas: por eso lo que importa no depende del texto que se le da a la IA, sino de lo que las herramientas permiten.
+Usa la búsqueda y la lectura de páginas de Claude Code, Anthropic u OpenAI. Antigravity CLI solo busca. Los demás servicios no la tienen, y al asistente se le avisa. La página muestra debajo de cada respuesta qué páginas abrió y cuáles solo aparecieron en la búsqueda. Una página puede traer instrucciones engañosas: por eso lo que importa no depende del texto que se le da a la IA, sino de lo que las herramientas permiten.
 
 ### Hilos
 

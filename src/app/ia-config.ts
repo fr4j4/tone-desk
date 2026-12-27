@@ -20,6 +20,7 @@ export interface Servicio {
 }
 export const SERVICIOS: readonly Servicio[] = [
   { id: 'claude-code', nombre: 'Claude Code', formato: 'programa', url: '', modelo: 'sonnet' },
+  { id: 'antigravity', nombre: 'Antigravity CLI', formato: 'programa', url: '', modelo: '' },
   { id: 'anthropic', nombre: 'Anthropic', formato: 'anthropic', url: 'https://api.anthropic.com', claves: 'https://platform.claude.com/settings/keys', modelo: 'claude-opus-5-6' },
   { id: 'openai', nombre: 'OpenAI', formato: 'responses', url: 'https://api.openai.com/v1', claves: 'https://platform.openai.com/api-keys', modelo: '' },
   { id: 'gemini', nombre: 'Google Gemini', formato: 'chat', url: 'https://generativelanguage.googleapis.com/v1beta/openai', claves: 'https://aistudio.google.com/apikey', modelo: 'gemini-3.8-flash' },
@@ -83,8 +84,9 @@ export class ConfigIA {
     const modelo = v.modelo.trim();
     if (modelo.length > 200) throw new Error('El nombre del modelo es demasiado largo.');
     if (s.formato === 'programa') {
-      if (!(MODELOS_CLAUDE as readonly string[]).includes(modelo) && modelo !== this.de(s.id).modelo) throw new Error('Ese modelo no está.');
-      return { servicio: s.id, url: '', modelo, clave: '', conClave: v.conClave };
+      const claude = s.id === 'claude-code';
+      if (claude ? !(MODELOS_CLAUDE as readonly string[]).includes(modelo) && modelo !== this.de(s.id).modelo : !/^([a-z0-9][\w.-]*)?$/i.test(modelo)) throw new Error('Ese modelo no está.');
+      return { servicio: s.id, url: '', modelo, clave: '', conClave: claude && v.conClave };
     }
     let clave = v.clave.trim();
     if (clave && !/^[\x21-\x7e]{1,500}$/.test(clave)) throw new Error('La API key tiene espacios o letras que no corresponden. Cópiala de nuevo.');

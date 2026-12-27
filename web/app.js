@@ -784,7 +784,7 @@ const fIA = $('f-ia').elements;
 const MODELOS = { sonnet: _('Sonnet, el normal'), opus: _('Opus, más capaz y gasta más'), haiku: _('Haiku, más rápido y gasta menos') };
 let ia = null;
 const servicioIA = () => ia.servicios.find((s) => s.id === fIA.servicio.value);
-const datosIA = () => ({ servicio: fIA.servicio.value, url: fIA.url.value, clave: fIA.clave.value, conClave: fIA.conClave.checked, modelo: servicioIA().formato === 'programa' ? fIA.modeloClaude.value : fIA.modelo.value });
+const datosIA = () => ({ servicio: fIA.servicio.value, url: fIA.url.value, clave: fIA.clave.value, conClave: fIA.conClave.checked, modelo: (fIA.servicio.value === 'claude-code' ? fIA.modeloClaude : fIA.servicio.value === 'antigravity' ? fIA.modeloAgy : fIA.modelo).value });
 function resultadoIA(mensaje, bien) {
   $('ia-prueba').hidden = !mensaje;
   texto($('ia-prueba'), mensaje);
@@ -794,8 +794,20 @@ function pintarServicio() {
   const s = servicioIA(), programa = s.formato === 'programa';
   $('ia-programa').hidden = !programa;
   $('ia-api').hidden = programa;
-  $('ia-instalar').hidden = ia.claude.instalado;
-  $('ia-instalar-si').hidden = !ia.claude.puedeInstalar;
+  const oficial = ia.programas[s.id], claude = s.id === 'claude-code';
+  if (oficial) {
+    texto($('ia-que'), claude ? _('Usa el programa oficial de Anthropic instalado en este PC, con tu cuenta de Claude. Gasta de los límites de tu plan. Tiene búsqueda en internet.')
+      : _('Usa el programa oficial de Google instalado en este PC, con tu cuenta de Google. Gasta de los límites de tu plan, y puede gastar más rápido que en el propio programa. Tiene búsqueda en internet, pero no abre las páginas.'));
+    $('ia-instalar').hidden = oficial.instalado;
+    $('ia-instalar-si').hidden = !ia.puedeInstalar;
+    texto($('ia-orden'), oficial.orden);
+    texto($('ia-entrar'), oficial.entrar);
+    $('ia-guia').href = oficial.guia;
+  }
+  $('ia-modelo-claude').hidden = $('ia-con-clave').hidden = !claude;
+  $('ia-modelo-agy').hidden = s.id !== 'antigravity';
+  fIA.modeloAgy.placeholder = _('El normal del programa');
+  fIA.modeloAgy.value = s.modelo;
   fIA.url.value = s.url;
   fIA.modelo.value = s.modelo;
   fIA.clave.value = '';
@@ -814,15 +826,12 @@ function pintarServicio() {
 async function abrirIA() {
   ia = await pedir('ia/config');
   if (!ia) return;
-  fIA.servicio.replaceChildren(...ia.servicios.map((s) => el('option', { value: s.id, textContent: s.id === 'otro' ? _('Otro servicio') : s.formato === 'programa' ? _('Claude Code, con tu cuenta') : s.local ? _('{0}, en este PC', s.nombre) : _('{0}, con API key', s.nombre) })));
+  fIA.servicio.replaceChildren(...ia.servicios.map((s) => el('option', { value: s.id, textContent: s.id === 'otro' ? _('Otro servicio') : s.formato === 'programa' ? _('{0}, con tu cuenta', s.nombre) : s.local ? _('{0}, en este PC', s.nombre) : _('{0}, con API key', s.nombre) })));
   fIA.servicio.value = ia.servicio;
-  const claude = ia.servicios.find((s) => s.formato === 'programa');
+  const claude = ia.servicios.find((s) => s.id === 'claude-code');
   fIA.modeloClaude.replaceChildren(...[...new Set([...ia.modelosClaude, claude.modelo])].map((m) => el('option', { value: m, textContent: MODELOS[m] ?? m })));
   fIA.modeloClaude.value = claude.modelo;
   fIA.conClave.checked = claude.conClave;
-  texto($('ia-orden'), ia.claude.orden);
-  texto($('ia-entrar'), ia.claude.entrar);
-  $('ia-guia').href = ia.claude.guia;
   $('ia-solo-pc').hidden = ia.editable;
   $('f-ia').hidden = !ia.editable;
   pintarServicio();
@@ -859,11 +868,11 @@ $('ia-olvidar').addEventListener('click', async () => {
   pintarServicio();
   resultadoIA(_('Clave borrada de este PC.'));
 });
-$('ia-instalar-si').addEventListener('click', () => esperandoIA(_('Instalando Claude Code. Puede tardar unos minutos…'), async () => {
-  if (!await pedir('ia/instalar', { confirmado: true })) return;
-  ia.claude.instalado = true;
+$('ia-instalar-si').addEventListener('click', () => esperandoIA(_('Instalando {0}. Puede tardar unos minutos…', servicioIA().nombre), async () => {
+  if (!await pedir('ia/instalar', { confirmado: true, servicio: fIA.servicio.value })) return;
+  ia.programas[fIA.servicio.value].instalado = true;
   $('ia-instalar').hidden = true;
-  resultadoIA(_('Claude Code quedó instalado. Falta entrar con tu cuenta, si no lo has hecho.'));
+  resultadoIA(_('{0} quedó instalado. Falta entrar con tu cuenta, si no lo has hecho.', servicioIA().nombre));
 }));
 $('d-ia').addEventListener('close', () => { fIA.clave.value = ''; });
 

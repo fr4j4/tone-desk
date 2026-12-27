@@ -20,6 +20,7 @@ Open "More options → Which AI the assistant uses", or click the AI's name unde
 | Service | Needs | Web search | Checked |
 |---|---|---|---|
 | Claude Code, with your account | The program installed and signed in | Yes | Used for real |
+| Antigravity CLI, with your Google account | The program installed and signed in | Yes, without opening pages | Simulated program only |
 | Anthropic, API key | Key from its console | Yes, billed separately | Simulated service only |
 | OpenAI, API key | Key from its platform | Yes, billed separately | Simulated service only |
 | Google Gemini, API key | Key from Google AI Studio | No | Simulated service only |
@@ -34,7 +35,19 @@ Fill in the address (endpoint), the API key and the model. The address and a mod
 - A saved key is used only with the service and site it was typed for. The app requires https, except for programs on this PC or, without a key, on your home network.
 - With Anthropic, the app uses `claude-opus-5-6` unless you change it, and turns on the service's own fallback: if a request is declined by a safety filter, another Claude model may answer.
 
-**Google's own program (Antigravity CLI) is not connected.** Its terms allow another program to call it, but we have not confirmed that it can be limited to the amp's tools, which this app requires. Gemini works with an API key.
+### Antigravity CLI
+
+Google's official program is Antigravity CLI (`agy`), which replaced Gemini CLI for personal accounts. It has no switch to keep only this app's tools, so the app limits it in three ways:
+
+1. It runs with an agent of its own that leaves out the program's tools and your other MCP servers.
+2. Rules for that run deny files, commands and web pages. Your own settings file is not changed.
+3. The app reads the list of tools the program announces and every tool it uses. If anything is outside the list, or the agent was not loaded, it stops the program and says so.
+
+Three of the program's own tools cannot be removed: `list_resources`, `read_resource` and `manage_task`. With no other server and no commands, they have nothing to reach. It can search the web but not open the pages.
+
+**Not tested with the real program yet**, only with a simulated one that follows [its documentation](https://antigravity.google/docs/cli/headless). If the real one does not accept the limits, the assistant stops instead of running without them. Users [report](https://wpnews.pro/news/google-antigravity-acp-using-custom-agent-consumes-4x-quota-per-token) that Google counts requests made with a custom agent at a higher rate, about four times, against the plan's limits.
+
+To set it up, install it from [Google's guide](https://antigravity.google/docs/getting-started/) or with the button in the app, and run `agy login`. The program keeps its own copy of each conversation in `~/.gemini/antigravity-cli`.
 
 ## Setting up Claude Code
 
@@ -50,12 +63,12 @@ Long research uses more of your plan: see [threads](app.md#threads).
 
 ## What is sent, and where
 
-When you write to the assistant, this goes to the AI you chose. With Claude Code, the program on your PC sends it to Anthropic. With an API key, the app sends it to the address you set. With Ollama or LM Studio it goes to that program on your PC, which decides where the model runs.
+When you write to the assistant, this goes to the AI you chose. With Claude Code, the program on your PC sends it to Anthropic; with Antigravity CLI, to Google. With an API key, the app sends it to the address you set. With Ollama or LM Studio it goes to that program on your PC, which decides where the model runs.
 
 - your message, the conversation so far and the app's instructions;
 - what the AI looks up with its tools: the current sound, the controls you just moved, any pending proposal, your saved tones and effects, with the names, songs, guitar and comments you wrote, and the presets.
 
-If the AI searches the web, its search text goes to the search of Claude Code, Anthropic or OpenAI, and that service opens the pages. The instructions tell the AI not to put your personal data in a search. That is an instruction, not a technical block.
+If the AI searches the web, its search text goes to the search of Claude Code, Antigravity CLI, Anthropic or OpenAI, and that service opens the pages, except Antigravity CLI, which only searches. The instructions tell the AI not to put your personal data in a search. That is an instruction, not a technical block.
 
 **Not sent:** audio, because the amp's USB does not carry any, and other files on your PC, because the AI has no tool to read them.
 

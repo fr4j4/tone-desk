@@ -251,7 +251,7 @@ export class ServidorApp {
       'ia/probar': () => ia().probar(ajustesIA()),
       'ia/elegir': () => { const p = ia(); return this.asistente.cambiarIA(() => p.elegir(ajustesIA())); },
       'ia/olvidar': () => { const p = ia(); return this.asistente.cambiarIA(() => p.olvidarClave(texto(b.servicio, 'el servicio'))); },
-      'ia/instalar': async () => { if (!si) throw new Rechazo(400, 'Falta confirmar.'); await ia().instalarClaude(); await this.asistente.comprobar(); },
+      'ia/instalar': async () => { if (!si) throw new Rechazo(400, 'Falta confirmar.'); await ia().instalar(texto(b.servicio, 'el servicio')); await this.asistente.comprobar(); },
     };
     if (!Object.hasOwn(acciones, ruta)) throw new Rechazo(404, 'No existe.');
     this.json(res, 200, { ok: true, resultado: (await acciones[ruta]!()) ?? null });

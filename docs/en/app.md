@@ -70,7 +70,8 @@ If the sound has unsaved adjustments, or the assistant created it and it was nev
 | `src/app/instrucciones.ts` | What the AI is told, including when to use threads |
 | `src/app/herramientas-ia.ts` | The only things the AI can do |
 | `src/app/proveedor.ts`, `claude.ts`, `proveedor-falso.ts` | Interface for AI providers, Claude Code, and a fake one for tests |
-| `src/app/proveedores.ts`, `ia-config.ts` | The chosen AI, its settings and key, and the Claude Code installer |
+| `src/app/proveedores.ts`, `ia-config.ts` | The chosen AI, its settings and key, and the official installers |
+| `src/app/programa.ts`, `antigravity.ts`, `puente-mcp.ts` | Running the official programs, Antigravity CLI, and the bridge that gives it the amp's tools |
 | `src/app/proveedor-api.ts`, `anthropic.ts`, `openai.ts` | AI by API key: same tools and limits, for Anthropic and for OpenAI-style services |
 | `src/fake-amp.ts` | Simulator, shared with the tests |
 | `src/app/favoritos.ts` | Library favourites |
@@ -126,7 +127,7 @@ Tone names and comments are treated as data. The instructions help, but the real
 
 ### Internet
 
-It uses the web search and page reading of Claude Code, Anthropic or OpenAI. Other services have none, and the assistant is told so. Under each answer the page shows which sites it opened and which only appeared in the search. A web page can carry misleading instructions, so what matters does not depend on the text given to the AI but on what the tools allow.
+It uses the web search and page reading of Claude Code, Anthropic or OpenAI. Antigravity CLI only searches. Other services have none, and the assistant is told so. Under each answer the page shows which sites it opened and which only appeared in the search. A web page can carry misleading instructions, so what matters does not depend on the text given to the AI but on what the tools allow.
 
 ### Threads
 

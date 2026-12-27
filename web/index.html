@@ -109,7 +109,7 @@
       <button type="button" id="copias" class="boton">Copias anteriores<small>volver a un sonido de antes</small></button>
       <button type="button" id="traer" class="boton">Copiar los 8 programas del ampli<small>los guarda en este PC, sin cambiar el ampli</small></button>
       <button type="button" id="ver-hilos" class="boton">Lo que investigó el asistente<small>qué encontró y en qué páginas</small></button>
-      <button type="button" id="ver-ia" class="boton">Qué IA usa el asistente<small>Claude, Gemini, OpenAI u otra</small></button>
+      <button type="button" id="ver-ia" class="boton">Qué IA usa el asistente<small>Claude, Antigravity, OpenAI u otra</small></button>
       <button type="button" id="ver-avisos" class="boton">Avisos<small>qué te pregunta la app antes de un cambio</small></button>
     </div>
   </dialog>
@@ -153,16 +153,17 @@
     <form id="f-ia" autocomplete="off">
       <label>Servicio <select name="servicio"></select></label>
       <div id="ia-programa">
-        <p>Usa el programa oficial de Anthropic instalado en este PC, con tu cuenta de Claude. Gasta de los límites de tu plan. Tiene búsqueda en internet.</p>
+        <p id="ia-que"></p>
         <div id="ia-instalar" class="nota-ia">
-          <p><b>No está instalado.</b> La app puede correr el instalador oficial, que se descarga de Anthropic. Hace esto:</p>
+          <p><b>No está instalado.</b> La app puede descargar y correr el instalador oficial. Hace esto:</p>
           <code id="ia-orden"></code>
           <button type="button" class="boton" id="ia-instalar-si">Descargar e instalar</button>
           <p><a id="ia-guia" target="_blank" rel="noopener noreferrer">Guía oficial de instalación</a></p>
         </div>
         <div class="nota-ia"><p>Para entrar con tu cuenta, escribe esto en una terminal. La app nunca ve tu contraseña.</p><code id="ia-entrar"></code></div>
-        <label>Modelo <select name="modeloClaude"></select></label>
-        <label class="casilla"><input type="checkbox" name="conClave"> <span>Permitir que Claude Code use una API key u otro servicio que ya configuré en él. Se paga aparte, por uso.</span></label>
+        <label id="ia-modelo-claude">Modelo <select name="modeloClaude"></select></label>
+        <label id="ia-modelo-agy">Modelo <input name="modeloAgy" maxlength="200" list="ia-modelos" spellcheck="false" autocomplete="off"></label>
+        <label class="casilla" id="ia-con-clave"><input type="checkbox" name="conClave"> <span>Permitir que Claude Code use una API key u otro servicio que ya configuré en él. Se paga aparte, por uso.</span></label>
       </div>
       <div id="ia-api">
         <p id="ia-costo"></p>

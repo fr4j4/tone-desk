@@ -12,7 +12,8 @@ import { bytesEjemplo, sembrar } from '../src/app/ejemplos.js';
 import { Estudio } from '../src/app/estudio.js';
 import { ConfigIA, revisarUrl, type Ajustes } from '../src/app/ia-config.js';
 import { instrucciones, instruccionesHilo } from '../src/app/instrucciones.js';
-import { Proveedores } from '../src/app/proveedores.js';
+import { Antigravity } from '../src/app/antigravity.js';
+import { PROGRAMAS, Proveedores } from '../src/app/proveedores.js';
 import { ServidorApp } from '../src/app/servidor.js';
 import { AMP_FIELDS, SLOTS } from '../src/spec.js';
 import { Store } from '../src/store.js';
@@ -56,7 +57,7 @@ async function montar(t: TestContext, orden?: string) {
   sembrar(store);
   const amp = new FakeAmp(bytesEjemplo(0), SLOTS.map((_, i) => bytesEjemplo(i)));
   const estudio = new Estudio(store, () => { amp.open++; return amp; }, 5, { avisos: new Avisos(path.join(datos, 'avisos.json')) });
-  const ia = new Proveedores(new ConfigIA(path.join(estado, 'ia.json')), path.join(estado, 'asistente'), orden);
+  const ia = new Proveedores(new ConfigIA(path.join(estado, 'ia.json')), path.join(estado, 'asistente'), orden === undefined ? PROGRAMAS : { ...PROGRAMAS, 'claude-code': { ...PROGRAMAS['claude-code']!, orden } });
   const asistente = new Asistente(estudio, ia, path.join(datos, 'asistente.json'));
   const servidor = new ServidorApp(estudio, asistente, ia);
   await estudio.iniciar();
@@ -98,7 +99,7 @@ test('ia: desde el teléfono se ve cuál es, pero no se cambia, prueba ni instal
   const tel = m.servidor.urlRed!;
   assert.equal((await m.pedir('ia/config', undefined, tel)).j.editable, false);
   assert.equal((await m.pedir('ia/config')).j.editable, true);
-  for (const [r, b] of [['ia/elegir', ajustes({ url: 'https://x.test', clave: CLAVE })], ['ia/probar', ajustes({ url: 'https://x.test' })], ['ia/olvidar', { servicio: 'otro' }], ['ia/instalar', { confirmado: true }]] as const) assert.equal((await m.pedir(r, b, tel)).codigo, 403, r);
+  for (const [r, b] of [['ia/elegir', ajustes({ url: 'https://x.test', clave: CLAVE })], ['ia/probar', ajustes({ url: 'https://x.test' })], ['ia/olvidar', { servicio: 'otro' }], ['ia/instalar', { confirmado: true, servicio: 'claude-code' }]] as const) assert.equal((await m.pedir(r, b, tel)).codigo, 403, r);
   assert.equal(m.ia.config.elegido.id, 'claude-code');
 });
 
@@ -246,12 +247,94 @@ test('claude code: su API key solo se usa si la persona lo permite, y el instala
   assert.equal((await new Claude(dir, { programa: f, env: { ANTHROPIC_API_KEY: 'k' }, conClave: true }).disponible()).ok, true);
   const marca = path.join(dir, 'instalado');
   const m = await montar(t, `touch '${marca}'`);
-  assert.equal((await m.pedir('ia/instalar', {})).codigo, 400);
+  assert.equal((await m.pedir('ia/instalar', { servicio: 'claude-code' })).codigo, 400);
   assert.equal(existsSync(marca), false);
-  assert.equal((await m.pedir('ia/instalar', { confirmado: true })).codigo, 200);
+  assert.equal((await m.pedir('ia/instalar', { confirmado: true, servicio: 'claude-code' })).codigo, 200);
   assert.equal(existsSync(marca), true);
   const mal = await montar(t, 'false | true');
-  assert.match((await mal.pedir('ia/instalar', { confirmado: true })).j.error, /No se pudo instalar/);
+  assert.match((await mal.pedir('ia/instalar', { confirmado: true, servicio: 'claude-code' })).j.error, /No se pudo instalar/);
+});
+
+// ---- Antigravity CLI, con un programa de mentira que habla como dice su documentación ----
+/** `js` corre con `di(evento)`, `args` y `agente` (el archivo que escribió la app). */
+function agy(js: string) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'vox-agy-')), f = path.join(dir, 'agy');
+  writeFileSync(path.join(dir, 'package.json'), '{"type":"module"}');
+  writeFileSync(f, `#!${process.execPath}
+import fs from 'node:fs'; import path from 'node:path'; import {spawn} from 'node:child_process';
+const args=process.argv.slice(2), di=(x)=>console.log(JSON.stringify(x));
+if(args[0]==='login')process.exit(process.env.HOME==='/sin'?1:0);
+if(args[0]==='models'){console.log('gemini-3.8-flash-low  Gemini Flash (Low)\\ngemini-4-neon-high  Neon');process.exit(0);}
+const nombre=args[args.indexOf('--agent')+1], agente=fs.readFileSync(path.join('.agents/agents',nombre,'agent.md'),'utf8');
+const init=(tools,agent=nombre)=>di({event:'init',conversation_id:'c',init:{cwd:'.',tools,agent,permission_mode:'request-review'}});
+const paso=(x)=>di({event:'step_update',step_update:{conversation_id:'c',state:'DONE',...x}});
+const fin=(response,status='SUCCESS',error)=>di({event:'result',result:{status,response,error}});
+const seguir=()=>setInterval(()=>{},1000);
+const BASE=['call_mcp_tool','list_resources','read_resource','manage_task'];
+let entrada='';for await(const x of process.stdin)entrada+=x;
+fs.writeFileSync(${JSON.stringify(path.join(dir, 'visto.json'))},JSON.stringify({args,env:process.env,agente,entrada:JSON.parse(entrada)}));
+${js}`);
+  chmodSync(f, 0o755);
+  return { f, dir, visto: () => JSON.parse(readFileSync(path.join(dir, 'visto.json'), 'utf8')) };
+}
+const pedido = (x = {}) => ({ mensaje: 'hola', instrucciones: 'Eres el asistente.', sesion: null, mcp: { url: 'http://127.0.0.1:1/', secreto: 'SECRETO' }, herramientas: ['ajustar'], web: true, signal: new AbortController().signal, ...x });
+
+test('antigravity: usa las herramientas del ampli por el puente, y el volumen no se mueve', async (t) => {
+  const { f, dir, visto } = agy(`init([...BASE,'search_web']);
+const cfg=JSON.parse(/args: (.*)/.exec(agente)[1]), cmd=JSON.parse(/command: (.*)/.exec(agente)[1]);
+const p=spawn(cmd,cfg,{env:{}}); let n=0,resto='';const espera=new Map();
+p.stdout.on('data',(d)=>{resto+=d;const l=resto.split('\\n');resto=l.pop();for(const x of l){const m=JSON.parse(x);espera.get(m.id)?.(m);}});
+const rpc=(method,params)=>new Promise((r)=>{espera.set(++n,r);p.stdin.write(JSON.stringify({jsonrpc:'2.0',id:n,method,params})+'\\n');});
+await rpc('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'x',version:'1'}});
+p.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\\n');
+const usar=async(name,a)=>{const r=await rpc('tools/call',{name,arguments:a});paso({step_index:n,step_type:'tool',tool_name:'call_mcp_tool',tool_info:{parameters:{ServerName:'ampli',ToolName:name,Arguments:a}}});return r.result?.isError||r.error?'mal':'bien';};
+const r=[await usar('ajustar',{ruta:'amp.bass',valor:2}),await usar('ajustar',{ruta:'amp.volume',valor:9})];
+paso({step_index:50,step_type:'agent_response',text_delta:r.join(' ')});fin(r.join(' '));p.stdin.end();`);
+  const m = await montar(t), antes = m.amp.live[VOL];
+  const asistente = new Asistente(m.estudio, new Antigravity(path.join(dir, 'agy-carpeta'), { programa: f, env: { ...process.env, GEMINI_API_KEY: 'k' } }), path.join(dir, 'a.json'));
+  t.after(() => asistente.cerrar());
+  const servidor = new ServidorApp(m.estudio, asistente);
+  await servidor.abrir({});
+  t.after(() => servidor.cerrar());
+  await asistente.comprobar();
+  asistente.enviar('menos graves');
+  await hasta(() => !asistente.estado().ocupado, 'termina');
+  assert.equal(asistente.estado().mensajes.at(-1)!.texto, 'bien mal');
+  assert.equal(m.amp.live[VOL], antes);
+  const v = visto(), s = JSON.parse(v.args[v.args.indexOf('--settings') + 1]);
+  assert.deepEqual(s.permissions.deny, ['command(*)', 'read_file(*)', 'write_file(*)', 'read_url(*)', 'execute_url(*)', 'download_url(*)']);
+  assert.ok(s.permissions.allow.every((x: string) => /^mcp\(ampli\/[a-z_]+\)$/.test(x)));
+  assert.ok(!v.args.some((x: string) => /dangerously|menos graves/.test(x)));
+  assert.match(v.agente, /excludeDefaultComponents: true\ninheritMcp: false/);
+  assert.equal(v.env.GEMINI_API_KEY, undefined);
+  assert.deepEqual(readdirSync(path.join(dir, 'agy-carpeta', '.agents', 'agents')), [], 'no deja agentes');
+});
+
+test('antigravity: se detiene si ofrece o usa algo más, o si no toma el agente de la app', async () => {
+  const con = (js: string, x = {}, o = {}) => { const { f, dir } = agy(js); return new Antigravity(dir, { programa: f, ...o }).responder(pedido(x), () => undefined); };
+  assert.match((await con(`init([...BASE,'run_command']);seguir();`)).detalle!, /\(run_command\)/);
+  assert.match((await con(`init([...BASE,'search_web']);seguir();`, { web: false })).detalle!, /search_web/);
+  assert.match((await con(`init(BASE,undefined);seguir();`.replace('undefined', "'default'"))).detalle!, /no aceptó los límites/);
+  assert.match((await con(`paso({step_index:1,step_type:'agent_response',text_delta:'x'});seguir();`)).detalle!, /no aceptó los límites/);
+  assert.match((await con(`init(BASE);paso({step_index:1,step_type:'tool',tool_name:'write_file'});seguir();`)).detalle!, /write_file/);
+  assert.match((await con(`init(BASE);paso({step_index:1,step_type:'tool',tool_name:'call_mcp_tool',tool_info:{parameters:{ServerName:'otro',ToolName:'x'}}});seguir();`)).detalle!, /otro\/x/);
+  assert.equal((await con(`fin('listo');`)).fallo, 'otro', 'sin revisión no vale');
+  assert.equal((await con(`init(BASE);fin('','ERROR','Quota exceeded');process.exitCode=1;`)).fallo, 'limite');
+  assert.match((await con(`console.error('authentication required');process.exitCode=1;`)).detalle!, /agy login/);
+  assert.equal((await con('seguir();', {}, { limiteMs: 400 })).fallo, 'tiempo');
+  assert.equal((await con('', { sesion: 'abc' })).fallo, 'sin-conversacion');
+});
+
+test('antigravity: muestra lo que buscó, sus modelos y si falta entrar', async () => {
+  const { f, dir } = agy(`init([...BASE,'search_web']);paso({step_index:1,step_type:'tool',tool_name:'search_web',tool_info:{parameters:{query:'marshall'},output:'Ver https://a.test/x y https://b.test'}});paso({step_index:2,step_type:'agent_response',text_delta:'Era un Marshall.'});fin('Era un Marshall.');`);
+  const sucesos: any[] = [], a = new Antigravity(dir, { programa: f });
+  const r = await a.responder(pedido(), (s) => sucesos.push(s));
+  assert.deepEqual([r.texto, r.final, r.fallo], ['Era un Marshall.', 'Era un Marshall.', undefined]);
+  assert.deepEqual(sucesos.filter((s) => s.tipo === 'fuente').map((s) => s.fuente.url), ['https://a.test/x', 'https://b.test/']);
+  assert.deepEqual(await a.modelos(), ['gemini-3.8-flash-low', 'gemini-4-neon-high']);
+  assert.equal((await a.disponible()).ok, true);
+  assert.match((await new Antigravity(dir, { programa: f, env: { HOME: '/sin' } }).disponible()).mensaje!, /agy login/);
+  assert.match((await new Antigravity(dir, { programa: null }).disponible()).mensaje!, /No encuentro Antigravity/);
 });
 
 test('instrucciones: sin internet no prometen buscar', () => {
