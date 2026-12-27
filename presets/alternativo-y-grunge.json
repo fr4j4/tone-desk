@@ -838,5 +838,634 @@
         }
       }
     }
+  },
+  {
+    "id": "radiohead-creep-coro",
+    "nombre": "Creep (coro)",
+    "artista": "Radiohead",
+    "cancion": "Creep",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Telecaster en el puente",
+    "descripcion": "El golpe del coro: distorsión brutal sobre un ampli limpio.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Telecaster Plus, pedal Shredmaster casi a fondo y un Fender Eighty-Five limpio; sugiere graves 5, medios 6, agudos 6 y reverb 2. El Shredmaster lo reemplaza un pedal británico. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Creep",
+        "url": "https://www.guitarchalk.com/amp-settings-creep-radiohead/"
+      }
+    ],
+    "program": {
+      "name": "CREEP (CORO)",
+      "amp": {
+        "model": "ORIGINAL_CL",
+        "noiseReduction": 5,
+        "gain": 4,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "BRIT_LEAD",
+        "enabled": true,
+        "params": {
+          "drive": 8,
+          "tone": 6,
+          "level": 6,
+          "treble": 6,
+          "middle": 5.5,
+          "bass": 6
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "pearl-jam-alive",
+    "nombre": "Alive",
+    "artista": "Pearl Jam",
+    "cancion": "Alive",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Rock ancho, con solos largos.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Marshall JCM800 con ganancia 7, graves 5, medios 6, agudos 6 y presencia 5. No confirma el equipo de la grabación.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Alive",
+        "url": "https://www.guitarchalk.com/amp-settings-alive-pearl-jam/"
+      }
+    ],
+    "program": {
+      "name": "ALIVE",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "alice-in-chains-man-in-the-box",
+    "nombre": "Man in the Box",
+    "artista": "Alice in Chains",
+    "cancion": "Man in the Box",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Doble bobina en el puente, medio tono abajo",
+    "descripcion": "Riff grave, espeso y amenazante.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: guitarra G&L y Marshall JCM800 modificado; sugiere ganancia 6,5, graves 6, medios 4,5, agudos 6,5 y presencia 5,5. Falta el efecto de voz del comienzo: el VT40X no lo trae. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Man in the Box",
+        "url": "https://www.guitarchalk.com/amp-settings-man-in-the-box-alice-in-chains/"
+      }
+    ],
+    "program": {
+      "name": "MAN IN THE BOX",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 5,
+        "gain": 7,
+        "treble": 6.5,
+        "middle": 5,
+        "bass": 6,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 1,
+          "tone": 5.5,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "the-cranberries-zombie",
+    "nombre": "Zombie",
+    "artista": "The Cranberries",
+    "cancion": "Zombie",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "El coro: acordes gruesos y arrastrados.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: ES-335 y Les Paul con un Vox AC30 y Marshalls; para un Marshall sugiere ganancia 7, graves 5, medios 6, agudos 7 y presencia 6, con distorsión. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Zombie",
+        "url": "https://www.guitarchalk.com/amp-settings-zombie-the-cranberries/"
+      }
+    ],
+    "program": {
+      "name": "ZOMBIE",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 5,
+        "gain": 5.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "ORANGE_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 5,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "smashing-pumpkins-today",
+    "nombre": "Today",
+    "artista": "Smashing Pumpkins",
+    "cancion": "Today",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Stratocaster",
+    "descripcion": "Muro de distorsión dulce y saturada.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Big Muff en la entrada de baja ganancia de un Marshall JCM800. El Big Muff lo reemplaza la distorsión gruesa del VT40X. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 38 grandes sonidos con efectos",
+        "url": "https://www.musicradar.com/news/guitars/38-great-effected-guitar-tones-585212"
+      }
+    ],
+    "program": {
+      "name": "TODAY",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 5.5,
+        "gain": 4.5,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 6,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FAT_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 7.5,
+          "tone": 6,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "blur-song-2",
+    "nombre": "Song 2",
+    "artista": "Blur",
+    "cancion": "Song 2",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Coro explosivo, grave y saturado.",
+    "certeza": "aproximado",
+    "equipo": "ProSoundHQ sugiere ganancia 8, graves 8, medios 3, agudos 2 y reverb 1. Aquí suavizo esos extremos para que no quede tapado.",
+    "fuentes": [
+      {
+        "titulo": "ProSoundHQ: ajustes para canciones conocidas",
+        "url": "https://prosoundhq.com/amp-settings-for-popular-electric-guitar-songs-40-examples/"
+      }
+    ],
+    "program": {
+      "name": "SONG 2",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 6,
+        "gain": 7,
+        "treble": 4.5,
+        "middle": 4.5,
+        "bass": 6.5,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "ORANGE_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 6,
+          "tone": 4.5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1,
+          "time": 2.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "arctic-monkeys-do-i-wanna-know",
+    "nombre": "Do I Wanna Know?",
+    "artista": "Arctic Monkeys",
+    "cancion": "Do I Wanna Know?",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Doble bobina en el mango o medio",
+    "descripcion": "Riff lento, gordo y con fuzz suave.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Vox de 12 cuerdas, ampli Selmer y pedal de distorsión a válvulas; sugiere ganancia 4, graves 5, medios 6, agudos 6, reverb 2 y un trémolo leve. Con 6 cuerdas falta el brillo del original. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Do I Wanna Know?",
+        "url": "https://www.guitarchalk.com/amp-settings-do-i-wanna-know-arctic-monkeys/"
+      }
+    ],
+    "program": {
+      "name": "DO I WANNA KNOW?",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 3.5,
+        "gain": 5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5.5,
+        "presence": 4.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "FUZZ",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TREMOLO",
+        "enabled": true,
+        "params": {
+          "speedHz": 2.8,
+          "depth": 2.5,
+          "duty": 5,
+          "shape": 3,
+          "level": 5
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-strokes-last-nite",
+    "nombre": "Last Nite",
+    "artista": "The Strokes",
+    "cancion": "Last Nite",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Stratocaster o pastilla simple, puente",
+    "descripcion": "Rítmica seca y apretada, sin adornos.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Vox AC15 con agudos 6, graves 5 y medios 5, sin reverb ni pedales. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Last Nite",
+        "url": "https://www.guitarchalk.com/amp-settings-last-nite-the-strokes/"
+      }
+    ],
+    "program": {
+      "name": "LAST NITE",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 3,
+        "gain": 6,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "franz-ferdinand-take-me-out",
+    "nombre": "Take Me Out",
+    "artista": "Franz Ferdinand",
+    "cancion": "Take Me Out",
+    "estilo": "Alternativo y grunge",
+    "guitarra": "Puente",
+    "descripcion": "Riff bailable, cortante y poco distorsionado.",
+    "certeza": "aproximado",
+    "equipo": "ProSoundHQ sugiere ganancia 5, graves 5, medios 4, agudos 7 y reverb 2. El modelo de ampli es elección mía.",
+    "fuentes": [
+      {
+        "titulo": "ProSoundHQ: ajustes para canciones conocidas",
+        "url": "https://prosoundhq.com/amp-settings-for-popular-electric-guitar-songs-40-examples/"
+      }
+    ],
+    "program": {
+      "name": "TAKE ME OUT",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 3,
+        "gain": 5.5,
+        "treble": 6.5,
+        "middle": 5,
+        "bass": 5,
+        "presence": 5.5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
   }
 ]

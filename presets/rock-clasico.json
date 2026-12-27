@@ -2828,5 +2828,641 @@
         }
       }
     }
+  },
+  {
+    "id": "eagles-hotel-california",
+    "nombre": "Hotel California",
+    "artista": "Eagles",
+    "cancion": "Hotel California",
+    "estilo": "Rock clásico",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "El solo a dos guitarras: cálido, cantado y sin exceso de distorsión.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Les Paul de 1959 y un Fender Tweed Deluxe pequeño; sugiere graves 5, medios 7 a 8, agudos 5 a 6 y reverb 3. El Fender de esa época más cercano aquí es el Tweed 4x10. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Hotel California",
+        "url": "https://www.guitarchalk.com/amp-settings-hotel-california-eagles/"
+      }
+    ],
+    "program": {
+      "name": "HOTEL CALIFORNIA",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 3,
+        "gain": 7,
+        "treble": 5.5,
+        "middle": 7.5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "led-zeppelin-stairway-to-heaven-solo",
+    "nombre": "Stairway to Heaven (solo)",
+    "artista": "Led Zeppelin",
+    "cancion": "Stairway to Heaven",
+    "estilo": "Rock clásico",
+    "guitarra": "Telecaster o Les Paul",
+    "descripcion": "El solo del final: agudo, claro y con filo.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Marshall Super Lead con graves 6, medios 4, agudos 7 y presencia 6, y un pedal de saturación para el solo. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Stairway to Heaven",
+        "url": "https://www.guitarchalk.com/amp-settings-stairway-to-heaven-led-zeppelin/"
+      }
+    ],
+    "program": {
+      "name": "STAIRWAY TO HEAV",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3,
+        "gain": 5.5,
+        "treble": 7,
+        "middle": 4.5,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3.5,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 250,
+          "level": 2,
+          "feedback": 1.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "led-zeppelin-stairway-to-heaven-comienzo",
+    "nombre": "Stairway to Heaven (comienzo)",
+    "artista": "Led Zeppelin",
+    "cancion": "Stairway to Heaven",
+    "estilo": "Rock clásico",
+    "guitarra": "Mango, o mango y puente juntas",
+    "descripcion": "Los arpegios del comienzo, limpios y con aire.",
+    "certeza": "aproximado",
+    "equipo": "ProSoundHQ sugiere ganancia 2, graves 6, medios 4, agudos 8 y reverb 2. En el disco el comienzo es una guitarra acústica: esto es para tocarlo con eléctrica.",
+    "fuentes": [
+      {
+        "titulo": "ProSoundHQ: ajustes para canciones conocidas",
+        "url": "https://prosoundhq.com/amp-settings-for-popular-electric-guitar-songs-40-examples/"
+      }
+    ],
+    "program": {
+      "name": "STAIRWAY TO HEAV",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 2,
+        "treble": 7,
+        "middle": 4,
+        "bass": 5.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 3.5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "chuck-berry-johnny-b-goode",
+    "nombre": "Johnny B. Goode",
+    "artista": "Chuck Berry",
+    "cancion": "Johnny B. Goode",
+    "estilo": "Rock clásico",
+    "guitarra": "Guitarra de caja, puente",
+    "descripcion": "Rock and roll original: claro, con un borde de suciedad.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Gibson ES-350T; el ampli no está documentado. Sugiere un ampli pequeño a volumen 6 a 7, agudos 6 a 7, graves 4 a 5 y medios 6. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Johnny B. Goode",
+        "url": "https://www.guitarchalk.com/amp-settings-johnny-b-goode-chuck-berry/"
+      }
+    ],
+    "program": {
+      "name": "JOHNNY B. GOODE",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 2.5,
+        "gain": 5.5,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 2.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-kinks-you-really-got-me",
+    "nombre": "You Really Got Me",
+    "artista": "The Kinks",
+    "cancion": "You Really Got Me",
+    "estilo": "Rock clásico",
+    "guitarra": "Puente",
+    "descripcion": "Riff roto y áspero, de los primeros con distorsión.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: un Elpico pequeño y barato con el parlante cortado a propósito. No hay nada igual en el VT40X: un fuzz suave delante de un Vox imita la rotura. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 50 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/guitars/the-50-greatest-guitar-tones-of-all-time-ever-136709"
+      }
+    ],
+    "program": {
+      "name": "YOU REALLY GOT M",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 4,
+        "gain": 6,
+        "treble": 6,
+        "middle": 7.5,
+        "bass": 3.5,
+        "presence": 5,
+        "resonance": 4,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "FUZZ",
+        "enabled": true,
+        "params": {
+          "drive": 3.5,
+          "tone": 5.5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "the-who-pinball-wizard",
+    "nombre": "Pinball Wizard",
+    "artista": "The Who",
+    "cancion": "Pinball Wizard",
+    "estilo": "Rock clásico",
+    "guitarra": "Gibson SG con pastillas P-90",
+    "descripcion": "Acordes rápidos y golpeados, fuertes pero claros.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Gibson SG Special y Sound City de 100 vatios. El VT40X no trae ese ampli; uso el Marshall antiguo con poca ganancia. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 50 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/guitars/the-50-greatest-guitar-tones-of-all-time-ever-136709"
+      }
+    ],
+    "program": {
+      "name": "PINBALL WIZARD",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2.5,
+        "gain": 4.5,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 4.5,
+        "presence": 5.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "jimi-hendrix-purple-haze",
+    "nombre": "Purple Haze",
+    "artista": "Jimi Hendrix",
+    "cancion": "Purple Haze",
+    "estilo": "Rock clásico",
+    "guitarra": "Stratocaster; mango con el tono cerrado para el solo",
+    "descripcion": "Fuzz denso y sicodélico.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Fuzz Face y, en el solo, un Octavia que suma una octava arriba. El VT40X no trae octava, así que falta esa parte. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 38 grandes sonidos con efectos",
+        "url": "https://www.musicradar.com/news/guitars/38-great-effected-guitar-tones-585212"
+      },
+      {
+        "titulo": "Guitar World: 50 momentos con efectos",
+        "url": "https://www.guitarworld.com/features/greatest-guitar-effects-moments"
+      }
+    ],
+    "program": {
+      "name": "PURPLE HAZE",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 4,
+        "gain": 6,
+        "treble": 6,
+        "middle": 6,
+        "bass": 4.5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FUZZ",
+        "enabled": true,
+        "params": {
+          "drive": 6.5,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-beatles-day-tripper",
+    "nombre": "Day Tripper",
+    "artista": "The Beatles",
+    "cancion": "Day Tripper",
+    "estilo": "Rock clásico",
+    "guitarra": "Puente o medio",
+    "descripcion": "Riff claro con un poco de grano.",
+    "certeza": "aproximado",
+    "equipo": "ProSoundHQ sugiere ganancia 3, graves 6, medios 6, agudos 7 y reverb 2. El Vox es elección mía, por el sonido del grupo.",
+    "fuentes": [
+      {
+        "titulo": "ProSoundHQ: ajustes para canciones conocidas",
+        "url": "https://prosoundhq.com/amp-settings-for-popular-electric-guitar-songs-40-examples/"
+      }
+    ],
+    "program": {
+      "name": "DAY TRIPPER",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 2.5,
+        "gain": 4,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dire-straits-money-for-nothing",
+    "nombre": "Money for Nothing",
+    "artista": "Dire Straits",
+    "cancion": "Money for Nothing",
+    "estilo": "Rock clásico",
+    "guitarra": "Les Paul, tocada con los dedos",
+    "descripcion": "Riff nasal, como hablado.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar Player: Les Paul, probablemente un Marshall JTM45, y un pedal wah quieto en un punto fijo. El VT40X no trae wah: lo imito cargando los medios. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Player: grandes sonidos del blues",
+        "url": "https://www.guitarplayer.com/gear/greatest-blues-guitar-tones"
+      },
+      {
+        "titulo": "Guitar World: 50 momentos con efectos",
+        "url": "https://www.guitarworld.com/features/greatest-guitar-effects-moments"
+      }
+    ],
+    "program": {
+      "name": "MONEY FOR NOTHIN",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 4.5,
+        "gain": 7,
+        "treble": 3.5,
+        "middle": 10,
+        "bass": 3.5,
+        "presence": 3.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "BRIT_LEAD",
+        "enabled": true,
+        "params": {
+          "drive": 4.5,
+          "tone": 4,
+          "level": 5.5,
+          "treble": 3,
+          "middle": 9,
+          "bass": 3.5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
   }
 ]

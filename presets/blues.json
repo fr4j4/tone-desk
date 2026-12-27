@@ -910,5 +910,643 @@
         }
       }
     }
+  },
+  {
+    "id": "b-b-king-the-thrill-is-gone",
+    "nombre": "The Thrill Is Gone",
+    "artista": "B.B. King",
+    "cancion": "The Thrill Is Gone",
+    "estilo": "Blues",
+    "guitarra": "Doble bobina, mango y puente juntas",
+    "descripcion": "Triste y redondo, notas largas con vibrato.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar Player: Gibson ES-355 y ampli Gibson Lab Series L5, sin pedales. El VT40X no trae ese ampli; uso un Fender limpio. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Player: grandes sonidos del blues",
+        "url": "https://www.guitarplayer.com/gear/greatest-blues-guitar-tones"
+      },
+      {
+        "titulo": "Guitar Player: cómo sonar como los grandes del blues",
+        "url": "https://guitarplayer.com/gear/heres-how-to-replicate-the-magic-of-the-blues-greats"
+      }
+    ],
+    "program": {
+      "name": "THE THRILL IS GO",
+      "amp": {
+        "model": "DELUXE_CL_NORMAL",
+        "noiseReduction": 2,
+        "gain": 5.5,
+        "treble": 5,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 4.5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "albert-king-blues-de-flying-v",
+    "nombre": "Blues de Flying V",
+    "artista": "Albert King",
+    "cancion": "",
+    "estilo": "Blues",
+    "guitarra": "Flying V, doble bobina",
+    "descripcion": "Notas estiradas al máximo, con un limpio duro y directo.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar Player: Flying V y un Acoustic 370 de transistores con parlantes de 15 pulgadas, casi sin distorsión. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Player: cómo sonar como los grandes del blues",
+        "url": "https://guitarplayer.com/gear/heres-how-to-replicate-the-magic-of-the-blues-greats"
+      },
+      {
+        "titulo": "Equipboard: Albert King",
+        "url": "https://equipboard.com/pros/albert-king"
+      }
+    ],
+    "program": {
+      "name": "BLUES DE FLYING",
+      "amp": {
+        "model": "ORIGINAL_CL",
+        "noiseReduction": 2,
+        "gain": 5.5,
+        "treble": 5.5,
+        "middle": 7,
+        "bass": 5.5,
+        "presence": 4.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 3.5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "albert-collins-telecaster-helada",
+    "nombre": "Telecaster helada",
+    "artista": "Albert Collins",
+    "cancion": "",
+    "estilo": "Blues",
+    "guitarra": "Telecaster con doble bobina en el mango, cejilla y dedos",
+    "descripcion": "Helado: cortante, limpio y muy fuerte de ataque.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar Player: Telecaster y Fender Quad Reverb de los 70. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Player: cómo sonar como los grandes del blues",
+        "url": "https://guitarplayer.com/gear/heres-how-to-replicate-the-magic-of-the-blues-greats"
+      }
+    ],
+    "program": {
+      "name": "TELECASTER HELAD",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 5,
+        "treble": 7.5,
+        "middle": 6,
+        "bass": 4,
+        "presence": 6,
+        "resonance": 4.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 4,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "t-bone-walker-blues-de-los-40",
+    "nombre": "Blues de los 40",
+    "artista": "T-Bone Walker",
+    "cancion": "",
+    "estilo": "Blues",
+    "guitarra": "Guitarra de caja con P-90, mango",
+    "descripcion": "El primer blues eléctrico: limpio, seco y con swing.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar Player: Gibson ES-5 y ampli a válvulas bastante limpio, seco y algo brillante. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Player: cómo sonar como los grandes del blues",
+        "url": "https://guitarplayer.com/gear/heres-how-to-replicate-the-magic-of-the-blues-greats"
+      }
+    ],
+    "program": {
+      "name": "BLUES DE LOS 40",
+      "amp": {
+        "model": "TWEED_4X10_NORMAL",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 4,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 2.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "rory-gallagher-walk-on-hot-coals",
+    "nombre": "Walk on Hot Coals",
+    "artista": "Rory Gallagher",
+    "cancion": "Walk on Hot Coals",
+    "estilo": "Blues",
+    "guitarra": "Stratocaster gastada, puente y medio",
+    "descripcion": "Blues rock rápido, agudo y sudado.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar Player: Stratocaster de 1961, Fender Twin antiguo, Vox AC30 y un refuerzo de agudos Rangemaster. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Player: grandes sonidos del blues",
+        "url": "https://www.guitarplayer.com/gear/greatest-blues-guitar-tones"
+      },
+      {
+        "titulo": "MusicRadar: 50 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/guitars/the-50-greatest-guitar-tones-of-all-time-ever-136709"
+      }
+    ],
+    "program": {
+      "name": "WALK ON HOT COAL",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 3,
+        "gain": 6,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 4.5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "eric-clapton-wonderful-tonight",
+    "nombre": "Wonderful Tonight",
+    "artista": "Eric Clapton",
+    "cancion": "Wonderful Tonight",
+    "estilo": "Blues",
+    "guitarra": "Stratocaster en el mango, volumen de la guitarra en 7",
+    "descripcion": "Balada suave, limpia y cálida.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Fender Deluxe Reverb a volumen 3,5, agudos 5, graves 6 y reverb 3. El sitio aclara que no se sabe qué usó en la grabación.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Wonderful Tonight",
+        "url": "https://www.guitarchalk.com/wonderful-tonight-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "WONDERFUL TONIGH",
+      "amp": {
+        "model": "DELUXE_CL_NORMAL",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 5,
+        "middle": 5.5,
+        "bass": 5.5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 3.5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "stevie-ray-vaughan-couldn-t-stand-the-weather",
+    "nombre": "Couldn't Stand the Weather",
+    "artista": "Stevie Ray Vaughan",
+    "cancion": "Couldn't Stand the Weather",
+    "estilo": "Blues",
+    "guitarra": "Stratocaster en el mango, medio tono abajo",
+    "descripcion": "Blues con funk y un giro de parlante rotatorio.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar y Guitar Player: Fender Vibroverb, Dumble, Tube Screamer y un parlante rotatorio Fender Vibratone. El rotatorio lo imito con un phaser rápido. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Player: grandes sonidos del blues",
+        "url": "https://www.guitarplayer.com/gear/greatest-blues-guitar-tones"
+      },
+      {
+        "titulo": "MusicRadar: 50 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/guitars/the-50-greatest-guitar-tones-of-all-time-ever-136709"
+      }
+    ],
+    "program": {
+      "name": "COULDN'T STAND T",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2.5,
+        "gain": 5,
+        "treble": 5.5,
+        "middle": 5,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 2.5,
+          "tone": 4.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "BLK_PHASER",
+        "enabled": true,
+        "params": {
+          "speedHz": 4,
+          "resonance": 2,
+          "manual": 5,
+          "depth": 3.5
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-white-stripes-ball-and-biscuit",
+    "nombre": "Ball and Biscuit",
+    "artista": "The White Stripes",
+    "cancion": "Ball and Biscuit",
+    "estilo": "Blues",
+    "guitarra": "Mango para el riff, puente para los solos",
+    "descripcion": "Blues sucio con solos que explotan.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar Player: guitarra Airline, Fender Twin, Silvertone y un Big Muff. No hay Big Muff ni pedal de octava en el VT40X: uso una distorsión gruesa. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Player: grandes sonidos del blues",
+        "url": "https://www.guitarplayer.com/gear/greatest-blues-guitar-tones"
+      }
+    ],
+    "program": {
+      "name": "BALL AND BISCUIT",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 4.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FAT_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 6.5,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "gary-moore-still-in-love-with-you",
+    "nombre": "Still in Love with You",
+    "artista": "Gary Moore",
+    "cancion": "Still in Love with You",
+    "estilo": "Blues",
+    "guitarra": "Les Paul en el mango",
+    "descripcion": "Balada de blues, larga y con movimiento lento.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: la Les Paul que fue de Peter Green, un H&H de 100 vatios y un UniVibe. El ampli es sustituto y el UniVibe es un phaser. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 50 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/guitars/the-50-greatest-guitar-tones-of-all-time-ever-136709"
+      }
+    ],
+    "program": {
+      "name": "STILL IN LOVE WI",
+      "amp": {
+        "model": "BRIT_VM",
+        "noiseReduction": 4,
+        "gain": 6.5,
+        "treble": 5,
+        "middle": 7,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 3.5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "BLK_PHASER",
+        "enabled": true,
+        "params": {
+          "speedHz": 1.2,
+          "resonance": 2.5,
+          "manual": 5,
+          "depth": 3.5
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 4,
+          "time": 5.5,
+          "preDelayMs": 20,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
   }
 ]

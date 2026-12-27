@@ -979,5 +979,75 @@
         }
       }
     }
+  },
+  {
+    "id": "billy-idol-white-wedding",
+    "nombre": "White Wedding",
+    "artista": "Billy Idol",
+    "cancion": "White Wedding",
+    "estilo": "Pop y new wave",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Oscuro y ochentero, con acordes marcados.",
+    "certeza": "aproximado",
+    "equipo": "ProSoundHQ sugiere ganancia 5, graves 3, medios 6, agudos 8 y reverb 3. El eco es agregado mío.",
+    "fuentes": [
+      {
+        "titulo": "ProSoundHQ: ajustes para canciones conocidas",
+        "url": "https://prosoundhq.com/amp-settings-for-popular-electric-guitar-songs-40-examples/"
+      }
+    ],
+    "program": {
+      "name": "WHITE WEDDING",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4,
+        "gain": 5,
+        "treble": 7,
+        "middle": 6,
+        "bass": 4,
+        "presence": 5.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 370,
+          "level": 2.5,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
   }
 ]

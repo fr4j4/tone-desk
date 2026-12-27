@@ -30,7 +30,7 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 
 ## Biblioteca del PC
 
-- **Presets:** 165 sonidos que vienen con la app, por estilo, con sus fuentes y qué tan cerca están del original. Ver [presets](presets.md). Cargar uno no cambia el volumen.
+- **Presets:** 238 sonidos que vienen con la app, por estilo, con sus fuentes y qué tan cerca están del original. Ver [presets](presets.md). Cargar uno no cambia el volumen.
 - Sin límite de cantidad, frente a los 8 programas del ampli.
 - **Tonos completos y efectos sueltos.** Un efecto se guarda con sus ajustes en `<datos>/effects/` y se puede usar con cualquier tono, siempre en su mismo lugar (antes del ampli, después o al final).
 - Favoritos, buscar, cambiar el nombre, actualizar un tono y borrar. Al borrar o actualizar, la versión anterior queda en `<datos>/papelera/`; nada se elimina.

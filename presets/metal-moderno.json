@@ -630,5 +630,425 @@
         }
       }
     }
+  },
+  {
+    "id": "pantera-walk",
+    "nombre": "Walk",
+    "artista": "Pantera",
+    "cancion": "Walk",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente, un tono abajo",
+    "descripcion": "Riff con rebote: seco, agudo y sin medios.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Dean ML y Randall Century 200 de transistores; sugiere ganancia 8, graves 7, medios 3, agudos 6 y presencia 5, con un flanger muy suave. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Walk",
+        "url": "https://www.guitarchalk.com/amp-settings-walk-pantera/"
+      }
+    ],
+    "program": {
+      "name": "WALK",
+      "amp": {
+        "model": "ERUPT_III_CH3",
+        "noiseReduction": 8,
+        "gain": 7.5,
+        "treble": 6.5,
+        "middle": 3,
+        "bass": 6.5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "FLANGER",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.2,
+          "depth": 2,
+          "manual": 5,
+          "lowCut": false,
+          "highCut": false,
+          "resonance": 1.5
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "system-of-a-down-toxicity",
+    "nombre": "Toxicity",
+    "artista": "System of a Down",
+    "cancion": "Toxicity",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente, afinación grave",
+    "descripcion": "Golpes enormes que entran y salen.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para un Mesa Rectifier ganancia 7 a 8, graves 7, medios 3 a 4, agudos 6 y presencia 6. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Toxicity",
+        "url": "https://www.guitarchalk.com/toxicity-system-of-a-down-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "TOXICITY",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 7,
+        "gain": 7.5,
+        "treble": 6,
+        "middle": 4,
+        "bass": 6.5,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "linkin-park-in-the-end",
+    "nombre": "In the End",
+    "artista": "Linkin Park",
+    "cancion": "In the End",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente, afinación grave",
+    "descripcion": "Pared de guitarras lisa y grave, para el coro.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para un Mesa Rectifier ganancia 7, graves 6, medios 3, agudos 6 y presencia 5, sin reverb. No confirma el equipo del grupo.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: In the End",
+        "url": "https://www.guitarchalk.com/amp-settings-in-the-end-linkin-park/"
+      }
+    ],
+    "program": {
+      "name": "IN THE END",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 7,
+        "gain": 7,
+        "treble": 6,
+        "middle": 3.5,
+        "bass": 6,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "lamb-of-god-redneck",
+    "nombre": "Redneck",
+    "artista": "Lamb of God",
+    "cancion": "Redneck",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente, una cuerda grave en re",
+    "descripcion": "Groove agresivo y muy definido.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World, sobre el disco Sacrament: guitarras Jackson y ESP con Mesa/Boogie, entre ellos un Mark IV. El VT40X no trae Mark: uso el Rectifier apretado con un pedal. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 grandes sonidos del metal",
+        "url": "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "REDNECK",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 7.5,
+        "gain": 6.5,
+        "treble": 6.5,
+        "middle": 5.5,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 0.5,
+          "tone": 6,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "mastodon-marshall-pesado",
+    "nombre": "Marshall pesado",
+    "artista": "Mastodon",
+    "cancion": "",
+    "estilo": "Metal moderno",
+    "guitarra": "Doble bobina en el puente, afinación grave",
+    "descripcion": "Pesado pero con medios, casi de rock antiguo.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World, sobre el disco The Hunter: Marshall JMP de 1976, distorsión y Tube Screamer. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 grandes sonidos del metal",
+        "url": "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "MARSHALL PESADO",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 5.5,
+        "gain": 8,
+        "treble": 6,
+        "middle": 7.5,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 5.5,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "sleep-dopesmoker",
+    "nombre": "Dopesmoker",
+    "artista": "Sleep",
+    "cancion": "Dopesmoker",
+    "estilo": "Metal moderno",
+    "guitarra": "Les Paul en el puente o mango, afinación grave",
+    "descripcion": "Lento, enorme y lleno de graves.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: Matt Pike con una Les Paul y un Matamp verde. El ampli de la misma familia en el VT40X es el Orange. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 grandes sonidos del metal",
+        "url": "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "DOPESMOKER",
+      "amp": {
+        "model": "BRIT_OR_MKII",
+        "noiseReduction": 5,
+        "gain": 8.5,
+        "treble": 4.5,
+        "middle": 7,
+        "bass": 7,
+        "presence": 4,
+        "resonance": 7,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "FAT_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 4,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
   }
 ]

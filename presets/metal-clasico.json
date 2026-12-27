@@ -558,5 +558,779 @@
         }
       }
     }
+  },
+  {
+    "id": "black-sabbath-paranoid",
+    "nombre": "Paranoid",
+    "artista": "Black Sabbath",
+    "cancion": "Paranoid",
+    "estilo": "Metal clásico",
+    "guitarra": "Puente",
+    "descripcion": "Riff rápido, grueso y áspero.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Gibson SG, Laney de 100 vatios y refuerzo de agudos; sugiere ganancia 7, graves 5, medios 6, agudos 6 y presencia 6. El VT40X no trae Laney: uso un Marshall. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Paranoid",
+        "url": "https://www.guitarchalk.com/amp-settings-paranoid-black-sabbath/"
+      }
+    ],
+    "program": {
+      "name": "PARANOID",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4,
+        "gain": 7,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 3.5,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "black-sabbath-children-of-the-grave",
+    "nombre": "Children of the Grave",
+    "artista": "Black Sabbath",
+    "cancion": "Children of the Grave",
+    "estilo": "Metal clásico",
+    "guitarra": "Puente, afinación tono y medio abajo",
+    "descripcion": "Galope oscuro y pesado.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World, sobre el disco Master of Reality: Gibson SG, Laney Supergroup con medios y agudos a fondo, y un Rangemaster. Aquí bajo algo los agudos para que no moleste en casa.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 grandes sonidos del metal",
+        "url": "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "CHILDREN OF THE",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4.5,
+        "gain": 7.5,
+        "treble": 7,
+        "middle": 8.5,
+        "bass": 5.5,
+        "presence": 6,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "dio-holy-diver-riff",
+    "nombre": "Holy Diver (riff)",
+    "artista": "Dio",
+    "cancion": "Holy Diver",
+    "estilo": "Metal clásico",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Heavy ochentero: riff firme y con medios.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Vivian Campbell con una Les Paul y un Marshall JCM800; sugiere ganancia 6 a 7, graves 5 a 6, medios 7, agudos 6 y presencia 5, con poco o ningún efecto. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Holy Diver",
+        "url": "https://www.guitarchalk.com/holy-diver-dio-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "HOLY DIVER (RIFF",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 7,
+        "bass": 5.5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dio-holy-diver-solo",
+    "nombre": "Holy Diver (solo)",
+    "artista": "Dio",
+    "cancion": "Holy Diver",
+    "estilo": "Metal clásico",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "El solo: más empuje y un eco corto.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere subir un punto la ganancia, medios 7 a 8, un pedal de empuje y un eco corto y bajo. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Holy Diver",
+        "url": "https://www.guitarchalk.com/holy-diver-dio-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "HOLY DIVER (SOLO",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4.5,
+        "gain": 7.5,
+        "treble": 6,
+        "middle": 7.5,
+        "bass": 5.5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 1.5,
+          "tone": 5.5,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 300,
+          "level": 2.5,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "iron-maiden-the-trooper",
+    "nombre": "The Trooper",
+    "artista": "Iron Maiden",
+    "cancion": "The Trooper",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Galope limpio de ataque, con cada nota separada.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Marshall JCM800 con ganancia 7, graves 5, medios 6, agudos 7 y presencia 6, sin reverb. No confirma el equipo de la grabación.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: The Trooper",
+        "url": "https://www.guitarchalk.com/amp-settings-the-trooper-iron-maiden/"
+      }
+    ],
+    "program": {
+      "name": "THE TROOPER",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4.5,
+        "gain": 6.5,
+        "treble": 7,
+        "middle": 6,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "judas-priest-electric-eye",
+    "nombre": "Electric Eye",
+    "artista": "Judas Priest",
+    "cancion": "Electric Eye",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Heavy afilado y directo, a dos guitarras.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World, sobre el disco Screaming for Vengeance: Marshalls sin volumen maestro con refuerzo de agudos, y modulación y eco MXR. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 grandes sonidos del metal",
+        "url": "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "ELECTRIC EYE",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4.5,
+        "gain": 7.5,
+        "treble": 6.5,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 6.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TREBLE_BOOST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "slayer-raining-blood",
+    "nombre": "Raining Blood",
+    "artista": "Slayer",
+    "cancion": "Raining Blood",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Thrash cortante, con los medios hundidos.",
+    "certeza": "aproximado",
+    "equipo": "Guitar World: guitarras BC Rich, Marshall JCM800 y sin reverb. Guitar Chalk sugiere ganancia 10, graves 7, medios 2, agudos 7 y presencia 6, y un empuje suave. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 grandes sonidos del metal",
+        "url": "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time"
+      },
+      {
+        "titulo": "Guitar Chalk: Raining Blood",
+        "url": "https://www.guitarchalk.com/raining-blood-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "RAINING BLOOD",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 7,
+        "gain": 8.5,
+        "treble": 6.5,
+        "middle": 3.5,
+        "bass": 6,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 2,
+          "tone": 6,
+          "level": 6.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "metallica-enter-sandman",
+    "nombre": "Enter Sandman",
+    "artista": "Metallica",
+    "cancion": "Enter Sandman",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina con pastillas activas, puente",
+    "descripcion": "Riff ancho y pulido, con palma apagada.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Mesa Mark IIC++ mezclado con un Marshall modificado; para un Rectifier sugiere ganancia 7, graves 6, medios 3, agudos 6 y presencia 5. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Enter Sandman",
+        "url": "https://www.guitarchalk.com/amp-settings-enter-sandman-metallica/"
+      }
+    ],
+    "program": {
+      "name": "ENTER SANDMAN",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 6.5,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 3.5,
+        "bass": 6,
+        "presence": 5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "metallica-one-comienzo-limpio",
+    "nombre": "One (comienzo limpio)",
+    "artista": "Metallica",
+    "cancion": "One",
+    "estilo": "Metal clásico",
+    "guitarra": "Mango",
+    "descripcion": "El comienzo limpio y triste, con chorus lento.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Roland JC-120; sugiere graves 4, medios 5, agudos 6, reverb 2 a 3 y chorus lento. El VT40X no trae JC-120. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: One",
+        "url": "https://www.guitarchalk.com/amp-settings-one-metallica/"
+      }
+    ],
+    "program": {
+      "name": "ONE (COMIENZO LI",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 2.5,
+        "treble": 6,
+        "middle": 5,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.6,
+          "depth": 5,
+          "manual": 5,
+          "mix": 4,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4.5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "metallica-one-parte-pesada",
+    "nombre": "One (parte pesada)",
+    "artista": "Metallica",
+    "cancion": "One",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "La parte de ametralladora: seca y precisa.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Mesa Mark IIC+; para otro ampli de mucha ganancia sugiere ganancia 7, graves 6, medios 2 a 3, agudos 7 y presencia 6, con puerta de ruido. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: One",
+        "url": "https://www.guitarchalk.com/amp-settings-one-metallica/"
+      }
+    ],
+    "program": {
+      "name": "ONE (PARTE PESAD",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 7.5,
+        "gain": 7,
+        "treble": 7,
+        "middle": 3,
+        "bass": 5.5,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 0.5,
+          "tone": 6,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "metallica-seek-destroy",
+    "nombre": "Seek & Destroy",
+    "artista": "Metallica",
+    "cancion": "Seek & Destroy",
+    "estilo": "Metal clásico",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Thrash joven, crudo y con medios.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World, sobre el disco Kill ’Em All: Flying V, Marshall Super Lead modificado y un pedal RAT. El RAT lo reemplaza una distorsión parecida. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 25 grandes sonidos del metal",
+        "url": "https://www.guitarworld.com/artists/the-25-greatest-metal-guitar-tones-of-all-time"
+      }
+    ],
+    "program": {
+      "name": "SEEK & DESTROY",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 5.5,
+        "gain": 7,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "ORANGE_DIST",
+        "enabled": true,
+        "params": {
+          "drive": 4,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
   }
 ]

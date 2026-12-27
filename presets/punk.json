@@ -208,5 +208,567 @@
         }
       }
     }
+  },
+  {
+    "id": "sex-pistols-anarchy-in-the-uk",
+    "nombre": "Anarchy in the UK",
+    "artista": "Sex Pistols",
+    "cancion": "Anarchy in the UK",
+    "estilo": "Punk",
+    "guitarra": "Les Paul en el puente, todo a fondo",
+    "descripcion": "Muro de guitarras con un remolino suave.",
+    "certeza": "ajustes publicados",
+    "equipo": "Guitar World: Fender Twin Reverb con brillo puesto, volumen 10, agudos 9, medios 10, graves 8, sin reverb, y un MXR Phase 90 en velocidad 3. Aquí bajo un poco los agudos y graves.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: Steve Jones en Anarchy in the UK",
+        "url": "https://www.guitarworld.com/features/the-secrets-behind-steve-jones-tone-on-the-sex-pistols-anarchy-in-the-uk"
+      }
+    ],
+    "program": {
+      "name": "ANARCHY IN THE U",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 5,
+        "gain": 10,
+        "treble": 7.5,
+        "middle": 9,
+        "bass": 6,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ORG_PHASER_1",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.35,
+          "resonance": 3,
+          "manual": 5,
+          "depth": 4
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "the-clash-london-calling-ritmica",
+    "nombre": "London Calling (rítmica)",
+    "artista": "The Clash",
+    "cancion": "London Calling",
+    "estilo": "Punk",
+    "guitarra": "Telecaster en el puente",
+    "descripcion": "Golpes de acorde secos, casi limpios.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: Joe Strummer con una Telecaster de 1966 y un Fender Twin Reverb. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: las guitarras del punk y sus amplis",
+        "url": "https://www.guitarworld.com/gear/punk-rock-most-iconic-guitars-and-the-amps-and-effects-behind-the-tone"
+      },
+      {
+        "titulo": "Premier Guitar: el equipo de los primeros punks",
+        "url": "https://www.premierguitar.com/gear/maximum-energy-the-gear-of-the-original-punks"
+      }
+    ],
+    "program": {
+      "name": "LONDON CALLING (",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2.5,
+        "gain": 5.5,
+        "treble": 6.5,
+        "middle": 6.5,
+        "bass": 4.5,
+        "presence": 5.5,
+        "resonance": 4.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-clash-mick-jones-con-phaser",
+    "nombre": "Mick Jones con phaser",
+    "artista": "The Clash",
+    "cancion": "",
+    "estilo": "Punk",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "La otra guitarra: distorsión con remolino y eco.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World y Premier Guitar: Mick Jones con una Les Paul, Mesa/Boogie en parlantes Marshall, phaser MXR y eco Roland de cinta. El Boogie antiguo lo reemplaza el modelo californiano. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: las guitarras del punk y sus amplis",
+        "url": "https://www.guitarworld.com/gear/punk-rock-most-iconic-guitars-and-the-amps-and-effects-behind-the-tone"
+      },
+      {
+        "titulo": "Premier Guitar: el equipo de los primeros punks",
+        "url": "https://www.premierguitar.com/gear/maximum-energy-the-gear-of-the-original-punks"
+      }
+    ],
+    "program": {
+      "name": "MICK JONES CON P",
+      "amp": {
+        "model": "CALI_ELATION",
+        "noiseReduction": 4,
+        "gain": 5.5,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "ORG_PHASER_2",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.4,
+          "resonance": 3,
+          "manual": 5,
+          "depth": 4
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "dead-kennedys-holiday-in-cambodia",
+    "nombre": "Holiday in Cambodia",
+    "artista": "Dead Kennedys",
+    "cancion": "Holiday in Cambodia",
+    "estilo": "Punk",
+    "guitarra": "Puente",
+    "descripcion": "Punk con eco de película de terror surfera.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: East Bay Ray con un Fender Super Reverb modificado, compresor y eco Echoplex de cinta. Con el compresor no cabe otro pedal: la suciedad la pone el ampli. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: las guitarras del punk y sus amplis",
+        "url": "https://www.guitarworld.com/gear/punk-rock-most-iconic-guitars-and-the-amps-and-effects-behind-the-tone"
+      }
+    ],
+    "program": {
+      "name": "HOLIDAY IN CAMBO",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 4,
+        "gain": 7.5,
+        "treble": 7,
+        "middle": 6,
+        "bass": 4,
+        "presence": 6,
+        "resonance": 4.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 4.5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 300,
+          "level": 4.5,
+          "feedback": 4,
+          "tone": 6,
+          "modSpeed": 2,
+          "modDepth": 1.5
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-offspring-the-kids-aren-t-alright",
+    "nombre": "The Kids Aren't Alright",
+    "artista": "The Offspring",
+    "cancion": "The Kids Aren't Alright",
+    "estilo": "Punk",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Punk melódico, rápido y lleno.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Marshall JCM800 con ganancia 8, graves 5, medios 4, agudos 6 y presencia 6. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: The Kids Aren't Alright",
+        "url": "https://www.guitarchalk.com/amp-settings-the-kids-arent-alright-the-offspring/"
+      }
+    ],
+    "program": {
+      "name": "THE KIDS AREN'T",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 6,
+        "gain": 7.5,
+        "treble": 6,
+        "middle": 5,
+        "bass": 5.5,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "green-day-american-idiot",
+    "nombre": "American Idiot",
+    "artista": "Green Day",
+    "cancion": "American Idiot",
+    "estilo": "Punk",
+    "guitarra": "Les Paul con P-90 o doble bobina, puente",
+    "descripcion": "Rítmica gruesa y brillante de estadio.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Les Paul y Marshall modificado con más ganancia; sugiere ganancia 7, graves 5, medios 6, agudos 6, presencia 7 y resonancia 6. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: American Idiot",
+        "url": "https://www.guitarchalk.com/amp-settings-american-idiot-green-day/"
+      }
+    ],
+    "program": {
+      "name": "AMERICAN IDIOT",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 5,
+        "gain": 8,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 5.5,
+        "presence": 6.5,
+        "resonance": 6,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 2.5,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "the-stooges-search-and-destroy",
+    "nombre": "Search and Destroy",
+    "artista": "The Stooges",
+    "cancion": "Search and Destroy",
+    "estilo": "Punk",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "Solo y rítmica peleando, al rojo vivo.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: James Williamson con una Les Paul Custom y un Vox AC30. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 50 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/guitars/the-50-greatest-guitar-tones-of-all-time-ever-136709"
+      }
+    ],
+    "program": {
+      "name": "SEARCH AND DESTR",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 5,
+        "gain": 8.5,
+        "treble": 7,
+        "middle": 7,
+        "bass": 4,
+        "presence": 6.5,
+        "resonance": 4.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "sum-41-in-too-deep",
+    "nombre": "In Too Deep",
+    "artista": "Sum 41",
+    "cancion": "In Too Deep",
+    "estilo": "Punk",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Pop punk liso, con palma apagada.",
+    "certeza": "aproximado",
+    "equipo": "ProSoundHQ sugiere ganancia 7, graves 6, medios 4, agudos 7 y reverb 1. El modelo de ampli es elección mía.",
+    "fuentes": [
+      {
+        "titulo": "ProSoundHQ: ajustes para canciones conocidas",
+        "url": "https://prosoundhq.com/amp-settings-for-popular-electric-guitar-songs-40-examples/"
+      }
+    ],
+    "program": {
+      "name": "IN TOO DEEP",
+      "amp": {
+        "model": "DOUBLE_REC",
+        "noiseReduction": 6,
+        "gain": 6,
+        "treble": 6.5,
+        "middle": 5,
+        "bass": 5.5,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1,
+          "time": 2.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
   }
 ]

@@ -1268,5 +1268,425 @@
         }
       }
     }
+  },
+  {
+    "id": "ac-dc-back-in-black",
+    "nombre": "Back in Black",
+    "artista": "AC/DC",
+    "cancion": "Back in Black",
+    "estilo": "Hard rock",
+    "guitarra": "Gibson SG en el puente, volumen de la guitarra a fondo",
+    "descripcion": "Riff seco y abierto, con menos ganancia de lo que parece.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Marshall con graves 5, medios 6, agudos 7 y presencia 6, apenas saturado y sin efectos. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Back in Black",
+        "url": "https://www.guitarchalk.com/amp-settings-back-in-black-ac-dc/"
+      }
+    ],
+    "program": {
+      "name": "BACK IN BLACK",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 3,
+        "gain": 5.5,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "ac-dc-highway-to-hell",
+    "nombre": "Highway to Hell",
+    "artista": "AC/DC",
+    "cancion": "Highway to Hell",
+    "estilo": "Hard rock",
+    "guitarra": "Gibson SG en el puente",
+    "descripcion": "Acordes crujientes, con mucho aire entre golpe y golpe.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Gibson SG y Marshall JTM45, sin efectos. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 50 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/guitars/the-50-greatest-guitar-tones-of-all-time-ever-136709"
+      }
+    ],
+    "program": {
+      "name": "HIGHWAY TO HELL",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 3,
+        "gain": 6,
+        "treble": 6.5,
+        "middle": 6.5,
+        "bass": 4.5,
+        "presence": 5.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": false,
+        "params": {
+          "mix": 2,
+          "time": 4.5,
+          "preDelayMs": 0,
+          "lowDamp": 3.6,
+          "highDamp": 2.5
+        }
+      }
+    }
+  },
+  {
+    "id": "whitesnake-is-this-love",
+    "nombre": "Is This Love",
+    "artista": "Whitesnake",
+    "cancion": "Is This Love",
+    "estilo": "Hard rock",
+    "guitarra": "Stratocaster, mango o medio",
+    "descripcion": "Balada limpia y brillante de los 80, con chorus.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Stratocaster de 1961 y Mesa/Boogie; sugiere ganancia 2, graves 5, medios 5, agudos 6, presencia 4, chorus 6, reverb 4 y eco 3. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Is This Love",
+        "url": "https://www.guitarchalk.com/is-this-love-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "IS THIS LOVE",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 2,
+        "treble": 6,
+        "middle": 5,
+        "bass": 5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.6,
+          "depth": 5.5,
+          "manual": 5,
+          "mix": 4.5,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 380,
+          "level": 2.5,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 4,
+          "time": 4.5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "survivor-eye-of-the-tiger",
+    "nombre": "Eye of the Tiger",
+    "artista": "Survivor",
+    "cancion": "Eye of the Tiger",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "Golpes de acorde secos y marcados.",
+    "certeza": "aproximado",
+    "equipo": "ProSoundHQ sugiere ganancia 7, graves 7, medios 5, agudos 7 y reverb 2. El modelo de ampli es elección mía.",
+    "fuentes": [
+      {
+        "titulo": "ProSoundHQ: ajustes para canciones conocidas",
+        "url": "https://prosoundhq.com/amp-settings-for-popular-electric-guitar-songs-40-examples/"
+      }
+    ],
+    "program": {
+      "name": "EYE OF THE TIGER",
+      "amp": {
+        "model": "BRIT_800",
+        "noiseReduction": 4.5,
+        "gain": 6,
+        "treble": 6.5,
+        "middle": 5.5,
+        "bass": 6,
+        "presence": 5.5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "michael-jackson-beat-it-riff",
+    "nombre": "Beat It (riff)",
+    "artista": "Michael Jackson",
+    "cancion": "Beat It",
+    "estilo": "Hard rock",
+    "guitarra": "Les Paul en el puente",
+    "descripcion": "El riff: apretado y al borde de la distorsión.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Steve Lukather con una Les Paul y un Fender Deluxe Reverb modificado; sugiere ganancia 4 a 5, graves 5, medios 6, agudos 6 y un pedal suave. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Beat It",
+        "url": "https://www.guitarchalk.com/beat-it-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "BEAT IT (RIFF)",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 3,
+        "gain": 6.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 3,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "michael-jackson-beat-it-solo",
+    "nombre": "Beat It (solo)",
+    "artista": "Michael Jackson",
+    "cancion": "Beat It",
+    "estilo": "Hard rock",
+    "guitarra": "Doble bobina en el puente",
+    "descripcion": "El solo: rápido, caliente y con eco.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: lo toca Eddie Van Halen y las fuentes no coinciden en el ampli; sugiere tipo Marshall con ganancia 7, graves 5, medios 7, agudos 6, presencia 6 y eco de 300 a 400 ms. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Beat It",
+        "url": "https://www.guitarchalk.com/beat-it-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "BEAT IT (SOLO)",
+      "amp": {
+        "model": "BRIT_1959_TREBLE",
+        "noiseReduction": 4,
+        "gain": 8,
+        "treble": 6,
+        "middle": 7,
+        "bass": 5,
+        "presence": 6,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "GOLD_DRIVE",
+        "enabled": true,
+        "params": {
+          "drive": 3,
+          "tone": 5.5,
+          "level": 6,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
   }
 ]

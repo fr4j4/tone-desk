@@ -1,0 +1,985 @@
+[
+  {
+    "id": "chris-isaak-wicked-game",
+    "nombre": "Wicked Game",
+    "artista": "Chris Isaak",
+    "cancion": "Wicked Game",
+    "estilo": "Limpios",
+    "guitarra": "Stratocaster, puente y medio juntas, con palanca",
+    "descripcion": "Notas que lloran, con reverb y eco largos.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk: Stratocaster y Fender Deluxe de 1964; sugiere volumen 3 a 4, agudos 6, graves 4, reverb 5 a 6 y eco largo muy bajo. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Wicked Game",
+        "url": "https://www.guitarchalk.com/amp-settings-wicked-game-chris-isaak/"
+      }
+    ],
+    "program": {
+      "name": "WICKED GAME",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 6,
+        "middle": 5,
+        "bass": 4,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 420,
+          "level": 2.5,
+          "feedback": 2.5,
+          "tone": 4.5,
+          "modSpeed": 2,
+          "modDepth": 1.5
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 5.5,
+          "time": 6,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "red-hot-chili-peppers-scar-tissue",
+    "nombre": "Scar Tissue",
+    "artista": "Red Hot Chili Peppers",
+    "cancion": "Scar Tissue",
+    "estilo": "Limpios",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Dos notas a la vez, limpias y cálidas.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Fender Twin a volumen 4 con graves 5, medios 6, agudos 6 y reverb 4, con algo de compresor. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Scar Tissue",
+        "url": "https://www.guitarchalk.com/amp-settings-scar-tissue-rhcp/"
+      },
+      {
+        "titulo": "guitarguitar: grandes sonidos limpios",
+        "url": "https://www.guitarguitar.co.uk/news/141175/"
+      }
+    ],
+    "program": {
+      "name": "SCAR TISSUE",
+      "amp": {
+        "model": "DELUXE_CL_NORMAL",
+        "noiseReduction": 2,
+        "gain": 4,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 3.5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "john-mayer-slow-dancing-in-a-burning-room",
+    "nombre": "Slow Dancing in a Burning Room",
+    "artista": "John Mayer",
+    "cancion": "Slow Dancing in a Burning Room",
+    "estilo": "Limpios",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Limpio cálido que se rompe un poco al tocar fuerte.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Two-Rock con ganancia 4, graves 5, medios 6, agudos 6, presencia 4 y reverb 3, y un Tube Screamer. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Slow Dancing in a Burning Room",
+        "url": "https://www.guitarchalk.com/amp-settings-slow-dancing-in-a-burning-room-john-mayer/"
+      },
+      {
+        "titulo": "guitarguitar: grandes sonidos limpios",
+        "url": "https://www.guitarguitar.co.uk/news/141175/"
+      }
+    ],
+    "program": {
+      "name": "SLOW DANCING IN",
+      "amp": {
+        "model": "BOUTIQUE_OD",
+        "noiseReduction": 2.5,
+        "gain": 3.5,
+        "treble": 5.5,
+        "middle": 6,
+        "bass": 5,
+        "presence": 4,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": true,
+        "params": {
+          "drive": 1.5,
+          "tone": 5,
+          "level": 5.5,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "radiohead-no-surprises",
+    "nombre": "No Surprises",
+    "artista": "Radiohead",
+    "cancion": "No Surprises",
+    "estilo": "Limpios",
+    "guitarra": "Telecaster; si quieres, cejilla en el traste 15",
+    "descripcion": "Arpegio de cajita de música.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Vox AC15 con ganancia 4, graves 4, medios 6, agudos 7, reverb 4 y eco 3. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: No Surprises",
+        "url": "https://www.guitarchalk.com/no-surprises-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "NO SURPRISES",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 6.5,
+        "middle": 6,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 3.5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 330,
+          "level": 2.5,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 4,
+          "time": 4.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "jeff-buckley-hallelujah",
+    "nombre": "Hallelujah",
+    "artista": "Jeff Buckley",
+    "cancion": "Hallelujah",
+    "estilo": "Limpios",
+    "guitarra": "Telecaster en el puente o mango",
+    "descripcion": "Una guitarra sola en una iglesia.",
+    "certeza": "equipo conocido",
+    "equipo": "Guitar World: guitarra limpia con varias reverbs mezcladas, cortas y largas. Guitar Chalk: Telecaster y Fender Vibroverb. El VT40X usa una sola reverb, así que elegí una larga. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "Guitar World: 50 momentos con efectos",
+        "url": "https://www.guitarworld.com/features/greatest-guitar-effects-moments"
+      },
+      {
+        "titulo": "Guitar Chalk: Jeff Buckley",
+        "url": "https://www.guitarchalk.com/lover-you-shouldve-come-over-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "HALLELUJAH",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 6,
+          "time": 7,
+          "preDelayMs": 25,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "pearl-jam-yellow-ledbetter",
+    "nombre": "Yellow Ledbetter",
+    "artista": "Pearl Jam",
+    "cancion": "Yellow Ledbetter",
+    "estilo": "Limpios",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Limpio suelto, a lo Hendrix.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Fender Vibro-King con graves 5, medios 7, agudos 6 y reverb 4, y un eco leve. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Yellow Ledbetter",
+        "url": "https://www.guitarchalk.com/amp-settings-yellow-ledbetter-pearl-jam/"
+      }
+    ],
+    "program": {
+      "name": "YELLOW LEDBETTER",
+      "amp": {
+        "model": "TWEED_4X10_BRIGHT",
+        "noiseReduction": 2,
+        "gain": 4,
+        "treble": 6,
+        "middle": 6.5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 300,
+          "level": 1.5,
+          "feedback": 1.5,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 4,
+          "time": 4,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "sublime-santeria",
+    "nombre": "Santeria",
+    "artista": "Sublime",
+    "cancion": "Santeria",
+    "estilo": "Limpios",
+    "guitarra": "Stratocaster en el puente o medio",
+    "descripcion": "Contratiempo de reggae, limpio y rebotado.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un limpio con agudos 6, medios 5,5, graves 6,5, reverb 3,5 y compresor. No se sabe qué usó en la grabación.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Santeria",
+        "url": "https://www.guitarchalk.com/santeria-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "SANTERIA",
+      "amp": {
+        "model": "ORIGINAL_CL",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 6,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 4,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "scorpions-wind-of-change",
+    "nombre": "Wind of Change",
+    "artista": "Scorpions",
+    "cancion": "Wind of Change",
+    "estilo": "Limpios",
+    "guitarra": "Stratocaster, mango y medio juntas",
+    "descripcion": "Balada con arpegios brillantes y mucho aire.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere un Vox AC30 con ganancia 5, graves 4, agudos 7 y reverb 5, chorus suave y eco corto. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Wind of Change",
+        "url": "https://www.guitarchalk.com/amp-settings-wind-of-change-scorpions/"
+      }
+    ],
+    "program": {
+      "name": "WIND OF CHANGE",
+      "amp": {
+        "model": "VOX_AC30TB",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 6,
+        "middle": 5.5,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "CHORUS",
+        "enabled": true,
+        "params": {
+          "speedHz": 0.6,
+          "depth": 4,
+          "manual": 5,
+          "mix": 3,
+          "lowCut": false,
+          "highCut": false
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 385,
+          "level": 2.5,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 4.5,
+          "time": 5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "pink-floyd-time-limpio",
+    "nombre": "Time (limpio)",
+    "artista": "Pink Floyd",
+    "cancion": "Time",
+    "estilo": "Limpios",
+    "guitarra": "Stratocaster en el mango",
+    "descripcion": "Los acordes tranquilos, con eco y sala.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere para un Hiwatt graves 5, medios 4, agudos 6 y presencia 6, y eco de unos 400 a 440 ms. El VT40X no trae Hiwatt: uso un limpio neutro. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Time",
+        "url": "https://www.guitarchalk.com/amp-settings-time-pink-floyd/"
+      }
+    ],
+    "program": {
+      "name": "TIME (LIMPIO)",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 6,
+        "middle": 5,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 430,
+          "level": 3,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 1.5
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3,
+          "time": 4.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "jimi-hendrix-hey-joe",
+    "nombre": "Hey Joe",
+    "artista": "Jimi Hendrix",
+    "cancion": "Hey Joe",
+    "estilo": "Limpios",
+    "guitarra": "Pastilla simple en el mango",
+    "descripcion": "Limpio lleno, justo antes de romperse.",
+    "certeza": "equipo conocido",
+    "equipo": "guitarguitar: posiblemente una Telecaster y un Marshall JTM45 casi saturado. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "guitarguitar: grandes sonidos limpios",
+        "url": "https://www.guitarguitar.co.uk/news/141175/"
+      }
+    ],
+    "program": {
+      "name": "HEY JOE",
+      "amp": {
+        "model": "BRIT_1959_NORMAL",
+        "noiseReduction": 2,
+        "gain": 3.5,
+        "treble": 6,
+        "middle": 6,
+        "bass": 5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": false,
+        "params": {
+          "timeMs": 350,
+          "level": 3,
+          "feedback": 2.5,
+          "tone": 5,
+          "modSpeed": 0.1,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 2.5,
+          "time": 3.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "polyphia-tim-henson-limpio-moderno",
+    "nombre": "Limpio moderno",
+    "artista": "Polyphia (Tim Henson)",
+    "cancion": "",
+    "estilo": "Limpios",
+    "guitarra": "Pastillas simples o divididas, púa y dedos",
+    "descripcion": "Limpio moderno, muy parejo y brillante.",
+    "certeza": "aproximado",
+    "equipo": "Guitar Chalk sugiere ganancia 2,75, graves 4, medios 4,5, agudos 6,5 y presencia 5, con compresor, chorus, eco de 400 ms y reverb de sala. El compresor y el chorus comparten lugar: queda el compresor. Son ajustes del sitio.",
+    "fuentes": [
+      {
+        "titulo": "Guitar Chalk: Tim Henson",
+        "url": "https://www.guitarchalk.com/tim-henson-solo-amp-settings/"
+      }
+    ],
+    "program": {
+      "name": "LIMPIO MODERNO",
+      "amp": {
+        "model": "BOUTIQUE_CL",
+        "noiseReduction": 2,
+        "gain": 2.8,
+        "treble": 6.5,
+        "middle": 4.5,
+        "bass": 4,
+        "presence": 5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "COMP",
+        "enabled": true,
+        "params": {
+          "sens": 5.5,
+          "level": 5.5,
+          "attack": 5,
+          "voice": "TWO"
+        }
+      },
+      "pedal2": {
+        "type": "ANALOG_DELAY",
+        "enabled": true,
+        "params": {
+          "timeMs": 400,
+          "level": 2.5,
+          "feedback": 2,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 0
+        }
+      },
+      "reverb": {
+        "type": "HALL",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 4.5,
+          "preDelayMs": 15,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "chet-atkins-mr-sandman",
+    "nombre": "Mr. Sandman",
+    "artista": "Chet Atkins",
+    "cancion": "Mr. Sandman",
+    "estilo": "Limpios",
+    "guitarra": "Guitarra de caja, tocada con pulgar y dedos",
+    "descripcion": "Country elegante: bajo y melodía a la vez, con eco corto.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Gretsch 6120 y eco corto de cinta. No dice el ampli; uso un Fender antiguo. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 50 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/guitars/the-50-greatest-guitar-tones-of-all-time-ever-136709"
+      }
+    ],
+    "program": {
+      "name": "MR. SANDMAN",
+      "amp": {
+        "model": "TWEED_4X10_NORMAL",
+        "noiseReduction": 2,
+        "gain": 3,
+        "treble": 6.5,
+        "middle": 5.5,
+        "bass": 4.5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 130,
+          "level": 3.5,
+          "feedback": 1.2,
+          "tone": 5.5,
+          "modSpeed": 2,
+          "modDepth": 1
+        }
+      },
+      "reverb": {
+        "type": "ROOM",
+        "enabled": true,
+        "params": {
+          "mix": 1.5,
+          "time": 2.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "coldplay-don-t-panic",
+    "nombre": "Don't Panic",
+    "artista": "Coldplay",
+    "cancion": "Don't Panic",
+    "estilo": "Limpios",
+    "guitarra": "Mango",
+    "descripcion": "Limpio suave y espacioso.",
+    "certeza": "aproximado",
+    "equipo": "ProSoundHQ sugiere ganancia 1, graves 5, medios 5, agudos 7 y reverb 2. El eco es agregado mío.",
+    "fuentes": [
+      {
+        "titulo": "ProSoundHQ: ajustes para canciones conocidas",
+        "url": "https://prosoundhq.com/amp-settings-for-popular-electric-guitar-songs-40-examples/"
+      }
+    ],
+    "program": {
+      "name": "DON'T PANIC",
+      "amp": {
+        "model": "VOX_AC30",
+        "noiseReduction": 2,
+        "gain": 2.5,
+        "treble": 6.5,
+        "middle": 5,
+        "bass": 5,
+        "presence": 4.5,
+        "resonance": 5,
+        "brightCap": false,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "A"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TAPE_ECHO",
+        "enabled": true,
+        "params": {
+          "timeMs": 480,
+          "level": 3,
+          "feedback": 3,
+          "tone": 5,
+          "modSpeed": 2,
+          "modDepth": 2
+        }
+      },
+      "reverb": {
+        "type": "PLATE",
+        "enabled": true,
+        "params": {
+          "mix": 3.5,
+          "time": 4.5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "duane-eddy-peter-gunn",
+    "nombre": "Peter Gunn",
+    "artista": "Duane Eddy",
+    "cancion": "Peter Gunn",
+    "estilo": "Limpios",
+    "guitarra": "Puente, cuerdas graves y palanca",
+    "descripcion": "Melodía grave y metálica, con reverb enorme.",
+    "certeza": "equipo conocido",
+    "equipo": "MusicRadar: Gretsch 6120, un Magnatone de 100 vatios y un estanque de agua como cámara de reverb. Uso un Fender limpio con resorte. Las perillas son estimadas.",
+    "fuentes": [
+      {
+        "titulo": "MusicRadar: 50 grandes sonidos de guitarra",
+        "url": "https://www.musicradar.com/news/guitars/the-50-greatest-guitar-tones-of-all-time-ever-136709"
+      }
+    ],
+    "program": {
+      "name": "PETER GUNN",
+      "amp": {
+        "model": "DELUXE_CL_VIBRATO",
+        "noiseReduction": 2,
+        "gain": 4,
+        "treble": 6.5,
+        "middle": 5.5,
+        "bass": 5.5,
+        "presence": 5,
+        "resonance": 5.5,
+        "brightCap": true,
+        "lowCut": false,
+        "midBoost": false,
+        "tubeBias": "OFF",
+        "ampClass": "AB"
+      },
+      "pedal1": {
+        "type": "TUBE_OD",
+        "enabled": false,
+        "params": {
+          "drive": 5,
+          "tone": 6.7,
+          "level": 5.7,
+          "treble": 5,
+          "middle": 5,
+          "bass": 5
+        }
+      },
+      "pedal2": {
+        "type": "TREMOLO",
+        "enabled": true,
+        "params": {
+          "speedHz": 5,
+          "depth": 3,
+          "duty": 5,
+          "shape": 3,
+          "level": 5
+        }
+      },
+      "reverb": {
+        "type": "SPRING",
+        "enabled": true,
+        "params": {
+          "mix": 5.5,
+          "time": 5,
+          "preDelayMs": 10,
+          "lowDamp": 4,
+          "highDamp": 4
+        }
+      }
+    }
+  }
+]
