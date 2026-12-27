@@ -106,6 +106,8 @@
       <label class="oculto" for="ia-texto">Qué quieres cambiar</label>
       <textarea id="ia-texto" rows="1" maxlength="2000" placeholder="Pide un cambio"></textarea>
       <button type="button" class="icono detener" id="ia-detener" aria-label="Detener" data-ui="parar" hidden></button>
+      <div id="voz" class="voz" role="status" hidden><span id="voz-nivel" class="voz-nivel" aria-hidden="true"></span><span id="voz-dice"></span><button type="button" id="voz-cancelar" class="icono" aria-label="Cancelar el dictado" title="Cancelar el dictado" data-ui="cerrar"></button></div>
+      <button type="button" class="icono microfono" id="ia-voz" aria-label="Dictar" title="Dictar" data-ui="microfono" hidden></button>
       <button type="submit" class="icono enviar" id="ia-enviar" aria-label="Pedir" data-ui="enviar"></button>
     </form>
   </div>
@@ -149,6 +151,7 @@
     <h2 id="d-config-t" data-ui="ajustes">Configuración</h2>
     <nav class="config-nav" aria-label="Secciones de la configuración">
       <button type="button" data-config="ia" data-ui="chat" aria-current="true"><span>Asistente</span></button>
+      <button type="button" data-config="dictado" data-ui="microfono"><span>Dictado</span></button>
       <button type="button" data-config="conexion" data-ui="enchufe"><span>Conexión</span></button>
       <button type="button" data-config="avisos" data-ui="campana"><span>Avisos</span></button>
       <button type="button" data-config="copias-tonos" data-ui="deshacer"><span>Copias</span></button>
@@ -196,6 +199,15 @@
             <div class="dialogo-botones"><button type="submit" class="boton fuerte" id="ia-usar"></button><button type="button" class="boton" id="ia-probar">Probar la conexión</button></div>
           </div>
         </form>
+      </section>
+      <section id="config-dictado" hidden>
+        <h3>Dictado</h3>
+        <p class="config-intro">Habla en vez de escribir, en español o en inglés, sin elegir el idioma. Al terminar, lo que dijiste se envía al asistente.</p>
+        <div id="dic-ahora" class="config-ahora"><span class="piloto" aria-hidden="true"></span><p><b id="dic-estado"></b><small id="dic-detalle"></small></p><button type="button" id="dic-boton" class="boton"></button></div>
+        <progress id="dic-avance" max="100" value="0" aria-label="Avance de la descarga" hidden></progress>
+        <label class="casilla" id="dic-revisar-caja"><input type="checkbox" id="dic-revisar"> <span>Revisar el texto antes de enviarlo</span></label>
+        <p id="dic-telefono" class="nota-ia" hidden>Este botón funciona solo en el PC: el navegador del teléfono niega el micrófono sin una conexión cifrada. Aquí puedes dictar con el micrófono del teclado del teléfono.</p>
+        <p class="tenue">Tu voz se convierte en texto en este PC: el audio no se guarda ni se envía. Al asistente solo le llega el texto.</p>
       </section>
       <section id="config-conexion" hidden>
         <h3>Conexión</h3>

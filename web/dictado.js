@@ -1,0 +1,151 @@
+// El botón de dictar. Graba solo entre que lo tocas y lo vuelves a tocar; el texto se envía al asistente, o queda en el cuadro si la persona prefiere revisarlo.
+import { t as _, tr } from '/idioma.js';
+import { ui } from '/equipo.js';
+
+const $ = (id) => document.getElementById(id);
+const texto = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+const MAXIMO_S = 60, FRECUENCIA = 16000, FRECUENCIA_MAX = 48000;
+/** Los navegadores solo dan el micrófono en una página segura: este PC cuenta como tal, y el teléfono sin cifrar no. */
+const puedeOir = () => window.isSecureContext && !!navigator.mediaDevices?.getUserMedia && !!window.AudioWorkletNode;
+const MOTIVOS = { NotAllowedError: () => _('El navegador no tiene permiso para usar el micrófono. Permítelo en el icono junto a la dirección de la página.'), NotFoundError: () => _('No encuentro ningún micrófono en este PC.'), NotReadableError: () => _('Otro programa está usando el micrófono, o el sistema no deja abrirlo.') };
+
+export function iniciarDictado({ pedir, avisar, abrirConfig, crecer, enviar }) {
+  const revisar = $('dic-revisar');
+  revisar.checked = localStorage.getItem('dictado-revisar') === 'si';
+  revisar.addEventListener('change', () => localStorage.setItem('dictado-revisar', revisar.checked ? 'si' : 'no'));
+  let dictado = null, fase = 'reposo', grabacion = null, vez = 0;
+
+  /** Chrome convierte a 16000 por su cuenta; donde no se pueda, se envía como llega y convierte el servidor. */
+  async function escuchar(flujo) {
+    const abrir = async (opciones) => {
+      const contexto = new AudioContext(opciones);
+      try {
+        await contexto.audioWorklet.addModule('/microfono.js');
+        const nodo = new AudioWorkletNode(contexto, 'microfono', { numberOfOutputs: 0, channelCount: 1, channelCountMode: 'explicit' });
+        contexto.createMediaStreamSource(flujo).connect(nodo);
+        await contexto.resume();
+        return { contexto, nodo };
+      } catch (e) { void contexto.close(); throw e; }
+    };
+    try { return await abrir({ sampleRate: FRECUENCIA }); } catch { return abrir({}); }
+  }
+  function soltar() {
+    const g = grabacion;
+    grabacion = null;
+    if (!g) return null;
+    clearInterval(g.reloj);
+    g.flujo.getTracks().forEach((p) => p.stop());
+    void g.contexto?.close();
+    return g;
+  }
+  function poner(nueva) {
+    fase = nueva;
+    const activo = fase !== 'reposo', b = $('ia-voz'), graba = fase === 'grabando';
+    $('voz').hidden = !activo;
+    $('ia-texto').hidden = $('ia-enviar').hidden = activo;
+    b.classList.toggle('grabando', graba);
+    b.disabled = fase === 'pidiendo' || fase === 'escribiendo';
+    b.replaceChildren(ui(graba ? 'parar' : 'microfono'));
+    const nombre = graba ? _('Terminar el dictado') : _('Dictar');
+    b.setAttribute('aria-label', nombre);
+    b.title = nombre;
+    $('voz-nivel').hidden = !graba;
+    texto($('voz-dice'), { reposo: '', pidiendo: _('Abriendo…'), grabando: `0:00 ${_('Habla…')}`, escribiendo: _('Escribiendo…') }[fase]);
+  }
+  function terminar() { vez++; soltar(); poner('reposo'); $('ia-texto').focus(); }
+
+  async function empezar() {
+    const mia = ++vez;
+    poner('pidiendo');
+    // Va cargando mientras hablas.
+    void fetch('/api/dictado/preparar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(() => undefined);
+    let flujo;
+    try {
+      flujo = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } });
+      if (mia !== vez) return flujo.getTracks().forEach((p) => p.stop());
+      const g = grabacion = { flujo, bloques: [], muestras: 0, contexto: null, reloj: 0 };
+      const { contexto, nodo } = await escuchar(flujo);
+      if (mia !== vez) return void contexto.close();
+      if (contexto.sampleRate > FRECUENCIA_MAX) { void contexto.close(); throw new Error('frecuencia'); }
+      g.contexto = contexto;
+      nodo.port.onmessage = ({ data }) => {
+        if (grabacion !== g) return;
+        g.bloques.push(data);
+        g.muestras += data.length;
+        let pico = 0;
+        for (const x of data) pico = Math.max(pico, Math.abs(x));
+        $('voz-nivel').style.transform = `scale(${(0.6 + Math.sqrt(pico / 32768) * 1.2).toFixed(2)})`;
+      };
+      flujo.getAudioTracks()[0].addEventListener('ended', () => { if (grabacion === g) void acabar(); });
+      poner('grabando');
+      g.reloj = setInterval(() => {
+        const s = Math.floor(g.muestras / contexto.sampleRate);
+        texto($('voz-dice'), `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} ${_('Habla…')}`);
+        if (s >= MAXIMO_S) { avisar(_('El dictado llega hasta un minuto. Puedes seguir con otro.')); void acabar(); }
+      }, 250);
+    } catch (e) {
+      if (mia !== vez) return;
+      flujo?.getTracks().forEach((p) => p.stop());
+      terminar();
+      avisar(MOTIVOS[e.name]?.() ?? _('No se pudo abrir el micrófono.'));
+    }
+  }
+
+  async function acabar() {
+    const mia = ++vez, g = soltar();
+    if (!g?.contexto) return terminar();
+    const frecuencia = g.contexto.sampleRate, todo = new Int16Array(g.muestras);
+    let i = 0;
+    for (const b of g.bloques) { todo.set(b, i); i += b.length; }
+    if (todo.length < frecuencia * 0.3) { terminar(); return avisar(_('Fue muy corto. Toca el micrófono, habla y vuelve a tocarlo al terminar.')); }
+    poner('escribiendo');
+    let dicho = '', error = null;
+    try {
+      const r = await fetch('/api/dictado/transcribir', { method: 'POST', headers: { 'Content-Type': 'audio/pcm', 'X-Frecuencia': String(frecuencia) }, body: todo });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error);
+      dicho = j.resultado.texto;
+    } catch (e) { error = e instanceof TypeError ? _('No hay conexión con la app. Revisa que siga abierta en el PC.') : tr(e.message); }
+    // Se canceló mientras escribía.
+    if (mia !== vez) return;
+    terminar();
+    if (error) return avisar(error);
+    if (!dicho) return avisar(_('No se oyó ninguna palabra. Revisa que el micrófono sea el correcto.'));
+    const caja = $('ia-texto'), antes = caja.value.trimEnd();
+    caja.value = `${antes}${antes ? ' ' : ''}${dicho}`.slice(0, caja.maxLength);
+    crecer();
+    caja.setSelectionRange(caja.value.length, caja.value.length);
+    // Lo que ya estaba a medio escribir no se envía sin que la persona lo pida.
+    if (!antes && !revisar.checked) enviar();
+  }
+
+  $('ia-voz').addEventListener('click', () => {
+    if (fase === 'grabando') return void acabar();
+    if (fase !== 'reposo') return;
+    if (dictado?.estado !== 'listo') return void abrirConfig('dictado');
+    void empezar();
+  });
+  $('voz-cancelar').addEventListener('click', terminar);
+  document.addEventListener('keydown', (e) => {
+    if (fase === 'reposo') return;
+    if (e.key === 'Escape') { e.preventDefault(); terminar(); }
+  });
+  window.addEventListener('pagehide', () => { if (fase !== 'reposo') terminar(); });
+  $('dic-boton').addEventListener('click', () => pedir({ falta: 'dictado/descargar', bajando: 'dictado/cancelar', listo: 'dictado/quitar' }[dictado.estado], {}));
+
+  return function pintar(d) {
+    dictado = d;
+    const oye = puedeOir(), { estado, bytes } = d, mb = Math.round(bytes / 1e6);
+    $('ia-voz').hidden = !oye || estado === 'no-disponible';
+    $('dic-ahora').classList.toggle('ok', estado === 'listo');
+    $('dic-ahora').hidden = !oye;
+    $('dic-telefono').hidden = oye;
+    $('dic-revisar-caja').hidden = !oye || estado !== 'listo';
+    texto($('dic-estado'), { listo: _('Listo para usar'), falta: _('Sin descargar'), bajando: _('Descargando…'), 'no-disponible': _('No está para este sistema') }[estado]);
+    texto($('dic-detalle'), estado === 'bajando' ? _('{0} % de {1} MB', d.avance, mb) : estado === 'falta' ? _('Se descarga una sola vez: {0} MB. Después funciona sin internet.', mb) : estado === 'listo' ? _('Toca el micrófono junto al cuadro del chat, habla y tócalo otra vez. Ocupa {0} MB.', mb) : _('Por ahora funciona solo en Linux.'));
+    $('dic-boton').hidden = estado === 'no-disponible';
+    texto($('dic-boton'), { falta: _('Descargar'), bajando: _('Cancelar'), listo: _('Quitar de este PC') }[estado] ?? '');
+    $('dic-avance').hidden = !oye || estado !== 'bajando';
+    $('dic-avance').value = d.avance ?? 0;
+  };
+}

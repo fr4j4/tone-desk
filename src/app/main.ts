@@ -12,6 +12,7 @@ import { Asistente } from './asistente.js';
 import { bytesEjemplo, sembrar } from './ejemplos.js';
 import { Avisos } from './avisos.js';
 import { Conexion } from './conexion.js';
+import { Dictado } from './dictado.js';
 import { Estudio } from './estudio.js';
 import type { Registro } from './guardia.js';
 import { ConfigIA } from './ia-config.js';
@@ -106,7 +107,9 @@ const estudio = o.ampli ? await ampliReal() : simulador();
 // Fuera de la biblioteca, que se copia en cada respaldo: aquí puede haber una API key.
 const ia = new Proveedores(new ConfigIA(path.join(estadoLocal, 'ia.json'), process.env.VOX_IA_MODELO), path.join(estadoLocal, 'asistente'));
 const asistente = new Asistente(estudio, ia, path.join(estudio.store.dataDir, 'asistente.json'));
-const servidor = new ServidorApp(estudio, asistente, ia);
+// Es un programa descargado, no datos de la persona: no entra en los respaldos.
+const dictado = new Dictado(path.join(process.env.XDG_DATA_HOME ?? path.join(homedir(), '.local/share'), 'vox-ai', 'dictado'));
+const servidor = new ServidorApp(estudio, asistente, ia, dictado);
 
 let red: string | undefined;
 if (o.red) {
@@ -137,6 +140,7 @@ const cerrar = async () => {
   if (cerrando) process.exit(1);
   cerrando = true;
   await asistente.cerrar();
+  dictado.cerrar();
   estudio.cerrar();
   await servidor.cerrar();
   process.exit(0);

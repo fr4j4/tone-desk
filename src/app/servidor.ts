@@ -13,11 +13,13 @@ import { catalogo } from './etiquetas.js';
 import { IDIOMAS, traducirPagina } from './idioma.js';
 import { Aviso, type Detalles, PideConfirmar, PideGuardar, type Estudio } from './estudio.js';
 import { servidorIA } from './herramientas-ia.js';
+import { type Dictado, SEGUNDOS_MAX } from './dictado.js';
 import type { Proveedores } from './proveedores.js';
 import { ErrorVolumen } from './volumen.js';
 
 const COOKIE = 'vox_app';
 const MAX_CUERPO = 16 * 1024;
+const FRECUENCIA_MAX = 48_000, MAX_AUDIO = (SEGUNDOS_MAX + 2) * FRECUENCIA_MAX * 2;
 const MAX_INTENTOS = 5;
 const TIPOS: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8' };
 const CABECERAS = {
@@ -59,6 +61,24 @@ async function cuerpo(req: IncomingMessage): Promise<Record<string, unknown>> {
   } catch { /* cae abajo */ }
   throw new Rechazo(400, 'JSON no válido.');
 }
+/** Audio de un solo canal, en enteros de 16 bits. */
+async function audio(req: IncomingMessage): Promise<{ muestras: Int16Array; frecuencia: number }> {
+  if (req.headers['content-type'] !== 'audio/pcm') throw new Rechazo(415, 'Se esperaba audio.');
+  const frecuencia = Number(req.headers['x-frecuencia']);
+  if (!Number.isInteger(frecuencia) || frecuencia < 8000 || frecuencia > FRECUENCIA_MAX) throw new Rechazo(400, 'Falta la frecuencia del audio.');
+  let largo = 0;
+  const partes: Buffer[] = [];
+  for await (const p of req as AsyncIterable<Buffer>) {
+    largo += p.length;
+    if (largo > MAX_AUDIO) throw new Rechazo(413, 'La grabación es demasiado larga.');
+    partes.push(p);
+  }
+  if (!largo || largo % 2) throw new Rechazo(400, 'El audio llegó incompleto.');
+  // Copia: un Int16Array necesita empezar en una posición par.
+  const datos = new Uint8Array(largo);
+  datos.set(Buffer.concat(partes));
+  return { muestras: new Int16Array(datos.buffer), frecuencia };
+}
 const texto = (v: unknown, nombre: string): string => { if (typeof v !== 'string') throw new Rechazo(400, `Falta ${nombre}.`); return v; };
 const numero = (v: unknown, nombre: string): number => { if (typeof v !== 'number' || !Number.isFinite(v)) throw new Rechazo(400, `Falta ${nombre}.`); return v; };
 
@@ -81,13 +101,15 @@ export class ServidorApp {
   url = '';
   urlRed: string | null = null;
 
-  constructor(private readonly estudio: Estudio, private readonly asistente: Asistente, private readonly ia: Proveedores | null = null) {
+  constructor(private readonly estudio: Estudio, private readonly asistente: Asistente, private readonly ia: Proveedores | null = null, private readonly dictado: Dictado | null = null) {
     estudio.on('estado', () => this.difundir('estado', this.estado()));
     estudio.on('texto', (t) => this.difundir('texto', t));
     estudio.on('aviso', (mensaje: string) => this.difundir('aviso', { mensaje }));
+    dictado?.on('cambio', () => this.difundir('estado', this.estado()));
+    dictado?.on('fallo', (mensaje: string) => this.difundir('aviso', { mensaje }));
   }
 
-  estado() { return { ...this.estudio.estado(), ia: this.asistente.estado() }; }
+  estado() { return { ...this.estudio.estado(), ia: this.asistente.estado(), dictado: this.dictado?.estado() ?? { estado: 'no-disponible', bytes: 0 } }; }
 
   async abrir(o: Opciones = {}): Promise<void> {
     const mcp = createServer((req, res) => void this.puertaIA(req, res));
@@ -206,6 +228,16 @@ export class ServidorApp {
       }
       throw new Rechazo(404, 'No existe.');
     }
+    /** El micrófono solo funciona en el PC: el navegador del teléfono lo niega sin conexión cifrada. */
+    const dictado = () => {
+      if (!local) throw new Rechazo(403, 'El dictado se usa y se cambia solo en el PC.');
+      if (!this.dictado) throw new Rechazo(404, 'No existe.');
+      return this.dictado;
+    };
+    if (ruta === 'dictado/transcribir') {
+      const d = dictado(), { muestras, frecuencia } = await audio(req);
+      return this.json(res, 200, { ok: true, resultado: { texto: await d.transcribir(muestras, frecuencia) } });
+    }
     const b = await cuerpo(req);
     const si = b.confirmado === true, soltar = b.soltar === true;
     const clase = () => { if (!esClase(b.clase)) throw new Rechazo(400, 'Falta decir si es preset o efecto.'); return b.clase; };
@@ -253,6 +285,10 @@ export class ServidorApp {
       'volumen/bajar': () => e.bajarVolumen(numero(b.cuanto, 'cuánto bajar')),
       'volumen/subir': () => e.subirVolumen(),
       'volumen/tope': () => e.fijarTope(numero(b.a, 'el tope'), numero(b.desde, 'el tope anterior'), si),
+      'dictado/descargar': () => dictado().descargar(),
+      'dictado/cancelar': () => dictado().cancelar(),
+      'dictado/quitar': () => dictado().quitar(),
+      'dictado/preparar': () => dictado().preparar(),
       'ia/enviar': () => this.asistente.enviar(texto(b.texto, 'el mensaje')),
       'ia/detener': () => this.asistente.cancelar(),
       'ia/nueva': () => this.asistente.nueva(),

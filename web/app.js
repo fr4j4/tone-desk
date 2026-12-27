@@ -1,4 +1,5 @@
 import { idioma, t as _, tr } from '/idioma.js';
+import { iniciarDictado } from '/dictado.js';
 import { iniciarTamanos } from '/tamanos.js';
 import { crearPerilla, numero } from '/perilla.js';
 import { GRUPOS, PEDALES, ampli, cara, ui, vestirAmpli, vestirPedal } from '/equipo.js';
@@ -968,6 +969,7 @@ $('ia-form').addEventListener('submit', async (e) => {
   if (t && await pedirIA(t)) { $('ia-texto').value = ''; crecer(); }
 });
 $('ia-texto').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ia-form').requestSubmit(); } });
+const pintarDictado = iniciarDictado({ pedir, avisar, abrirConfig, crecer, enviar: () => { if (!$('ia-enviar').disabled) $('ia-form').requestSubmit(); } });
 $('ia-reenviar').addEventListener('click', () => { const t = porReenviar(); if (t) void pedirIA(t); });
 $('ia-otro-modelo').addEventListener('click', () => { if (estado.ia.servicio) { mostrarModelos(true); $('ia-cual').focus(); } else void abrirConfig('ia'); });
 $('ia-detener').addEventListener('click', () => pedir('ia/detener', {}));
@@ -1195,6 +1197,7 @@ function pintar() {
   for (const [k, pon] of interruptoresAviso) pon(estado.avisos[k]);
   for (const id of ['cadena', 'perillas', 'interruptores', 'efectos', 'modelo', 'guardar', 'mas-sonido']) $(id).inert = !estado.programa;
   if ($('d-config').open) pintarConexion();
+  pintarDictado(estado.dictado);
   pintarControles(); pintarVolumen(); pintarUltimo(); pintarBiblioteca(); pintarRapidos(); pintarAsistente();
 }
 

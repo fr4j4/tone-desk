@@ -38,7 +38,7 @@ for (const [id, { textos }] of otros) {
     for (const { nombre, tipos } of Object.values(c.efectos)) { t(nombre); for (const x of tipos) { uno(x); Object.values(x.params).forEach(uno); } }
     for (const x of new Set(cargarPresets().map((p) => p.estilo))) t(x);
     // Lo que el servidor le dice a la persona.
-    const ts = ['app/estudio.ts', 'app/volumen.ts', 'app/guardia.ts', 'app/servidor.ts', 'app/asistente.ts', 'app/claude.ts', 'app/antigravity.ts', 'app/ia-config.ts', 'app/proveedor-api.ts', 'app/proveedores.ts', 'candado.ts', 'transport.ts'].map((f) => leer('src', f)).join('\n');
+    const ts = ['app/estudio.ts', 'app/volumen.ts', 'app/guardia.ts', 'app/servidor.ts', 'app/asistente.ts', 'app/claude.ts', 'app/antigravity.ts', 'app/ia-config.ts', 'app/proveedor-api.ts', 'app/proveedores.ts', 'app/dictado.ts', 'candado.ts', 'transport.ts'].map((f) => leer('src', f)).join('\n');
     for (const [, x] of ts.matchAll(/(?:Aviso|Error|ErrorVolumen|Prohibido|Rechazo|pausar)\((?:\d+, )?'([^']+)'/g)) if (!PARA_IA.test(x!)) tr(x!);
     for (const [, x] of ts.matchAll(/(?:Aviso|ErrorVolumen|'aviso', )\(?`([^`]+)`/g)) if (!/^Ponle|^Aquí/.test(x!)) tr(x!.replace(/\$\{[^`]*?\}(?=[ ".)?])/g, '7'));
     for (const [, x] of ts.matchAll(/^  '?[\w-]+'?: '([A-ZÑ][^']+\.)',$/gm)) tr(x!);
