@@ -223,6 +223,64 @@ test('ia: cambiar de IA o de idioma sigue la conversación con un repaso', async
   assert.deepEqual(await new Claude(m.dir, { programa: process.execPath }).responder({ sesion: 'api-x' } as never, () => undefined), { sesion: null, texto: '', fallo: 'sin-conversacion' });
 });
 
+test('ia: el modelo se elige desde el chat, también en el teléfono, sin que viaje ninguna clave', async (t) => {
+  const s = await servicio(t, (_v, _n, res) => sse(res, [chat({ content: 'ok' }, 'stop')]));
+  const m = await montar(t), tel = m.servidor.urlRed!;
+  assert.equal((await m.pedir('ia/modelo', { servicio: 'otro', modelo: 'm1' }, tel)).codigo, 400, 'sin configurar no se puede');
+  assert.ok(!(await m.pedir('ia/modelos')).j.some((g: any) => g.id === 'otro' || g.id === 'openai'));
+  await m.pedir('ia/elegir', ajustes({ url: s.url, clave: CLAVE }));
+  await m.decir('me gusta el eco');
+  const lista = await m.pedir('ia/modelos', undefined, tel);
+  assert.deepEqual(lista.j.find((g: any) => g.id === 'otro'), { id: 'otro', nombre: 'Otro', elegido: 'm1', ok: true, modelos: ['m1', 'm2'] });
+  assert.ok(!lista.texto.includes('SECRETA') && !lista.texto.includes(s.url));
+  // Una dirección o una clave de más no cuentan.
+  assert.equal((await m.pedir('ia/modelo', { servicio: 'otro', modelo: 'm2', url: 'https://malo.test', clave: 'x' }, tel)).codigo, 200);
+  assert.deepEqual([m.ia.config.actual().modelo, m.ia.config.actual().url, m.ia.config.actual().clave], ['m2', s.url, CLAVE]);
+  assert.deepEqual([m.asistente.estado().servicio, m.asistente.estado().modelo], ['otro', 'm2']);
+  await m.decir('sigue');
+  assert.equal(s.vistos[1]!.cuerpo.model, 'm2');
+  assert.match(s.vistos[1]!.cuerpo.messages[1].content, /<repaso>[\s\S]*eco/);
+  assert.equal((await m.pedir('ia/modelo', { servicio: 'claude-code', modelo: '--mal' }, tel)).codigo, 400);
+  for (const x of ['fable', 'claude-opus-5-6']) assert.equal(m.ia.config.conModelo('claude-code', x).modelo, x);
+});
+
+test('ia: cambiar el modelo con una respuesta en curso no la corta: vale desde el próximo mensaje', async (t) => {
+  let soltar = () => {};
+  const s = await servicio(t, (_v, n, res) => { const fin = () => sse(res, [chat({ content: `r${n}` }, 'stop')]); if (n === 1) soltar = fin; else fin(); });
+  const m = await montar(t);
+  await m.pedir('ia/elegir', ajustes({ url: s.url }));
+  m.asistente.enviar('uno');
+  await hasta(() => s.vistos.length === 1, 'pregunta');
+  assert.equal((await m.pedir('ia/modelo', { servicio: 'otro', modelo: 'm2' })).codigo, 200);
+  assert.equal(m.asistente.estado().ocupado, true);
+  soltar();
+  await hasta(() => !m.asistente.estado().ocupado, 'termina');
+  assert.equal(m.asistente.estado().mensajes.at(-1)!.texto, 'r1');
+  assert.equal((await m.decir('dos')).texto, 'r2');
+  assert.deepEqual(s.vistos.map((v) => v.cuerpo.model), ['m1', 'm2']);
+});
+
+test('ia: un servicio que no contesta no tapa a los demás, y la lista se recuerda hasta actualizarla', async (t) => {
+  let pedidos = 0, cae = false;
+  const s = createServer((_q, res) => { pedidos++; res.writeHead(cae ? 401 : 200, { 'Content-Type': 'application/json' }).end(JSON.stringify(cae ? { error: { message: 'no' } } : { data: [{ id: 'gpt-x' }, { id: 'texto-embedding' }, { id: 'gpt-image-9' }] })); });
+  await new Promise<void>((r) => s.listen(0, '127.0.0.1', r));
+  t.after(() => { s.close(); s.closeAllConnections(); });
+  const m = await montar(t), url = `http://127.0.0.1:${(s.address() as AddressInfo).port}`;
+  await m.pedir('ia/elegir', ajustes({ servicio: 'openai', url, modelo: 'gpt-x', clave: CLAVE }));
+  await m.pedir('ia/elegir', ajustes({ servicio: 'otro', url: 'http://127.0.0.1:1' }));
+  const ver = async (b?: unknown) => { const { j } = await m.pedir('ia/modelos', b); return (b ? j.resultado : j) as any[]; };
+  const uno = await ver();
+  assert.deepEqual(uno.find((g) => g.id === 'openai').modelos, ['gpt-x'], 'solo los que conversan');
+  assert.match(uno.find((g) => g.id === 'otro').motivo, /No pude conectar/);
+  const van = pedidos;
+  await ver();
+  assert.equal(pedidos, van);
+  cae = true;
+  const dos = await ver({ refrescar: true });
+  assert.equal(pedidos, van + 1);
+  assert.equal(dos.find((g) => g.id === 'openai').ok, false);
+});
+
 test('ia: probar dice si responde, si sabe usar herramientas y qué modelos hay, sin guardar ni tocar el ampli', async (t) => {
   let usa = true;
   const s = await servicio(t, (_v, _n, res) => sse(res, [usa ? chat({ tool_calls: [{ id: 'x', function: { name: 'listo', arguments: '{"numero":7}' } }] }, 'tool_calls') : chat({ content: 'hola' }, 'stop')]));

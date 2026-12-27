@@ -29,7 +29,8 @@ export const SERVICIOS: readonly Servicio[] = [
   { id: 'lmstudio', nombre: 'LM Studio', formato: 'chat', url: 'http://localhost:1234/v1', modelo: '', local: true },
   { id: 'otro', nombre: 'Otro', formato: 'chat', url: '', modelo: '' },
 ];
-export const MODELOS_CLAUDE = ['sonnet', 'opus', 'haiku'] as const;
+/** Nombres cortos: Claude Code los lleva siempre a la versión más nueva de cada uno. */
+export const MODELOS_CLAUDE = ['haiku', 'sonnet', 'opus', 'fable'] as const;
 export const servicioDe = (id: string): Servicio | undefined => SERVICIOS.find((s) => s.id === id);
 
 /** Lo que hace falta para hablar con una IA. */
@@ -67,6 +68,7 @@ export class ConfigIA {
 
   get elegido(): Servicio { return servicioDe(this.servicio)!; }
   actual(): Ajustes { return this.de(this.servicio); }
+  modeloDe(id: string): string { return this.de(id).modelo; }
   private de(id: string): Ajustes {
     const s = servicioDe(id)!, g = this.por.get(id);
     return { servicio: id, url: g?.url ?? s.url, modelo: g?.modelo ?? (id === 'claude-code' ? this.modeloClaude : s.modelo), clave: g?.clave ?? '', conClave: g?.conClave === true };
@@ -85,7 +87,7 @@ export class ConfigIA {
     if (modelo.length > 200) throw new Error('El nombre del modelo es demasiado largo.');
     if (s.formato === 'programa') {
       const claude = s.id === 'claude-code';
-      if (claude ? !(MODELOS_CLAUDE as readonly string[]).includes(modelo) && modelo !== this.de(s.id).modelo : !/^([a-z0-9][\w.-]*)?$/i.test(modelo)) throw new Error('Ese modelo no está.');
+      if (claude ? !(MODELOS_CLAUDE as readonly string[]).includes(modelo) && !/^claude-[a-z0-9.-]{1,60}$/.test(modelo) && modelo !== this.de(s.id).modelo : !/^([a-z0-9][\w.-]*)?$/i.test(modelo)) throw new Error('Ese modelo no está.');
       return { servicio: s.id, url: '', modelo, clave: '', conClave: claude && v.conClave };
     }
     let clave = v.clave.trim();
@@ -94,6 +96,19 @@ export class ConfigIA {
     const antes = this.de(s.id);
     if (!clave && antes.clave && new URL(antes.url).origin === new URL(url).origin) { clave = antes.clave; url = revisarUrl(url, true); }
     return { servicio: s.id, url, modelo, clave, conClave: false };
+  }
+
+  /** La persona ya lo dejó listo: tiene su clave o, si no hace falta, su dirección. */
+  configurado(id: string): boolean {
+    const s = servicioDe(id), g = this.por.get(id);
+    return !!s && (s.formato === 'programa' || !!g?.clave || (!!g?.url && (s.local === true || s.id === 'otro')));
+  }
+  /** Otro modelo con lo que ya está guardado. No recibe claves ni direcciones. */
+  conModelo(id: string, modelo: string): Ajustes {
+    const a = servicioDe(id) ? this.de(id) : null;
+    if (!a || !(this.configurado(id) || servicioDe(id)!.local)) throw new Error('Configura primero ese servicio.');
+    if (!modelo.trim() && id !== 'antigravity') throw new Error('Falta el modelo.');
+    return this.completar({ ...a, modelo });
   }
 
   guardar(a: Ajustes): void {

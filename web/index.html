@@ -81,7 +81,14 @@
 
   <section class="charla-caja" aria-labelledby="t-asistente">
     <div class="charla-cabeza"><h2 id="t-asistente">Asistente</h2><button type="button" id="ia-nueva" class="boton chico">Empezar de nuevo</button></div>
-    <button type="button" id="ia-cual" title="Qué IA usa el asistente"></button>
+    <div class="ia-elegir" id="ia-elegir">
+    <button type="button" id="ia-cual" aria-haspopup="dialog" aria-expanded="false" aria-controls="ia-lista" title="Elegir el modelo"><b id="ia-cual-modelo"></b><small id="ia-cual-de"></small></button>
+    <div id="ia-lista" class="ia-lista" role="dialog" aria-label="Elegir el modelo" hidden>
+      <input id="ia-buscar" type="search" maxlength="200" spellcheck="false" autocomplete="off" aria-label="Buscar o escribir un modelo" placeholder="Buscar o escribir un modelo">
+      <div id="ia-opciones"></div>
+      <div class="ia-lista-pie"><button type="button" id="ia-relistar">Actualizar la lista</button><button type="button" id="ia-otra">Agregar otra IA</button></div>
+    </div>
+    </div>
     <div id="charla" class="charla" role="region" aria-label="Conversación" tabindex="0">
       <div id="ia-problema" class="problema" hidden><p></p><button type="button" class="boton" id="ia-comprobar">Volver a comprobar</button> <button type="button" class="boton" id="ia-configurar">Elegir la IA</button></div>
       <div id="ia-inicio"><p>Pide un sonido con tus palabras, o pregunta por el de una canción. El volumen solo lo mueves tú.</p><p id="ia-sin-web" hidden>Con la IA elegida no hay búsqueda en internet: responde con los presets de la app y lo que recuerda.</p><div id="sugerencias" class="sugerencias"></div></div>

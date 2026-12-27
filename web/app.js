@@ -915,7 +915,7 @@ function pintarAsistente() {
   for (const x of $('sugerencias').children) x.disabled = !ia.disponible;
   $('ia-problema').hidden = ia.disponible;
   $('ia-sin-web').hidden = ia.web;
-  texto($('ia-cual'), _('Usa {0}', ia.nombre));
+  pintarModelo();
   texto($('ia-ahora'), _('Ahora usa {0}', ia.nombre));
   texto($('ia-ahora-detalle'), ia.disponible ? _('Listo para responder') : tr(ia.motivo ?? ''));
   $('ia-ahora').closest('.config-ahora').classList.toggle('ok', ia.disponible);
@@ -964,7 +964,7 @@ $('ia-comprobar').addEventListener('click', () => pedir('ia/comprobar', {}));
 
 // ---- Qué IA usa el asistente. La clave escrita sale de aquí hacia el servidor y nunca vuelve. ----
 const fIA = $('f-ia').elements;
-const MODELOS = { sonnet: _('Sonnet, el normal'), opus: _('Opus, más capaz y gasta más'), haiku: _('Haiku, más rápido y gasta menos') };
+const MODELOS = { haiku: ['Haiku', _('El más rápido y liviano')], sonnet: ['Sonnet', _('Equilibrado')], opus: ['Opus', _('Piensa mejor y gasta más')], fable: ['Fable', _('El más capaz. Puede cobrarse aparte de tu plan')] };
 let ia = null;
 const servicioIA = () => ia.servicios.find((s) => s.id === fIA.servicio.value);
 const nombreIA = (s) => (s.id === 'otro' ? _('Otro servicio') : s.nombre);
@@ -1026,7 +1026,7 @@ async function cargarIA() {
   tarjetasIA();
   fIA.servicio.value = ia.servicio;
   const claude = ia.servicios.find((s) => s.id === 'claude-code');
-  fIA.modeloClaude.replaceChildren(...[...new Set([...ia.modelosClaude, claude.modelo])].map((m) => el('option', { value: m, textContent: MODELOS[m] ?? m })));
+  fIA.modeloClaude.replaceChildren(...[...new Set([...ia.modelosClaude, claude.modelo])].map((m) => el('option', { value: m, textContent: MODELOS[m]?.join(': ') ?? m })));
   fIA.modeloClaude.value = claude.modelo;
   fIA.conClave.checked = claude.conClave;
   $('ia-solo-pc').hidden = ia.editable;
@@ -1041,7 +1041,80 @@ async function esperandoIA(mensaje, hacer) {
   resultadoIA(mensaje);
   try { return await hacer(); } finally { botones.forEach((b) => { b.disabled = false; }); if ($('ia-prueba').textContent === mensaje) resultadoIA(''); }
 }
-for (const id of ['mas', 'ia-cual', 'ia-configurar']) $(id).addEventListener('click', () => abrirConfig());
+
+// ---- El modelo, desde el chat: una lista con todas las IA que ya están listas ----
+let gruposIA = null, cargandoModelos = false;
+const CORTOS = 5, abiertos = new Set();
+const nombreModeloIA = (servicio, m) => (servicio === 'claude-code' && MODELOS[m] ? MODELOS[m][0] : m || _('El normal del programa'));
+const tituloIA = (g) => (['claude-code', 'antigravity'].includes(g.id) ? _('{0}, con tu cuenta', g.nombre) : ['ollama', 'lmstudio'].includes(g.id) ? _('{0}, en este PC', g.nombre) : g.id === 'otro' ? _('Otro servicio') : _('{0}, con API key', g.nombre));
+function pintarModelo() {
+  const { servicio, modelo, nombre } = estado.ia;
+  texto($('ia-cual-modelo'), servicio ? nombreModeloIA(servicio, modelo) : nombre);
+  texto($('ia-cual-de'), servicio ? (servicio === 'otro' ? _('Otro servicio') : nombre) : '');
+  if (!$('ia-lista').hidden) pintarModelos();
+}
+function pintarModelos() {
+  const busca = $('ia-buscar').value.trim(), min = busca.toLowerCase(), { servicio, modelo } = estado.ia;
+  const clave = JSON.stringify([gruposIA, cargandoModelos, min, servicio, modelo, [...abiertos]]);
+  if ($('ia-opciones').dataset.clave === clave) return;
+  $('ia-opciones').dataset.clave = clave;
+  const opcion = (g, m, detalle) => {
+    const b = el('button', { type: 'button', className: 'servicio' }, el('i'), el('span', {}, el('b', { textContent: nombreModeloIA(g.id, m) }), ...(detalle ? [el('small', { textContent: detalle })] : [])));
+    b.setAttribute('aria-pressed', g.id === servicio && m === modelo);
+    b.addEventListener('click', () => elegirModeloIA(g, m));
+    return b;
+  };
+  const partes = (gruposIA ?? []).flatMap((g) => {
+    const usado = g.id === servicio ? modelo : g.elegido;
+    const todos = [...new Set([...(g.modelos.includes(usado) || !usado || !g.ok ? [] : [usado]), ...g.modelos])];
+    const van = todos.filter((m) => `${m} ${nombreModeloIA(g.id, m)} ${g.nombre}`.toLowerCase().includes(min));
+    // En una lista larga, primero el que usa y pocos más.
+    const corta = !min && !abiertos.has(g.id) && van.length > CORTOS + 1;
+    const ver = corta ? [...new Set([...(van.includes(usado) ? [usado] : []), ...van])].slice(0, CORTOS) : van;
+    const mas = corta ? [el('button', { type: 'button', className: 'ver-mas', textContent: _('Ver los {0} modelos', van.length) })] : [];
+    mas[0]?.addEventListener('click', () => { abiertos.add(g.id); pintarModelos(); });
+    // Un nombre que el servicio no lista se puede usar igual.
+    const escrito = min && g.ok && !/\s/.test(busca) && (g.id !== 'claude-code' || min.startsWith('claude-')) && !todos.some((m) => m.toLowerCase() === min) ? [opcion(g, busca, _('Usar este nombre tal cual'))] : [];
+    if (min && !ver.length && !escrito.length) return [];
+    return [el('h4', { textContent: tituloIA(g) }), ...(g.ok ? [] : [el('p', { textContent: tr(g.motivo) })]), ...ver.map((m) => opcion(g, m, (g.id === 'claude-code' && MODELOS[m]?.[1]) || (g.id !== servicio && m === usado && _('El último que usaste')))), ...mas, ...escrito];
+  });
+  if (cargandoModelos) partes.push(el('p', { textContent: _('Buscando modelos…') }));
+  else if (!partes.length) partes.push(el('p', { textContent: min ? _('Ningún modelo se llama así.') : _('Todavía no hay ninguna IA lista.') }));
+  $('ia-opciones').replaceChildren(...partes);
+}
+async function cargarModelos(otraVez) {
+  if (cargandoModelos) return;
+  cargandoModelos = true;
+  pintarModelos();
+  gruposIA = await pedir(...(otraVez ? ['ia/modelos', {}] : ['ia/modelos'])) ?? gruposIA;
+  cargandoModelos = false;
+  pintarModelos();
+}
+function mostrarModelos(si) {
+  $('ia-lista').hidden = !si;
+  $('ia-cual').setAttribute('aria-expanded', si);
+  if (!si) return;
+  $('ia-buscar').value = '';
+  abiertos.clear();
+  void cargarModelos();
+}
+async function elegirModeloIA(g, m) {
+  if (g.id === estado.ia.servicio && m === estado.ia.modelo) return mostrarModelos(false);
+  const trabaja = estado.ia.ocupado || estado.ia.investigando.length > 0;
+  const r = await pedir('ia/modelo', { servicio: g.id, modelo: m });
+  if (!r) return;
+  mostrarModelos(false);
+  $('ia-cual').focus({ preventScroll: true });
+  avisar(!r.disponible ? tr(r.motivo) : trabaja ? _('{0} responde desde tu próximo mensaje.', nombreModeloIA(g.id, m)) : _('Ahora responde {0}.', nombreModeloIA(g.id, m)));
+}
+$('ia-cual').addEventListener('click', () => (estado?.ia.servicio ? mostrarModelos($('ia-lista').hidden) : abrirConfig('ia')));
+$('ia-buscar').addEventListener('input', pintarModelos);
+$('ia-relistar').addEventListener('click', () => cargarModelos(true));
+$('ia-otra').addEventListener('click', () => { mostrarModelos(false); void abrirConfig('ia'); });
+$('ia-elegir').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('ia-lista').hidden) { e.stopPropagation(); mostrarModelos(false); $('ia-cual').focus(); } });
+document.addEventListener('pointerdown', (e) => { if (!$('ia-lista').hidden && !$('ia-lista').contains(e.target) && !$('ia-cual').contains(e.target)) mostrarModelos(false); });
+
+for (const id of ['mas', 'ia-configurar']) $(id).addEventListener('click', () => abrirConfig());
 $('ia-servicios').addEventListener('change', () => { pintarServicio(); $('ia-detalle').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
 $('ia-probar').addEventListener('click', () => esperandoIA(_('Probando…'), async () => {
   const r = await pedir('ia/probar', datosIA());

@@ -373,7 +373,24 @@ dialog select { margin-top: .25rem; }
 /* Sin ampli no hay nada que mover. */
 .cadena[inert], .perillas[inert], .ajustes[inert], .efectos[inert], #guardar[inert], #mas-sonido[inert], #modelo[inert] { opacity: .38; }
 .bajo-campo { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
-#ia-cual { flex: none; align-self: flex-start; max-width: calc(100% - 1.8rem); min-height: 32px; margin: -.5rem .9rem .4rem; padding: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border: 0; background: none; color: var(--tenue); font-size: .88rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.ia-elegir { position: relative; flex: none; margin: -.15rem .9rem .6rem; }
+#ia-cual { width: 100%; display: flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 .75rem; border: 1px solid var(--borde-2); border-radius: 9px; background: var(--panel-2); color: inherit; text-align: left; cursor: pointer; }
+#ia-cual b { flex: none; max-width: 65%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 1.02rem/1.3 var(--rotulo); }
+#ia-cual small { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .88rem; color: var(--tenue); }
+#ia-cual::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 3px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ia-lista { position: absolute; z-index: 6; top: calc(100% + 6px); left: 0; right: 0; display: flex; flex-direction: column; max-height: max(10rem, min(34rem, 100dvh - 17.5rem)); border: 1px solid var(--borde-2); border-radius: 12px; background: var(--panel); box-shadow: 0 18px 50px #000c; }
+.ia-lista > input { flex: none; width: auto; margin: .7rem .7rem .2rem; min-height: 40px; }
+#ia-opciones { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .15rem; padding: 0 .7rem .5rem; scrollbar-width: thin; }
+#ia-opciones h4 { margin: .7rem .2rem .2rem; font: 500 .88rem/1.3 Barlow, sans-serif; color: var(--tenue); }
+#ia-opciones p { margin: .3rem .2rem; color: var(--tenue); }
+#ia-opciones > * { flex: none; }
+#ia-opciones .servicio { min-height: 44px; padding: .35rem .6rem; border-color: transparent; background: none; }
+#ia-opciones .servicio:hover { background: var(--panel-2); }
+#ia-opciones .servicio[aria-pressed="true"] { background: var(--panel-2); border-color: var(--borde-2); }
+#ia-opciones .servicio[aria-pressed="true"] i { border: 5px solid #fff; }
+.ia-lista-pie { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .2rem .9rem; border-top: 1px solid var(--borde); }
+.ia-lista-pie button, .ver-mas { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ver-mas { padding-left: .6rem; }
 #lista-avisos { display: grid; gap: .3rem; margin-top: .8rem; }
 #lista-avisos .llave { min-height: 52px; gap: .8rem; }
 #lista-avisos b, #lista-avisos small { display: block; }
@@ -565,3 +582,4 @@ dialog select { margin-top: .25rem; }
   .fichas { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media (max-height: 480px) { .ia-lista { top: 0; max-height: calc(100dvh - 10.5rem); } }

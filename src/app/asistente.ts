@@ -78,11 +78,17 @@ export class Asistente implements Hilos {
     await this.comprobar();
     return { nombre: this.proveedor.nombre, disponible: this.disponible.ok, motivo: this.disponible.mensaje ?? null };
   }
+  /** Otro modelo desde el próximo mensaje. Lo que está en curso termina con el anterior. */
+  async cambiarModelo(cambio: () => void): Promise<{ nombre: string; disponible: boolean; motivo: string | null }> {
+    cambio();
+    await this.comprobar();
+    return { nombre: this.proveedor.nombre, disponible: this.disponible.ok, motivo: this.disponible.mensaje ?? null };
+  }
   async comprobar(): Promise<void> { this.disponible = await this.proveedor.disponible(); this.estudio.avisar(); }
 
   estado() {
     return {
-      nombre: this.proveedor.nombre, web: this.proveedor.web, disponible: this.disponible.ok, motivo: this.disponible.mensaje ?? null,
+      nombre: this.proveedor.nombre, servicio: this.proveedor.servicio ?? null, modelo: this.proveedor.modelo ?? null, web: this.proveedor.web, disponible: this.disponible.ok, motivo: this.disponible.mensaje ?? null,
       ocupado: this.activos.has(PRINCIPAL), mensajes: this.mensajes.slice(-60),
       investigando: [...this.hilos.values()].filter(enCurso).map(({ id, titulo, nivel, estado, haciendo: h }) => ({ id, titulo, nivel, haciendo: h ?? (estado === 'cola' ? 'En espera' : 'Juntando lo que encontró') })),
       hilos: this.hilos.size,

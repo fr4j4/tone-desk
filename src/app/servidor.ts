@@ -196,6 +196,7 @@ export class ServidorApp {
       if (ruta === 'conexion') return this.json(res, 200, await e.puertos());
       if (ruta === 'hilos') return this.json(res, 200, this.asistente.investigaciones());
       if (ruta === 'ia/config' && this.ia) return this.json(res, 200, { ...this.ia.vista(), editable: local });
+      if (ruta === 'ia/modelos' && this.ia) return this.json(res, 200, await this.ia.modelos());
       if (ruta === 'eventos') {
         res.writeHead(200, { ...CABECERAS, 'Content-Type': 'text/event-stream; charset=utf-8', Connection: 'keep-alive' });
         res.write(`event: estado\ndata: ${JSON.stringify(this.estado())}\n\n`);
@@ -256,6 +257,9 @@ export class ServidorApp {
       'ia/detener': () => this.asistente.cancelar(),
       'ia/nueva': () => this.asistente.nueva(),
       'ia/comprobar': () => this.asistente.comprobar(),
+      // También desde el teléfono: elige entre lo que ya está listo, y no viaja ninguna clave ni dirección.
+      'ia/modelo': () => { const p = this.ia; if (!p) throw new Rechazo(404, 'No existe.'); const s = texto(b.servicio, 'el servicio'), x = String(b.modelo ?? ''); return this.asistente.cambiarModelo(() => p.elegirModelo(s, x)); },
+      'ia/modelos': () => { if (!this.ia) throw new Rechazo(404, 'No existe.'); return this.ia.modelos(true); },
       'ia/probar': () => ia().probar(ajustesIA()),
       'ia/elegir': () => { const p = ia(); return this.asistente.cambiarIA(() => p.elegir(ajustesIA())); },
       'ia/olvidar': () => { const p = ia(); return this.asistente.cambiarIA(() => p.olvidarClave(texto(b.servicio, 'el servicio'))); },

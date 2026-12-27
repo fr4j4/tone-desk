@@ -15,7 +15,7 @@
 
 ## Elegir la IA
 
-Abre «Configuración» (el engranaje) → «Asistente», o toca el nombre de la IA bajo el título del asistente. Solo se puede en el PC: la conexión del teléfono no va cifrada, así que ahí se ve cuál se usa, pero no se cambia.
+Abre «Configuración» (el engranaje) → «Asistente». Las direcciones y las API keys solo se escriben en el PC, porque la conexión del teléfono no va cifrada. Desde el teléfono sí puedes [cambiar de modelo](#cambiar-de-modelo) entre las IA que ya dejaste listas.
 
 | Servicio | Necesita | Búsqueda en internet | Comprobado |
 |---|---|---|---|
@@ -34,6 +34,17 @@ Completa la dirección (endpoint), la API key y el modelo. En los servicios cono
 - **La clave queda en tu PC**, en `~/.local/state/vox-ai/ia.json`, que solo tu usuario puede leer, pero sin cifrar. La página no la vuelve a mostrar, y no se escribe en los mensajes ni en los presets. «Borrar la clave guardada» la elimina.
 - Una clave guardada se usa solo con el servicio y el sitio para los que se escribió. La app exige https, salvo para programas de este PC o, sin clave, de la red de tu casa.
 - Con Anthropic, la app usa `claude-opus-5-6` si no lo cambias, y activa el respaldo del propio servicio: si un filtro de seguridad rechaza un pedido, puede responder otro modelo de Claude.
+
+### Cambiar de modelo
+
+El botón bajo el título del asistente muestra el modelo en uso. Al tocarlo se abre una lista con las IA que ya están listas, en el PC y en el teléfono.
+
+- El modelo nuevo responde desde el próximo mensaje. La conversación sigue: si no puede retomarla tal cual, recibe un repaso de lo último. Las investigaciones usan el mismo modelo.
+- Con Claude Code aparecen nombres cortos (Haiku, Sonnet, Opus y Fable), que [siempre llevan a la versión más nueva](https://code.claude.com/docs/en/model-config) (en inglés). Según tu plan, Fable puede cobrarse aparte.
+- En los demás, la lista se le pide a cada servicio y se recuerda 10 minutos. «Actualizar la lista» la pide de nuevo. Se ocultan los modelos que por su nombre no parecen conversar, como los de voz o de imágenes.
+- Si falta un modelo, escribe su nombre exacto en el buscador. La lista no comprueba que sepa usar herramientas: eso lo hace **Probar la conexión**.
+
+Comprobado con servicios y programas simulados.
 
 ### Antigravity CLI
 
@@ -55,7 +66,7 @@ Para prepararlo, instálalo con [la guía de Google](https://antigravity.google/
 2. Escribe `claude auth login` en una terminal y entra con tu cuenta. La app nunca ve tu contraseña ni tu token.
 3. Compruébalo con `claude auth status` y abre la app.
 
-Usa el modelo Sonnet. Se cambia donde se elige la IA.
+Empieza con el modelo Sonnet. Se cambia [desde el chat](#cambiar-de-modelo).
 
 Si Claude Code está configurado con una API key, la app se detiene y lo dice, para que no aparezcan cobros que no esperabas. Para usar esa clave, marca «Permitir que Claude Code use una API key» donde se elige la IA.
 

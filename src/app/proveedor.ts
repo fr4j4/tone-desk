@@ -23,8 +23,14 @@ export type Suceso = { tipo: 'texto'; texto: string } | { tipo: 'herramienta'; n
 export interface Resultado { sesion: string | null; texto: string; final?: string; fallo?: Fallo; detalle?: string }
 export interface Disponible { ok: boolean; fallo?: Fallo; mensaje?: string }
 
+/** Los modelos que se pueden elegir. */
+export interface Lista { ok: boolean; motivo?: string; modelos: string[] }
+
 export interface Proveedor {
   readonly nombre: string;
+  /** Qué servicio y qué modelo, si se puede elegir. */
+  readonly servicio?: string;
+  readonly modelo?: string;
   /** Sabe buscar y leer páginas de internet. */
   readonly web: boolean;
   disponible(): Promise<Disponible>;

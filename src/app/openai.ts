@@ -25,7 +25,8 @@ abstract class Compatible extends ProveedorApi {
         });
       } catch (e) {
         signal.throwIfAborted();
-        if (n >= REINTENTOS) throw new ErrorIA('otro', 'conexion');
+        // Sin cuerpo solo se pide la lista de modelos: si no hay nadie, se dice enseguida.
+        if (cuerpo === undefined || n >= REINTENTOS) throw new ErrorIA('otro', 'conexion');
       }
       if (r?.ok) return r;
       if (r) {

@@ -8,7 +8,7 @@ import path from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import type { Ajustes } from './ia-config.js';
-import type { Disponible, Fallo, Pedido, Proveedor, Resultado, Suceso } from './proveedor.js';
+import type { Lista, Disponible, Fallo, Pedido, Proveedor, Resultado, Suceso } from './proveedor.js';
 
 export interface Herramienta { nombre: string; descripcion: string; esquema: Record<string, unknown> }
 /** `args` nulo: la IA los mandó mal escritos. */
@@ -82,6 +82,11 @@ export abstract class ProveedorApi implements Proveedor {
       // Que no ofrezca una lista, o que esté ocupado un momento, no impide usarlo.
       return x.message === TEXTOS.clave || x.message === TEXTOS.conexion ? { ok: false, fallo: x.fallo, mensaje: x.message } : { ok: true };
     }
+  }
+
+  /** La lista para elegir, sin gastar en una respuesta. */
+  async lista(ms: number): Promise<Lista> {
+    try { return { ok: true, modelos: (await this.modelos(AbortSignal.timeout(ms))).slice(0, 600) }; } catch (e) { return { ok: false, motivo: this.sinSecreto(this.explicar(e).message), modelos: [] }; }
   }
 
   /** Un pedido mínimo, con una herramienta de mentira. No toca el ampli. */

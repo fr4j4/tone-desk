@@ -622,16 +622,12 @@
     "No existe.": "Not found.",
     "Demasiados intentos. Espera un minuto.": "Too many attempts. Wait a minute.",
 
-    "Sonnet, el normal": "Sonnet, the default",
-    "Opus, más capaz y gasta más": "Opus, more capable and uses more",
-    "Haiku, más rápido y gasta menos": "Haiku, faster and uses less",
     "Guardada. Escribe otra para cambiarla": "Saved. Type another one to change it",
     "No hace falta": "Not needed",
     "Si el servicio la pide": "If the service asks for one",
     "Es un programa que corre en este PC, sin costo por uso. Ábrelo antes, y usa un modelo que sepa usar herramientas.": "It is a program that runs on this PC, with no cost per use. Open it first, and use a model that supports tools.",
     "Sirve para cualquier servicio compatible con OpenAI (chat completions). Copia la dirección de su documentación.": "Works with any OpenAI-compatible service (chat completions). Copy the address from its documentation.",
     "El uso va a tu cuenta de {0}, con sus precios y límites. No es lo mismo que una suscripción a su chat.": "Usage goes to your {0} account, at its prices and limits. It is not the same as a subscription to its chat.",
-    "Usa {0}": "Uses {0}",
     "No tiene búsqueda en internet en esta app.": "It has no web search in this app.",
     "Tiene búsqueda en internet, que el servicio cobra aparte.": "It has web search, which the service bills separately.",
     "Otro servicio": "Another service",
@@ -655,7 +651,6 @@
     "Antigravity CLI no aceptó los límites de esta app. Se detuvo por seguridad.": "Antigravity CLI did not accept this app's limits. It was stopped for safety.",
     "Antigravity CLI no respondió. Prueba a abrirlo una vez en una terminal.": "Antigravity CLI did not answer. Try opening it once in a terminal.",
     "Antigravity CLI ofreció herramientas que esta app no permite ({0}). Se detuvo por seguridad.": "Antigravity CLI offered tools this app does not allow ({0}). It was stopped for safety.",
-    "Qué IA usa el asistente": "Which AI the assistant uses",
     "Claude, Antigravity, OpenAI u otra": "Claude, Antigravity, OpenAI or another",
     "Sin ninguna IA, el resto de la app funciona igual. Elijas la que elijas, no puede mover el volumen.": "Without any AI, the rest of the app works the same. Whichever you choose, it cannot change the volume.",
     "La IA se elige solo en el PC, porque la conexión del teléfono no va cifrada.": "The AI can only be chosen on the PC, because the phone connection is not encrypted.",
@@ -701,6 +696,24 @@
     "Está instalado y con una sesión iniciada.": "It is installed and signed in.",
     "Claude Code está configurado con una API key u otro servicio, que se cobra aparte. Aquí se usa solo con tu cuenta: escribe «claude auth login» en una terminal. Si prefieres pagar por uso, permítelo en «Qué IA usa el asistente».": "Claude Code is set up with an API key or another service, which is billed separately. Here it is used only with your account: type “claude auth login” in a terminal. If you prefer to pay per use, allow it in “Which AI the assistant uses”.",
 
-    "No hay conexión con la app. Revisa que siga abierta en el PC.": "No connection to the app. Check that it is still open on the PC."
+    "No hay conexión con la app. Revisa que siga abierta en el PC.": "No connection to the app. Check that it is still open on the PC.",
+
+    "El más rápido y liviano": "The fastest and lightest",
+    "El último que usaste": "The last one you used",
+    "Equilibrado": "Balanced",
+    "Piensa mejor y gasta más": "Thinks better and uses more",
+    "El más capaz. Puede cobrarse aparte de tu plan": "The most capable. May be billed on top of your plan",
+    "Ver los {0} modelos": "Show all {0} models",
+    "Usar este nombre tal cual": "Use this name as typed",
+    "Buscando modelos…": "Looking for models…",
+    "Ningún modelo se llama así.": "No model has that name.",
+    "Todavía no hay ninguna IA lista.": "No AI is ready yet.",
+    "{0} responde desde tu próximo mensaje.": "{0} answers from your next message.",
+    "Ahora responde {0}.": "{0} answers now.",
+    "Actualizar la lista": "Refresh the list",
+    "Agregar otra IA": "Add another AI",
+    "Elegir el modelo": "Choose the model",
+    "Buscar o escribir un modelo": "Search or type a model",
+    "Configura primero ese servicio.": "Set up that service first."
   }
 }
