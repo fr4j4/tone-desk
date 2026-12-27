@@ -8,6 +8,7 @@ export type Guion = (p: Pedido, llamar: Llamar, decir: (t: string) => void) => P
 
 export class ProveedorFalso implements Proveedor {
   readonly nombre = 'Asistente de prueba';
+  web = true;
   constructor(public guion: Guion, private readonly estado: Disponible = { ok: true }) {}
   async disponible(): Promise<Disponible> { return this.estado; }
 

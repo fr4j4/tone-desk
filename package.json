@@ -16,6 +16,7 @@
     "app": "npm run build && node dist/src/app/main.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
     "@julusian/midi": "3.8.1",
     "@modelcontextprotocol/sdk": "1.32.3",
     "qrcode-generator": "2.0.4",

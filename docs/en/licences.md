@@ -38,7 +38,7 @@ What [Anthropic's page](https://code.claude.com/docs/en/legal-and-compliance) sa
 
 - It allows a person to sign in to the unmodified Claude Code program with their own subscription. The app uses that program, does not modify it and does not handle credentials.
 - It does not allow third-party developers to offer Claude.ai login in their own applications, or to route requests through users' plan credentials on their behalf. Developers building products should use API keys.
-- A product that runs Claude Code must not remove or restrict any of its sign-in methods, API key included. **Today the app removes the API key and stops if one is in use**, which may conflict with this.
+- A product that runs Claude Code must not remove or restrict any of its sign-in methods, API key included. By default the app leaves out API keys, so nobody is charged by surprise, and offers a setting that allows them.
 
 **Not confirmed:** whether this app falls on the allowed side. Ask Anthropic before publishing it with the assistant on. The rest of the app does not depend on the answer.
 

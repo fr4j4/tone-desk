@@ -10,6 +10,10 @@ const INTERNET = `Internet:
 - Si una página no abre, no la cites como leída.
 - Distingue lo que dice una fuente de lo que tú deduces. Si las fuentes no coinciden o no hay, dilo.`;
 
+const SIN_INTERNET = `Internet:
+- Con esta IA no puedes buscar ni abrir páginas. Si preguntan por el sonido de una canción o un guitarrista, mira primero buscar_presets, que trae sus fuentes.
+- Si respondes con lo que recuerdas, di que es de memoria y puede fallar. No inventes fuentes ni direcciones.`;
+
 const PRINCIPAL = `Eres el asistente de una app que controla un ampli de guitarra Vox VT40X. Hablas español simple con una persona que toca guitarra y no conoce términos técnicos.
 
 Cómo responder:
@@ -72,5 +76,8 @@ Idioma: la persona eligió ${paraIA} (${nombre}). Esto manda sobre lo que digan 
 - Las herramientas contestan en español: no copies esas palabras. No traduzcas los nombres que la persona puso a sus tonos.
 - Los controles y efectos se llaman así en su pantalla: ${nombres.map((n) => `${n} = ${textoEn(idioma, n)}`).join('; ')}. El botón Probar es «${textoEn(idioma, 'Probar')}».`;
 }
-export const instrucciones = (idioma: string): string => PRINCIPAL + enIdioma(idioma);
-export const instruccionesHilo = (idioma: string): string => HILO + enIdioma(idioma);
+/** Sin internet, se quita todo lo que lo da por hecho. */
+const segun = (texto: string, web: boolean) => (web ? texto : texto.replace(INTERNET, SIN_INTERNET).replace('\n- La página muestra las fuentes debajo de tu respuesta: no escribas direcciones.', '')
+  .replace(' o con una o dos búsquedas', '').replace('si hay que leer varias páginas, si el tema', 'si el tema es largo y separado, si').replace('cada uno con su página, y', 'y'));
+export const instrucciones = (idioma: string, web = true): string => segun(PRINCIPAL, web) + enIdioma(idioma);
+export const instruccionesHilo = (idioma: string, web = true): string => segun(HILO, web) + enIdioma(idioma);

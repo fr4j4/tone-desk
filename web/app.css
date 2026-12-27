@@ -19,7 +19,7 @@ body { margin: 0; color: var(--claro); font: 400 1rem/1.4 Barlow, system-ui, san
 h1, h2, h3, p, ul { margin: 0; }
 h2 { font: 700 1.2rem/1.2 var(--rotulo); }
 h3 { font: 600 .95rem/1.2 var(--rotulo); color: var(--tenue); }
-button, input, textarea { font: inherit; color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; touch-action: manipulation; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px #000; }
@@ -37,7 +37,7 @@ button:disabled { cursor: default; }
 .boton .ui { width: 18px; height: 18px; }
 .icono { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; }
 .icono:hover { background: #8883; }
-input, textarea { width: 100%; min-height: 40px; border: 1px solid var(--borde); border-radius: 8px; padding: .45rem .7rem; background: var(--fondo); }
+input, textarea, select { width: 100%; min-height: 40px; border: 1px solid var(--borde); border-radius: 8px; padding: .45rem .7rem; background: var(--fondo); }
 ::placeholder { color: var(--tenue); opacity: 1; }
 
 /* Estructura: PC en tres columnas, sin desplazar la página. */
@@ -291,6 +291,15 @@ dialog li + li { margin-top: .35rem; }
 .menu { display: grid; gap: .5rem; margin-top: .9rem; }
 .menu .boton { flex-direction: column; align-items: flex-start; gap: .15rem; padding: .6rem .8rem; text-align: left; }
 .menu small { font: 400 .88rem/1.3 Barlow, sans-serif; color: var(--tenue); }
+dialog select { margin-top: .25rem; }
+#f-ia code { display: block; margin: .5rem 0; padding: .5rem .65rem; border-radius: 6px; background: #111315; font: .88rem/1.4 ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; }
+#f-ia a { color: inherit; }
+#f-ia .tenue { font-size: .92rem; color: var(--tenue); }
+.nota-ia { margin-top: .8rem; padding: .6rem .75rem; border-left: 3px solid var(--borde-2); background: var(--panel-2); }
+.nota-ia p:first-child { margin-top: 0; }
+.nota-ia.mal { border-color: #b9584b; }
+.bajo-campo { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+#ia-cual { flex: none; align-self: flex-start; max-width: calc(100% - 1.8rem); min-height: 32px; margin: -.5rem .9rem .4rem; padding: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border: 0; background: none; color: var(--tenue); font-size: .88rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 #lista-avisos { display: grid; gap: .3rem; margin-top: .8rem; }
 #lista-avisos .llave { min-height: 52px; gap: .8rem; }
 #lista-avisos b, #lista-avisos small { display: block; }

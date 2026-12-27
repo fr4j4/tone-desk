@@ -728,7 +728,7 @@ test('claude: detener termina el programa', async () => {
 });
 
 test('claude: dice qué hacer si falta el programa o la sesión, sin ofrecer entrar desde la app', async () => {
-  assert.match((await new Claude(tmpdir(), { programa: null }).disponible()).mensaje!, /Instálalo/);
+  assert.match((await new Claude(tmpdir(), { programa: null }).disponible()).mensaje!, /Puedes instalarlo, o usar otra IA/);
   const con = async (e: object) => { const { dir, f } = programa(`di(${JSON.stringify(e)})`); return new Claude(dir, { programa: f }).disponible(); };
   assert.match((await con({ loggedIn: false })).mensaje!, /claude auth login/);
   assert.match((await con({ loggedIn: true, authMethod: 'api_key', apiProvider: 'firstParty' })).mensaje!, /API key/);
@@ -962,7 +962,7 @@ test('memoria: conversación y hilos siguen al reabrir, y si Claude la olvidó s
   const archivo = path.join(mkdtempSync(path.join(tmpdir(), 'vox-memoria-')), 'asistente.json');
   const { estudio } = await montar(t);
   const pedidos: Pedido[] = [];
-  const falso = (olvido: boolean) => ({ nombre: 'x', disponible: async () => ({ ok: true }), responder: async (p: Pedido) => {
+  const falso = (olvido: boolean) => ({ nombre: 'x', web: true, disponible: async () => ({ ok: true }), responder: async (p: Pedido) => {
     pedidos.push(p);
     return olvido && p.sesion ? { sesion: null, texto: '', fallo: 'sin-conversacion' as const } : { sesion: 's1', texto: 'Hecho' };
   } });

@@ -64,7 +64,9 @@ Si el sonido tiene ajustes sin guardar, o lo creó el asistente y nunca se guard
 | `src/app/asistente.ts` | Conversación principal, hilos, cola de mensajes, detener, memoria |
 | `src/app/instrucciones.ts` | Lo que se le dice a la IA, incluido cuándo usar hilos |
 | `src/app/herramientas-ia.ts` | Lo único que la IA puede hacer |
-| `src/app/proveedor.ts`, `claude.ts`, `proveedor-falso.ts` | Interfaz para programas de IA, Claude Code y uno de prueba |
+| `src/app/proveedor.ts`, `claude.ts`, `proveedor-falso.ts` | Interfaz para proveedores de IA, Claude Code y uno de prueba |
+| `src/app/proveedores.ts`, `ia-config.ts` | La IA elegida, su configuración y clave, y el instalador de Claude Code |
+| `src/app/proveedor-api.ts`, `anthropic.ts`, `openai.ts` | IA con API key: las mismas herramientas y límites, para Anthropic y para servicios del estilo de OpenAI |
 | `src/fake-amp.ts` | Simulador, compartido con las pruebas |
 | `src/app/favoritos.ts` | Favoritos de la biblioteca |
 | `src/app/idioma.ts` | Idioma elegido y páginas traducidas |
@@ -95,7 +97,7 @@ Al cambiar el tipo de un pedal, la app envía el sonido completo con los valores
 
 ## El asistente
 
-Usa el programa **Claude Code** instalado en el PC, con la sesión que la persona ya inició en él. No usa API keys. Cada mensaje gasta del plan de esa cuenta. Qué se envía y cuánto cuesta está en [cómo usa la IA la app](ia.md).
+Normalmente usa el programa **Claude Code** instalado en el PC, con la sesión que la persona ya inició en él, y cada mensaje gasta del plan de esa cuenta. La persona puede elegir [otra IA](ia.md#elegir-la-ia) con una API key. Qué se envía y cuánto cuesta está en [cómo usa la IA la app](ia.md).
 
 ```text
 claude -p --output-format stream-json --verbose --include-partial-messages
@@ -108,7 +110,7 @@ claude -p --output-format stream-json --verbose --include-partial-messages
 ```
 
 - Se ejecuta por su ruta completa y sin shell. El mensaje va por la entrada estándar.
-- Recibe solo una lista cerrada de variables de entorno, así que `ANTHROPIC_API_KEY` y similares no llegan. Si `claude auth status` no indica una cuenta de claude.ai, o si el programa informa que usa una API key, la app se detiene.
+- Recibe solo una lista cerrada de variables de entorno, así que `ANTHROPIC_API_KEY` y similares no llegan. Si `claude auth status` no indica una cuenta de claude.ai, o si el programa informa que usa una API key, la app se detiene, salvo que la persona lo haya permitido donde se elige la IA; entonces recibe el entorno completo.
 - Si el programa ofrece cualquier herramienta fuera de la lista, también se detiene.
 - Trabaja en una carpeta propia y vacía, `~/.local/state/vox-ai/asistente`. Claude Code guarda ahí asociadas sus conversaciones, dentro de su carpeta habitual.
 - Las herramientas llegan por un puerto aparte, solo para este PC, con un secreto distinto en cada turno. El secreto va en un archivo temporal privado que se borra al terminar.
@@ -121,7 +123,7 @@ Los nombres y comentarios de los tonos se tratan como datos. Las instrucciones a
 
 ### Internet
 
-Usa la búsqueda y la lectura de páginas de Claude Code, sin API key. La página muestra debajo de cada respuesta qué páginas abrió y cuáles solo aparecieron en la búsqueda. Una página puede traer instrucciones engañosas: por eso lo que importa no depende del texto que se le da a la IA, sino de lo que las herramientas permiten.
+Usa la búsqueda y la lectura de páginas de Claude Code, Anthropic u OpenAI. Los demás servicios no la tienen, y al asistente se le avisa. La página muestra debajo de cada respuesta qué páginas abrió y cuáles solo aparecieron en la búsqueda. Una página puede traer instrucciones engañosas: por eso lo que importa no depende del texto que se le da a la IA, sino de lo que las herramientas permiten.
 
 ### Hilos
 

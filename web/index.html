@@ -75,9 +75,10 @@
 
   <section class="charla-caja" aria-labelledby="t-asistente">
     <div class="charla-cabeza"><h2 id="t-asistente">Asistente</h2><button type="button" id="ia-nueva" class="boton chico">Empezar de nuevo</button></div>
+    <button type="button" id="ia-cual" title="Qué IA usa el asistente"></button>
     <div id="charla" class="charla" role="region" aria-label="Conversación" tabindex="0">
-      <div id="ia-problema" class="problema" hidden><p></p><button type="button" class="boton">Volver a comprobar</button></div>
-      <div id="ia-inicio"><p>Pide un sonido con tus palabras, o pregunta por el de una canción: puedo buscarlo en internet. El volumen solo lo mueves tú.</p><div id="sugerencias" class="sugerencias"></div></div>
+      <div id="ia-problema" class="problema" hidden><p></p><button type="button" class="boton" id="ia-comprobar">Volver a comprobar</button> <button type="button" class="boton" id="ia-configurar">Elegir la IA</button></div>
+      <div id="ia-inicio"><p>Pide un sonido con tus palabras, o pregunta por el de una canción. El volumen solo lo mueves tú.</p><p id="ia-sin-web" hidden>Con la IA elegida no hay búsqueda en internet: responde con los presets de la app y lo que recuerda.</p><div id="sugerencias" class="sugerencias"></div></div>
       <div id="mensajes" class="mensajes" role="log"></div>
       <ul id="investigando" class="investigando" aria-label="Lo que está averiguando"></ul>
       <div id="propuestas"></div>
@@ -108,6 +109,7 @@
       <button type="button" id="copias" class="boton">Copias anteriores<small>volver a un sonido de antes</small></button>
       <button type="button" id="traer" class="boton">Copiar los 8 programas del ampli<small>los guarda en este PC, sin cambiar el ampli</small></button>
       <button type="button" id="ver-hilos" class="boton">Lo que investigó el asistente<small>qué encontró y en qué páginas</small></button>
+      <button type="button" id="ver-ia" class="boton">Qué IA usa el asistente<small>Claude, Gemini, OpenAI u otra</small></button>
       <button type="button" id="ver-avisos" class="boton">Avisos<small>qué te pregunta la app antes de un cambio</small></button>
     </div>
   </dialog>
@@ -143,6 +145,37 @@
     <h2 id="d-avisos-t">Avisos antes de un cambio</h2>
     <p>Un aviso apagado deja pasar el cambio sin preguntar. Se recuerda al cerrar la app.</p>
     <div id="lista-avisos"></div>
+  </dialog>
+  <dialog id="d-ia" aria-labelledby="d-ia-t">
+    <h2 id="d-ia-t">Qué IA usa el asistente</h2>
+    <p>Sin ninguna IA, el resto de la app funciona igual. Elijas la que elijas, no puede mover el volumen.</p>
+    <p id="ia-solo-pc" class="nota-ia">La IA se elige solo en el PC, porque la conexión del teléfono no va cifrada.</p>
+    <form id="f-ia" autocomplete="off">
+      <label>Servicio <select name="servicio"></select></label>
+      <div id="ia-programa">
+        <p>Usa el programa oficial de Anthropic instalado en este PC, con tu cuenta de Claude. Gasta de los límites de tu plan. Tiene búsqueda en internet.</p>
+        <div id="ia-instalar" class="nota-ia">
+          <p><b>No está instalado.</b> La app puede correr el instalador oficial, que se descarga de Anthropic. Hace esto:</p>
+          <code id="ia-orden"></code>
+          <button type="button" class="boton" id="ia-instalar-si">Descargar e instalar</button>
+          <p><a id="ia-guia" target="_blank" rel="noopener noreferrer">Guía oficial de instalación</a></p>
+        </div>
+        <div class="nota-ia"><p>Para entrar con tu cuenta, escribe esto en una terminal. La app nunca ve tu contraseña.</p><code id="ia-entrar"></code></div>
+        <label>Modelo <select name="modeloClaude"></select></label>
+        <label class="casilla"><input type="checkbox" name="conClave"> <span>Permitir que Claude Code use una API key u otro servicio que ya configuré en él. Se paga aparte, por uso.</span></label>
+      </div>
+      <div id="ia-api">
+        <p id="ia-costo"></p>
+        <label>Dirección (endpoint) <input name="url" type="url" maxlength="300" spellcheck="false" autocomplete="off"></label>
+        <label>API key <input name="clave" type="password" maxlength="500" spellcheck="false" autocomplete="off"></label>
+        <p class="bajo-campo"><a id="ia-claves" target="_blank" rel="noopener noreferrer">Conseguir una API key</a> <button type="button" class="boton chico" id="ia-olvidar">Borrar la clave guardada</button></p>
+        <label>Modelo <input name="modelo" maxlength="200" list="ia-modelos" spellcheck="false" autocomplete="off"></label>
+        <datalist id="ia-modelos"></datalist>
+        <p class="tenue">La clave se guarda solo en este PC y no se vuelve a mostrar. Lo que le escribas al asistente, y los tonos que mire, se envían a este servicio.</p>
+      </div>
+      <p id="ia-prueba" class="nota-ia" role="status" hidden></p>
+      <div class="dialogo-botones"><button type="submit" class="boton fuerte" id="ia-usar">Usar esta IA</button><button type="button" class="boton" id="ia-probar">Probar la conexión</button></div>
+    </form>
   </dialog>
   <dialog id="d-hilos" class="ancho" aria-labelledby="d-hilos-t"><h2 id="d-hilos-t">Lo que investigó el asistente</h2><div id="lista-hilos" class="lista-hilos"></div></dialog>
   <dialog id="d-historial" aria-labelledby="d-historial-t"><h2 id="d-historial-t">Qué cambió</h2><ul id="lista-historial" class="lista-historial"></ul></dialog>

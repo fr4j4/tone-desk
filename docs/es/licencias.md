@@ -38,7 +38,7 @@ Lo que decía [la página de Anthropic](https://code.claude.com/docs/en/legal-an
 
 - Permite que una persona inicie sesión en el programa Claude Code sin modificar, con su propia suscripción. La app usa ese programa, no lo modifica y no maneja credenciales.
 - No permite que otros desarrolladores ofrezcan el inicio de sesión de Claude.ai en sus aplicaciones, ni que envíen pedidos con las credenciales del plan de sus usuarios en nombre de ellos. Quien desarrolla un producto debería usar API keys.
-- Un producto que ejecuta Claude Code no debe quitar ni limitar ninguna de sus formas de iniciar sesión, incluida la API key. **Hoy la app quita la API key y se detiene si hay una en uso**, lo que podría chocar con esto.
+- Un producto que ejecuta Claude Code no debe quitar ni limitar ninguna de sus formas de iniciar sesión, incluida la API key. De entrada la app deja fuera las API keys, para que nadie reciba un cobro inesperado, y ofrece una opción que las permite.
 
 **Sin confirmar:** si esta app queda del lado permitido. Hay que preguntarle a Anthropic antes de publicarla con el asistente. El resto de la app no depende de esa respuesta.
 

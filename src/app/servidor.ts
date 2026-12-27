@@ -13,6 +13,7 @@ import { catalogo } from './etiquetas.js';
 import { IDIOMAS, traducirPagina } from './idioma.js';
 import { Aviso, PideConfirmar, PideGuardar, type Estudio } from './estudio.js';
 import { servidorIA } from './herramientas-ia.js';
+import type { Proveedores } from './proveedores.js';
 import { ErrorVolumen } from './volumen.js';
 
 const COOKIE = 'vox_app';
@@ -80,7 +81,7 @@ export class ServidorApp {
   url = '';
   urlRed: string | null = null;
 
-  constructor(private readonly estudio: Estudio, private readonly asistente: Asistente) {
+  constructor(private readonly estudio: Estudio, private readonly asistente: Asistente, private readonly ia: Proveedores | null = null) {
     estudio.on('estado', () => this.difundir('estado', this.estado()));
     estudio.on('texto', (t) => this.difundir('texto', t));
     estudio.on('aviso', (mensaje: string) => this.difundir('aviso', { mensaje }));
@@ -155,7 +156,7 @@ export class ServidorApp {
       }
       if (u.pathname.startsWith('/api/')) {
         if (!dentro) throw new Rechazo(401, 'Esta pantalla no está conectada. Vuelve a abrir la página.');
-        return await this.api(req, res, u.pathname.slice(5));
+        return await this.api(req, res, u.pathname.slice(5), local);
       }
       if (cambia) throw new Rechazo(404, 'No existe.');
       return this.archivo(res, u.pathname);
@@ -185,7 +186,7 @@ export class ServidorApp {
     res.writeHead(303, { ...CABECERAS, Location: '/', 'Set-Cookie': this.nuevaSesion() }).end();
   }
 
-  private async api(req: IncomingMessage, res: ServerResponse, ruta: string): Promise<void> {
+  private async api(req: IncomingMessage, res: ServerResponse, ruta: string, local: boolean): Promise<void> {
     const e = this.estudio;
     if (req.method === 'GET') {
       if (ruta === 'estado') return this.json(res, 200, this.estado());
@@ -193,6 +194,7 @@ export class ServidorApp {
       if (ruta === 'copias') return this.json(res, 200, e.copias());
       if (ruta === 'presets') return this.json(res, 200, e.presets.map(({ program: p, ...x }) => ({ ...x, modelo: p.amp?.model, efectos: { pedal1: p.pedal1?.enabled ? p.pedal1.type : null, pedal2: p.pedal2?.enabled ? p.pedal2.type : null, reverb: p.reverb?.enabled ? p.reverb.type : null } })));
       if (ruta === 'hilos') return this.json(res, 200, this.asistente.investigaciones());
+      if (ruta === 'ia/config' && this.ia) return this.json(res, 200, { ...this.ia.vista(), editable: local });
       if (ruta === 'eventos') {
         res.writeHead(200, { ...CABECERAS, 'Content-Type': 'text/event-stream; charset=utf-8', Connection: 'keep-alive' });
         res.write(`event: estado\ndata: ${JSON.stringify(this.estado())}\n\n`);
@@ -205,6 +207,13 @@ export class ServidorApp {
     const b = await cuerpo(req);
     const si = b.confirmado === true, soltar = b.soltar === true;
     const clase = () => { if (!esClase(b.clase)) throw new Rechazo(400, 'Falta decir si es tono o efecto.'); return b.clase; };
+    /** El teléfono llega sin cifrar: por ahí no viaja una API key, ni se cambia adónde se envía. */
+    const ia = () => {
+      if (!local) throw new Rechazo(403, 'La IA se elige solo en el PC, porque la conexión del teléfono no va cifrada.');
+      if (!this.ia) throw new Rechazo(404, 'No existe.');
+      return this.ia;
+    };
+    const ajustesIA = () => ({ servicio: texto(b.servicio, 'el servicio'), url: String(b.url ?? ''), modelo: String(b.modelo ?? ''), clave: String(b.clave ?? ''), conClave: b.conClave === true });
     const acciones: Record<string, () => unknown> = {
       ajustar: () => {
         const v = b.valor;
@@ -239,6 +248,10 @@ export class ServidorApp {
       'ia/detener': () => this.asistente.cancelar(),
       'ia/nueva': () => this.asistente.nueva(),
       'ia/comprobar': () => this.asistente.comprobar(),
+      'ia/probar': () => ia().probar(ajustesIA()),
+      'ia/elegir': () => { const p = ia(); return this.asistente.cambiarIA(() => p.elegir(ajustesIA())); },
+      'ia/olvidar': () => { const p = ia(); return this.asistente.cambiarIA(() => p.olvidarClave(texto(b.servicio, 'el servicio'))); },
+      'ia/instalar': async () => { if (!si) throw new Rechazo(400, 'Falta confirmar.'); await ia().instalarClaude(); await this.asistente.comprobar(); },
     };
     if (!Object.hasOwn(acciones, ruta)) throw new Rechazo(404, 'No existe.');
     this.json(res, 200, { ok: true, resultado: (await acciones[ruta]!()) ?? null });

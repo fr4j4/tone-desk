@@ -69,7 +69,9 @@ If the sound has unsaved adjustments, or the assistant created it and it was nev
 | `src/app/asistente.ts` | Main conversation, threads, message queue, stop, memory |
 | `src/app/instrucciones.ts` | What the AI is told, including when to use threads |
 | `src/app/herramientas-ia.ts` | The only things the AI can do |
-| `src/app/proveedor.ts`, `claude.ts`, `proveedor-falso.ts` | Interface for AI programs, Claude Code, and a fake one for tests |
+| `src/app/proveedor.ts`, `claude.ts`, `proveedor-falso.ts` | Interface for AI providers, Claude Code, and a fake one for tests |
+| `src/app/proveedores.ts`, `ia-config.ts` | The chosen AI, its settings and key, and the Claude Code installer |
+| `src/app/proveedor-api.ts`, `anthropic.ts`, `openai.ts` | AI by API key: same tools and limits, for Anthropic and for OpenAI-style services |
 | `src/fake-amp.ts` | Simulator, shared with the tests |
 | `src/app/favoritos.ts` | Library favourites |
 | `src/app/idioma.ts` | Chosen language and translated pages |
@@ -98,7 +100,7 @@ When a pedal type changes, the app sends the whole sound with this project's def
 
 ## The assistant
 
-It uses the **Claude Code** program installed on the PC, with the session the person already started in it. It uses no API keys. Every message counts against that account's plan. The controls work without it. What is sent and what it costs is in [how the app uses AI](ai.md).
+By default it uses the **Claude Code** program installed on the PC, with the session the person already started in it, and every message counts against that account's plan. The person can choose [another AI](ai.md#choosing-the-ai) with an API key. The controls work without any of them. What is sent and what it costs is in [how the app uses AI](ai.md).
 
 ```text
 claude -p --output-format stream-json --verbose --include-partial-messages
@@ -111,7 +113,7 @@ claude -p --output-format stream-json --verbose --include-partial-messages
 ```
 
 - It runs by its full path and without a shell. The message goes through standard input.
-- It only receives a closed list of environment variables, so `ANTHROPIC_API_KEY` and the like never reach it. If `claude auth status` does not report a claude.ai account, or the program says it is using an API key, the app stops.
+- It only receives a closed list of environment variables, so `ANTHROPIC_API_KEY` and the like never reach it. If `claude auth status` does not report a claude.ai account, or the program says it is using an API key, the app stops, unless the person allowed it where the AI is chosen; then it gets the whole environment.
 - If the program offers any tool outside the list, the app also stops.
 - It works in its own empty folder, `~/.local/state/vox-ai/asistente`. Claude Code keeps its conversations for that folder in its usual place.
 - The tools arrive through a separate port, for this PC only, with a different secret each turn. The secret goes in a private temporary file that is deleted at the end.
@@ -124,7 +126,7 @@ Tone names and comments are treated as data. The instructions help, but the real
 
 ### Internet
 
-It uses Claude Code's web search and page reading, without an API key. Under each answer the page shows which sites it opened and which only appeared in the search. A web page can carry misleading instructions, so what matters does not depend on the text given to the AI but on what the tools allow.
+It uses the web search and page reading of Claude Code, Anthropic or OpenAI. Other services have none, and the assistant is told so. Under each answer the page shows which sites it opened and which only appeared in the search. A web page can carry misleading instructions, so what matters does not depend on the text given to the AI but on what the tools allow.
 
 ### Threads
 

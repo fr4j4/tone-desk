@@ -2,46 +2,71 @@
 
 [English](../en/ai.md) · Español · [Inicio](../../README.es.md)
 
-**La IA es opcional.** Las perillas, los presets, la biblioteca, deshacer y la página del teléfono funcionan sin ella. No se envía nada a una IA hasta que le escribes al asistente. Si Claude Code no está instalado o no tiene sesión, el panel del asistente lo dice y el resto funciona igual.
+**La IA es opcional.** Las perillas, los presets, la biblioteca, deshacer y la página del teléfono funcionan sin ella. No se envía nada a una IA hasta que le escribes al asistente. Si la IA elegida no está lista, el panel del asistente lo dice y el resto funciona igual.
 
 ## Qué existe hoy
 
 | Opción | Estado | Necesita | Costo |
 |---|---|---|---|
 | Sin IA | Funciona | Nada | Ninguno |
-| El asistente de la app, con Claude Code | Funciona | [Claude Code](https://claude.com/claude-code) instalado y con la sesión de tu cuenta de claude.ai | Gasta de los límites de tu plan |
+| El asistente de la app, con Claude Code (lo normal) | Funciona | [Claude Code](https://claude.com/claude-code) instalado y con la sesión de tu cuenta de claude.ai | Gasta de los límites de tu plan |
+| El asistente de la app, con una API key o un programa de tu PC | Funciona en pruebas con un servicio simulado; ninguno real probado todavía | Ver [elegir la IA](#elegir-la-ia) | Los precios de ese servicio |
 | Tu propio cliente MCP con el servidor de este proyecto | Funciona con Claude Code; otros clientes, sin probar | Un cliente MCP. Ver [AGENTS.md](../../AGENTS.md#mcp-server) (en inglés) | Lo que cueste ese cliente |
 
-<!-- PROVEEDORES: actualizar esta sección cuando la app tenga la configuración de proveedores. -->
-> **En desarrollo: elegir proveedor.** Se está construyendo la configuración para elegir proveedor, usar una API key con tu propio endpoint, o usar otros modelos como Gemini. **Nada de eso está disponible todavía.** Esta sección lo describirá cuando lo esté.
+## Elegir la IA
 
-## Preparar el asistente
+Abre «Más opciones → Qué IA usa el asistente», o toca el nombre de la IA bajo el título del asistente. Solo se puede en el PC: la conexión del teléfono no va cifrada, así que ahí se ve cuál se usa, pero no se cambia.
 
-1. Instala Claude Code desde [su página oficial](https://claude.com/claude-code). Este proyecto no lo instala por ti.
+| Servicio | Necesita | Búsqueda en internet | Comprobado |
+|---|---|---|---|
+| Claude Code, con tu cuenta | El programa instalado y con tu sesión | Sí | Usado de verdad |
+| Anthropic, con API key | Una clave de su consola | Sí, se cobra aparte | Solo con un servicio simulado |
+| OpenAI, con API key | Una clave de su plataforma | Sí, se cobra aparte | Solo con un servicio simulado |
+| Google Gemini, con API key | Una clave de Google AI Studio | No | Solo con un servicio simulado |
+| OpenRouter, con API key | Una clave de OpenRouter | No | Solo con un servicio simulado |
+| Ollama o LM Studio, en este PC | El programa abierto, con un modelo que sepa usar herramientas | No | Solo con un servicio simulado |
+| Otro servicio | Una dirección compatible con chat completions de OpenAI | No | Solo con un servicio simulado |
+
+Completa la dirección (endpoint), la API key y el modelo. En los servicios conocidos, la dirección y un modelo ya vienen puestos. **Probar la conexión** muestra los modelos del servicio y revisa que el elegido sepa usar herramientas, sin tocar el ampli. Esa prueba es un pedido real, así que puede costar una cantidad muy pequeña.
+
+- **El servicio cobra la API key con sus propios precios.** Una suscripción al chat de Claude, ChatGPT o Gemini no la cubre.
+- **La clave queda en tu PC**, en `~/.local/state/vox-ai/ia.json`, que solo tu usuario puede leer, pero sin cifrar. La página no la vuelve a mostrar, y no se escribe en los mensajes ni en los tonos. «Borrar la clave guardada» la elimina.
+- Una clave guardada se usa solo con el servicio y el sitio para los que se escribió. La app exige https, salvo para programas de este PC o, sin clave, de la red de tu casa.
+- Con Anthropic, la app usa `claude-opus-5-6` si no lo cambias, y activa el respaldo del propio servicio: si un filtro de seguridad rechaza un pedido, puede responder otro modelo de Claude.
+
+**El programa propio de Google (Antigravity CLI) no está conectado.** Sus términos permiten que otro programa lo llame, pero no hemos confirmado que se pueda limitar a las herramientas del ampli, y esta app lo exige. Gemini funciona con una API key.
+
+## Preparar Claude Code
+
+1. Instala Claude Code con [su guía oficial](https://code.claude.com/docs/en/setup) (en inglés). Si falta, la pantalla donde se elige la IA muestra la orden oficial de instalación y puede correrla por ti, solo cuando tocas el botón. Descarga el programa de Anthropic; este proyecto no lo incluye.
 2. Escribe `claude auth login` en una terminal y entra con tu cuenta. La app nunca ve tu contraseña ni tu token.
 3. Compruébalo con `claude auth status` y abre la app.
 
-Usa el modelo Sonnet. Para cambiarlo, define la variable `VOX_IA_MODELO` al abrir la app. Las investigaciones largas gastan más de tu plan: ver [hilos](app.md#hilos).
+Usa el modelo Sonnet. Se cambia donde se elige la IA.
+
+Si Claude Code está configurado con una API key, la app se detiene y lo dice, para que no aparezcan cobros que no esperabas. Para usar esa clave, marca «Permitir que Claude Code use una API key» donde se elige la IA.
+
+Las investigaciones largas gastan más de tu plan: ver [hilos](app.md#hilos).
 
 ## Qué se envía y a dónde
 
-Cuando le escribes al asistente, la app ejecuta Claude Code en tu PC, y Claude Code envía esto a Anthropic:
+Cuando le escribes al asistente, esto va a la IA que elegiste. Con Claude Code, el programa de tu PC lo envía a Anthropic. Con una API key, la app lo envía a la dirección que pusiste. Con Ollama o LM Studio va a ese programa de tu PC, que decide dónde corre el modelo.
 
 - tu mensaje, la conversación hasta ahí y las instrucciones de la app;
 - lo que la IA consulta con sus herramientas: el sonido actual, los controles que acabas de mover, la propuesta pendiente, tus tonos y efectos guardados, con los nombres, canciones, guitarra y comentarios que escribiste, y los presets.
 
-Si la IA busca en internet, el texto de la búsqueda va al buscador de Claude Code, y Claude Code abre las páginas que lee. Las instrucciones le dicen a la IA que no ponga datos tuyos en una búsqueda. Eso es una instrucción, no un bloqueo técnico.
+Si la IA busca en internet, el texto de la búsqueda va al buscador de Claude Code, Anthropic u OpenAI, y ese servicio abre las páginas. Las instrucciones le dicen a la IA que no ponga datos tuyos en una búsqueda. Eso es una instrucción, no un bloqueo técnico.
 
 **No se envía:** audio, porque el USB del ampli no lo trae, ni otros archivos de tu PC, porque la IA no tiene una herramienta para leerlos.
 
 ## Qué queda en tu PC
 
 - La conversación y lo investigado están en `asistente.json`, dentro de tu carpeta de datos. «Empezar de nuevo» borra la conversación, no lo investigado.
-- Claude Code guarda su propia copia de las conversaciones en su carpeta habitual.
+- Claude Code guarda su propia copia de las conversaciones en su carpeta habitual. Con otra IA, la app guarda esa copia en `~/.local/state/vox-ai/asistente`.
 
-Cuánto tiempo guarda Anthropic los datos, y si puede usarlos para entrenar, depende de tu cuenta y de su configuración: ver [el uso de datos de Claude Code](https://code.claude.com/docs/en/data-usage) (en inglés).
+Cuánto tiempo guarda los datos el servicio, y si puede usarlos para entrenar, depende del servicio, de tu cuenta y de su configuración. Para Claude Code, ver [el uso de datos de Claude Code](https://code.claude.com/docs/en/data-usage) (en inglés).
 
-**Límite conocido:** la app le pasa a Claude Code solo una lista cerrada de variables de entorno. Si apagaste su telemetría con `DISABLE_TELEMETRY` o una variable parecida, esa elección aquí no le llega.
+Si apagaste la telemetría de Claude Code con `DISABLE_TELEMETRY` o una variable parecida, la app le pasa esa elección.
 
 ## Qué no puede hacer la IA
 

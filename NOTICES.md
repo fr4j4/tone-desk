@@ -42,3 +42,9 @@ Letras de la app gráfica, en `web/fuentes/`. Copyright 2017 The Barlow Project 
 Draws the QR code in the terminal. Installed with npm, not copied into this repository.
 
 Dibuja el código QR en la terminal. Se instala con npm y no se copia en este repositorio. Copyright (c) 2009 Kazuhiko Arase, <https://github.com/kazuhikoarase/qrcode-generator>, licencia MIT.
+
+## @anthropic-ai/sdk
+
+Connects to the Anthropic API when the person chooses it. Installed with npm, not copied into this repository.
+
+Conecta con la API de Anthropic cuando la persona la elige. Se instala con npm y no se copia en este repositorio. Copyright Anthropic, PBC, <https://github.com/anthropics/anthropic-sdk-typescript>, licencia MIT.

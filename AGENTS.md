@@ -48,7 +48,7 @@ Linux only, and only when the person asks. First ask them to turn POWER LEVEL to
 
 ```sh
 grep -i valvetronix /proc/asound/cards   # the amp should be listed
-mkdir -p data                            # the app does not start without it
+mkdir -p data                            # created on its own if missing
 npm run app -- --ampli                   # prints "AMPLI REAL" and starts read-only
 ```
 
@@ -58,11 +58,11 @@ The person turns on changes in the page. That step is theirs, not yours.
 |---|---|
 | `No encuentro el puerto MIDI` | The amp is off or not connected |
 | `Otro programa de vox-ai está usando el ampli` | The app or an MCP server is already using it |
-| `No encuentro la biblioteca` | `data/` is missing |
+| `No encuentro la biblioteca` | The folder given with `--datos` does not exist |
 
 ## The app's assistant
 
-Optional. It needs [Claude Code](https://claude.com/claude-code) installed and signed in with a claude.ai account. Check with `claude auth status`. If it is missing, tell the person; they sign in themselves with `claude auth login`. Do not ask for or set an API key: the app does not use one.
+Optional. By default it needs [Claude Code](https://claude.com/claude-code) installed and signed in with a claude.ai account. Check with `claude auth status`. If it is missing, tell the person; they sign in themselves with `claude auth login`. The person can choose another AI in the page, with an API key they type there themselves. Do not ask for a key, type it or read `~/.local/state/vox-ai/ia.json`, and do not press the page's install button for them.
 
 ## MCP server
 

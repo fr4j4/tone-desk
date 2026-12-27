@@ -1,4 +1,4 @@
-/** Lo mínimo que debe cumplir un programa de IA para usarse en la app. */
+/** Lo mínimo que debe cumplir una IA para usarse en la app. */
 export type Fallo = 'sin-programa' | 'sin-sesion' | 'limite' | 'tiempo' | 'cancelado' | 'sin-conversacion' | 'otro';
 
 export interface Pedido {
@@ -25,6 +25,8 @@ export interface Disponible { ok: boolean; fallo?: Fallo; mensaje?: string }
 
 export interface Proveedor {
   readonly nombre: string;
+  /** Sabe buscar y leer páginas de internet. */
+  readonly web: boolean;
   disponible(): Promise<Disponible>;
   /** Nunca lanza: los problemas llegan en `fallo`. */
   responder(pedido: Pedido, alSuceder: (s: Suceso) => void): Promise<Resultado>;

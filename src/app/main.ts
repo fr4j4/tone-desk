@@ -10,11 +10,12 @@ import { SLOTS } from '../spec.js';
 import { PROJECT_DIR, Store } from '../store.js';
 import { openMidi } from '../transport.js';
 import { Asistente } from './asistente.js';
-import { Claude } from './claude.js';
 import { bytesEjemplo, sembrar } from './ejemplos.js';
 import { Avisos } from './avisos.js';
 import { Estudio } from './estudio.js';
 import type { Registro } from './guardia.js';
+import { ConfigIA } from './ia-config.js';
+import { Proveedores } from './proveedores.js';
 import { ServidorApp } from './servidor.js';
 
 const salir = (m: string): never => { console.error(m); process.exit(1); };
@@ -87,7 +88,12 @@ async function ampliReal(): Promise<Estudio> {
   if (traba) salir(traba);
   try { await tomarCandado(); } catch (e) { salir((e as Error).message); }
   const datos = path.resolve(o.datos ?? datosReales());
-  if (!existsSync(datos)) salir(`No encuentro la biblioteca en ${datos}. Indícala con --datos.`);
+  if (!existsSync(datos)) {
+    if (o.datos) salir(`No encuentro la biblioteca en ${datos}.`);
+    // La primera vez todavía no hay nada guardado.
+    mkdirSync(datos, { recursive: true });
+    console.log('Biblioteca nueva, vacía.');
+  }
   const respaldo = path.join(estadoLocal, 'respaldos', `data-${sello}`);
   mkdirSync(path.dirname(respaldo), { recursive: true, mode: 0o700 });
   cpSync(datos, respaldo, { recursive: true, errorOnExist: true, force: false });
@@ -96,8 +102,10 @@ async function ampliReal(): Promise<Estudio> {
 }
 
 const estudio = o.ampli ? await ampliReal() : simulador();
-const asistente = new Asistente(estudio, new Claude(path.join(estadoLocal, 'asistente'), process.env.VOX_IA_MODELO ? { modelo: process.env.VOX_IA_MODELO } : {}), path.join(estudio.store.dataDir, 'asistente.json'));
-const servidor = new ServidorApp(estudio, asistente);
+// Fuera de la biblioteca, que se copia en cada respaldo: aquí puede haber una API key.
+const ia = new Proveedores(new ConfigIA(path.join(estadoLocal, 'ia.json'), process.env.VOX_IA_MODELO), path.join(estadoLocal, 'asistente'));
+const asistente = new Asistente(estudio, ia, path.join(estudio.store.dataDir, 'asistente.json'));
+const servidor = new ServidorApp(estudio, asistente, ia);
 
 let red: string | undefined;
 if (o.red) {

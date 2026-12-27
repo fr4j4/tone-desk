@@ -734,6 +734,8 @@ function pintarAsistente() {
   $('ia-inicio').hidden = ia.mensajes.length > 0;
   for (const x of $('sugerencias').children) x.disabled = !ia.disponible;
   $('ia-problema').hidden = ia.disponible;
+  $('ia-sin-web').hidden = ia.web;
+  texto($('ia-cual'), _('Usa {0}', ia.nombre));
   texto($('ia-problema').firstElementChild, tr(ia.motivo ?? ''));
   const trabaja = ia.ocupado || ia.investigando.length > 0;
   $('ia-enviar').disabled = !ia.disponible;
@@ -775,7 +777,95 @@ $('ia-form').addEventListener('submit', async (e) => {
 $('ia-texto').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ia-form').requestSubmit(); } });
 $('ia-detener').addEventListener('click', () => pedir('ia/detener', {}));
 $('ia-nueva').addEventListener('click', () => pedir('ia/nueva', {}));
-$('ia-problema').querySelector('button').addEventListener('click', () => pedir('ia/comprobar', {}));
+$('ia-comprobar').addEventListener('click', () => pedir('ia/comprobar', {}));
+
+// ---- Qué IA usa el asistente. La clave escrita sale de aquí hacia el servidor y nunca vuelve. ----
+const fIA = $('f-ia').elements;
+const MODELOS = { sonnet: _('Sonnet, el normal'), opus: _('Opus, más capaz y gasta más'), haiku: _('Haiku, más rápido y gasta menos') };
+let ia = null;
+const servicioIA = () => ia.servicios.find((s) => s.id === fIA.servicio.value);
+const datosIA = () => ({ servicio: fIA.servicio.value, url: fIA.url.value, clave: fIA.clave.value, conClave: fIA.conClave.checked, modelo: servicioIA().formato === 'programa' ? fIA.modeloClaude.value : fIA.modelo.value });
+function resultadoIA(mensaje, bien) {
+  $('ia-prueba').hidden = !mensaje;
+  texto($('ia-prueba'), mensaje);
+  $('ia-prueba').classList.toggle('mal', bien === false);
+}
+function pintarServicio() {
+  const s = servicioIA(), programa = s.formato === 'programa';
+  $('ia-programa').hidden = !programa;
+  $('ia-api').hidden = programa;
+  $('ia-instalar').hidden = ia.claude.instalado;
+  $('ia-instalar-si').hidden = !ia.claude.puedeInstalar;
+  fIA.url.value = s.url;
+  fIA.modelo.value = s.modelo;
+  fIA.clave.value = '';
+  fIA.clave.placeholder = s.tieneClave ? _('Guardada. Escribe otra para cambiarla') : s.local ? _('No hace falta') : s.id === 'otro' ? _('Si el servicio la pide') : '';
+  $('ia-olvidar').hidden = !s.tieneClave;
+  $('ia-claves').hidden = !s.claves;
+  if (s.claves) $('ia-claves').href = s.claves;
+  $('ia-modelos').replaceChildren();
+  texto($('ia-costo'), [
+    s.local ? _('Es un programa que corre en este PC, sin costo por uso. Ábrelo antes, y usa un modelo que sepa usar herramientas.')
+      : s.id === 'otro' ? _('Sirve para cualquier servicio compatible con OpenAI (chat completions). Copia la dirección de su documentación.')
+        : _('El uso va a tu cuenta de {0}, con sus precios y límites. No es lo mismo que una suscripción a su chat.', s.nombre),
+    s.formato === 'chat' ? _('No tiene búsqueda en internet en esta app.') : _('Tiene búsqueda en internet, que el servicio cobra aparte.')].join(' '));
+  resultadoIA('');
+}
+async function abrirIA() {
+  ia = await pedir('ia/config');
+  if (!ia) return;
+  fIA.servicio.replaceChildren(...ia.servicios.map((s) => el('option', { value: s.id, textContent: s.id === 'otro' ? _('Otro servicio') : s.formato === 'programa' ? _('Claude Code, con tu cuenta') : s.local ? _('{0}, en este PC', s.nombre) : _('{0}, con API key', s.nombre) })));
+  fIA.servicio.value = ia.servicio;
+  const claude = ia.servicios.find((s) => s.formato === 'programa');
+  fIA.modeloClaude.replaceChildren(...[...new Set([...ia.modelosClaude, claude.modelo])].map((m) => el('option', { value: m, textContent: MODELOS[m] ?? m })));
+  fIA.modeloClaude.value = claude.modelo;
+  fIA.conClave.checked = claude.conClave;
+  texto($('ia-orden'), ia.claude.orden);
+  texto($('ia-entrar'), ia.claude.entrar);
+  $('ia-guia').href = ia.claude.guia;
+  $('ia-solo-pc').hidden = ia.editable;
+  $('f-ia').hidden = !ia.editable;
+  pintarServicio();
+  abrir('d-ia');
+}
+/** Mientras espera, los botones no se pueden repetir. */
+async function esperandoIA(mensaje, hacer) {
+  const botones = [...$('f-ia').querySelectorAll('button, select')];
+  botones.forEach((b) => { b.disabled = true; });
+  resultadoIA(mensaje);
+  try { return await hacer(); } finally { botones.forEach((b) => { b.disabled = false; }); if ($('ia-prueba').textContent === mensaje) resultadoIA(''); }
+}
+for (const id of ['ver-ia', 'ia-cual', 'ia-configurar']) $(id).addEventListener('click', abrirIA);
+fIA.servicio.addEventListener('change', pintarServicio);
+$('ia-probar').addEventListener('click', () => esperandoIA(_('Probando…'), async () => {
+  const r = await pedir('ia/probar', datosIA());
+  if (!r) return;
+  $('ia-modelos').replaceChildren(...r.modelos.map((value) => el('option', { value })));
+  resultadoIA([tr(r.mensaje), r.modelos.length ? _('Modelos disponibles: {0}. Escribe en el campo para ver la lista.', r.modelos.length) : ''].filter(Boolean).join(' '), r.ok);
+}));
+$('f-ia').addEventListener('submit', (e) => {
+  e.preventDefault();
+  void esperandoIA(_('Guardando…'), async () => {
+    const nueva = await pedir('ia/elegir', datosIA());
+    if (!nueva) return;
+    fIA.clave.value = '';
+    cerrar();
+    avisar(nueva.disponible ? _('El asistente usa ahora {0}.', nueva.nombre) : tr(nueva.motivo));
+  });
+});
+$('ia-olvidar').addEventListener('click', async () => {
+  if (!await pedir('ia/olvidar', { servicio: fIA.servicio.value })) return;
+  servicioIA().tieneClave = false;
+  pintarServicio();
+  resultadoIA(_('Clave borrada de este PC.'));
+});
+$('ia-instalar-si').addEventListener('click', () => esperandoIA(_('Instalando Claude Code. Puede tardar unos minutos…'), async () => {
+  if (!await pedir('ia/instalar', { confirmado: true })) return;
+  ia.claude.instalado = true;
+  $('ia-instalar').hidden = true;
+  resultadoIA(_('Claude Code quedó instalado. Falta entrar con tu cuenta, si no lo has hecho.'));
+}));
+$('d-ia').addEventListener('close', () => { fIA.clave.value = ''; });
 
 // ---- Página ----
 function ir(vista) {

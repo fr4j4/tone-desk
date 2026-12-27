@@ -40,7 +40,7 @@ Parte en solo lectura. Para cambiar el sonido, toca **Activar cambios**. Para us
 
 ## El asistente
 
-Es opcional: las perillas, los presets y la biblioteca funcionan sin él. Usa el [Claude Code](https://claude.com/claude-code) instalado en tu PC, con **tu propia cuenta de Claude**. No necesita una API key, y cada mensaje gasta de los límites de tu plan. Para iniciar sesión, usa `claude auth login`.
+Es opcional: las perillas, los presets y la biblioteca funcionan sin él. Usa el [Claude Code](https://claude.com/claude-code) instalado en tu PC, con **tu propia cuenta de Claude**. Cada mensaje gasta de los límites de tu plan. Para iniciar sesión, usa `claude auth login`. También puedes usar una API key de Anthropic, OpenAI, Gemini u otro servicio, o un modelo en tu PC: ver [elegir la IA](docs/es/ia.md#elegir-la-ia).
 
 No puede mover el volumen ni escribir en los programas del ampli. Mira [qué envía y cuánto cuesta](docs/es/ia.md). Todavía no hemos confirmado con Anthropic que sus términos permitan [distribuir una app que funciona así](docs/es/licencias.md#antes-de-publicar-los-términos-del-proveedor-de-ia).
 

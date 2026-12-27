@@ -71,11 +71,18 @@ export class Asistente implements Hilos {
   /** Sin `archivo`, no recuerda nada al cerrar. */
   constructor(private readonly estudio: Estudio, private readonly proveedor: Proveedor, private readonly archivo: string | null = null) { this.recordar(); }
 
+  /** Cambia de IA. La conversación sigue: la nueva recibe un repaso. */
+  async cambiarIA(cambio: () => void): Promise<{ nombre: string; disponible: boolean; motivo: string | null }> {
+    if (this.activos.size) throw new Aviso('Detén primero la respuesta en curso.');
+    cambio();
+    await this.comprobar();
+    return { nombre: this.proveedor.nombre, disponible: this.disponible.ok, motivo: this.disponible.mensaje ?? null };
+  }
   async comprobar(): Promise<void> { this.disponible = await this.proveedor.disponible(); this.estudio.avisar(); }
 
   estado() {
     return {
-      nombre: this.proveedor.nombre, disponible: this.disponible.ok, motivo: this.disponible.mensaje ?? null,
+      nombre: this.proveedor.nombre, web: this.proveedor.web, disponible: this.disponible.ok, motivo: this.disponible.mensaje ?? null,
       ocupado: this.activos.has(PRINCIPAL), mensajes: this.mensajes.slice(-60),
       investigando: [...this.hilos.values()].filter(enCurso).map(({ id, titulo, nivel, estado, haciendo: h }) => ({ id, titulo, nivel, haciendo: h ?? (estado === 'cola' ? 'En espera' : 'Juntando lo que encontró') })),
       hilos: this.hilos.size,
@@ -195,9 +202,9 @@ export class Asistente implements Hilos {
     activo.fin = correr(activo, entradas).catch((e: Error) => console.error(`Asistente: ${e.message}`)).finally(() => { this.activos.delete(id); this.avanzar(); });
   }
 
-  /** Un turno, retomando la conversación. Si Claude ya la olvidó, sigue en una nueva con un repaso. */
+  /** Un turno, retomando la conversación. Si la IA ya la olvidó, sigue en una nueva con un repaso. */
   private async pedir(a: Activo, mensaje: string, sesion: string | null, repaso: () => string, o: Pick<Pedido, 'instrucciones' | 'herramientas' | 'pasos' | 'limiteMs'>, alSuceder: (s: Suceso) => void): Promise<Resultado> {
-    const una = (texto: string, s: string | null) => this.proveedor.responder({ ...o, mensaje: texto, sesion: s, web: true, mcp: { url: this.urlMcp, secreto: a.secreto }, signal: a.control.signal }, alSuceder);
+    const una = (texto: string, s: string | null) => this.proveedor.responder({ ...o, mensaje: texto, sesion: s, web: this.proveedor.web, mcp: { url: this.urlMcp, secreto: a.secreto }, signal: a.control.signal }, alSuceder);
     const conRepaso = () => { const r = repaso(); return una(r ? `<repaso>\n${sinMarcas(r)}\n</repaso>\n\n${mensaje}` : mensaje, null); };
     if (!sesion) return conRepaso();
     const r = await una(mensaje, sesion);
@@ -213,7 +220,7 @@ export class Asistente implements Hilos {
     this.estudio.avisar();
     let fuentes = juntar(...entradas.map((e) => e.fuentes));
     const r = await this.pedir(a, entradas.map((e) => e.texto).join('\n\n'), this.sesion, () => antes.map((x) => `${x.de === 'persona' ? 'Persona' : 'Tú'}: ${x.texto.slice(0, 600)}`).join('\n'),
-      { instrucciones: instrucciones(this.estudio.idioma.actual), herramientas: [...NOMBRES_IA, ...HILOS_IA], pasos: 30, limiteMs: 240_000 }, (s) => {
+      { instrucciones: instrucciones(this.estudio.idioma.actual, this.proveedor.web), herramientas: [...NOMBRES_IA, ...HILOS_IA], pasos: 30, limiteMs: 240_000 }, (s) => {
         if (s.tipo === 'texto') { m.texto += s.texto; delete m.haciendo; this.estudio.emit('texto', { id: m.id, texto: s.texto }); }
         else if (s.tipo === 'fuente') fuentes = juntar(fuentes, [s.fuente]);
         else { m.haciendo = haciendo(s); this.estudio.avisar(); }
@@ -223,7 +230,7 @@ export class Asistente implements Hilos {
     if (fuentes.length) m.fuentes = fuentes;
     if (r.fallo) {
       m.estado = r.fallo === 'cancelado' ? 'cancelado' : 'error';
-      const motivo = r.fallo === 'limite' || r.fallo === 'cancelado' || !r.detalle ? TEXTO_FALLO[r.fallo] : r.detalle;
+      const motivo = r.fallo === 'cancelado' || !r.detalle ? TEXTO_FALLO[r.fallo] : r.detalle;
       m.texto = [m.texto.trim(), motivo].filter(Boolean).join('\n\n');
       if (r.fallo === 'sin-sesion' || r.fallo === 'sin-programa') this.disponible = { ok: false, fallo: r.fallo, mensaje: motivo };
       // Una conversación que falló puede no poder retomarse: la próxima parte con un repaso.
@@ -242,7 +249,7 @@ export class Asistente implements Hilos {
     this.estudio.avisar();
     h.fuentes = juntar(h.fuentes, ...entradas.map((e) => e.fuentes));
     const r = await this.pedir(a, entradas.map((e) => e.texto).join('\n\n'), h.sesion, () => (informe ? `Encargo: ${h.encargo}\nTu informe anterior: ${informe}` : ''),
-      { instrucciones: instruccionesHilo(this.estudio.idioma.actual), herramientas: [...LECTURA_IA, ...HILOS_IA], pasos: 50, limiteMs: 600_000 }, (s) => {
+      { instrucciones: instruccionesHilo(this.estudio.idioma.actual, this.proveedor.web), herramientas: [...LECTURA_IA, ...HILOS_IA], pasos: 50, limiteMs: 600_000 }, (s) => {
         if (s.tipo === 'fuente') h.fuentes = juntar(h.fuentes, [s.fuente]);
         else if (s.tipo === 'herramienta' && enCurso(h)) { h.haciendo = haciendo(s); this.estudio.avisar(); }
       });
@@ -252,7 +259,7 @@ export class Asistente implements Hilos {
     if (r.fallo) {
       if (r.fallo === 'otro' || r.fallo === 'sin-conversacion') h.sesion = null;
       this.marcar(h, 'error');
-      const motivo = r.fallo === 'limite' || !r.detalle ? TEXTO_FALLO[r.fallo] : r.detalle;
+      const motivo = !r.detalle ? TEXTO_FALLO[r.fallo] : r.detalle;
       h.informe = [r.texto.trim(), `No terminó: ${motivo}`].filter(Boolean).join('\n\n');
       // Sin plan no sirve despertar a nadie: se avisa a la persona y se detiene el resto.
       if (r.fallo === 'limite' || r.fallo === 'sin-sesion' || r.fallo === 'sin-programa') {
