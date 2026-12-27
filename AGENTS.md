@@ -1,6 +1,6 @@
 # Instructions for AI agents
 
-vox-ai controls a VOX Valvetronix VT20X/VT40X/VT100X guitar amp over USB MIDI. A real amp can get loud enough to hurt someone's hearing, so read the rules first. Human documentation: [README.md](README.md) (English), [README.es.md](README.es.md) (Spanish). This file in Spanish: [AGENTS.es.md](AGENTS.es.md).
+tone-desk (called `vox-ai` in its code and folders) controls a VOX Valvetronix VT20X/VT40X/VT100X guitar amp over USB MIDI. A real amp can get loud enough to hurt someone's hearing, so read the rules first. Human documentation: [README.md](README.md) (English), [README.es.md](README.es.md) (Spanish). This file in Spanish: [AGENTS.es.md](AGENTS.es.md).
 
 ## Rules
 
@@ -19,8 +19,8 @@ Needs Node.js 20 or later, npm and Git. Run each step and check its result befor
 
 ```sh
 node --version     # v20 or later
-git clone https://github.com/fr4j4/vox-valvetronix-ai.git
-cd vox-valvetronix-ai
+git clone https://github.com/fr4j4/tone-desk.git
+cd tone-desk
 npm ci             # exit code 0
 npm test           # "fail 0"; one test is skipped without personal backups
 ```

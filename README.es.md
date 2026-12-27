@@ -1,8 +1,8 @@
-# vox-ai
+# tone-desk
 
 [English](README.md) · Español
 
-Maneja un ampli VOX Valvetronix VT20X, VT40X o VT100X por USB: ajústalo desde una página en el PC o el teléfono, carga 238 presets, crea y guarda los tuyos y pídele cambios a un asistente de IA, como «menos ganancia, más cuerpo».
+Un controlador para el ampli VOX Valvetronix VT40X (VT20X y VT100X sin probar), desde Linux por USB. Ajústalo desde una página en el PC o el teléfono, carga 238 presets y crea y guarda los tuyos. Un [asistente de IA](#el-asistente) opcional también puede proponer cambios.
 
 ![La app, con el simulador](docs/capturas/es/escritorio.png)
 
@@ -17,15 +17,15 @@ Puedes probar todo sin un ampli: parte con un simulador.
 Necesitas [Node.js](https://nodejs.org) 20 o posterior y Git.
 
 ```sh
-git clone https://github.com/fr4j4/vox-valvetronix-ai.git
-cd vox-valvetronix-ai
+git clone https://github.com/fr4j4/tone-desk.git
+cd tone-desk
 npm ci
 npm run app
 ```
 
 Abre <http://127.0.0.1:4040> y elige tu idioma. En **Ajustes** (la rueda) están el idioma, el asistente y tus copias. La app se cierra con Ctrl+C.
 
-**¿Prefieres que lo instale una IA?** Pásale esto a tu agente: *«Instala https://github.com/fr4j4/vox-valvetronix-ai siguiendo su AGENTS.md. Usa solo el simulador.»*
+**¿Prefieres que lo instale una IA?** Pásale esto a tu agente: *«Instala https://github.com/fr4j4/tone-desk siguiendo su AGENTS.md. Usa solo el simulador.»*
 
 ## Usar tu ampli
 

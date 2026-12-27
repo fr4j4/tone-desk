@@ -1,6 +1,6 @@
 # Instrucciones para agentes de IA
 
-vox-ai maneja por USB MIDI un ampli de guitarra VOX Valvetronix VT20X, VT40X o VT100X. Un ampli real puede sonar tan fuerte que dañe el oído, así que lee primero las reglas. [English](AGENTS.md) · Español. Documentación para personas: [README.es.md](README.es.md).
+tone-desk (en el código y las carpetas se llama `vox-ai`) maneja por USB MIDI un ampli de guitarra VOX Valvetronix VT20X, VT40X o VT100X. Un ampli real puede sonar tan fuerte que dañe el oído, así que lee primero las reglas. [English](AGENTS.md) · Español. Documentación para personas: [README.es.md](README.es.md).
 
 ## Reglas
 
@@ -19,8 +19,8 @@ Necesita Node.js 20 o posterior, npm y Git. Ejecuta cada paso y revisa su result
 
 ```sh
 node --version     # v20 o posterior
-git clone https://github.com/fr4j4/vox-valvetronix-ai.git
-cd vox-valvetronix-ai
+git clone https://github.com/fr4j4/tone-desk.git
+cd tone-desk
 npm ci             # código de salida 0
 npm test           # "fail 0"; sin respaldos personales se omite una prueba
 ```

@@ -28,7 +28,7 @@ Can this project be published under the MIT licence? Reviewed on 27 December 202
 
 ## Not solved by any code licence
 
-- **VOX, Valvetronix and KORG** are other companies' trademarks. Saying "works with" describes compatibility. Using VOX in the project's own name, as in `vox-ai` and `vox-valvetronix-ai`, is a bigger risk: consider a neutral name before publishing.
+- **VOX, Valvetronix and KORG** are other companies' trademarks. Saying "works with" describes compatibility. The project is now named `tone-desk`, without them. Its code, folders and MCP server still use the internal name `vox-ai`: consider changing it before publishing.
 - **Marshall, Fender, Mesa Boogie and other gear brands** appear on screen to describe the models. VOX's own documents use other names, such as BRIT 1959.
 - **Artist and song names** in the presets describe what a sound resembles. A notice says there is no affiliation, but a notice does not remove every risk.
 

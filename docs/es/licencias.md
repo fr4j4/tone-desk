@@ -28,7 +28,7 @@
 
 ## Lo que ninguna licencia de código resuelve
 
-- **VOX, Valvetronix y KORG** son marcas de otras empresas. Decir «funciona con» describe compatibilidad. Usar VOX en el nombre del proyecto, como en `vox-ai` y `vox-valvetronix-ai`, es un riesgo mayor: conviene pensar en un nombre neutro antes de publicar.
+- **VOX, Valvetronix y KORG** son marcas de otras empresas. Decir «funciona con» describe compatibilidad. El proyecto ahora se llama `tone-desk`, sin ellas. Su código, carpetas y servidor MCP todavía usan el nombre interno `vox-ai`: conviene cambiarlo antes de publicar.
 - **Marshall, Fender, Mesa Boogie y otras marcas de equipos** aparecen en la pantalla para describir los modelos. Los documentos de VOX usan otros nombres, como BRIT 1959.
 - **Los nombres de artistas y canciones** en los presets describen a qué se parece un sonido. Un aviso dice que no hay relación, pero un aviso no elimina todo riesgo.
 
