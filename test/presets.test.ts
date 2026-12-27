@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { Amp } from '../src/amp.js';
-import { cargarPresets, validarPreset } from '../src/presets.js';
+import { cargarPresets, PRESETS_DIR, validarPreset } from '../src/presets.js';
 import { completeProgram, decodeProgram, encodeProgram } from '../src/program.js';
 import { AMP_MODELS } from '../src/spec.js';
 import { FakeAmp } from './fake-amp.js';
@@ -65,4 +65,18 @@ test('rechaza un preset con volumen, sin fuente o con un valor fuera de rango', 
   assert.throws(() => validarPreset(con({ volume: 5 })), /volumen/);
   assert.throws(() => validarPreset(con({ gain: 11 })), /rango/);
   assert.throws(() => validarPreset({ ...p, fuentes: [] }), /fuente/);
+});
+
+test('la traducción al inglés cubre todos los presets, sin ids de más ni textos vacíos', () => {
+  const en = JSON.parse(readFileSync(path.join(PRESETS_DIR, 'idiomas', 'en.json'), 'utf8')) as Record<string, Record<string, string>>;
+  assert.deepEqual(Object.keys(en).sort(), presets.map((p) => p.id).sort());
+  for (const p of presets) {
+    const t = en[p.id]!;
+    assert.deepEqual(Object.keys(t).filter((k) => !['nombre', 'guitarra', 'descripcion', 'equipo'].includes(k)), [], p.id);
+    assert.ok(t.descripcion?.trim() && t.equipo?.trim(), `${p.id}: texto vacío`);
+    assert.equal(Boolean(t.guitarra?.trim()), Boolean(p.guitarra.trim()), `${p.id}: guitarra`);
+    if ('nombre' in t) assert.ok(t.nombre!.trim(), `${p.id}: nombre vacío`);
+    // Un nombre que no parte del título de la canción está en español y hay que traducirlo.
+    else assert.ok(p.cancion && p.nombre.startsWith(p.cancion), `${p.id}: falta traducir el nombre`);
+  }
 });

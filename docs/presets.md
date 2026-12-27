@@ -26,3 +26,5 @@ Ni siquiera los «ajustes publicados» son necesariamente los del artista: suele
 ## Agregar uno
 
 Añade un objeto a la lista de su estilo, con los campos de `Preset` en `src/presets.ts`, y corre `npm test`. Necesita al menos una fuente `https` que respalde lo que dice `equipo`.
+
+Añade también su texto en inglés a `presets/idiomas/en.json`, con el mismo `id`. Lleva `guitarra`, `descripcion` y `equipo`, y `nombre` solo si el nombre no es el título de una canción. `npm test` avisa si falta.

@@ -1,0 +1,1258 @@
+{
+  "nirvana-smells-like-teen-spirit": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "The chorus: direct, no-frills distortion. Turn off pedal 1 for the verse.",
+    "equipo": "Guitar World: clean Mesa preamp with treble 6, bass 3 and middle 8, plus a Boss DS-1 with tone 4 and distortion 7. The original level was 10; here it is moderate."
+  },
+  "nirvana-come-as-you-are": {
+    "guitarra": "Neck pickup",
+    "descripcion": "Watery riff with chorus.",
+    "equipo": "Uses the chorus Guitar World documents for another of the band's songs, a Small Clone. Everything else is estimated."
+  },
+  "soundgarden-black-hole-sun": {
+    "guitarra": "Humbucker, bridge, low string tuned to D",
+    "descripcion": "Heavy and strange, with a fast swirl.",
+    "equipo": "Guitar World: Marshall with presence 4, bass 5, middle 8 and treble 6, a Mesa Dual Rectifier with gain 5, and a fast Leslie speaker. The fast phaser imitates the Leslie."
+  },
+  "smashing-pumpkins-cherub-rock": {
+    "guitarra": "Stratocaster, bridge pickup",
+    "descripcion": "Thick, smooth wall of fuzz.",
+    "equipo": "MusicRadar: Big Muff into a JCM800, with the amp gain low. Here the fat distortion stands in for the Big Muff. The knob settings are estimated."
+  },
+  "rage-against-the-machine-killing-in-the-name": {
+    "guitarra": "Single coil at the neck or humbucker at the bridge",
+    "descripcion": "Dry, punchy riff.",
+    "equipo": "MusicRadar: Telecaster into a 50 W JCM800, with flanger only in the intro. The knob settings are estimated."
+  },
+  "radiohead-my-iron-lung": {
+    "guitarra": "Telecaster, bridge pickup",
+    "descripcion": "The noisy chorus section.",
+    "equipo": "MusicRadar: Telecaster, Marshall Shredmaster distortion and Fender amps; the verse also uses an octave pedal the VT40X does not have. The knob settings are estimated."
+  },
+  "queens-of-the-stone-age-no-one-knows": {
+    "guitarra": "Neck pickup",
+    "descripcion": "Swollen mids, dry and robotic.",
+    "equipo": "MusicRadar says he used a Peavey practice amp with the mids way up. The VT40X does not have it: I use the Orange, an amp Guitar Chalk links to him."
+  },
+  "foo-fighters-acordes-grandes": {
+    "nombre": "Big chords",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Big, direct chords.",
+    "equipo": "Guitar Chalk suggests gain 8, bass 5, middle 6, treble 7 and presence 6 on a Mesa. These are the site's own settings. The gain is lower here, so the chords stay clear."
+  },
+  "the-white-stripes-seven-nation-army": {
+    "guitarra": "Neck pickup",
+    "descripcion": "The riff that sounds like a bass. Play it on the low strings.",
+    "equipo": "Guitar World: Silvertone amp with volume 6, bass 5 and treble 7, Big Muff with tone 7 and sustain 9, and a Whammy set one octave down. The VT40X has no octave pedal, so it will sound higher than the original."
+  },
+  "oasis-ritmica-britpop": {
+    "nombre": "Britpop rhythm",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Wide rhythm sound with a little grit.",
+    "equipo": "For Noel Gallagher, Guitar Chalk suggests a Vox AC30 with volume 7, treble 6 and bass 5. These are the site's own settings."
+  },
+  "red-hot-chili-peppers-under-the-bridge": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Clean intro with compression and light chorus.",
+    "equipo": "MusicRadar: clean channel, fast-attack compressor and perhaps a Boss CE-1 chorus in the second part. Only one fits, so the compressor stays."
+  },
+  "red-hot-chili-peppers-solo-sucio-de-frusciante": {
+    "nombre": "Frusciante dirty solo",
+    "guitarra": "Stratocaster, bridge or neck pickup",
+    "descripcion": "Frusciante solos with plenty of mids.",
+    "equipo": "Guitar Chalk suggests bass 7, middle 8, treble 7 and gain 7 for the dirty sound. These are the site's own settings. They are a bit more moderate here."
+  },
+  "radiohead-creep-coro": {
+    "nombre": "Creep (chorus)",
+    "guitarra": "Telecaster, bridge pickup",
+    "descripcion": "The hit of the chorus: brutal distortion into a clean amp.",
+    "equipo": "Guitar Chalk: Telecaster Plus, Shredmaster pedal almost all the way up and a clean Fender Eighty-Five; it suggests bass 5, middle 6, treble 6 and reverb 2. A British-style pedal replaces the Shredmaster. These are the site's own settings."
+  },
+  "pearl-jam-alive": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "Wide rock sound with long solos.",
+    "equipo": "Guitar Chalk suggests a Marshall JCM800 with gain 7, bass 5, middle 6, treble 6 and presence 5. It does not confirm the gear on the recording."
+  },
+  "alice-in-chains-man-in-the-box": {
+    "guitarra": "Humbucker, bridge, tuned down a half step",
+    "descripcion": "Low, thick, menacing riff.",
+    "equipo": "Guitar Chalk: G&L guitar and modified Marshall JCM800; it suggests gain 6.5, bass 6, middle 4.5, treble 6.5 and presence 5.5. The voice effect from the intro is missing: the VT40X does not have it. These are the site's own settings."
+  },
+  "the-cranberries-zombie": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "The chorus: thick, dragging chords.",
+    "equipo": "Guitar Chalk: ES-335 and Les Paul with a Vox AC30 and Marshalls; for a Marshall it suggests gain 7, bass 5, middle 6, treble 7 and presence 6, with distortion. These are the site's own settings."
+  },
+  "smashing-pumpkins-today": {
+    "guitarra": "Stratocaster",
+    "descripcion": "Sweet, saturated wall of distortion.",
+    "equipo": "MusicRadar: Big Muff into the low-gain input of a Marshall JCM800. The VT40X's fat distortion replaces the Big Muff. The knob settings are estimated."
+  },
+  "blur-song-2": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Explosive chorus, low and saturated.",
+    "equipo": "ProSoundHQ suggests gain 8, bass 8, middle 3, treble 2 and reverb 1. I soften those extremes here so it does not sound muffled."
+  },
+  "arctic-monkeys-do-i-wanna-know": {
+    "guitarra": "Humbucker, neck or middle position",
+    "descripcion": "Slow, fat riff with soft fuzz.",
+    "equipo": "Guitar Chalk: 12-string Vox, Selmer amp and a tube distortion pedal; it suggests gain 4, bass 5, middle 6, treble 6, reverb 2 and light tremolo. With 6 strings you lose some of the original sparkle. These are the site's own settings."
+  },
+  "the-strokes-last-nite": {
+    "guitarra": "Stratocaster or single coil, bridge pickup",
+    "descripcion": "Dry, tight rhythm with no extras.",
+    "equipo": "Guitar Chalk suggests a Vox AC15 with treble 6, bass 5 and middle 5, no reverb and no pedals. These are the site's own settings."
+  },
+  "franz-ferdinand-take-me-out": {
+    "guitarra": "Bridge pickup",
+    "descripcion": "Danceable, cutting riff with little distortion.",
+    "equipo": "ProSoundHQ suggests gain 5, bass 5, middle 4, treble 7 and reverb 2. The amp model is my choice."
+  },
+  "stevie-ray-vaughan-pride-and-joy": {
+    "guitarra": "Stratocaster, middle pickup; neck for the second solo",
+    "descripcion": "Texas shuffle: fat, clear and punchy.",
+    "equipo": "Guitar World: Fender Vibroverb with volume 6, treble 5.5, middle 3 and bass 4, no reverb, and a Tube Screamer with drive 2 to 3 and tone 4. The pedal level is lower here than the original 9, to avoid a jump in volume."
+  },
+  "stevie-ray-vaughan-lenny": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Clean ballad with air and shine.",
+    "equipo": "Same type of Fender as Pride and Joy, with no pedal and with spring reverb. It is an approximation: I found no settings for this recording."
+  },
+  "gary-moore-still-got-the-blues": {
+    "guitarra": "Les Paul, neck pickup; bridge for part of the solo",
+    "descripcion": "Creamy, long and very expressive solo.",
+    "equipo": "Guitar World: Marshall JTM45 with presence 5, bass 3, middle 9 and treble 7, and a Guv'nor pedal with gain 7, bass 7, middle 10, treble 8.5 and level 6. The VT40X has a similar British pedal. The reverb is added."
+  },
+  "gary-moore-parisienne-walkways": {
+    "guitarra": "Les Paul, neck pickup",
+    "descripcion": "The endless note: lots of sustain and lots of hall.",
+    "equipo": "Uses the settings published for Still Got the Blues as a base, with more gain, echo and hall reverb. It is my own approximation."
+  },
+  "buddy-guy-damn-right-i-ve-got-the-blues": {
+    "guitarra": "Stratocaster, neck and bridge",
+    "descripcion": "Old Fender screaming: bright, dry and wild.",
+    "equipo": "Guitar World: 1958 Fender Bassman with presence 12, middle 12, bass 2, treble 11 and volume 10, on a scale that goes to 12, with no effects. Here it is converted to a scale of 10 and slightly softened."
+  },
+  "b-b-king-solo-de-b-b-king": {
+    "nombre": "B.B. King solo",
+    "guitarra": "Humbuckers, bridge and neck together",
+    "descripcion": "Round clean tone that sings with few notes.",
+    "equipo": "Guitar Chalk suggests a Fender Twin with treble 5, middle 7, bass 6 and reverb 3. These are the site's own settings."
+  },
+  "gary-clark-jr-when-my-train-pulls-in": {
+    "guitarra": "P-90 at the bridge",
+    "descripcion": "Modern blues with thick fuzz.",
+    "equipo": "Guitar World: Fender Vibro-King with volume 6, treble 6, bass 3 and middle 5, spring reverb, fuzz with gain 2.5 and an overdrive. Only one pedal fits: the fuzz stays, with more drive."
+  },
+  "joe-bonamassa-solo-de-blues-rock": {
+    "nombre": "Blues rock solo",
+    "guitarra": "Les Paul, neck pickup for solos",
+    "descripcion": "Blues rock full of mids, with short echo.",
+    "equipo": "Guitar Chalk suggests gain 6, bass 5, middle 7, treble 3 and presence 6, with a Tube Screamer and echo. These are the site's own settings."
+  },
+  "allman-brothers-band-statesboro-blues": {
+    "guitarra": "Humbucker, bridge, with slide",
+    "descripcion": "Duane Allman's slide: full Marshall, no pedals.",
+    "equipo": "Guitar Chalk suggests a Marshall Super Lead with presence 6, bass 7, middle 8, treble 6 and volume 8. These are the site's own settings, not from this song. The gain is lower here."
+  },
+  "robin-trower-bridge-of-sighs": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Slow and heavy, with a hypnotic swirl.",
+    "equipo": "Guitar World and MusicRadar: Stratocaster, Marshall and Uni-Vibe with speed and intensity near halfway. The black phaser imitates that pedal."
+  },
+  "john-mayer-gravity": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Warm clean tone that just breaks up when you dig in.",
+    "equipo": "Guitar Chalk names Dumble and Two-Rock amps, and Ibanez TS10 and Klon Centaur pedals. It gives no numbers. The knob settings are estimated."
+  },
+  "robben-ford-solo-de-blues-y-jazz": {
+    "nombre": "Blues-jazz solo",
+    "guitarra": "Humbucker or Telecaster",
+    "descripcion": "Blues-jazz solo: smooth, with very clear notes.",
+    "equipo": "Guitar Chalk: his main amp is a Dumble Overdrive Special, and it suggests a very light echo of about 116 ms. The VT40X has a model of that amp. The knob settings are estimated."
+  },
+  "blues-para-practicar": {
+    "nombre": "Practice blues",
+    "guitarra": "Neck for solos, bridge for rhythm",
+    "descripcion": "Blues for practice: it only gets dirty when you play hard.",
+    "equipo": "My own general-purpose sound. It starts from the Fender amps named by the sources in this section."
+  },
+  "b-b-king-the-thrill-is-gone": {
+    "guitarra": "Humbuckers, neck and bridge together",
+    "descripcion": "Sad and round, long notes with vibrato.",
+    "equipo": "Guitar Player: Gibson ES-355 and Gibson Lab Series L5 amp, no pedals. The VT40X does not have that amp; I use a clean Fender. The knob settings are estimated."
+  },
+  "albert-king-blues-de-flying-v": {
+    "nombre": "Flying V blues",
+    "guitarra": "Flying V, humbucker",
+    "descripcion": "Huge string bends over a hard, direct clean tone.",
+    "equipo": "Guitar Player: Flying V and a solid-state Acoustic 370 with 15-inch speakers, almost no distortion. The knob settings are estimated."
+  },
+  "albert-collins-telecaster-helada": {
+    "nombre": "Icy Telecaster",
+    "guitarra": "Telecaster with a neck humbucker, capo and fingers",
+    "descripcion": "Icy: cutting, clean and with a very strong attack.",
+    "equipo": "Guitar Player: Telecaster and 1970s Fender Quad Reverb. The knob settings are estimated."
+  },
+  "t-bone-walker-blues-de-los-40": {
+    "nombre": "1940s blues",
+    "guitarra": "Hollow body with P-90s, neck pickup",
+    "descripcion": "The first electric blues: clean, dry and swinging.",
+    "equipo": "Guitar Player: Gibson ES-5 and a fairly clean tube amp, dry and slightly bright. The knob settings are estimated."
+  },
+  "rory-gallagher-walk-on-hot-coals": {
+    "guitarra": "Worn Stratocaster, bridge and middle",
+    "descripcion": "Fast, bright, sweaty blues rock.",
+    "equipo": "Guitar Player: 1961 Stratocaster, old Fender Twin, Vox AC30 and a Rangemaster treble booster. The knob settings are estimated."
+  },
+  "eric-clapton-wonderful-tonight": {
+    "guitarra": "Stratocaster, neck pickup, guitar volume at 7",
+    "descripcion": "Soft, clean, warm ballad.",
+    "equipo": "Guitar Chalk suggests a Fender Deluxe Reverb at volume 3.5, treble 5, bass 6 and reverb 3. The site says it is not known what he used on the recording."
+  },
+  "stevie-ray-vaughan-couldn-t-stand-the-weather": {
+    "guitarra": "Stratocaster, neck pickup, tuned down a half step",
+    "descripcion": "Funky blues with a rotating-speaker swirl.",
+    "equipo": "MusicRadar and Guitar Player: Fender Vibroverb, Dumble, Tube Screamer and a Fender Vibratone rotating speaker. I imitate the rotating speaker with a fast phaser. The knob settings are estimated."
+  },
+  "the-white-stripes-ball-and-biscuit": {
+    "guitarra": "Neck for the riff, bridge for the solos",
+    "descripcion": "Dirty blues with exploding solos.",
+    "equipo": "Guitar Player: Airline guitar, Fender Twin, Silvertone and a Big Muff. The VT40X has no Big Muff or octave pedal: I use a fat distortion. The knob settings are estimated."
+  },
+  "gary-moore-still-in-love-with-you": {
+    "guitarra": "Les Paul, neck pickup",
+    "descripcion": "Long blues ballad with slow movement.",
+    "equipo": "MusicRadar: the Les Paul that belonged to Peter Green, a 100 W H&H and a UniVibe. The amp is a substitute and the UniVibe is a phaser. The knob settings are estimated."
+  },
+  "dwight-yoakam-guitars-cadillacs": {
+    "guitarra": "Telecaster, bridge pickup, with the tone knob almost closed",
+    "descripcion": "Country twang, clear and dry.",
+    "equipo": "Guitar World: modified Fender Deluxe Reverb with volume 4, treble 4.5, bass 2.5 and reverb 2, blended with a Rockman. The compressor imitates that blend."
+  },
+  "stray-cats-rock-this-town": {
+    "guitarra": "Hollow body, both pickups",
+    "descripcion": "Rockabilly with short echo.",
+    "equipo": "Guitar World: Fender Bassman with volume 4.5, treble 8, bass 5 and presence 10, and a Boss DM-2 echo with mix 5. The echo time is estimated, and the presence is lower."
+  },
+  "buddy-holly-peggy-sue": {
+    "guitarra": "Stratocaster, bridge pickup",
+    "descripcion": "1950s rock and roll, clean and lively.",
+    "equipo": "Guitar Chalk suggests a Fender Bassman with gain 5, bass 5, middle 5, treble 7 and presence 5, with soft reverb and echo. These are the site's own settings, not from this song."
+  },
+  "brent-mason-country-de-nashville": {
+    "nombre": "Nashville country",
+    "guitarra": "Telecaster, bridge pickup",
+    "descripcion": "Nashville country: compression and short echo.",
+    "equipo": "Guitar Chalk suggests a Fender Deluxe Reverb with volume 5, bass 3, treble 7 and reverb 2, a compressor and an echo of about 100 ms. These are the site's own settings."
+  },
+  "van-halen-everybody-wants-some": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "The famous \"brown sound\": a Marshall at full blast with phaser.",
+    "equipo": "Guitar World: Marshall 1959 with everything on 10 and reduced voltage, MXR flanger and Phase 90 at speed 3. Only one of the two fits, so the phaser stays, and the controls stop short of 10 to avoid boominess."
+  },
+  "van-halen-ain-t-talkin-bout-love": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Distorted arpeggio with metallic flanger.",
+    "equipo": "MusicRadar: Marshall Super Lead at full blast, Echoplex echo, and MXR flanger in the intro. The flanger knobs come from Guitar World's article on another of the band's songs."
+  },
+  "van-halen-cathedral": {
+    "guitarra": "Humbucker, bridge; swell each note with the guitar volume",
+    "descripcion": "The echo returns every note and sounds like an organ.",
+    "equipo": "Guitar World lists it among the songs that use a dotted echo with one repeat. The time is estimated: adjust it to your speed."
+  },
+  "guns-n-roses-welcome-to-the-jungle": {
+    "guitarra": "Les Paul, bridge humbucker",
+    "descripcion": "Fat, aggressive Marshall with the echo from the intro.",
+    "equipo": "Guitar World: modified Marshall Super Lead with presence 8, bass 5, middle 8.5, treble 7 and volume 10. The 318 ms echo is only for the intro: turn off pedal 2 for the rest."
+  },
+  "guns-n-roses-sweet-child-o-mine": {
+    "guitarra": "Les Paul. Neck pickup with the tone almost closed for the intro; bridge for the solo",
+    "descripcion": "Round with plenty of mids; works for both intro and solo.",
+    "equipo": "MusicRadar: Les Paul replica into a modified Marshall JCM800, tone near 2 in the intro and wah in the solo. The VT40X has no wah. The knob settings are estimated."
+  },
+  "guns-n-roses-paradise-city": {
+    "guitarra": "Les Paul, neck pickup for the arpeggios",
+    "descripcion": "The opening arpeggios, with chorus.",
+    "equipo": "Guitar World says Slash uses an MXR chorus with the knobs near halfway. The clean amp is a guess."
+  },
+  "ac-dc-hells-bells": {
+    "guitarra": "Gibson SG, bridge humbucker",
+    "descripcion": "Classic crunch, with less distortion than it seems.",
+    "equipo": "Guitar World: Marshall 2203 with presence 0, bass 5, middle 6, treble 5 and gain 6. The gain drops to 5.5 here, because the VT40X models a later version."
+  },
+  "ac-dc-thunderstruck": {
+    "guitarra": "Low-output humbucker, bridge",
+    "descripcion": "Malcolm Young's rhythm: dry, clear and with almost no bass.",
+    "equipo": "Guitar World: Marshall Super Bass with presence 3, bass 1, middle 5, treble 6 and volume 7, no effects. There is a little more bass here because the speaker is smaller."
+  },
+  "aerosmith-walk-this-way": {
+    "guitarra": "Fat single coil (P-90) or humbucker, bridge",
+    "descripcion": "Riff with lots of mids and little saturation.",
+    "equipo": "Guitar World: Ampeg V-2 amp with volume 6, treble 6, middle 8 and bass 3. The VT40X does not have that amp, so I use the Marshall 1959 with the same numbers."
+  },
+  "ufo-only-you-can-rock-me": {
+    "guitarra": "Flying V, bridge humbucker",
+    "descripcion": "Nasal, singing solo with very low treble.",
+    "equipo": "Guitar World: 50 W Marshall with presence 7, bass 5, middle 6, treble 1 and volume 9. The treble is at 2 here so it does not go dull."
+  },
+  "ufo-rock-bottom": {
+    "guitarra": "Flying V, bridge humbucker",
+    "descripcion": "Michael Schenker's \"half-cocked wah\" tone.",
+    "equipo": "MusicRadar: Flying V, 50 W Marshall and a fixed wah that brings out the mids. The VT40X has no wah: I imitate it with the mids on the amp and the pedal."
+  },
+  "bon-jovi-rock-de-estadio": {
+    "nombre": "Arena rock",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "1980s arena rock, with echo and plate reverb.",
+    "equipo": "For Richie Sambora, Guitar Chalk suggests a JCM800 with gain 8, bass 6, middle 4, treble 7 and presence 6, plus echo and reverb. These are the site's own settings."
+  },
+  "motley-crue-riffs-de-los-80": {
+    "nombre": "80s riffs",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "1980s metal, thick and with short echo.",
+    "equipo": "For Mick Mars, Guitar Chalk suggests gain 7.5, bass 6, middle 4.5, treble 5.5 and presence 6, with a 340 ms echo and almost no repeats. These are the site's own settings."
+  },
+  "dokken-solo-de-george-lynch": {
+    "nombre": "George Lynch solo",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "1980s solo with strong mids, in the style of George Lynch.",
+    "equipo": "Guitar Chalk suggests a Soldano SLO-100 with gain 8, bass 5, middle 6, treble 7 and presence 6, with short echo and light chorus. These are the site's own settings."
+  },
+  "extreme-riffs-con-funk": {
+    "nombre": "Funky riffs",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Funk metal with percussive attack.",
+    "equipo": "For Nuno Bettencourt, Guitar Chalk suggests a Mesa Mark III with gain 7 to 8, bass 2 to 3, middle 3 to 4 and treble 7 to 8. The VT40X does not have that amp: I use the Soldano with low bass."
+  },
+  "toto-solo-de-steve-lukather": {
+    "nombre": "Steve Lukather solo",
+    "guitarra": "Humbucker",
+    "descripcion": "Studio solo: polished, with chorus, echo and hall.",
+    "equipo": "For Steve Lukather, Guitar Chalk suggests gain 7, bass 6, middle 5, treble 7 and presence 6, with soft echo, chorus and reverb. The original amp is a different one: I use the Soldano."
+  },
+  "black-label-society-riffs-de-zakk-wylde": {
+    "nombre": "Zakk Wylde riffs",
+    "guitarra": "Les Paul, bridge humbucker",
+    "descripcion": "Wall of bass and gain for riffs with harmonics.",
+    "equipo": "For Zakk Wylde, Guitar Chalk suggests a JCM800 with gain 10, bass 10, middle 5, treble 4 and presence 5. Gain and bass are lower here, to avoid boominess at home."
+  },
+  "king-s-x-out-of-the-silent-planet": {
+    "guitarra": "Single coils, bridge and middle together",
+    "descripcion": "Wide and bright, with constant chorus.",
+    "equipo": "Guitar World: Lab Series L5 amp with volume 9, bass 6, mids slightly up, treble 8.5 and reverb 1, plus chorus and two short echoes. The VT40X does not have that amp: I use the Soldano."
+  },
+  "ac-dc-back-in-black": {
+    "guitarra": "Gibson SG, bridge pickup, guitar volume all the way up",
+    "descripcion": "Dry, open riff, with less gain than it seems.",
+    "equipo": "Guitar Chalk suggests a Marshall with bass 5, middle 6, treble 7 and presence 6, barely saturated and with no effects. These are the site's own settings."
+  },
+  "ac-dc-highway-to-hell": {
+    "guitarra": "Gibson SG, bridge pickup",
+    "descripcion": "Crunchy chords with plenty of air between hits.",
+    "equipo": "MusicRadar: Gibson SG and Marshall JTM45, no effects. The knob settings are estimated."
+  },
+  "whitesnake-is-this-love": {
+    "guitarra": "Stratocaster, neck or middle",
+    "descripcion": "Clean, shiny 1980s ballad with chorus.",
+    "equipo": "Guitar Chalk: 1961 Stratocaster and Mesa/Boogie; it suggests gain 2, bass 5, middle 5, treble 6, presence 4, chorus 6, reverb 4 and echo 3. These are the site's own settings."
+  },
+  "survivor-eye-of-the-tiger": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Dry, punctuated chord hits.",
+    "equipo": "ProSoundHQ suggests gain 7, bass 7, middle 5, treble 7 and reverb 2. The amp model is my choice."
+  },
+  "michael-jackson-beat-it-riff": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "The riff: tight and on the edge of distortion.",
+    "equipo": "Guitar Chalk: Steve Lukather with a Les Paul and a modified Fender Deluxe Reverb; it suggests gain 4 to 5, bass 5, middle 6, treble 6 and a mild pedal. These are the site's own settings."
+  },
+  "michael-jackson-beat-it-solo": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "The solo: fast, hot and with echo.",
+    "equipo": "Guitar Chalk: Eddie Van Halen plays it, and the sources disagree about the amp; it suggests a Marshall type with gain 7, bass 5, middle 7, treble 6, presence 6 and an echo of 300 to 400 ms. These are the site's own settings."
+  },
+  "wes-montgomery-round-midnight": {
+    "guitarra": "Hollow body, neck pickup, played with the thumb",
+    "descripcion": "Dark, round jazz.",
+    "equipo": "MusicRadar: probably a Gibson ES-175 into a Fender Super Reverb, no effects. The knob settings are estimated."
+  },
+  "john-scofield-fusion-con-chorus": {
+    "nombre": "Fusion with chorus",
+    "guitarra": "Hollow body",
+    "descripcion": "Jazz with grit and chorus.",
+    "equipo": "Guitar Chalk: Vox AC30 and RAT, compressor and chorus pedals; it suggests gain 6, bass 5, middle 6, treble 6 and presence 5. These are the site's own settings."
+  },
+  "the-shadows-apache": {
+    "guitarra": "Stratocaster, bridge pickup",
+    "descripcion": "Clean, film-like melody with tape echo.",
+    "equipo": "MusicRadar: Stratocaster, Vox AC15 and multi-head Meazzi echo. The AC30 is the closest Vox, and the echo has a single head."
+  },
+  "dick-dale-misirlou": {
+    "guitarra": "Stratocaster, bridge pickup, heavy strings",
+    "descripcion": "Surf: exaggerated spring reverb and fast attack.",
+    "equipo": "Reverb (the website) describes the surf sound: loud, clean Fender amp and lots of spring reverb. It gives no Dick Dale settings; the knob settings are estimated."
+  },
+  "chris-isaak-wicked-game": {
+    "guitarra": "Stratocaster, bridge and middle together, with the whammy bar",
+    "descripcion": "Weeping notes with long reverb and echo.",
+    "equipo": "Guitar Chalk: Stratocaster and 1964 Fender Deluxe; it suggests volume 3 to 4, treble 6, bass 4, reverb 5 to 6 and a long, very quiet echo. These are the site's own settings."
+  },
+  "red-hot-chili-peppers-scar-tissue": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Two notes at a time, clean and warm.",
+    "equipo": "Guitar Chalk suggests a Fender Twin at volume 4 with bass 5, middle 6, treble 6 and reverb 4, with some compression. These are the site's own settings."
+  },
+  "john-mayer-slow-dancing-in-a-burning-room": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Warm clean tone that breaks up a little when you play hard.",
+    "equipo": "Guitar Chalk suggests a Two-Rock with gain 4, bass 5, middle 6, treble 6, presence 4 and reverb 3, and a Tube Screamer. These are the site's own settings."
+  },
+  "radiohead-no-surprises": {
+    "guitarra": "Telecaster; capo at the 15th fret if you like",
+    "descripcion": "Music-box arpeggio.",
+    "equipo": "Guitar Chalk suggests a Vox AC15 with gain 4, bass 4, middle 6, treble 7, reverb 4 and echo 3. These are the site's own settings."
+  },
+  "jeff-buckley-hallelujah": {
+    "guitarra": "Telecaster, bridge or neck pickup",
+    "descripcion": "A lone guitar in a church.",
+    "equipo": "Guitar World: clean guitar with several short and long reverbs mixed together. Guitar Chalk: Telecaster and Fender Vibroverb. The VT40X uses a single reverb, so I chose a long one. The knob settings are estimated."
+  },
+  "pearl-jam-yellow-ledbetter": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Loose, Hendrix-style clean tone.",
+    "equipo": "Guitar Chalk suggests a Fender Vibro-King with bass 5, middle 7, treble 6 and reverb 4, and a light echo. These are the site's own settings."
+  },
+  "sublime-santeria": {
+    "guitarra": "Stratocaster, bridge or middle",
+    "descripcion": "Reggae offbeat, clean and bouncy.",
+    "equipo": "Guitar Chalk suggests a clean tone with treble 6, middle 5.5, bass 6.5, reverb 3.5 and a compressor. It is not known what he used on the recording."
+  },
+  "scorpions-wind-of-change": {
+    "guitarra": "Stratocaster, neck and middle together",
+    "descripcion": "Ballad with bright arpeggios and lots of air.",
+    "equipo": "Guitar Chalk suggests a Vox AC30 with gain 5, bass 4, treble 7 and reverb 5, soft chorus and short echo. These are the site's own settings."
+  },
+  "pink-floyd-time-limpio": {
+    "nombre": "Time (clean)",
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "The calm chords, with echo and reverb.",
+    "equipo": "For a Hiwatt, Guitar Chalk suggests bass 5, middle 4, treble 6 and presence 6, and an echo of about 400 to 440 ms. The VT40X has no Hiwatt: I use a neutral clean amp. These are the site's own settings."
+  },
+  "jimi-hendrix-hey-joe": {
+    "guitarra": "Single coil, neck pickup",
+    "descripcion": "Full clean tone, just before it breaks up.",
+    "equipo": "guitarguitar: possibly a Telecaster and a Marshall JTM45 close to breaking up. The knob settings are estimated."
+  },
+  "polyphia-tim-henson-limpio-moderno": {
+    "nombre": "Modern clean",
+    "guitarra": "Single coils or split humbuckers, pick and fingers",
+    "descripcion": "Modern clean tone, very even and bright.",
+    "equipo": "Guitar Chalk suggests gain 2.75, bass 4, middle 4.5, treble 6.5 and presence 5, with compressor, chorus, 400 ms echo and hall reverb. The compressor and chorus share a slot, so the compressor stays. These are the site's own settings."
+  },
+  "chet-atkins-mr-sandman": {
+    "guitarra": "Hollow body, played with thumb and fingers",
+    "descripcion": "Elegant country: bass and melody at once, with short echo.",
+    "equipo": "MusicRadar: Gretsch 6120 and short tape echo. It does not name the amp; I use an old Fender. The knob settings are estimated."
+  },
+  "coldplay-don-t-panic": {
+    "guitarra": "Neck pickup",
+    "descripcion": "Soft, spacious clean tone.",
+    "equipo": "ProSoundHQ suggests gain 1, bass 5, middle 5, treble 7 and reverb 2. The echo is my addition."
+  },
+  "duane-eddy-peter-gunn": {
+    "guitarra": "Bridge pickup, low strings and whammy bar",
+    "descripcion": "Low, metallic melody with huge reverb.",
+    "equipo": "MusicRadar: Gretsch 6120, a 100 W Magnatone and a water tank used as a reverb chamber. I use a clean Fender with spring reverb. The knob settings are estimated."
+  },
+  "metallica-sad-but-true": {
+    "guitarra": "Humbucker, bridge, tuned down a whole step",
+    "descripcion": "Heavy and wide, with huge bass.",
+    "equipo": "Guitar World: Mesa/Boogie Mark IIC++ with treble 5, bass 2, middle 0, presence 3 and gain 6, plus several equalizers that raise the bass and treble. The VT40X has no Mark: I use the Rectifier and copy the final curve."
+  },
+  "metallica-master-of-puppets": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Dry thrash for non-stop downpicking.",
+    "equipo": "I found no published settings for this recording. I start from the style of Sad But True, with less bass and more attack."
+  },
+  "metallica-nothing-else-matters": {
+    "guitarra": "Neck pickup",
+    "descripcion": "Wide, clean arpeggios.",
+    "equipo": "I found no published settings. Guitar World does say that on another of the band's ballads they used a Roland JC-120 with chorus; the sound starts from there."
+  },
+  "megadeth-riffs-de-thrash": {
+    "nombre": "Thrash riffs",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Dave Mustaine's fast, sharp riffs.",
+    "equipo": "For the JCM800 of the early albums, Guitar Chalk suggests gain 7 to 8, bass 4, middle 6, treble 7 and presence 6, with an overdrive as a boost. These are the site's own settings."
+  },
+  "iron-maiden-melodias-de-dave-murray": {
+    "nombre": "Dave Murray melodies",
+    "guitarra": "Neck pickup for the melodies; humbucker or Stratocaster",
+    "descripcion": "Twin-guitar melodies: clear, full and with some echo.",
+    "equipo": "For Dave Murray, Guitar Chalk suggests gain 8, bass 6, middle 7.5, treble 6.5, presence 6 and resonance 5 on a modern Marshall. These are the site's own settings."
+  },
+  "pantera-riffs-de-dimebag": {
+    "nombre": "Dimebag riffs",
+    "guitarra": "High-output humbucker, bridge",
+    "descripcion": "Buzz-saw riffs: high treble and scooped mids.",
+    "equipo": "For Dimebag Darrell, Guitar Chalk suggests a solid-state Randall with gain 10, bass 6, middle 3, treble 8 and presence 7. The VT40X has no Randall: I use the EVH and less gain."
+  },
+  "sepultura-groove-pesado": {
+    "nombre": "Heavy groove",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Heavy and rhythmic, with low mids.",
+    "equipo": "Guitar Chalk suggests gain 7.5, bass 6.5, middle 4, treble 6 and presence 5 on a Mesa preamp. These are the site's own settings."
+  },
+  "entombed-drowned": {
+    "guitarra": "Humbucker, bridge, very low tuning",
+    "descripcion": "The Swedish death metal chainsaw.",
+    "equipo": "MusicRadar: Boss HM-2 pedal with everything at maximum into a Peavey combo. The VT40X does not have that pedal: I use the fat distortion with high treble and bass."
+  },
+  "black-sabbath-paranoid": {
+    "guitarra": "Bridge pickup",
+    "descripcion": "Fast, thick, rough riff.",
+    "equipo": "Guitar Chalk: Gibson SG, 100 W Laney and treble booster; it suggests gain 7, bass 5, middle 6, treble 6 and presence 6. The VT40X has no Laney: I use a Marshall. These are the site's own settings."
+  },
+  "black-sabbath-children-of-the-grave": {
+    "guitarra": "Bridge pickup, tuned down one and a half steps",
+    "descripcion": "Dark, heavy gallop.",
+    "equipo": "Guitar World, on the album Master of Reality: Gibson SG, Laney Supergroup with mids and treble all the way up, and a Rangemaster. I lower the treble a little here so it is easier on the ears at home."
+  },
+  "dio-holy-diver-riff": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "1980s heavy metal: firm riff with strong mids.",
+    "equipo": "Guitar Chalk: Vivian Campbell with a Les Paul and a Marshall JCM800; it suggests gain 6 to 7, bass 5 to 6, middle 7, treble 6 and presence 5, with little or no effects. These are the site's own settings."
+  },
+  "dio-holy-diver-solo": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "The solo: more push and a short echo.",
+    "equipo": "Guitar Chalk suggests raising the gain by one, middle 7 to 8, a boost pedal and a short, quiet echo. These are the site's own settings."
+  },
+  "iron-maiden-the-trooper": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Gallop with clean attack, every note separate.",
+    "equipo": "Guitar Chalk suggests a Marshall JCM800 with gain 7, bass 5, middle 6, treble 7 and presence 6, no reverb. It does not confirm the gear on the recording."
+  },
+  "judas-priest-electric-eye": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Sharp, direct heavy metal for two guitars.",
+    "equipo": "Guitar World, on the album Screaming for Vengeance: Marshalls without a master volume with treble boosters, and MXR modulation and echo. The knob settings are estimated."
+  },
+  "slayer-raining-blood": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Cutting thrash with scooped mids.",
+    "equipo": "Guitar World: BC Rich guitars, Marshall JCM800 and no reverb. Guitar Chalk suggests gain 10, bass 7, middle 2, treble 7 and presence 6, and a mild boost. These are the site's own settings."
+  },
+  "metallica-enter-sandman": {
+    "guitarra": "Humbucker with active pickups, bridge",
+    "descripcion": "Wide, polished riff with palm muting.",
+    "equipo": "Guitar Chalk: Mesa Mark IIC++ blended with a modified Marshall; for a Rectifier it suggests gain 7, bass 6, middle 3, treble 6 and presence 5. These are the site's own settings."
+  },
+  "metallica-one-comienzo-limpio": {
+    "nombre": "One (clean intro)",
+    "guitarra": "Neck pickup",
+    "descripcion": "The sad, clean intro, with slow chorus.",
+    "equipo": "Guitar Chalk: Roland JC-120; it suggests bass 4, middle 5, treble 6, reverb 2 to 3 and slow chorus. The VT40X has no JC-120. These are the site's own settings."
+  },
+  "metallica-one-parte-pesada": {
+    "nombre": "One (heavy part)",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "The machine-gun part: dry and precise.",
+    "equipo": "Guitar Chalk: Mesa Mark IIC+; for another high-gain amp it suggests gain 7, bass 6, middle 2 to 3, treble 7 and presence 6, with a noise gate. These are the site's own settings."
+  },
+  "metallica-seek-destroy": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Young, raw thrash with plenty of mids.",
+    "equipo": "Guitar World, on the album Kill 'Em All: Flying V, modified Marshall Super Lead and a RAT pedal. A similar distortion replaces the RAT. The knob settings are estimated."
+  },
+  "avenged-sevenfold-ritmica-pulida": {
+    "nombre": "Polished rhythm",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Thick, polished rhythm.",
+    "equipo": "Guitar Chalk suggests a Bogner Uberschall with gain 8.5, bass 5, middle 5, treble 7 and presence 6.5. The VT40X has no Bogner: I use the Soldano."
+  },
+  "system-of-a-down-riffs-cortados": {
+    "nombre": "Choppy riffs",
+    "guitarra": "Humbucker, bridge, low tuning",
+    "descripcion": "Dry, heavy hits.",
+    "equipo": "Guitar Chalk suggests a Mesa Dual Rectifier with gain 8.5, bass 6.5, middle 3.5, treble 6 and presence 6. These are the site's own settings. The VT40X does have that amp."
+  },
+  "tool-jambi": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Huge mids and deep bass.",
+    "equipo": "For this song, Guitar Chalk lists a Diezel VH4 with gain 4.5, bass 8, middle 10 and treble 8.5, blended with a Marshall. The VT40X has a model of the VH4; the values are a bit more moderate."
+  },
+  "korn-riffs-graves": {
+    "nombre": "Low riffs",
+    "guitarra": "Seven strings or very low tuning, bridge pickup",
+    "descripcion": "Thick bass and dirty attack.",
+    "equipo": "Guitar Chalk suggests a Mesa Triple Rectifier with gain 10, bass 8, middle 5 to 7, treble 4 and presence 5. Gain and bass are lower here."
+  },
+  "deftones-pared-con-aire": {
+    "nombre": "Airy wall",
+    "guitarra": "Humbucker, bridge, low tuning",
+    "descripcion": "Wide wall of sound with air around it.",
+    "equipo": "Guitar Chalk suggests gain 6 to 7, bass 6, middle 5, treble 6 and presence 5. It names a Soldano SLO-100 on the most recent album, and the VT40X has that model."
+  },
+  "gojira-ritmica-precisa": {
+    "nombre": "Precise rhythm",
+    "guitarra": "Humbucker, bridge, low tuning",
+    "descripcion": "Precise and percussive, with measured gain.",
+    "equipo": "Guitar Chalk: EVH 5150 III amp with gain 4 to 5, bass 5 to 6, middle 5 to 6, treble 6 to 7, presence 6 and resonance 4 to 5, plus a boost with almost no gain. The VT40X has that amp."
+  },
+  "dream-theater-ritmica-progresiva": {
+    "nombre": "Progressive rhythm",
+    "guitarra": "Humbucker; neck for solos",
+    "descripcion": "Progressive rhythm, tight and full.",
+    "equipo": "For John Petrucci, Guitar Chalk suggests a Mesa JP-2C with gain 8, treble 6, middle 4, bass 5 and presence 3, with a \"V\"-shaped equalizer. I use the Rectifier with that shape."
+  },
+  "dream-theater-solo-de-john-petrucci": {
+    "nombre": "John Petrucci solo",
+    "guitarra": "Humbucker, neck",
+    "descripcion": "Liquid solo with echo and hall.",
+    "equipo": "The site names a Mesa amp and a TC Flashback echo, with no echo settings. The whole sound is an approximation."
+  },
+  "muse-plug-in-baby": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Bright, out-of-control fuzz.",
+    "equipo": "Guitar World and MusicRadar: Matt Bellamy with a Z.Vex Fuzz Factory and a slow, subtle phaser. The amp and the knob settings are estimated."
+  },
+  "pantera-walk": {
+    "guitarra": "Humbucker, bridge, tuned down a whole step",
+    "descripcion": "Bouncing riff: dry, bright and without mids.",
+    "equipo": "Guitar Chalk: Dean ML and solid-state Randall Century 200; it suggests gain 8, bass 7, middle 3, treble 6 and presence 5, with a very mild flanger. These are the site's own settings."
+  },
+  "system-of-a-down-toxicity": {
+    "guitarra": "Humbucker, bridge, low tuning",
+    "descripcion": "Huge hits that come and go.",
+    "equipo": "For a Mesa Rectifier, Guitar Chalk suggests gain 7 to 8, bass 7, middle 3 to 4, treble 6 and presence 6. These are the site's own settings."
+  },
+  "linkin-park-in-the-end": {
+    "guitarra": "Humbucker, bridge, low tuning",
+    "descripcion": "Smooth, low wall of guitars for the chorus.",
+    "equipo": "For a Mesa Rectifier, Guitar Chalk suggests gain 7, bass 6, middle 3, treble 6 and presence 5, no reverb. It does not confirm the band's gear."
+  },
+  "lamb-of-god-redneck": {
+    "guitarra": "Humbucker, bridge, low string tuned to D",
+    "descripcion": "Aggressive, very defined groove.",
+    "equipo": "Guitar World, on the album Sacrament: Jackson and ESP guitars with Mesa/Boogie amps, including a Mark IV. The VT40X has no Mark: I use the Rectifier tightened with a pedal. The knob settings are estimated."
+  },
+  "mastodon-marshall-pesado": {
+    "nombre": "Heavy Marshall",
+    "guitarra": "Humbucker, bridge, low tuning",
+    "descripcion": "Heavy but with mids, almost like old rock.",
+    "equipo": "Guitar World, on the album The Hunter: 1976 Marshall JMP, distortion and Tube Screamer. The knob settings are estimated."
+  },
+  "sleep-dopesmoker": {
+    "guitarra": "Les Paul, bridge or neck, low tuning",
+    "descripcion": "Slow, enormous and full of bass.",
+    "equipo": "Guitar World: Matt Pike with a Les Paul and a green Matamp. The amp from the same family in the VT40X is the Orange. The knob settings are estimated."
+  },
+  "yngwie-malmsteen-solo-neoclasico": {
+    "nombre": "Neoclassical solo",
+    "guitarra": "Stratocaster, neck pickup for fluid solos and bridge for attack",
+    "descripcion": "Basic neoclassical solo: lots of sustain, full mids and echo behind.",
+    "equipo": "He says his sound is a Stratocaster, a DOD 250 overdrive and an old Marshall. The knob settings are estimated: drive is low and level higher, to push the amp without mud."
+  },
+  "yngwie-malmsteen-black-star": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "The solo with a single-repeat echo that builds two-voice scales.",
+    "equipo": "Guitar World explains the trick: one repeat every 308 ms, as loud as the note, for playing at about 146 beats per minute. The amp and overdrive come from his interviews; the knob settings are estimated."
+  },
+  "yngwie-malmsteen-far-beyond-the-sun": {
+    "guitarra": "Stratocaster, bridge for the theme and neck for the fast passages",
+    "descripcion": "More edge and attack than the basic solo, so every note stands apart.",
+    "equipo": "Stratocaster, DOD 250 overdrive and old Marshall, according to his interviews. The knob settings and the echo are estimated."
+  },
+  "yngwie-malmsteen-ritmica-veloz": {
+    "nombre": "Fast rhythm",
+    "guitarra": "Stratocaster, bridge pickup",
+    "descripcion": "Fast riffs, with no echo and controlled bass.",
+    "equipo": "A guitar forum suggests presence 4 to 6, bass 4 to 5, middle 4 to 6 and treble 6 to 7 on a Marshall. It was posted by a fan and is unconfirmed."
+  },
+  "yngwie-malmsteen-limpio-con-chorus": {
+    "nombre": "Clean with chorus",
+    "guitarra": "Stratocaster, neck or in-between position",
+    "descripcion": "Wide, bright clean tone for arpeggios.",
+    "equipo": "Premier Guitar and Equipboard say he uses a Boss CE-5 chorus on clean tones. The amp and the knob settings are estimated."
+  },
+  "rata-blanca-solo-de-walter-giardino": {
+    "nombre": "Walter Giardino solo",
+    "guitarra": "Stratocaster, bridge pickup",
+    "descripcion": "Singing solo with body and echo, in the style of Walter Giardino.",
+    "equipo": "Equipboard lists his gear: Marshall JCM800, Maxon OD808X overdrive (a DOD 250 before that), MXR compressor and Boss RE-20 echo. It publishes no settings: these are estimated."
+  },
+  "rata-blanca-la-leyenda-del-hada-y-el-mago": {
+    "guitarra": "Stratocaster, bridge pickup for the riff",
+    "descripcion": "Clear attack for the fast riff and sustain for the melodies.",
+    "equipo": "Marshall JCM800 with an overdrive in front, according to the gear listed on Equipboard. There are no published settings for this recording; the knob settings are estimated."
+  },
+  "rata-blanca-mujer-amante": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Ballad: round, long solo with echo and hall.",
+    "equipo": "The Marshall JCM800, overdrive and Boss RE-20 echo are part of his listed gear. The knob settings and echo time are estimated."
+  },
+  "rata-blanca-limpio-para-baladas": {
+    "nombre": "Clean for ballads",
+    "guitarra": "Stratocaster, neck or in-between position",
+    "descripcion": "Clean, shiny arpeggios for intros and verses.",
+    "equipo": "His gear includes an MXR Dyna Comp compressor and a Boss RE-20 echo. Using them this way, and the knob settings, is a guess."
+  },
+  "deep-purple-highway-star": {
+    "guitarra": "Stratocaster, bridge pickup",
+    "descripcion": "Marshall with the mids up front and a treble push. Rough and direct.",
+    "equipo": "Ritchie Blackmore said he used a Marshall Major with almost no bass and lots of mids, with an Aiwa tape recorder as boost and echo, and before that a Hornby Skewes treble booster. The knob settings are estimated."
+  },
+  "deep-purple-smoke-on-the-water": {
+    "guitarra": "Stratocaster, bridge pickup; turn the guitar volume down a little for the riff",
+    "descripcion": "The most famous riff: dry, with lots of mids.",
+    "equipo": "For a Marshall, Guitar Chalk suggests presence 7, bass 6, middle 9 and treble 6. These are the site's own settings, not the artist's. The bass is lower here, as Blackmore described."
+  },
+  "rainbow-stargazer": {
+    "guitarra": "Stratocaster, neck pickup for the solo",
+    "descripcion": "Big riff and Eastern-flavored solo, with tape echo.",
+    "equipo": "Marshall Major with lots of mids and an Aiwa tape recorder as boost and echo. The knob settings are estimated."
+  },
+  "ozzy-osbourne-crazy-train": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Randy Rhoads's cutting rhythm, with lots of mids.",
+    "equipo": "Guitar World: Marshall 1959 with presence 5, bass 2, middle 6, treble 7 and volume 6; MXR distortion with gain 4 and an equalizer that raises the mids. Here the orange distortion replaces the MXR pedal, and its own mids replace the equalizer."
+  },
+  "ozzy-osbourne-mr-crowley": {
+    "guitarra": "Humbucker; neck pickup for the singing parts",
+    "descripcion": "Classic, dramatic solo with a very light chorus.",
+    "equipo": "Guitar Chalk suggests a JCM800 with gain 7, bass 5, middle 6, treble 6.5 and presence 6, soft overdrive and light reverb. These are not Randy Rhoads's settings."
+  },
+  "jason-becker-solo-veloz-y-claro": {
+    "nombre": "Fast, clear solo",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Very defined solo: the fast notes do not blur together.",
+    "equipo": "Guitar Chalk says he recorded with a 100 W Marshall and a Boss overdrive, and suggests gain 6 to 7, bass 5, middle 7, treble 6 and presence 5 to 6, with almost no reverb. The numbers are the site's own."
+  },
+  "cacophony-desert-island": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Single-repeat echo so the guitar answers itself.",
+    "equipo": "Guitar World lists this solo among those that use a dotted echo with no extra repeats. The time here is the one in the article's example (308 ms): adjust it to your speed."
+  },
+  "scorpions-the-sails-of-charon": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Exotic and fluid, in the style of Uli Jon Roth.",
+    "equipo": "Uli Jon Roth used a Marshall Super Lead on his albums with Scorpions and a nearly stock Stratocaster. The knob settings are estimated."
+  },
+  "neoclasico-epico-de-los-80": {
+    "nombre": "Epic 80s neoclassical",
+    "guitarra": "Neck for the melodies, bridge for the riffs",
+    "descripcion": "Your starting sound: full-bodied Marshall, modulated echo and bright 1980s plate reverb.",
+    "equipo": "My own mix of what the sources say about Malmsteen and Blackmore: Marshall, mild overdrive in front and tape echo. It does not imitate a recording."
+  },
+  "power-metal-melodico": {
+    "nombre": "Melodic power metal",
+    "guitarra": "Humbucker or Stratocaster, bridge pickup",
+    "descripcion": "More gain and firm bass, for neoclassical power metal.",
+    "equipo": "My own sound, designed for double bass drums and very fast rhythm parts. It does not imitate an artist."
+  },
+  "limpio-cristalino": {
+    "nombre": "Crystal clean",
+    "guitarra": "Any",
+    "descripcion": "Clear and airy, for chords and arpeggios.",
+    "equipo": "My own general-purpose sound, built with what the amp has. It does not imitate an artist or a song."
+  },
+  "limpio-con-espacio": {
+    "nombre": "Spacious clean",
+    "guitarra": "Neck pickup",
+    "descripcion": "Slow notes that keep floating.",
+    "equipo": "My own general-purpose sound, built with what the amp has. It does not imitate an artist or a song."
+  },
+  "funk-seco": {
+    "nombre": "Dry funk",
+    "guitarra": "Single coils, bridge and middle together",
+    "descripcion": "Short, percussive rhythm.",
+    "equipo": "My own general-purpose sound, built with what the amp has. It does not imitate an artist or a song."
+  },
+  "ritmica-para-practicar": {
+    "nombre": "Practice rhythm",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Medium distortion, so you hear every mistake.",
+    "equipo": "My own general-purpose sound, built with what the amp has. It does not imitate an artist or a song."
+  },
+  "solo-para-practicar": {
+    "nombre": "Practice solo",
+    "guitarra": "Neck or bridge pickup",
+    "descripcion": "Sustain and discreet echo, without hiding mistakes.",
+    "equipo": "My own general-purpose sound, built with what the amp has. It does not imitate an artist or a song."
+  },
+  "metal-apretado": {
+    "nombre": "Tight metal",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Firm bass and lots of attack, no reverb.",
+    "equipo": "My own general-purpose sound, built with what the amp has. It does not imitate an artist or a song."
+  },
+  "the-police-walking-on-the-moon": {
+    "guitarra": "Single coil, bridge pickup",
+    "descripcion": "The chord that hangs in the air, with swirl and echo.",
+    "equipo": "Guitar World: Marshall with presence 3, bass 4, middle 3, treble 6 and volume 5, MXR compressor, Electric Mistress flanger and a 330 ms echo with one repeat. The VT40X cannot use flanger and echo together: the echo stays, with a chorus in place of the flanger."
+  },
+  "the-police-message-in-a-bottle": {
+    "guitarra": "Telecaster, neck pickup",
+    "descripcion": "Clean, even arpeggio with a moving shimmer.",
+    "equipo": "MusicRadar: Telecaster, Electric Mistress flanger and perhaps an MXR compressor. The knob settings are estimated."
+  },
+  "u2-where-the-streets-have-no-name": {
+    "guitarra": "Stratocaster, bridge pickup",
+    "descripcion": "Arpeggio multiplied by the echo. Play in time and let it fill in.",
+    "equipo": "MusicRadar: Stratocaster, two Vox AC30s and echoes of 360 and 480 ms. The VT40X has a single echo: the 360 one stays. The knob settings are estimated."
+  },
+  "u2-vertigo": {
+    "guitarra": "Telecaster, bridge pickup",
+    "descripcion": "Dirty, direct riff with discreet echo.",
+    "equipo": "Guitar World: old Fender Deluxe with volume 10 and tone 12, on a scale that goes to 12, distortion with gain 8 and a 440 ms echo. I use the Fender Bassman and less gain on the pedal."
+  },
+  "the-smiths-how-soon-is-now": {
+    "guitarra": "Hollow body or single coils",
+    "descripcion": "Pulsing chord, dense and dark.",
+    "equipo": "MusicRadar: Epiphone Casino guitar and four Fender Twins with vibrato. The tremolo is the VT40X's own, and the speed is estimated: set it with TAP."
+  },
+  "the-smiths-arpegios-de-johnny-marr": {
+    "nombre": "Johnny Marr arpeggios",
+    "guitarra": "Single coils, bridge and neck together",
+    "descripcion": "Johnny Marr's bright arpeggios.",
+    "equipo": "Guitar Chalk suggests a Fender Twin with treble 7, middle 3, bass 4 and reverb 3, or a Roland with chorus. These are the site's own settings."
+  },
+  "the-cure-a-forest": {
+    "guitarra": "Single coils, bridge pickup",
+    "descripcion": "Cold and swirling: flanger and hall.",
+    "equipo": "Guitar World: Boss BF-2 flanger with depth 3 and speed and resonance halfway, plus reverb and echo. The amp is estimated."
+  },
+  "the-cure-chorus-melancolico": {
+    "nombre": "Melancholy chorus",
+    "guitarra": "Single coils",
+    "descripcion": "Wide, sad chorus for slow melodies.",
+    "equipo": "Guitar Chalk suggests a Roland JC-120 with treble 7, middle 4, bass 6, reverb 7 and deep chorus. The VT40X does not have that amp: I use a clean one with chorus."
+  },
+  "the-cult-she-sells-sanctuary": {
+    "guitarra": "Low-output humbucker, bridge",
+    "descripcion": "Bright intro with long echo.",
+    "equipo": "MusicRadar: Roland JC-120 together with a tube amp, echoes near 400 and 800 ms and the Roland's chorus. The knob settings are estimated."
+  },
+  "the-fixx-one-thing-leads-to-another": {
+    "guitarra": "Bridge and middle together",
+    "descripcion": "Dry, squeezed rhythm with chorus.",
+    "equipo": "Guitar World: Marshall combos with presence 4, bass 4, middle 7, treble 5 and gain 3, MXR compressor and MXR chorus. Only one fits in pedal 1: the compressor stays, and a mild flanger acts as the chorus."
+  },
+  "killing-joke-eighties": {
+    "guitarra": "Humbucker or hollow body",
+    "descripcion": "Metallic, wide, tense chords.",
+    "equipo": "Guitar World: two Burman amps with bass 2.5, middle 4.5, treble 5 and presence 4, and a Memory Man in chorus mode. I use the JCM800 with medium gain."
+  },
+  "the-cars-touch-and-go": {
+    "guitarra": "Single coils in series or humbucker",
+    "descripcion": "The solo, almost like a trumpet.",
+    "equipo": "Guitar World: Mesa Boogie Mark II with treble 5, bass 3, middle 10, gain 9 and presence 5, and an equalizer with lots of mids. I use the Soldano with high mids."
+  },
+  "prince-purple-rain": {
+    "guitarra": "Single coil, bridge pickup",
+    "descripcion": "Intense solo with echo and lots of hall.",
+    "equipo": "For this solo, School of Rock suggests a Boss BD-2 with level and tone halfway and gain a little higher. It names no amp: the rest is estimated."
+  },
+  "dire-straits-sultans-of-swing": {
+    "guitarra": "Stratocaster, in-between position, with fingers",
+    "descripcion": "Clean tone with snap, very sensitive to your fingers.",
+    "equipo": "MusicRadar: Stratocaster with the switch between middle and bridge, and a Fender Twin. The knob settings are estimated."
+  },
+  "billy-idol-white-wedding": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Dark and very 1980s, with punctuated chords.",
+    "equipo": "ProSoundHQ suggests gain 5, bass 3, middle 6, treble 8 and reverb 3. The echo is my addition."
+  },
+  "pink-floyd-shine-on-you-crazy-diamond": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Wide, sad clean tone with slow phaser.",
+    "equipo": "Guitar World: Hiwatt DR103 with bass 7, treble 7, middle 4 and presence 6, a mild Colorsound and an MXR Phase 90 phaser. The VT40X has no Hiwatt: I use the Marshall's normal channel, almost clean. The hall reverb is added."
+  },
+  "pink-floyd-comfortably-numb": {
+    "guitarra": "Stratocaster, bridge pickup",
+    "descripcion": "The solo: creamy fuzz, echo and space.",
+    "equipo": "MusicRadar: black Stratocaster, Big Muff, Hiwatt and rotating speaker, with light echo. Guitar Chalk suggests an echo of 400 to 500 ms with 2 or 3 repeats. The VT40X's fuzz is a different type, so I use the fat distortion."
+  },
+  "rush-red-barchetta": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Wide, open crunch with chorus.",
+    "equipo": "Guitar World: Marshall combos with bass 3, middle 6.5, treble 6 and gain 5, together with Hiwatts, and a Boss CE-1 chorus. Here it is a single Marshall with chorus."
+  },
+  "rush-limelight": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Floating solo with long, overlapping echoes.",
+    "equipo": "MusicRadar: Marshall 4140, chorus, reverb and echoes near 480 and 680 ms. The VT40X has a single echo: the 480 one stays. The other knob settings are estimated."
+  },
+  "marillion-solo-de-steve-rothery": {
+    "nombre": "Steve Rothery solo",
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Clean, bright, floating solo.",
+    "equipo": "Sound On Sound describes how Steve Rothery recorded: modified Boss DS-1 distortion into a clean Roland JC-120, with echo and reverb. The article gives no numbers: the knob settings are estimated."
+  },
+  "ramones-pared-de-acordes": {
+    "nombre": "Wall of chords",
+    "guitarra": "High-output pickup, bridge, all downstrokes",
+    "descripcion": "Fast, bright wall of chords.",
+    "equipo": "Guitar Chalk suggests a Marshall with gain 8, bass 5, middle 5, treble 7 and presence 6, no effects. These are the site's own settings."
+  },
+  "green-day-punk-pop": {
+    "nombre": "Pop punk",
+    "guitarra": "P-90 or humbucker, bridge",
+    "descripcion": "Crunchy pop punk with clear chords.",
+    "equipo": "Guitar Chalk quotes his guitar tech: modified Marshall Super Lead, tone knobs halfway and gain a bit below halfway. The gain is a little higher here, because the VT40X's model is not modified."
+  },
+  "blink-182-octavas-y-acordes": {
+    "nombre": "Octaves and chords",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Clear distortion for octaves and open chords.",
+    "equipo": "For Tom DeLonge, Guitar Chalk suggests gain 7, bass 5, middle 6 and treble 6 on the distortion, over a clean Fender. These are the site's own settings."
+  },
+  "sex-pistols-anarchy-in-the-uk": {
+    "guitarra": "Les Paul, bridge pickup, everything all the way up",
+    "descripcion": "Wall of guitars with a gentle swirl.",
+    "equipo": "Guitar World: Fender Twin Reverb with the bright switch on, volume 10, treble 9, middle 10, bass 8, no reverb, and an MXR Phase 90 at speed 3. I lower the treble and bass a little here."
+  },
+  "the-clash-london-calling-ritmica": {
+    "nombre": "London Calling (rhythm)",
+    "guitarra": "Telecaster, bridge pickup",
+    "descripcion": "Dry, almost clean chord hits.",
+    "equipo": "Guitar World: Joe Strummer with a 1966 Telecaster and a Fender Twin Reverb. The knob settings are estimated."
+  },
+  "the-clash-mick-jones-con-phaser": {
+    "nombre": "Mick Jones with phaser",
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "The other guitar: distortion with swirl and reverb.",
+    "equipo": "Guitar World and Premier Guitar: Mick Jones with a Les Paul, Mesa/Boogie into Marshall cabinets, MXR phaser and Roland tape echo. The California model replaces the old Boogie. The knob settings are estimated."
+  },
+  "dead-kennedys-holiday-in-cambodia": {
+    "guitarra": "Bridge pickup",
+    "descripcion": "Punk with the echo of a surf horror movie.",
+    "equipo": "Guitar World: East Bay Ray with a modified Fender Super Reverb, compressor and Echoplex tape echo. With the compressor there is no room for another pedal, so the amp provides the dirt. The knob settings are estimated."
+  },
+  "the-offspring-the-kids-aren-t-alright": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "Melodic punk, fast and full.",
+    "equipo": "Guitar Chalk suggests a Marshall JCM800 with gain 8, bass 5, middle 4, treble 6 and presence 6. These are the site's own settings."
+  },
+  "green-day-american-idiot": {
+    "guitarra": "Les Paul with P-90 or humbucker, bridge",
+    "descripcion": "Thick, bright arena rhythm.",
+    "equipo": "Guitar Chalk: Les Paul and a Marshall modified for more gain; it suggests gain 7, bass 5, middle 6, treble 6, presence 7 and resonance 6. These are the site's own settings."
+  },
+  "the-stooges-search-and-destroy": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "Lead and rhythm fighting, red hot.",
+    "equipo": "MusicRadar: James Williamson with a Les Paul Custom and a Vox AC30. The knob settings are estimated."
+  },
+  "sum-41-in-too-deep": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Smooth pop punk with palm muting.",
+    "equipo": "ProSoundHQ suggests gain 7, bass 6, middle 4, treble 7 and reverb 1. The amp model is my choice."
+  },
+  "black-sabbath-iron-man": {
+    "guitarra": "Gibson SG, bridge pickup",
+    "descripcion": "The origin of metal: all mids and treble, with the bass at zero.",
+    "equipo": "Guitar World: Laney Supergroup with presence 10, bass 0, middle 10, treble 10 and gain 10, and a treble booster in front. The VT40X has no Laney: I use a Marshall, with less extreme values."
+  },
+  "led-zeppelin-whole-lotta-love": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "Cutting riff with a little fuzz.",
+    "equipo": "Guitar World: Les Paul through solid-state Vox and Rickenbacker amps, probably with a Tone Bender fuzz. The knob settings are estimated."
+  },
+  "led-zeppelin-riffs-de-jimmy-page": {
+    "nombre": "Jimmy Page riffs",
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "Big, open Marshall for Jimmy Page riffs.",
+    "equipo": "Guitar Chalk suggests gain 5, bass 8, middle 6, treble 8, presence 8 and reverb 4, and says it is the site's starting point, not Page's. The bass is lower here."
+  },
+  "cream-sunshine-of-your-love": {
+    "guitarra": "Humbucker, neck, with the guitar's tone knob almost closed",
+    "descripcion": "Clapton's \"woman tone\": dark, thick and singing.",
+    "equipo": "Guitar World and MusicRadar: Gibson SG or Les Paul into a Marshall Super Lead, with the guitar's tone rolled off. The knob settings are estimated."
+  },
+  "john-mayall-con-eric-clapton-hideaway": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "British blues rock: sweet crunch that responds to your hand.",
+    "equipo": "Guitar Chalk: Les Paul into a Marshall Bluesbreaker combo, with volume 7, bass 5, middle 6, treble 7 and presence 6 suggested by the site. I use the Marshall 1959 here."
+  },
+  "jimi-hendrix-voodoo-child-slight-return": {
+    "guitarra": "Stratocaster, neck and bridge",
+    "descripcion": "Fuzz and Marshall about to overflow.",
+    "equipo": "MusicRadar and Guitar World: Stratocaster, Fuzz Face, wah and Marshall at maximum. The VT40X has no wah. The knob settings are estimated."
+  },
+  "jimi-hendrix-little-wing": {
+    "guitarra": "Stratocaster, neck pickup",
+    "descripcion": "Warm clean tone with a slow swirl and spring reverb.",
+    "equipo": "Guitar Chalk names a Stratocaster, Marshall and Uni-Vibe among his gear. The black phaser imitates that swirl; everything else is estimated."
+  },
+  "jeff-beck-freeway-jam": {
+    "guitarra": "Stratocaster, bridge pickup",
+    "descripcion": "Strong mids and a pedal push. Control it with the guitar volume.",
+    "equipo": "Guitar World: Ampeg VT-40 amp with volume 7, treble 6, middle 8 and bass 2, and a Colorsound pedal with drive 6, treble 4 and bass 6. I use a Marshall, because the VT40X has no Ampeg."
+  },
+  "the-who-won-t-get-fooled-again": {
+    "guitarra": "Low-output humbucker, bridge",
+    "descripcion": "Enormous chords from an old Fender at full blast.",
+    "equipo": "Guitar World: 1959 Fender Bandmaster with volume 10, treble 7, bass 5 and presence 5, on a scale that goes to 12. Here it is converted to a scale of 10 on the Fender Bassman."
+  },
+  "faces-stay-with-me": {
+    "guitarra": "Humbucker, bridge; sounds best with slide",
+    "descripcion": "Ron Wood's crunch, ideal for slide and open tuning.",
+    "equipo": "Guitar World: Hiwatt DR103 with bass 5, treble 5, middle 7 and presence 4, and a boost built into the guitar. I use a Marshall and the gold overdrive as that boost."
+  },
+  "blue-oyster-cult-don-t-fear-the-reaper": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "The arpeggio: full clean tone, some plate reverb and short echo.",
+    "equipo": "Guitar World: Music Man combo with volume 4, treble 6, middle 8, bass 3 and bright switch on, plus plate reverb and light tape echo. I use the Fender Deluxe, the closest one."
+  },
+  "mountain-mississippi-queen": {
+    "guitarra": "A single fat pickup (P-90), playing close to the neck",
+    "descripcion": "Fat, simple and with sustain.",
+    "equipo": "Guitar World: Les Paul Junior into a 50 W Marshall, no effects. The knob settings are estimated."
+  },
+  "free-all-right-now": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "Dry and open: chords with air between hits.",
+    "equipo": "Guitar World: Les Paul into a Marshall, no effects. The knob settings are estimated."
+  },
+  "david-bowie-moonage-daydream": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "Mick Ronson's dramatic solo, with singing mids.",
+    "equipo": "Guitar World: Les Paul Custom, Tone Bender fuzz, half-cocked wah and Marshall. High mids replace the wah, which the VT40X does not have."
+  },
+  "zz-top-la-grange": {
+    "guitarra": "Stratocaster, in-between position",
+    "descripcion": "Dry, crunchy boogie.",
+    "equipo": "Guitar World: 1955 Stratocaster straight into a Marshall Super Lead, no effects. The knob settings are estimated."
+  },
+  "zz-top-texas-en-vivo": {
+    "nombre": "Live Texas",
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "Billy Gibbons's live sound: thick and round.",
+    "equipo": "Guitar Chalk suggests a JCM900 with gain 5 to 6, bass 10, middle 7, treble 4 and presence 6. I use the JCM800 and less bass here."
+  },
+  "queen-tie-your-mother-down": {
+    "guitarra": "Red Special: bridge and middle together. Regular guitar: humbucker, bridge. Turn the guitar volume down to clean up",
+    "descripcion": "Vox at full blast with a treble push: raspy and elegant.",
+    "equipo": "Guitar World: Vox AC30 with volume 10 and the treble cut at 0, and a Rangemaster always on at 10. The boost is lower here so the jump in volume is smaller."
+  },
+  "queen-brighton-rock": {
+    "guitarra": "Red Special: bridge and middle together. Regular guitar: humbucker, bridge",
+    "descripcion": "The multi-voice solo: loud echo of almost a second.",
+    "equipo": "Guitar World: AC30, treble booster and an echo of about 800 ms with one loud repeat. Live he added a second 1600 ms echo, which the VT40X cannot add. The other knob settings are estimated."
+  },
+  "queen-bohemian-rhapsody-solo": {
+    "guitarra": "Red Special: neck and middle, out of phase. Les Paul: both pickups together. Stratocaster: neck",
+    "descripcion": "The singing solo: nasal, sweet and with lots of sustain.",
+    "equipo": "Brian May says in Guitar World that he used neck and middle out of phase, with a Vox AC30 and treble booster. Out of phase means less bass, so the preset cuts it too. The knob settings are estimated."
+  },
+  "queen-bohemian-rhapsody-riff": {
+    "guitarra": "Red Special: bridge and middle together. Regular guitar: humbucker, bridge",
+    "descripcion": "The heavy part: chords and riff with more body than the solo.",
+    "equipo": "Guitar World: Vox AC30 at full blast with a treble booster in front. The source does not say which pickups he used on this riff, and the knob settings are estimated."
+  },
+  "queen-we-will-rock-you": {
+    "guitarra": "Red Special: bridge and middle together. Regular guitar: humbucker, bridge",
+    "descripcion": "The final solo: rough, up front and with a slight swirl.",
+    "equipo": "A fan site says he used a Foxx phaser on this song; the rest is his usual gear, Vox AC30 and treble booster. The pickups and knob settings are estimated. Turn off pedal 2 if you prefer the direct sound."
+  },
+  "queen-killer-queen": {
+    "guitarra": "Red Special: neck pickup in the second half of the solo. Regular guitar: neck, with the guitar volume halfway",
+    "descripcion": "Elegant, round solo, like voices.",
+    "equipo": "MusicRadar: Red Special and a modified Vox AC30, with more gain and mids, and a short echo with no repeats that imitates the room. The knob settings are estimated."
+  },
+  "queen-we-are-the-champions": {
+    "guitarra": "Red Special: neck and middle, out of phase. Les Paul: both pickups together. Stratocaster: neck",
+    "descripcion": "Arena solo: bright, long and with hall.",
+    "equipo": "Guitar World gives the pickups for this solo. The gear is his Vox AC30 at full blast with a treble booster in front. The knob settings and the hall reverb are estimated."
+  },
+  "queen-don-t-stop-me-now": {
+    "guitarra": "Red Special: neck and middle together, in phase. Les Paul: neck. Stratocaster: middle and neck",
+    "descripcion": "Smooth, full solo with no edge.",
+    "equipo": "Guitar World gives the pickups for this solo and says that on a Les Paul it is close to the neck pickup. The Vox and the boost are his usual gear; the knob settings are estimated."
+  },
+  "queen-hammer-to-fall": {
+    "guitarra": "Red Special: bridge and middle together. Regular guitar: humbucker, bridge",
+    "descripcion": "Big 1980s rhythm for open chords.",
+    "equipo": "Guitar World: Vox AC30 at full blast with a treble booster in front, with bridge and middle in phase for this riff. The knob settings are estimated."
+  },
+  "queen-now-i-m-here": {
+    "guitarra": "Red Special: bridge pickup only. Regular guitar: bridge",
+    "descripcion": "Dry, snappy crunch, less dirty than the solos.",
+    "equipo": "Guitar World says parts of the riff use only the bridge pickup. The knob settings are estimated, with less gain so you can hear the attack."
+  },
+  "queen-keep-yourself-alive": {
+    "guitarra": "Red Special: bridge and neck, out of phase. Regular guitar: both pickups together",
+    "descripcion": "Thin, metallic riff with phaser.",
+    "equipo": "Guitar World: pickups out of phase, treble booster, Foxx phaser and Vox AC30. The preset cuts the bass to get closer to the out-of-phase sound. The knob settings are estimated."
+  },
+  "queen-stone-cold-crazy": {
+    "guitarra": "Red Special: bridge and neck, out of phase. Regular guitar: bridge",
+    "descripcion": "Fast and cutting, almost metal.",
+    "equipo": "Guitar World gives the pickups for this riff. The Vox and the boost are his usual gear; the knob settings are estimated."
+  },
+  "queen-under-pressure": {
+    "guitarra": "Red Special: bridge and middle together. Regular guitar: bridge and neck together",
+    "descripcion": "Clean, bright arpeggio.",
+    "equipo": "Guitar World gives the pickups for the clean sound, and explains that Brian May cleans up by turning down the guitar volume. Here the amp is already clean, so you can leave that knob alone. The settings are estimated."
+  },
+  "queen-another-one-bites-the-dust": {
+    "guitarra": "Red Special: all three, with the neck out of phase. Stratocaster: bridge and middle together",
+    "descripcion": "Clean, thin, very rhythmic funk.",
+    "equipo": "Guitar World gives the pickup combination. The compressor and the knob settings are estimated."
+  },
+  "queen-i-want-to-break-free": {
+    "guitarra": "Red Special: bridge and neck together, in phase. Les Paul: both pickups together",
+    "descripcion": "The solo as he played it live: open and singing.",
+    "equipo": "Guitar World gives the pickups for the live solo. The knob settings and the echo are estimated."
+  },
+  "queen-crazy-little-thing-called-love": {
+    "guitarra": "Telecaster, bridge pickup; Brian May did not use the Red Special here",
+    "descripcion": "Snappy rockabilly with short echo.",
+    "equipo": "Guitar World says he played a Fender Esquire that belonged to Roger Taylor, similar to a Telecaster. It does not name the amp: the Fender, the echo and the knob settings are estimated."
+  },
+  "queen-sonido-base-de-brian-may": {
+    "nombre": "Brian May core sound",
+    "guitarra": "Red Special: bridge and middle together. Regular guitar: humbucker, bridge. Use the guitar volume: 10 for solos, 7 for rhythm, 4 for clean",
+    "descripcion": "One sound for everything: it cleans up with the guitar's volume knob, the way he does it.",
+    "equipo": "Guitar World: Vox AC30 at full blast with a treble booster in front; instead of switching channels, he turns down the guitar volume. The knob settings are estimated."
+  },
+  "queen-orquesta-de-guitarras": {
+    "nombre": "Guitar orchestra",
+    "guitarra": "Any, neck pickup. Record or play several parts to build the orchestra",
+    "descripcion": "The \"guitar orchestra\": small, nasal and very smooth, almost a violin.",
+    "equipo": "Guitar World says the orchestral parts of \"Killer Queen\" and \"Lily of the Valley\" came from the Deacy, a homemade amp by John Deacon. The VT40X does not have it: I imitate it with a Vox without bass or brightness. The knob settings are estimated."
+  },
+  "the-rolling-stones-i-can-t-get-no-satisfaction": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "The fuzz riff, rough and buzzing.",
+    "equipo": "Guitar World and MusicRadar: Keith Richards with a Maestro FZ-1 fuzz. The amp and the knob settings are estimated."
+  },
+  "the-rolling-stones-brown-sugar": {
+    "guitarra": "Telecaster, bridge pickup, in open G tuning",
+    "descripcion": "Keith Richards's rhythm: bright, barely dirty.",
+    "equipo": "Guitar Chalk suggests a Fender Twin with treble 7, middle 5, bass 4, reverb 3 and bright switch on. These are the site's own settings, not from this song."
+  },
+  "the-beatles-guitarras-de-george-harrison": {
+    "nombre": "George Harrison guitars",
+    "guitarra": "Hollow body or Stratocaster",
+    "descripcion": "Bright clean tone with a touch of dirt.",
+    "equipo": "For George Harrison, Guitar Chalk suggests a Vox AC30 with gain 3, bass 6, middle 6, treble 6, presence 4 and reverb 3. These are the site's own settings."
+  },
+  "lynyrd-skynyrd-sweet-home-alabama": {
+    "guitarra": "Stratocaster, in-between position",
+    "descripcion": "Clean tone with snap and a little grit.",
+    "equipo": "Guitar Chalk names Marshall and Fender Twin, and for the Twin suggests bass 4, middle 6, treble 6 and reverb 3. It does not say which was used here."
+  },
+  "focus-hocus-pocus": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "Fast riff with lots of treble and the pedal as distortion.",
+    "equipo": "Guitar World: Fender Super Showman amp with treble 9, middle 7, bass 3 and volume 7, and a Colorsound pedal that provides the dirt. I use the Fender Bassman and the treble booster."
+  },
+  "pat-travers-boom-boom-out-go-the-lights": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Live blues rock with fast phaser.",
+    "equipo": "Guitar World: Marshall 1987 with presence 6, bass 4, middle 8, treble 7 and volume 8.5, and an MXR phaser at speed 5.5. He also used other effects that do not fit here."
+  },
+  "eagles-hotel-california": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "The twin-guitar solo: warm, singing and not too distorted.",
+    "equipo": "Guitar Chalk: 1959 Les Paul and a small Fender Tweed Deluxe; it suggests bass 5, middle 7 to 8, treble 5 to 6 and reverb 3. The closest Fender from that era here is the Tweed 4x10. These are the site's own settings."
+  },
+  "led-zeppelin-stairway-to-heaven-solo": {
+    "guitarra": "Telecaster or Les Paul",
+    "descripcion": "The final solo: bright, clear and with edge.",
+    "equipo": "Guitar Chalk: Marshall Super Lead with bass 6, middle 4, treble 7 and presence 6, and an overdrive pedal for the solo. These are the site's own settings."
+  },
+  "led-zeppelin-stairway-to-heaven-comienzo": {
+    "nombre": "Stairway to Heaven (intro)",
+    "guitarra": "Neck, or neck and bridge together",
+    "descripcion": "The opening arpeggios, clean and airy.",
+    "equipo": "ProSoundHQ suggests gain 2, bass 6, middle 4, treble 8 and reverb 2. On the record the intro is an acoustic guitar: this is for playing it on an electric."
+  },
+  "chuck-berry-johnny-b-goode": {
+    "guitarra": "Hollow body, bridge pickup",
+    "descripcion": "Original rock and roll: clear, with a dirty edge.",
+    "equipo": "Guitar Chalk: Gibson ES-350T; the amp is not documented. It suggests a small amp at volume 6 to 7, treble 6 to 7, bass 4 to 5 and middle 6. These are the site's own settings."
+  },
+  "the-kinks-you-really-got-me": {
+    "guitarra": "Bridge pickup",
+    "descripcion": "Broken, rough riff, one of the first with distortion.",
+    "equipo": "MusicRadar: a small, cheap Elpico with the speaker cut on purpose. The VT40X has nothing like it: a soft fuzz in front of a Vox imitates the broken speaker. The knob settings are estimated."
+  },
+  "the-who-pinball-wizard": {
+    "guitarra": "Gibson SG with P-90 pickups",
+    "descripcion": "Fast, struck chords, loud but clear.",
+    "equipo": "MusicRadar: Gibson SG Special and 100 W Sound City. The VT40X does not have that amp; I use the old Marshall with low gain. The knob settings are estimated."
+  },
+  "jimi-hendrix-purple-haze": {
+    "guitarra": "Stratocaster; neck pickup with the tone closed for the solo",
+    "descripcion": "Dense, psychedelic fuzz.",
+    "equipo": "MusicRadar: Fuzz Face and, in the solo, an Octavia that adds an octave above. The VT40X has no octave effect, so that part is missing. The knob settings are estimated."
+  },
+  "the-beatles-day-tripper": {
+    "guitarra": "Bridge or middle pickup",
+    "descripcion": "Clear riff with a little grit.",
+    "equipo": "ProSoundHQ suggests gain 3, bass 6, middle 6, treble 7 and reverb 2. The Vox is my choice, based on the band's sound."
+  },
+  "dire-straits-money-for-nothing": {
+    "guitarra": "Les Paul, played with fingers",
+    "descripcion": "Nasal riff, as if it were talking.",
+    "equipo": "Guitar Player: Les Paul, probably a Marshall JTM45, and a wah pedal left in a fixed position. The VT40X has no wah: I imitate it by loading the mids. The knob settings are estimated."
+  },
+  "soda-stereo-de-musica-ligera": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Wide chords with grit and light chorus.",
+    "equipo": "Equipboard lists Gustavo Cerati's gear: Vox AC30 and AC50, Roland JC-120, Bogner Shiva and a Roland GP-8 multi-effects unit. It gives no settings and does not say what he used on this recording. The knob settings are estimated."
+  },
+  "soda-stereo-persiana-americana": {
+    "guitarra": "Single coil, bridge pickup",
+    "descripcion": "Clean, dry 1980s rhythm with chorus.",
+    "equipo": "Based on Gustavo Cerati's gear as listed on Equipboard, which includes a Roland JC-120. I found no settings for this recording."
+  },
+  "pappo-blues-pesado": {
+    "nombre": "Heavy blues",
+    "guitarra": "Gibson, bridge humbucker",
+    "descripcion": "Heavy blues with no effects: guitar straight into the amp.",
+    "equipo": "La Nación says he played Gibsons plugged straight into the amp, with no effects. It does not say which amp: the Marshall and the knob settings are a guess."
+  },
+  "carlos-santana-black-magic-woman": {
+    "guitarra": "Humbucker, neck, tone slightly closed",
+    "descripcion": "Creamy solo with very long notes.",
+    "equipo": "For a Mesa Boogie, Guitar Chalk suggests gain 7 to 8, treble 6 to 7, middle 5 to 6, bass 3 to 4, presence 2 to 3 and light reverb. These are the site's own settings, not from this song. I use the Dumble's dirty channel."
+  },
+  "joe-satriani-solo-instrumental": {
+    "nombre": "Instrumental solo",
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Instrumental solo: smooth, with lots of sustain and discreet echo.",
+    "equipo": "Guitar Chalk suggests a Marshall JVM410 with gain 9, bass 3 to 4, middle 3 to 4 and treble 3 to 4, plus a Boss DS-1. The VT40X has that amp and that type of pedal. Here the gain is shared between the two."
+  },
+  "steve-vai-for-the-love-of-god": {
+    "guitarra": "Humbucker, neck",
+    "descripcion": "Long, dramatic melody with lots of hall.",
+    "equipo": "For his Carvin Legacy, Guitar Chalk suggests gain 6 to 7, treble 7.5 to 8, middle 5 to 6 and bass 7. They are not from this song. I use the JVM; echo and hall are estimated."
+  },
+  "eric-johnson-cliffs-of-dover": {
+    "guitarra": "Humbucker, bridge, or Stratocaster",
+    "descripcion": "Violin-like solo: smooth, with no harshness.",
+    "equipo": "Guitar World: Marshall 1959 with presence 0, bass 4, middle 2.5, treble 0 and volume 10, a Tube Driver pedal with gain 4 and an Echoplex echo. The treble is a little higher here so it does not go dull."
+  },
+  "al-di-meola-race-with-devil-on-spanish-highway": {
+    "guitarra": "Les Paul, bridge pickup",
+    "descripcion": "Fast and dark, with lots of mids and bass.",
+    "equipo": "Guitar World: 50 W Marshall with presence 0, bass 10, middle 10, treble 1 and volume 6, and a 165 ms echo. The bass is lower here to avoid boominess. The octave effect is missing: the VT40X does not have it."
+  },
+  "guthrie-govan-fusion-con-ganancia-media": {
+    "nombre": "Medium-gain fusion",
+    "guitarra": "Humbucker, any position",
+    "descripcion": "Medium gain, very sensitive to your hand.",
+    "equipo": "Guitar Chalk suggests gain 5.5 to 6.5, bass 4 to 4.5, middle 5, treble 6 to 6.5 and presence 6, with a 430 ms echo and plate reverb. These are the site's own settings, not confirmed by him."
+  },
+  "paul-gilbert-the-echo-song": {
+    "guitarra": "Humbucker, bridge",
+    "descripcion": "Playing with the echo: the guitar accompanies itself.",
+    "equipo": "Guitar World lists it among the songs with a dotted echo and one repeat. The time is the article's example (308 ms): adjust it to your speed. The rest is estimated."
+  }
+}
