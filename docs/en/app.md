@@ -145,7 +145,7 @@ The AI decides when to open a thread: a separate conversation, with its own memo
 - Limits against a loop that burns through the plan: 3 working at once, 3 levels, and 12 threads opened or continued per message from the person. If the plan runs out, everything stops and the app says so.
 - The conversation and threads are remembered in `<data>/asistente.json`, on this PC only.
 
-To add another AI program, implement `Proveedor`. It must allow the same things: removing its own tools, using only ours, and working without API keys.
+To add another AI program, implement `Proveedor`. It must allow the same things: removing its own tools and using only ours.
 
 ## Access
 

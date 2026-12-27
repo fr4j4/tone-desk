@@ -143,7 +143,7 @@ La IA decide cuándo abrir un hilo: una conversación aparte, con su propia memo
 - La conversación y los hilos se recuerdan en `<datos>/asistente.json`, solo en este PC. Si Claude Code ya olvidó la suya, la app sigue con un repaso.
 - «Configuración → Asistente → Ver lo que investigó» muestra los informes y sus fuentes.
 
-Para agregar otro programa, como `agy` o `codex`, hay que implementar `Proveedor`. Debe permitir lo mismo: quitar las herramientas propias, usar solo las nuestras y funcionar sin API keys. No se ha comprobado que esos programas lo permitan.
+Para agregar otro programa, como `codex`, hay que implementar `Proveedor`. Debe permitir lo mismo: quitar las herramientas propias y usar solo las nuestras. No se ha comprobado que ese programa lo permita.
 
 ## Acceso
 
