@@ -1055,7 +1055,7 @@ test('sin guardar: cambiar de sonido con ajustes pendientes pregunta, y solo ent
   await post('ajustar', { ruta: 'amp.bass', valor: graves - 1 });
   for (const [r, b] of [['tono', { id: 'metal-firme' }], ['preset', { id: x.id }], ['restaurar', { id: store.listSnapshots()[0] }]] as const) {
     const p = await post(r, { ...b, confirmado: true });
-    assert.deepEqual([p.codigo, p.sinGuardar], [409, { nombre: y.nombre, tono: null }], r);
+    assert.deepEqual([p.codigo, p.sinGuardar], [409, { nombre: y.nombre, tono: null, nuevo: false }], r);
   }
   await quieto();
   const conAjuste = Buffer.from(amp.live).toString('hex');
@@ -1093,6 +1093,28 @@ test('sin guardar: cambiar de sonido con ajustes pendientes pregunta, y solo ent
   await post('avisos', { aviso: 'guardar', mostrar: false });
   assert.equal((await post('preset', { id: x.id })).codigo, 200, 'aviso apagado');
   assert.equal(vol(amp), 3);
+});
+
+test('sin guardar: un sonido nuevo de la IA también pregunta, hasta que se guarda', async (t) => {
+  let n = 3;
+  const m = await montar(t, async (_p, llamar) => { await llamar('probar_tono', { titulo: 'Solo épico', sonido: { amp: { bass: n-- } } }); });
+  const { post, estudio, quieto } = m, x = estudio.presets[0]!;
+  const crear = async () => {
+    await m.pedirIA('uno nuevo');
+    const p = estudio.estado().propuestas[0];
+    if (p) assert.equal((await post('propuesta/probar', { id: p.id, soltar: true })).codigo, 200);
+    await quieto();
+  };
+  await crear();
+  assert.equal(estudio.estado().tono!.modificado, false);
+  assert.deepEqual((await post('preset', { id: x.id })).sinGuardar, { nombre: 'Solo épico', tono: null, nuevo: true });
+  await post('guardar', { nombre: 'Solo épico' });
+  assert.equal((await post('preset', { id: x.id })).codigo, 200, 'guardado, ya no pregunta');
+  // Un preset que puso la IA no es un sonido nuevo.
+  m.proveedor.guion = async (_p, llamar) => { await llamar('probar_preset', { id: estudio.presets[1]!.id }); };
+  await crear();
+  assert.equal(estudio.estado().tono!.preset, estudio.presets[1]!.id);
+  assert.equal((await post('preset', { id: x.id })).codigo, 200);
 });
 
 test('idioma: se elige una vez, se recuerda, y vale para la página, los presets y la IA', async (t) => {

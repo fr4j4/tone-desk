@@ -161,7 +161,7 @@ export class ServidorApp {
       return this.archivo(res, u.pathname);
     } catch (e) {
       const conocido = e instanceof Rechazo ? e.codigo : e instanceof Aviso || e instanceof PideConfirmar || e instanceof PideGuardar || e instanceof ErrorVolumen ? 409 : 400;
-      if (!res.headersSent) this.json(res, conocido, { error: (e as Error).message, ...(e instanceof PideConfirmar ? { confirmar: { motivos: e.motivos, aviso: e.aviso } } : {}), ...(e instanceof PideGuardar ? { sinGuardar: { nombre: e.nombre, tono: e.tono } } : {}) });
+      if (!res.headersSent) this.json(res, conocido, { error: (e as Error).message, ...(e instanceof PideConfirmar ? { confirmar: { motivos: e.motivos, aviso: e.aviso } } : {}), ...(e instanceof PideGuardar ? { sinGuardar: { nombre: e.nombre, tono: e.tono, nuevo: e.nuevo } } : {}) });
       else res.end();
     }
   }

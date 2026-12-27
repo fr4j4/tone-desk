@@ -23,9 +23,9 @@ export class Aviso extends Error {}
 export class PideConfirmar extends Error {
   constructor(readonly motivos: string[], /** El aviso que se puede apagar. */ readonly aviso: NombreAviso) { super('Puede sonar más fuerte. Confirma antes de seguir.'); }
 }
-/** Hay ajustes sin guardar y el cambio pedido los reemplaza. `tono`: el tono propio que se puede actualizar. */
+/** Hay algo sin guardar y el cambio pedido lo reemplaza. `tono`: el tono propio que se puede actualizar. `nuevo`: un sonido creado por la IA que nunca se guardó. */
 export class PideGuardar extends Error {
-  constructor(readonly nombre: string, readonly tono: string | null) { super('Hay cambios sin guardar. Guárdalos o confirma que quieres seguir sin ellos.'); }
+  constructor(readonly nombre: string, readonly tono: string | null, readonly nuevo: boolean) { super('Hay cambios sin guardar. Guárdalos o confirma que quieres seguir sin ellos.'); }
 }
 const SOLO_LECTURA = 'La app está en solo lectura: no cambia nada en el ampli. La persona puede tocar «Activar cambios» en la página.';
 export interface OpcionesEstudio { real?: boolean; avisos?: Avisos; registro?: Registro; /** Motivo para no usar el ampli, como otro programa abierto. */ impedimento?: () => string | null; presets?: Preset[] }
@@ -38,8 +38,12 @@ interface EntradaInterna extends Entrada { copia: string; antes: Program; tonoAn
 export interface Propuesta { id: string; titulo: string; cambios: Cambio[]; motivos: string[]; estado: 'pendiente' | 'probada' | 'descartada' }
 /** `sinPersona`: la IA siguió sola, al volver una investigación. Entonces nada se aplica: solo propone. */
 export interface TurnoIA { id: string; sinPersona: boolean }
-interface PropuestaInterna extends Propuesta { turno: string; parche: PartialProgram; tono: { id: string; name: string } | null }
-interface TonoActual { id: string | null; name: string; program: Program; preset?: string }
+interface PropuestaInterna extends Propuesta { turno: string; parche: PartialProgram; tono: TonoIA | null }
+/** El sonido que propone la IA. `id` vacío: no es un tono guardado. */
+interface TonoIA { id: string; name: string; preset?: string }
+/** `nuevo`: lo creó la IA y no está guardado en ninguna parte. */
+interface TonoActual { id: string | null; name: string; program: Program; preset?: string; nuevo?: boolean }
+const deIA = (t: TonoIA, program: Program): TonoActual => ({ id: t.id || null, name: t.name, program, ...(t.preset ? { preset: t.preset } : {}), ...(t.id || t.preset ? {} : { nuevo: true }) });
 interface Objetivo { valor: number; quien: Quien; clave: string; titulo: string }
 export interface ResultadoIA { aplicado: boolean; esperandoPersona: boolean; cambios: string[]; nota?: string }
 
@@ -414,7 +418,7 @@ export class Estudio extends EventEmitter {
   }
   iaCargarPreset(turno: TurnoIA, id: string): Promise<ResultadoIA> {
     const x = this.preset(id);
-    return this.iaCambiar(turno, x.program, `Preset «${x.nombre}»`, { id: '', name: x.nombre });
+    return this.iaCambiar(turno, x.program, `Preset «${x.nombre}»`, { id: '', name: x.nombre, preset: id });
   }
 
   // Orden de la biblioteca: solo la persona.
@@ -487,7 +491,7 @@ export class Estudio extends EventEmitter {
           return;
         }
         await this.aplicar(prop.parche, 'ia', prop.titulo, clave);
-        if (prop.tono) this.tono = { id: prop.tono.id || null, name: prop.tono.name, program: this.listo().program };
+        if (prop.tono) this.tono = deIA(prop.tono, this.listo().program);
       });
     } catch (e) { prop.estado = 'pendiente'; throw e; } finally { this.avisar(); }
   }
@@ -496,7 +500,7 @@ export class Estudio extends EventEmitter {
   // ---- Lo que puede hacer la IA -----------------------------------------------------------
 
   /** Aplica el cambio, salvo que pueda sonar más fuerte: entonces queda como propuesta para la persona. */
-  async iaCambiar(turno: TurnoIA, parche: PartialProgram, titulo: string, tono: { id: string; name: string } | null = null): Promise<ResultadoIA> {
+  async iaCambiar(turno: TurnoIA, parche: PartialProgram, titulo: string, tono: TonoIA | null = null): Promise<ResultadoIA> {
     const r = await this.iaPreparar(turno, parche, titulo, tono);
     if (!r.esperandoPersona || this.avisos.mostrar('ia') || turno.sinPersona) return r;
     // La persona apagó ese aviso: se aplica de una vez, y se espera a que las perillas lleguen.
@@ -506,7 +510,7 @@ export class Estudio extends EventEmitter {
     for (let i = 0; i < 200 && this.objetivos.size; i++) await espera(this.ritmoMs);
     return { ...r, aplicado: true, esperandoPersona: false };
   }
-  private iaPreparar(turno: TurnoIA, parche: PartialProgram, titulo: string, tono: { id: string; name: string } | null): Promise<ResultadoIA> {
+  private iaPreparar(turno: TurnoIA, parche: PartialProgram, titulo: string, tono: TonoIA | null): Promise<ResultadoIA> {
     const traeVolumen = parche.amp?.volume !== undefined;
     parche = sinVolumen(parche);
     return this.enviar(async () => {
@@ -519,7 +523,7 @@ export class Estudio extends EventEmitter {
       const motivos = puedeSonarMasFuerte(ahora, meta);
       // Otro sonido reemplazaría ajustes sin guardar: decide la persona, al tocar «Probar».
       const pierde = !!(tono ?? abierta?.tono) && this.sinGuardar();
-      const notas = [...(traeVolumen ? ['El volumen no se tocó: solo lo mueve la persona.'] : []), ...(pierde ? [`Hay ajustes sin guardar en «${this.tono!.name}». Al tocar Probar, la app le preguntará a la persona si quiere guardarlos.`] : [])];
+      const notas = [...(traeVolumen ? ['El volumen no se tocó: solo lo mueve la persona.'] : []), ...(pierde ? [`«${this.tono!.name}» tiene algo sin guardar. Al tocar Probar, la app le preguntará a la persona si quiere guardarlos.`] : [])];
       const nota = notas.length ? { nota: notas.join(' ') } : {};
       if (!cambios.length) return { aplicado: false, esperandoPersona: false, cambios: [], nota: `El sonido ya está así.${traeVolumen ? ` ${notas[0]}` : ''}` };
       if (abierta || motivos.length || pierde || turno.sinPersona) {
@@ -533,7 +537,7 @@ export class Estudio extends EventEmitter {
         return { aplicado: false, esperandoPersona: true, cambios: cambios.map((c) => c.texto), ...nota };
       }
       await this.aplicar(parche, 'ia', titulo.slice(0, 80), `ia-${turno.id}`);
-      if (tono) this.tono = { ...tono, id: tono.id || null, program: this.listo().program };
+      if (tono) this.tono = deIA(tono, this.listo().program);
       this.avisar();
       return { aplicado: true, esperandoPersona: false, cambios: cambios.map((c) => c.texto), ...nota };
     });
@@ -576,12 +580,12 @@ export class Estudio extends EventEmitter {
   private confirmar(confirmado: boolean, motivos: string[], aviso: NombreAviso, entero = false): void {
     if (this.opciones.real && !confirmado && this.avisos.mostrar(aviso) && (entero || motivos.length)) throw new PideConfirmar(motivos, aviso);
   }
-  /** El sonido tiene ajustes que se perderían al cambiar a otro. */
+  /** El sonido se perdería, entero o en parte, al cambiar a otro. */
   private sinGuardar(): boolean {
-    return !!this.tono && !!this.vivo && this.avisos.mostrar('guardar') && (this.objetivos.size > 0 || diferencias(this.tono.program, this.vivo.program).length > 0);
+    return !!this.tono && !!this.vivo && this.avisos.mostrar('guardar') && (!!this.tono.nuevo || this.objetivos.size > 0 || diferencias(this.tono.program, this.vivo.program).length > 0);
   }
   private cuidar(soltar: boolean): void {
-    if (!soltar && this.sinGuardar()) throw new PideGuardar(this.tono!.name, this.tono!.id);
+    if (!soltar && this.sinGuardar()) throw new PideGuardar(this.tono!.name, this.tono!.id, !!this.tono!.nuevo);
   }
   private habilitar(): void {
     this.guardia.soloLectura = this.soloLectura = false;

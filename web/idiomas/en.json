@@ -394,6 +394,7 @@
     "No volver a mostrar para tonos completos y tipo de ampli": "Don't show again for complete tones and amp type",
     "Tienes cambios sin guardar": "You have unsaved changes",
     "Si cambias de sonido, se pierden los ajustes que hiciste en «{0}».": "If you switch sounds, you lose the settings you changed in “{0}”.",
+    "«{0}» todavía no está guardado. Si cambias de sonido, se pierde.": "“{0}” is not saved yet. If you switch sounds, you lose it.",
     "Guardarlo como": "Save it as",
     "{0} (mío)": "{0} (mine)",
     "Guardar y cambiar": "Save and switch",

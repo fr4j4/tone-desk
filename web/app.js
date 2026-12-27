@@ -80,14 +80,14 @@ function confirmar({ motivos, aviso }) {
 }
 /** Antes de cambiar a otro sonido con ajustes sin guardar. Responde si se sigue; guardar va primero. */
 let decidir = null;
-function preguntarGuardar({ nombre, tono }) {
+function preguntarGuardar({ nombre, tono, nuevo }) {
   decidir?.(false);
   const f = $('f-sin-guardar');
   f.reset();
-  texto($('d-sin-guardar-que'), _('Si cambias de sonido, se pierden los ajustes que hiciste en «{0}».', nombreTono()));
+  texto($('d-sin-guardar-que'), nuevo ? _('«{0}» todavía no está guardado. Si cambias de sonido, se pierde.', nombreTono()) : _('Si cambias de sonido, se pierden los ajustes que hiciste en «{0}».', nombreTono()));
   $('sin-guardar-nombre').hidden = !!tono;
   f.nombre.required = !tono;
-  f.nombre.value = tono ? '' : _('{0} (mío)', nombre).slice(0, 60);
+  f.nombre.value = tono ? '' : nuevo ? nombre : _('{0} (mío)', nombre).slice(0, 60);
   texto($('sin-guardar-si'), tono ? _('Guardar en «{0}» y cambiar', nombre) : _('Guardar y cambiar'));
   return new Promise((ok) => {
     decidir = (si) => { decidir = null; if (si && $('sin-guardar-no').checked) void noMostrar('guardar'); ok(si); };

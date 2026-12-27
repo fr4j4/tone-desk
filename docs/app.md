@@ -38,7 +38,7 @@ El simulador guarda sus tonos y copias en `data-simulador/`, que Git ignora. Rec
 
 ## Cambios sin guardar
 
-Si el sonido tiene ajustes sin guardar y se elige otro (un tono, un preset, una copia o una propuesta del asistente), la app pregunta: guardar y cambiar, cambiar sin guardar, o quedarse. Sin ajustes pendientes no pregunta, y el aviso se puede apagar. El servidor lo exige (`PideGuardar`), así que vale para cualquier pantalla. El asistente no reemplaza ajustes pendientes por su cuenta: deja una propuesta. No cubre un cambio de programa hecho en el propio ampli.
+Si el sonido tiene ajustes sin guardar, o lo creó el asistente y nunca se guardó, y se elige otro (un tono, un preset, una copia o una propuesta del asistente), la app pregunta: guardar y cambiar, cambiar sin guardar, o quedarse. Sin ajustes pendientes no pregunta, y el aviso se puede apagar. El servidor lo exige (`PideGuardar`), así que vale para cualquier pantalla. El asistente no reemplaza ajustes pendientes por su cuenta: deja una propuesta. No cubre un cambio de programa hecho en el propio ampli.
 
 ## Idiomas
 
