@@ -8,10 +8,10 @@ import { servidoresSinCandado, tomarCandado } from '../candado.js';
 import { FakeAmp } from '../fake-amp.js';
 import { SLOTS } from '../spec.js';
 import { PROJECT_DIR, Store } from '../store.js';
-import { openMidi } from '../transport.js';
 import { Asistente } from './asistente.js';
 import { bytesEjemplo, sembrar } from './ejemplos.js';
 import { Avisos } from './avisos.js';
+import { Conexion } from './conexion.js';
 import { Estudio } from './estudio.js';
 import type { Registro } from './guardia.js';
 import { ConfigIA } from './ia-config.js';
@@ -98,7 +98,8 @@ async function ampliReal(): Promise<Estudio> {
   mkdirSync(path.dirname(respaldo), { recursive: true, mode: 0o700 });
   cpSync(datos, respaldo, { recursive: true, errorOnExist: true, force: false });
   console.log(`Biblioteca: ${datos}\nRespaldo de la biblioteca: ${respaldo}`);
-  return new Estudio(new Store(path.join(datos, 'library'), datos), () => openMidi(), 60, { real: true, avisos: new Avisos(path.join(estadoLocal, 'avisos.json')), registro: registroMidi(), impedimento });
+  const conexion = new Conexion(path.join(estadoLocal, 'conexion.json'));
+  return new Estudio(new Store(path.join(datos, 'library'), datos), () => conexion.abrir(), 60, { real: true, conexion, avisos: new Avisos(path.join(estadoLocal, 'avisos.json')), registro: registroMidi(), impedimento });
 }
 
 const estudio = o.ampli ? await ampliReal() : simulador();
@@ -119,7 +120,9 @@ try { await servidor.abrir({ puerto, ...(red ? { red } : {}) }); } catch (e) {
 }
 void asistente.comprobar();
 
-console.log(`${o.ampli ? `\nAMPLI REAL. ${estudio.estado().conexion.soloLectura ? 'En solo lectura hasta que actives los cambios en la página.' : 'Los cambios están activados, porque apagaste ese aviso. El volumen parte bloqueado.'}` : '\nSIMULADOR: no hay ningún ampli conectado.'}\n\nAbre en este PC:  ${servidor.url}`);
+const inicial = estudio.estado().conexion;
+if (!inicial.ok) console.log(`\n${inicial.error ?? 'Sin conexión con el ampli.'} La app se conecta sola cuando aparezca.`);
+console.log(`${o.ampli ? `\nAMPLI REAL. ${!inicial.ok ? 'Sin conexión todavía.' : estudio.estado().conexion.soloLectura ? 'En solo lectura hasta que actives los cambios en la página.' : 'Los cambios están activados, porque apagaste ese aviso. El volumen parte bloqueado.'}` : '\nSIMULADOR: no hay ningún ampli conectado.'}\n\nAbre en este PC:  ${servidor.url}`);
 if (servidor.urlRed) {
   const enlace = `${servidor.urlRed}/entrar?codigo=${servidor.codigo}`;
   const qr = qrcode(0, 'M');

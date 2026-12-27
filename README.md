@@ -75,7 +75,7 @@ npm ci
 npm run app
 ```
 
-**6. Open <http://127.0.0.1:4040>** in your browser and choose your language. **Settings** (the gear) holds the language, the assistant and your copies.
+**6. Open <http://127.0.0.1:4040>** in your browser and choose your language. **Settings** (the gear) holds the amp connection, the language, the assistant and your copies.
 
 To close the app, press Ctrl+C. To open it again, go to the `tone-desk` folder and run `npm run app`. Terminal messages are in Spanish for now.
 
@@ -99,6 +99,8 @@ Linux only. Close any other editor, turn POWER LEVEL to minimum, switch the amp 
 mkdir -p data
 npm run app -- --ampli
 ```
+
+If the amp is off, the app opens anyway and connects when you turn it on. If it is not found, go to **Settings → Connection**.
 
 It starts read-only. To change the sound, tap **Turn on changes**. To use it from your phone as well, add `--red` after `--ampli`, only on a network you trust.
 

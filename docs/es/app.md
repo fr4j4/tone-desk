@@ -163,12 +163,24 @@ npm run app -- --ampli
 
 - **Antes de abrir**, se niega a arrancar si otro programa tiene el ampli (`src/candado.ts`) o si hay un servidor MCP `vox-ai` anterior al candado. También hace una copia de `data/` en `~/.local/state/vox-ai/respaldos/`.
 - Usa la biblioteca real, `data/`. En una copia de trabajo de Git, usa la de la carpeta principal. Un tono solo se reemplaza o se borra si la persona lo pide, y la versión anterior queda en la papelera.
+- **Abre también sin el ampli.** Muestra «Sin conexión», deja usar presets, biblioteca y configuración, y prueba cada 4 segundos. Cuando el ampli aparece, guarda una copia de su sonido, lo muestra y parte en solo lectura, como al abrir.
 - **Parte en solo lectura.** Solo lee el modo y el sonido. Para cambiar algo, la persona toca «Activar cambios» y confirma que Power Level está al mínimo. Hay que hacerlo en cada arranque, salvo que apague ese aviso. La IA no puede.
 - Si se corta la conexión, vuelve la conexión o alguien cambia de programa en el ampli, descarta lo pendiente, vuelve a solo lectura y bloquea el volumen. El tope queda en el más bajo entre el anterior y el volumen leído.
 - Usa una sola conexión MIDI. `src/app/guardia.ts` revisa cada mensaje justo antes de enviarlo: rechaza escrituras en A1–B4, un sonido con un volumen distinto del último leído, un volumen que no venga de sus botones y un cambio de tipo de ampli por separado.
 - Todo lo que sale y llega queda en `~/.local/state/vox-ai/midi-<fecha>.jsonl`, solo en este PC.
 
 Si alguien mueve el volumen en el ampli, la app lo muestra y no lo corrige, aunque pase el tope. Volver a elegir el mismo programa en el ampli se ve igual que mover sus perillas, así que no vuelve a solo lectura.
+
+### Conexión
+
+La app busca sola el puerto MIDI que se llama «Valvetronix X». En «Configuración → Conexión» se ve el estado y los puertos de este PC, y se puede buscar otra vez, elegir un puerto o escribir su nombre.
+
+- Buscar solo lee la lista: no abre ningún puerto ni envía nada (`src/app/conexion.ts`).
+- Antes de usar un puerto elegido, la app le envía la lectura de modo, que lleva la marca y el modelo de Vox y no cambia nada. Si no contesta como un Valvetronix X, no lo usa y conserva la conexión anterior.
+- Cambiar de puerto vuelve a solo lectura y bloquea el volumen. La IA no puede hacerlo.
+- La elección se recuerda en `~/.local/state/vox-ai/conexion.json`. Vale para la app, no para el servidor MCP, que siempre busca el puerto por su nombre.
+
+Todo esto se probó con puertos simulados. **[Sin probar en un ampli real]**
 
 ### El volumen al cargar un sonido completo
 

@@ -384,7 +384,7 @@ function pintarUltimo() {
   const e = estado.historial.find((x) => !x.deshecho);
   const fuerte = !!e?.masFuerte.length;
   let titulo = _('Aún no hay cambios'), detalle = _('Aquí verás qué cambió y para qué sirve cada control.');
-  if (!c.ok) { titulo = _('Sin conexión con el ampli'); detalle = tr(c.error) ?? _('Revisa el cable USB y que esté encendido.'); }
+  if (!c.ok) { titulo = _('Sin conexión con el ampli'); detalle = (!c.error && tr(c.motivo)) || _('Enciéndelo y revisa el cable USB. La app se conecta sola.'); }
   else if (c.soloLectura) { titulo = _('Solo lectura'); detalle = [tr(c.motivo), _('Pon Power Level al mínimo y activa.')].filter(Boolean).join(' '); }
   else if (e) { titulo = `${QUIEN[e.quien]}: ${tr(e.titulo)}`; detalle = [...(fuerte ? [FUERTE] : []), e.cambios.map((x) => tr(x.texto)).join('; ') || _('Sin diferencias con lo anterior')].join(' · '); }
   const voz = `${titulo}. ${detalle}`;
@@ -393,9 +393,9 @@ function pintarUltimo() {
   texto($('ultimo-titulo'), conAyuda ? ayuda.titulo : titulo);
   texto($('ultimo-detalle'), conAyuda ? ayuda.detalle : detalle);
   $('ultimo').classList.toggle('ojo', !conAyuda && (!c.ok || c.soloLectura || fuerte));
-  $('deshacer').hidden = c.soloLectura;
-  $('activar').hidden = !c.soloLectura;
-  $('activar').disabled = !c.ok;
+  $('deshacer').hidden = !c.ok || c.soloLectura;
+  $('activar').hidden = !c.ok || !c.soloLectura;
+  $('conectar').hidden = c.ok;
   $('deshacer').disabled = !estado.puedeDeshacer;
   if ($('d-historial').open) pintarHistorial();
 }
@@ -409,7 +409,7 @@ function pintarHistorial() {
     el('span', { textContent: e.cambios.map((c) => tr(c.texto)).join('; ') || _('Sin diferencias con lo anterior.') }))));
   if (!estado.historial.length) $('lista-historial').append(el('li', { textContent: _('Aún no hay cambios.') }));
 }
-$('ultimo').addEventListener('click', () => { if (!estado) return; if (estado.conexion.soloLectura && estado.conexion.ok) return $('activar').click(); pintarHistorial(); abrir('d-historial'); });
+$('ultimo').addEventListener('click', () => { if (!estado) return; if (!estado.conexion.ok) return void abrirConfig('conexion'); if (estado.conexion.soloLectura && estado.conexion.ok) return $('activar').click(); pintarHistorial(); abrir('d-historial'); });
 $('deshacer').addEventListener('click', () => pedir('deshacer', {}));
 $('activar').addEventListener('click', () => { $('activar-no').checked = false; abrir('d-activar'); });
 $('activar-si').addEventListener('click', async () => { if (!await pedir('activar', { confirmado: true })) return; if ($('activar-no').checked) await noMostrar('activar'); $('d-activar').close(); });
@@ -714,9 +714,70 @@ function verSeccion(cual) {
   document.querySelectorAll('[data-config]').forEach((b) => (b.dataset.config === cual ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
   for (const s of $('config-cuerpo').children) s.hidden = s.id !== `config-${cual}`;
   $('config-cuerpo').scrollTop = 0;
+  if (cual === 'conexion') { resultadoPuerto(''); pintarConexion(); void cargarPuertos(); }
 }
 document.querySelectorAll('[data-config]').forEach((b) => b.addEventListener('click', () => verSeccion(b.dataset.config)));
-async function abrirConfig() { verSeccion(await cargarIA() ? 'ia' : 'avisos'); abrir('d-config'); }
+async function abrirConfig(cual) {
+  const ia = await cargarIA();
+  verSeccion(cual ?? (ia ? 'ia' : 'conexion'));
+  abrir('d-config');
+}
+$('conectar').addEventListener('click', () => abrirConfig('conexion'));
+
+// Conexión: buscar solo lista puertos. El servidor comprueba el elegido antes de usarlo.
+let puertos = null, puertosCon = null;
+function pintarConexion() {
+  const c = estado.conexion, real = c.modo === 'ampli';
+  $('con-ahora').classList.toggle('ok', c.ok);
+  $('con-real').hidden = $('con-buscar').hidden = !real;
+  texto($('con-estado'), !real ? _('Estás usando el simulador') : c.ok ? _('Ampli conectado') : _('Sin conexión con el ampli'));
+  texto($('con-detalle'), !real ? _('No hay ningún ampli real en uso.') : c.ok ? c.puerto ?? '' : (!c.error && tr(c.motivo)) || _('Enciéndelo y revisa el cable USB. La app se conecta sola.'));
+  // El ampli apareció o se fue: la lista cambió.
+  if (puertosCon !== null && puertosCon !== c.ok && !$('config-conexion').hidden) { puertosCon = c.ok; void cargarPuertos(); }
+  if (!puertos) return;
+  const clave = JSON.stringify([puertos, c.ok, c.puerto]);
+  if ($('con-puertos').dataset.clave === clave) return;
+  $('con-puertos').dataset.clave = clave;
+  const uno = (puerto, nombre, detalle) => {
+    const b = el('button', { type: 'button', className: 'servicio' }, el('i'), el('span', {}, el('b', { textContent: nombre }), el('small', { textContent: detalle })));
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', puertos.elegido === puerto);
+    b.addEventListener('click', () => usarPuerto(puerto));
+    return b;
+  };
+  const guardado = puertos.elegido && !puertos.puertos.includes(puertos.elegido) ? [puertos.elegido] : [];
+  $('con-puertos').replaceChildren(
+    uno(null, _('Automático'), puertos.automatico ? _('Encontrado: {0}', puertos.automatico) : _('Busca el puerto del ampli por su nombre. Ahora no aparece.')),
+    ...[...puertos.puertos, ...guardado].map((p) => uno(p, p, c.ok && c.puerto === p ? _('En uso') : guardado.includes(p) ? _('Ahora no aparece') : p === puertos.automatico ? _('Parece tu ampli') : _('Otro aparato MIDI'))));
+}
+function resultadoPuerto(mensaje, bien) {
+  $('con-resultado').hidden = !mensaje;
+  texto($('con-resultado'), mensaje);
+  $('con-resultado').classList.toggle('mal', bien === false);
+}
+async function cargarPuertos(buscar) {
+  if (estado.conexion.modo !== 'ampli') return;
+  puertosCon = estado.conexion.ok;
+  puertos = await pedir(...(buscar ? ['conexion/buscar', {}] : ['conexion'])) ?? puertos;
+  pintarConexion();
+}
+$('con-buscar').addEventListener('click', async () => {
+  $('con-buscar').disabled = true;
+  resultadoPuerto(_('Buscando…'));
+  await cargarPuertos(true);
+  $('con-buscar').disabled = false;
+  if (!puertos) return resultadoPuerto('');
+  const n = puertos.puertos.length;
+  resultadoPuerto(puertos.automatico ? _('Encontré el ampli.') : n ? _('No encontré el ampli, pero hay otros puertos en la lista.') : _('No encontré ningún puerto MIDI. Enciende el ampli, revisa el cable USB y vuelve a buscar.'), !!puertos.automatico);
+});
+async function usarPuerto(puerto) {
+  resultadoPuerto(_('Comprobando…'));
+  const r = await pedir('conexion/elegir', { puerto });
+  resultadoPuerto(r ? _('Listo, el ampli está conectado.') : '', true);
+  await cargarPuertos();
+  return r;
+}
+$('f-puerto').addEventListener('submit', async (e) => { e.preventDefault(); if (await usarPuerto(e.target.puerto.value)) e.target.reset(); });
 $('traer').addEventListener('click', async () => {
   $('traer').disabled = true;
   const r = await pedir('ampli/traer', {});
@@ -980,7 +1041,7 @@ async function esperandoIA(mensaje, hacer) {
   resultadoIA(mensaje);
   try { return await hacer(); } finally { botones.forEach((b) => { b.disabled = false; }); if ($('ia-prueba').textContent === mensaje) resultadoIA(''); }
 }
-for (const id of ['mas', 'ia-cual', 'ia-configurar']) $(id).addEventListener('click', abrirConfig);
+for (const id of ['mas', 'ia-cual', 'ia-configurar']) $(id).addEventListener('click', () => abrirConfig());
 $('ia-servicios').addEventListener('change', () => { pintarServicio(); $('ia-detalle').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
 $('ia-probar').addEventListener('click', () => esperandoIA(_('Probando…'), async () => {
   const r = await pedir('ia/probar', datosIA());
@@ -1039,6 +1100,7 @@ function pintar() {
   texto($('tono'), nombreTono() ?? _('Sin preset'));
   texto($('modificado'), estado.tono?.modificado ? _('Con cambios sin guardar') : _('Guardado en este PC'));
   if (estado.tono && !estado.tono.id && !estado.tono.modificado) texto($('modificado'), estado.tono.preset ? _('Preset de la app') : _('Sin guardar en el PC'));
+  if (!estado.tono) texto($('modificado'), _('Esperando al ampli'));
   $('ir-tonos').classList.toggle('modificado', !!estado.tono && (estado.tono.modificado || !(estado.tono.id || estado.tono.preset)));
   $('guardar').classList.toggle('pendiente', $('ir-tonos').classList.contains('modificado'));
   $('conexion').classList.toggle('real', real);
@@ -1046,6 +1108,8 @@ function pintar() {
   texto($('insignia'), !c.ok ? _('SIN CONEXIÓN') : real ? _('AMPLI REAL') : _('SIMULADOR'));
   texto($('conexion-texto'), !c.ok ? '' : !real ? _('Sin ampli real') : _('Conectado'));
   for (const [k, pon] of interruptoresAviso) pon(estado.avisos[k]);
+  for (const id of ['cadena', 'perillas', 'interruptores', 'efectos', 'modelo', 'guardar', 'mas-sonido']) $(id).inert = !estado.programa;
+  if ($('d-config').open) pintarConexion();
   pintarControles(); pintarVolumen(); pintarUltimo(); pintarBiblioteca(); pintarRapidos(); pintarAsistente();
 }
 

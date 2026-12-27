@@ -164,12 +164,24 @@ npm run app -- --ampli
 - Linux only. If `data/` does not exist, the app does not start.
 - **Before opening**, it refuses to start if another program holds the amp (`src/candado.ts`), or if a `vox-ai` MCP server from before the lock existed is running. It also copies `data/` to `~/.local/state/vox-ai/respaldos/`.
 - It uses the real library, `data/`. In a Git worktree, it uses the main folder's.
+- **It also opens without the amp.** It shows "No connection", lets you use presets, library and settings, and tries every 4 seconds. When the amp appears, it saves a copy of its sound, shows it and starts read-only, as on opening.
 - **It starts read-only.** It only reads the mode and the sound. To change anything, the person taps "Turn on changes" and confirms that Power Level is at minimum. This is needed at every start, unless they turn that notice off. The AI cannot do it.
 - If the connection drops or returns, or someone changes program on the amp, the app discards what was pending, goes back to read-only and locks the volume. The ceiling becomes the lower of the previous one and the volume read.
 - It uses a single MIDI connection. `src/app/guardia.ts` checks each message just before sending it: it rejects writes to A1–B4, a sound whose volume differs from the last one read, a volume that does not come from its buttons, and changing the amp type on its own.
 - Everything sent and received is logged in `~/.local/state/vox-ai/midi-<date>.jsonl`, on this PC only.
 
 If someone moves the volume on the amp, the app shows it and does not correct it, even above the ceiling. Selecting the same program again on the amp looks the same as moving its knobs, so it does not return to read-only.
+
+### Connection
+
+The app looks for the MIDI port named "Valvetronix X" by itself. "Settings → Connection" shows the state and this PC's ports, and lets you look again, choose a port or type its name.
+
+- Looking only reads the list: it opens no port and sends nothing (`src/app/conexion.ts`).
+- Before using a chosen port, the app sends it the mode request, which carries Vox's brand and model and changes nothing. If it does not answer like a Valvetronix X, the app does not use it and keeps the previous connection.
+- Changing port goes back to read-only and locks the volume. The AI cannot do it.
+- The choice is remembered in `~/.local/state/vox-ai/conexion.json`. It applies to the app, not to the MCP server, which always looks for the port by name.
+
+All of this was tested with simulated ports. **[Not tested on a real amp]**
 
 ### The volume when loading a whole sound
 

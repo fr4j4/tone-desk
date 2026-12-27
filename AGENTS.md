@@ -56,7 +56,7 @@ The person turns on changes in the page. That step is theirs, not yours.
 
 | Message | Meaning |
 |---|---|
-| `No encuentro el puerto MIDI` | The amp is off or not connected |
+| `No encuentro el puerto MIDI` | The amp is off or not connected. The app opens anyway and connects by itself; see Settings → Connection |
 | `Otro programa de vox-ai está usando el ampli` | The app or an MCP server is already using it |
 | `No encuentro la biblioteca` | The folder given with `--datos` does not exist |
 

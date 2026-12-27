@@ -193,6 +193,7 @@ export class ServidorApp {
       if (ruta === 'opciones') return this.json(res, 200, { ...catalogo(), idiomas: [...IDIOMAS].map(([id, { nombre, pregunta }]) => ({ id, nombre, pregunta })) });
       if (ruta === 'copias') return this.json(res, 200, e.copias());
       if (ruta === 'presets') return this.json(res, 200, e.presets.map(({ program: p, ...x }) => ({ ...x, modelo: p.amp?.model, efectos: { pedal1: p.pedal1?.enabled ? p.pedal1.type : null, pedal2: p.pedal2?.enabled ? p.pedal2.type : null, reverb: p.reverb?.enabled ? p.reverb.type : null } })));
+      if (ruta === 'conexion') return this.json(res, 200, await e.puertos());
       if (ruta === 'hilos') return this.json(res, 200, this.asistente.investigaciones());
       if (ruta === 'ia/config' && this.ia) return this.json(res, 200, { ...this.ia.vista(), editable: local });
       if (ruta === 'eventos') {
@@ -243,6 +244,8 @@ export class ServidorApp {
       'propuesta/descartar': () => e.descartarPropuesta(texto(b.id, 'la propuesta')),
       activar: () => { if (!si) throw new Aviso('Confirma primero que Power Level está al mínimo.'); return e.activarCambios(); },
       avisos: () => { if (!esAviso(b.aviso) || typeof b.mostrar !== 'boolean') throw new Rechazo(400, 'Falta el aviso.'); return e.ponerAviso(b.aviso, b.mostrar); },
+      'conexion/buscar': () => e.puertos(true),
+      'conexion/elegir': () => e.elegirPuerto(b.puerto === null ? null : texto(b.puerto, 'el puerto')),
       idioma: () => { const x = texto(b.idioma, 'el idioma'); if (!IDIOMAS.has(x)) throw new Rechazo(400, 'Ese idioma no está.'); return e.ponerIdioma(x); },
       'volumen/bloquear': () => { if (typeof b.bloqueado !== 'boolean') throw new Rechazo(400, 'Falta el bloqueo.'); return e.bloquearVolumen(b.bloqueado); },
       // Subir no acepta un valor: siempre es un paso.

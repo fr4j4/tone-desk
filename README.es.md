@@ -75,7 +75,7 @@ npm ci
 npm run app
 ```
 
-**6. Abre <http://127.0.0.1:4040>** en tu navegador y elige tu idioma. En **Ajustes** (la rueda) están el idioma, el asistente y tus copias.
+**6. Abre <http://127.0.0.1:4040>** en tu navegador y elige tu idioma. En **Configuración** (la rueda) están la conexión del ampli, el idioma, el asistente y tus copias.
 
 La app se cierra con Ctrl+C. Para abrirla otra vez, entra a la carpeta `tone-desk` y ejecuta `npm run app`.
 
@@ -100,11 +100,13 @@ mkdir -p data
 npm run app -- --ampli
 ```
 
+Si el ampli está apagado, la app abre igual y se conecta cuando lo enciendes. Si no lo encuentra, ve a **Configuración → Conexión**.
+
 Parte en solo lectura. Para cambiar el sonido, toca **Activar cambios**. Para usarlo también desde el teléfono, agrega `--red` después de `--ampli`, solo en una red de confianza.
 
 ## El asistente
 
-Es opcional: las perillas, los presets y la biblioteca funcionan sin él. Eliges qué IA usa en **Ajustes** (la rueda) → **Asistente**:
+Es opcional: las perillas, los presets y la biblioteca funcionan sin él. Eliges qué IA usa en **Configuración** (la rueda) → **Asistente**:
 
 | Opción | Qué necesitas | Qué se ha probado |
 |---|---|---|

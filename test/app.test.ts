@@ -19,6 +19,8 @@ import { AMP_FIELDS, SLOTS } from '../src/spec.js';
 import { Store } from '../src/store.js';
 import { abrirAmpli, OCUPADO, servidoresSinCandado, tomarCandado } from '../src/candado.js';
 import { Avisos } from '../src/app/avisos.js';
+import { Conexion } from '../src/app/conexion.js';
+import type { MidiLib } from '../src/transport.js';
 import { Guardia, LecturaVieja, Prohibido, type Uso } from '../src/app/guardia.js';
 import { HEADER } from '../src/messages.js';
 import { pack7, unpack7 } from '../src/program.js';
@@ -1229,4 +1231,109 @@ test('idioma: se elige una vez, se recuerda, y vale para la página, los presets
   assert.ok(en.every((x, i) => x.descripcion !== es[i]!.descripcion));
   await post('idioma', { idioma: 'en' });
   assert.equal(new Estudio(store, () => m.amp).estado().idioma, 'en', 'al volver a abrir');
+});
+
+test('con el ampli apagado la app abre igual, y se conecta sola cuando aparece', async (t) => {
+  const m = await montar(t);
+  const amp = new FakeAmp(bytesEjemplo(0), SLOTS.map((_, i) => bytesEjemplo(i)));
+  const antes = vol(amp);
+  let encendido = false;
+  const abrir = () => { if (!encendido) throw new Error('No encuentro el puerto MIDI.'); amp.open++; return amp; };
+  const avisos = path.join(m.dir, 'avisos-apagado.json');
+  const estudio = new Estudio(m.store, abrir, 5, { real: true, avisos: new Avisos(avisos) });
+  t.after(() => estudio.cerrar());
+  await estudio.iniciar(20);
+  const apagado = estudio.estado();
+  assert.equal(apagado.conexion.ok, false);
+  assert.match(apagado.conexion.error!, /No encuentro el puerto/);
+  assert.equal(apagado.programa, null);
+  assert.equal(apagado.tono, null);
+  assert.equal(apagado.volumen.bloqueado, true);
+  assert.ok(apagado.tonos.length > 0, 'los presets propios se ven igual');
+  const [tono] = apagado.tonos;
+  await assert.rejects(estudio.cargarTono(tono!.id, true, true));
+  assert.equal(amp.received.length, 0);
+
+  const copias = estudio.copias().length;
+  encendido = true;
+  await hasta(() => estudio.estado().conexion.ok, 'se conecta sola');
+  const listo = estudio.estado();
+  assert.equal(listo.conexion.soloLectura, true);
+  assert.equal(listo.conexion.motivo, 'El ampli se conectó.');
+  assert.ok(listo.tono?.nombre);
+  assert.equal(listo.volumen.actual, antes);
+  assert.equal(listo.volumen.bloqueado, true);
+  assert.equal(estudio.copias().length, copias + 1, 'guarda una copia de lo que había');
+  assert.equal(vol(amp), antes);
+  await assert.rejects(estudio.cargarTono(tono!.id, true, true), /solo lectura/i);
+});
+
+/** Puertos MIDI de mentira. Cada nombre lleva a un ampli simulado, a un eco o a algo que no contesta. */
+function puertosFalsos(hay: Map<string, FakeAmp | 'eco' | 'mudo'>) {
+  const enviados: { puerto: string; m: Uint8Array }[] = [];
+  let numero = 20;
+  class Puerto {
+    protected puerto = '';
+    getPortCount() { return hay.size; }
+    // ALSA cambia estos números cada vez.
+    getPortName(i: number) { return `${[...hay.keys()][i]} ${numero++}:0`; }
+    ignoreTypes() {} destroy() {}
+    openPort(i: number) { this.puerto = [...hay.keys()][i]!; }
+  }
+  const oyentes = new Map<string, (m: Uint8Array) => void>();
+  class Input extends Puerto { on(_: string, f: (d: number, m: number[]) => void) { this.oye = f; } oye: (d: number, m: number[]) => void = () => undefined;
+    override openPort(i: number) { super.openPort(i); const d = hay.get(this.puerto); const f = (m: Uint8Array) => this.oye(0, [...m]); oyentes.set(this.puerto, f); if (d instanceof FakeAmp) d.onMessage(f); } }
+  class Output extends Puerto { sendMessage(m: number[]) { const u = Uint8Array.from(m), d = hay.get(this.puerto); enviados.push({ puerto: this.puerto, m: u }); if (d instanceof FakeAmp) d.send(u); else if (d === 'eco') oyentes.get(this.puerto)?.(u); } }
+  return { lib: { Input, Output } as unknown as MidiLib, enviados };
+}
+
+test('conexión: buscar no envía nada, y solo se usa un puerto que contesta como un Valvetronix', async (t) => {
+  const m = await montar(t);
+  const amp = new FakeAmp(bytesEjemplo(0), SLOTS.map((_, i) => bytesEjemplo(i)));
+  const antes = vol(amp);
+  const hay = new Map<string, FakeAmp | 'eco' | 'mudo'>([['Midi Through:Midi Through Port-0', 'eco'], ['Teclado:Teclado MIDI 1', 'mudo'], ['Bucle:Bucle MIDI 1', 'eco'], ['Cable USB:Cable USB MIDI 1', amp]]);
+  const { lib, enviados } = puertosFalsos(hay);
+  const archivo = path.join(m.dir, 'conexion.json');
+  const conexion = new Conexion(archivo, lib);
+  const estudio = new Estudio(m.store, () => conexion.abrir(), 5, { real: true, conexion, avisos: new Avisos(path.join(m.dir, 'avisos-conexion.json')) });
+  t.after(() => estudio.cerrar());
+  await estudio.iniciar(60_000);
+  assert.deepEqual(await estudio.puertos(true), { elegido: null, automatico: null, puertos: ['Teclado:Teclado MIDI 1', 'Bucle:Bucle MIDI 1', 'Cable USB:Cable USB MIDI 1'] });
+  assert.equal(enviados.length, 0);
+  assert.equal(estudio.estado().conexion.ok, false);
+
+  await assert.rejects(estudio.elegirPuerto('Teclado:Teclado MIDI 1'), /no contestó como un Valvetronix/);
+  await assert.rejects(estudio.elegirPuerto('bucle'), /no contestó como un Valvetronix/);
+  await assert.rejects(estudio.elegirPuerto('MIDI 1'), /varios puertos/);
+  await assert.rejects(estudio.elegirPuerto('nada'), /ningún puerto/);
+  assert.equal(conexion.elegido, null);
+  assert.ok(enviados.every(({ m: x }) => x[6] === 0x12), 'a un puerto sin comprobar solo le llega la pregunta');
+
+  await estudio.elegirPuerto('cable usb');
+  const e = estudio.estado();
+  assert.equal(e.conexion.ok, true);
+  assert.equal(e.conexion.puerto, 'Cable USB:Cable USB MIDI 1');
+  assert.equal(e.conexion.soloLectura, true);
+  assert.equal(e.volumen.bloqueado, true);
+  assert.equal(vol(amp), antes);
+  assert.equal(amp.writes.length, 0);
+  assert.equal(new Conexion(archivo, lib).elegido, 'Cable USB:Cable USB MIDI 1', 'se recuerda');
+
+  // Uno malo no corta la conexión que ya hay.
+  await assert.rejects(estudio.elegirPuerto('Teclado:Teclado MIDI 1'));
+  assert.equal(estudio.estado().conexion.ok, true);
+  // Volver a automático, con el ampli bajo su nombre.
+  hay.delete('Cable USB:Cable USB MIDI 1');
+  hay.set('Valvetronix X:Valvetronix X _ CTRL', amp);
+  await estudio.elegirPuerto(null);
+  assert.equal(estudio.estado().conexion.puerto, 'Valvetronix X:Valvetronix X _ CTRL');
+  assert.equal(new Conexion(archivo, lib).elegido, null);
+  assert.equal(amp.writes.length, 0);
+});
+
+test('conexión: en el simulador no hay nada que elegir', async (t) => {
+  const m = await montar(t);
+  const r = await m.post('conexion/buscar');
+  assert.equal(r.codigo, 409);
+  assert.match(r.error!, /simulador/);
 });

@@ -52,6 +52,7 @@
       <button type="button" id="ultimo" class="linea-texto"><strong id="ultimo-titulo">Aún no hay cambios</strong> <span id="ultimo-detalle"></span></button>
       <button type="button" id="deshacer" class="boton" disabled data-ui="deshacer"><span>Deshacer</span></button>
       <button type="button" id="activar" class="boton fuerte" hidden>Activar cambios</button>
+      <button type="button" id="conectar" class="boton fuerte" hidden>Conectar</button>
       <p id="ultimo-voz" class="oculto" aria-live="polite"></p>
     </section>
 
@@ -140,6 +141,7 @@
     <h2 id="d-config-t" data-ui="ajustes">Configuración</h2>
     <nav class="config-nav" aria-label="Secciones de la configuración">
       <button type="button" data-config="ia" data-ui="chat" aria-current="true"><span>Asistente</span></button>
+      <button type="button" data-config="conexion" data-ui="enchufe"><span>Conexión</span></button>
       <button type="button" data-config="avisos" data-ui="campana"><span>Avisos</span></button>
       <button type="button" data-config="copias-tonos" data-ui="deshacer"><span>Copias</span></button>
       <button type="button" data-config="idioma" data-ui="globo"><span>Idioma</span></button>
@@ -186,6 +188,21 @@
             <div class="dialogo-botones"><button type="submit" class="boton fuerte" id="ia-usar"></button><button type="button" class="boton" id="ia-probar">Probar la conexión</button></div>
           </div>
         </form>
+      </section>
+      <section id="config-conexion" hidden>
+        <h3>Conexión</h3>
+        <p class="config-intro">La app se conecta sola al ampli cuando lo encuentra. Tus presets y esta configuración funcionan igual sin él.</p>
+        <div id="con-ahora" class="config-ahora"><span class="piloto" aria-hidden="true"></span><p><b id="con-estado"></b><small id="con-detalle"></small></p><button type="button" id="con-buscar" class="boton">Buscar el ampli</button></div>
+        <div id="con-real">
+          <h4 id="con-puertos-t">Puertos MIDI de este PC</h4>
+          <div id="con-puertos" role="radiogroup" aria-labelledby="con-puertos-t"></div>
+          <form id="f-puerto" autocomplete="off">
+            <label>¿No aparece? Escribe el nombre del puerto <input name="puerto" maxlength="120" required spellcheck="false" autocomplete="off"></label>
+            <button type="submit" class="boton">Usar este puerto</button>
+          </form>
+          <p id="con-resultado" class="nota-ia" role="status" hidden></p>
+          <p class="tenue">Buscar solo mira la lista. Antes de usar un puerto que elijas, la app comprueba que sea un Valvetronix.</p>
+        </div>
       </section>
       <section id="config-avisos" hidden>
         <h3>Avisos</h3>

@@ -56,7 +56,7 @@ La persona activa los cambios en la página. Ese paso es suyo, no tuyo.
 
 | Mensaje | Qué significa |
 |---|---|
-| `No encuentro el puerto MIDI` | El ampli está apagado o sin conectar |
+| `No encuentro el puerto MIDI` | El ampli está apagado o sin conectar. La app abre igual y se conecta sola; ver Configuración → Conexión |
 | `Otro programa de vox-ai está usando el ampli` | La app o un servidor MCP ya lo usa |
 | `No encuentro la biblioteca` | No existe la carpeta indicada con `--datos` |
 

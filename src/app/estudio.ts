@@ -10,6 +10,7 @@ import { toHex, toneBytes, type Effect, type Store, type Tone, type ToneNotes } 
 import type { Transport } from '../transport.js';
 import { Avisos, type NombreAviso } from './avisos.js';
 import { Cola } from './cola.js';
+import type { Conexion } from './conexion.js';
 import { cargarPresets, traducirPresets, type Preset } from '../presets.js';
 import { Idioma } from './idioma.js';
 import { Favoritos, type Clase } from './favoritos.js';
@@ -29,7 +30,7 @@ export class PideGuardar extends Error {
   constructor(readonly nombre: string, readonly tono: string | null, readonly nuevo: boolean) { super('Hay cambios sin guardar. Guárdalos o confirma que quieres seguir sin ellos.'); }
 }
 const SOLO_LECTURA = 'La app está en solo lectura: no cambia nada en el ampli. La persona puede tocar «Activar cambios» en la página.';
-export interface OpcionesEstudio { real?: boolean; avisos?: Avisos; registro?: Registro; /** Motivo para no usar el ampli, como otro programa abierto. */ impedimento?: () => string | null; presets?: Preset[] }
+export interface OpcionesEstudio { real?: boolean; avisos?: Avisos; registro?: Registro; /** Motivo para no usar el ampli, como otro programa abierto. */ impedimento?: () => string | null; presets?: Preset[]; conexion?: Conexion }
 
 export type Quien = 'persona' | 'ia' | 'ampli';
 export interface Entrada {
@@ -177,18 +178,22 @@ export class Estudio extends EventEmitter {
 
   async iniciar(vigilarMs = 0): Promise<void> {
     this.recargarTonos();
-    const live = await this.leer();
-    if (this.opciones.real) this.store.saveSnapshot('al-conectar', live.mode, live.data);
-    const p = this.vivo!.program;
-    const t = this.store.listTones().find((x) => diferencias(x.program, p).length === 0);
-    this.tono = { id: t?.id ?? null, name: t?.name ?? (p.name || 'Sin nombre'), program: p };
-    this.avisar();
+    // Con el ampli real apagado la app abre igual: el vigía sigue probando, y se conecta cuando aparece.
+    try { await this.leer(); } catch (e) { if (!this.opciones.real || !vigilarMs || e instanceof Aviso) throw e; }
     if (vigilarMs) {
       this.vigia = setInterval(() => { if (this.cola.libre && !this.objetivos.size) void this.leer().catch(() => undefined); }, vigilarMs);
       this.vigia.unref();
     }
   }
   cerrar(): void { clearInterval(this.vigia); clearTimeout(this.relectura); this.objetivos.clear(); this.guardia.cerrar(); }
+
+  /** La primera lectura: guarda una copia y busca si ese sonido ya está en la biblioteca. */
+  private presentar(live: LiveState): void {
+    if (this.opciones.real) this.store.saveSnapshot('al-conectar', live.mode, live.data);
+    const p = live.program;
+    const t = this.store.listTones().find((x) => diferencias(x.program, p).length === 0);
+    this.tono = { id: t?.id ?? null, name: t?.name ?? (p.name || 'Sin nombre'), program: p };
+  }
 
   /** Lee el ampli. Si alguien movió una perilla física, queda anotado. */
   leer(): Promise<LiveState> {
@@ -204,7 +209,8 @@ export class Estudio extends EventEmitter {
         const otro = this.vivo !== null && this.vivo.mode !== live.mode;
         this.fijar(live);
         this.error = null;
-        if (volvio || otro) this.pausar(volvio ? 'El ampli se volvió a conectar.' : 'El ampli cambió de programa.', this.vivo!.volumen);
+        if (!antes) this.presentar(live);
+        if (volvio || otro) this.pausar(volvio ? (antes ? 'El ampli se volvió a conectar.' : 'El ampli se conectó.') : 'El ampli cambió de programa.', this.vivo!.volumen);
         // Sin ese aviso, los cambios se activan solos tras cada lectura nueva.
         if (this.soloLectura && !traba && !this.avisos.mostrar('activar')) this.habilitar();
         if (!igual) this.avisar();
@@ -220,7 +226,7 @@ export class Estudio extends EventEmitter {
     const v = this.vivo;
     const pendientes = Object.fromEntries([...this.objetivos].map(([r, o]) => [r, o.valor]));
     return {
-      conexion: { modo: this.opciones.real ? 'ampli' as const : 'simulador' as const, ok: !!v && !this.error, error: this.error, soloLectura: this.soloLectura, motivo: this.motivo, programa: v?.mode ?? null },
+      conexion: { modo: this.opciones.real ? 'ampli' as const : 'simulador' as const, ok: !!v && !this.error, error: this.error, soloLectura: this.soloLectura, motivo: this.motivo, programa: v?.mode ?? null, puerto: this.opciones.conexion?.enUso ?? null },
       programa: v?.program ?? null, objetivos: pendientes,
       tono: this.tono && v ? { id: this.tono.id, preset: this.tono.preset ?? null, nombre: this.tono.name, notas: this.notasActuales(), modificado: diferencias(this.tono.program, v.program).length > 0 } : null,
       volumen: { actual: v?.volumen ?? null, tope: this.volumen.tope, paso: PASO, pasoTope: PASO_TOPE, subiendo: this.volumen.subiendo, bloqueado: this.volumen.bloqueado },
@@ -252,6 +258,37 @@ export class Estudio extends EventEmitter {
     const traba = this.opciones.impedimento?.();
     if (traba) throw new Aviso(traba);
     this.habilitar();
+  }
+  /** Qué puertos hay. Con `probar`, además intenta conectar si hace falta. */
+  async puertos(probar = false) {
+    const c = this.conexion();
+    if (probar && !this.estado().conexion.ok) await this.leer().catch(() => undefined);
+    return { elegido: c.elegido, automatico: c.automatico(), puertos: c.puertos() };
+  }
+  /** Solo la persona. Sin nombre, vuelve a buscarlo solo. Un puerto que no contesta como un Valvetronix no se usa. */
+  async elegirPuerto(texto: string | null): Promise<void> {
+    const c = this.conexion();
+    await this.cola.hacer(async () => {
+      const traba = this.opciones.impedimento?.();
+      if (traba) throw new Aviso(traba);
+      const conectado = this.estado().conexion.ok;
+      let puerto: string | null = null;
+      if (texto !== null) {
+        const hay = c.buscar(texto);
+        if (!hay.length) throw new Aviso('No hay ningún puerto con ese nombre. Enciende el ampli y vuelve a buscar.');
+        if (hay.length > 1) throw new Aviso('Hay varios puertos con ese nombre. Escríbelo completo o elígelo de la lista.');
+        puerto = hay[0]!;
+        if (!(conectado && c.enUso === puerto) && !await c.comprobar(puerto).catch(() => false)) throw new Aviso(`«${puerto}» no contestó como un Valvetronix. No cambié nada.`);
+      }
+      c.guardar(puerto);
+      if (!conectado || c.enUso !== (puerto ?? c.automatico())) this.desconectar('Cambiando de puerto.');
+      else this.avisar();
+    });
+    if (!this.estado().conexion.ok) await this.leer();
+  }
+  private conexion(): Conexion {
+    if (!this.opciones.conexion) throw new Aviso('Estás usando el simulador: no hay ningún ampli que buscar.');
+    return this.opciones.conexion;
   }
   ponerAviso(aviso: NombreAviso, mostrar: boolean): void {
     this.avisos.poner(aviso, mostrar);
