@@ -367,14 +367,15 @@ const filasPreset = new Map(), titulosEstilo = new Map();
 const estilos = el('select', { className: 'estilos' });
 estilos.setAttribute('aria-label', 'Estilo');
 estilos.addEventListener('change', () => { estilo = estilos.value; pintarBiblioteca(); $('lista').scrollTop = 0; });
-const deQuien = (x) => [x.artista, x.cancion].filter(Boolean).join(' · ') || x.estilo;
+const deQuien = (x) => [x.artista, x.cancion === x.nombre ? '' : x.cancion].filter(Boolean).join(' · ') || x.estilo;
 async function traerPresets() {
   presets = [];
   presets = (await pedir('presets')) ?? null;
   if (!presets) return;
-  const orden = [...new Set(presets.map((x) => x.estilo))].sort((a, b) => a.localeCompare(b, 'es'));
+  const porEstilo = (a, b) => (b === 'Neoclásico') - (a === 'Neoclásico') || a.localeCompare(b, 'es');
+  const orden = [...new Set(presets.map((x) => x.estilo))].sort(porEstilo);
   estilos.replaceChildren(el('option', { value: '', textContent: 'Todos los estilos' }), ...orden.map((e) => el('option', { value: e, textContent: e })));
-  presets.sort((a, b) => a.estilo.localeCompare(b.estilo, 'es') || deQuien(a).localeCompare(deQuien(b), 'es'));
+  presets.sort((a, b) => porEstilo(a.estilo, b.estilo) || deQuien(a).localeCompare(deQuien(b), 'es'));
   for (const x of presets) x.busca = plano(`${x.nombre} ${x.artista} ${x.cancion} ${x.estilo} ${nombreModelo(x.modelo)}`);
   pintarBiblioteca();
 }

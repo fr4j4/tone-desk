@@ -27,6 +27,12 @@ Todos son SysEx: `F0 42 30 00 01 34 <función> <datos> F7`.
 - `pp` va de 0 a 7 para los espacios A1 a B4. `mm` es 0 usuario, 1 fábrica, 2 manual.
 - En `41`, el valor usa 14 bits: `lo` lleva los 7 bajos y `hi` los 7 altos. Por ejemplo, 10 Hz son 10000 mHz, que se envían como `10 4E`.
 
+### Lo que el ampli avisa por su cuenta
+
+Según el documento oficial, el ampli envía solo tres avisos sin que se los pidan: `41` cuando se mueve un control en el panel, `4E` cuando se cambia de modo o de programa, y `21` cuando termina un guardado hecho desde el panel. **[Oficial]**
+
+No describe ningún mensaje con el nivel de audio, el afinador ni las notas tocadas, y el USB del VT40X no trae audio. Un dibujo puede seguir los ajustes, pero para reaccionar a lo que se toca hace falta otra entrada de sonido en el PC.
+
 ## Empaquetado de 7 bits
 
 Un programa ocupa 62 bytes. MIDI solo admite 7 bits por byte, así que cada grupo de hasta 7 bytes viaja precedido por uno que reúne sus bits altos; el bit 0 es el del primer byte. Los 62 bytes se convierten en 71.
