@@ -36,4 +36,4 @@ The sources of each preset are listed inside the preset itself. See [presets](pr
 | `typescript` | 7.1.2 | Apache-2.0 | Development only |
 | `@types/node` | 22.20.8 | MIT | Development only |
 
-Licences come from each installed package's `package.json`. Indirect dependencies declare MIT, ISC, BSD-2-Clause, BSD-3-Clause, 0BSD or Apache-2.0. Repeat this review before publishing.
+Licences come from each installed package's `package.json`. Indirect ones, and whether MIT fits, are in the [licence review](licences.md).

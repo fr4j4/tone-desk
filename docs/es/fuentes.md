@@ -36,4 +36,4 @@ vox-preset-cli y OsciTronix imponen condiciones propias. No se debe copiar códi
 | `typescript` | 7.1.2 | Apache-2.0 | Solo desarrollo |
 | `@types/node` | 22.20.8 | MIT | Solo desarrollo |
 
-Las licencias salen del `package.json` de cada paquete instalado. Las dependencias indirectas declaran MIT, ISC, BSD-2-Clause, BSD-3-Clause, 0BSD o Apache-2.0. Antes de publicar hay que repetir esta revisión.
+Las licencias salen del `package.json` de cada paquete instalado. Las indirectas, y si calza MIT, están en la [revisión de licencias](licencias.md).

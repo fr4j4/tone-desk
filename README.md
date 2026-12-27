@@ -42,7 +42,7 @@ It starts read-only. To change the sound, tap **Turn on changes**. To use it fro
 
 Optional: the knobs, presets and library work without it. It uses [Claude Code](https://claude.com/claude-code) as installed on your PC, with **your own Claude account**. It needs no API key, and each message counts against your plan's limits. To sign in, run `claude auth login`.
 
-It cannot move the volume or write to the amp's programs. We have not yet confirmed with Anthropic that its terms allow distributing an app that works this way.
+It cannot move the volume or write to the amp's programs. See [what it sends and what it costs](docs/en/ai.md). We have not yet confirmed with Anthropic that its terms allow [distributing an app that works this way](docs/en/licences.md#before-publishing-the-ai-providers-terms).
 
 You can also use the amp from Claude Code or another MCP client: see [AGENTS.md](AGENTS.md#mcp-server).
 
@@ -65,11 +65,12 @@ Your tones and copies live in `data/` (`data-simulador/` with the simulator). Gi
 ## Documentation
 
 - [The app and its assistant](docs/en/app.md)
+- [How it uses AI](docs/en/ai.md): what is sent, costs, and using it without AI
 - [Presets and their sources](docs/en/presets.md)
 - [The amp](docs/en/amp.md) and [its MIDI protocol](docs/en/protocol.md)
 - [Design and safety](docs/en/design.md)
 - [Ideas](docs/en/ideas.md)
-- [Sources and licences](docs/en/sources.md)
+- [Sources](docs/en/sources.md) and [licence review](docs/en/licences.md)
 
 ## Licence
 

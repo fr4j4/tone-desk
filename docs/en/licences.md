@@ -1,0 +1,73 @@
+# Licence review
+
+English · [Español](../es/licencias.md) · [Home](../../README.md)
+
+Can this project be published under the MIT licence? Reviewed on 27 December 2026. This is a technical review of files and published terms, **not legal advice**.
+
+**In short:** we found nothing in the code or its dependencies that prevents using MIT for the project's own code. MIT does not cover the typefaces, trademarks or the terms of AI providers, and nobody has reviewed the presets legally.
+
+## Fine with MIT
+
+| Item | Licence | Condition |
+|---|---|---|
+| The project's own code and texts | None yet | The copyright holder chooses it |
+| Defaults and model descriptions in `src/spec.ts`, from vox-amp-librarian | MIT | Keep its notice, already in [NOTICES.md](../../NOTICES.md) |
+| 100 runtime packages | MIT, ISC, BSD and 0BSD ([list](#packages)) | npm installs them; they are not copied here. Shipping them inside an installer would mean including their notices |
+| TypeScript and its types | Apache-2.0 and MIT | Development only |
+| RtMidi, compiled inside `@julusian/midi` | MIT-style, its own text | Same as the packages |
+| Icon, flags, graphs and page design | Drawn in the project's code | None |
+| Screenshots | Made with the simulator and invented tones | None known |
+
+## Keeps its own licence
+
+| Item | Why MIT does not apply |
+|---|---|
+| Barlow typefaces in `web/fuentes/` | SIL OFL 1.1. They can ship with the project, but **they stay under OFL**: keep `OFL.txt` and do not sell them on their own |
+| Claude Code, and any other provider's program | Governed by its provider's terms. It is not included here, and must not be |
+| VOX's PDF documents | Licence not verified. They are linked, not copied. Message numbers and ranges were taken from them as facts |
+
+## Not solved by any code licence
+
+- **VOX, Valvetronix and KORG** are other companies' trademarks. Saying "works with" describes compatibility. Using VOX in the project's own name, as in `vox-ai` and `vox-valvetronix-ai`, is a bigger risk: consider a neutral name before publishing.
+- **Marshall, Fender, Mesa Boogie and other gear brands** appear on screen to describe the models. VOX's own documents use other names, such as BRIT 1959.
+- **Artist and song names** in the presets describe what a sound resembles. A notice says there is no affiliation, but a notice does not remove every risk.
+
+## Before publishing: the AI provider's terms
+
+What [Anthropic's page](https://code.claude.com/docs/en/legal-and-compliance) said on 27 December 2026:
+
+- It allows a person to sign in to the unmodified Claude Code program with their own subscription. The app uses that program, does not modify it and does not handle credentials.
+- It does not allow third-party developers to offer Claude.ai login in their own applications, or to route requests through users' plan credentials on their behalf. Developers building products should use API keys.
+- A product that runs Claude Code must not remove or restrict any of its sign-in methods, API key included. **Today the app removes the API key and stops if one is in use**, which may conflict with this.
+
+**Not confirmed:** whether this app falls on the allowed side. Ask Anthropic before publishing it with the assistant on. The rest of the app does not depend on the answer.
+
+## Copy checks
+
+| Compared with | Result |
+|---|---|
+| vox-preset-cli (MIT with Commons Clause) | Across the whole history, two generic lines of 35 characters or more match, such as `return new Promise(`. It was used as a reference for protocol notes |
+| The pages cited by the presets | 139 of 151 could be read. No run of 8 or more words matches, except lists of knob settings. 12 could not be read |
+
+These checks find literal copies. They do not detect a translation, a paraphrase or rewritten code.
+
+## Not verified
+
+- **Presets, legally.** The texts were written for the project, and some settings come from magazines. Whether 238 presets with those sources raise any claim was not reviewed.
+- 12 of the pages cited by the presets.
+- OsciTronix (GPL-2.0) and pi-velvetronix: recorded as reference only, but not compared line by line.
+- How much protection applies to code written with AI help, which depends on each country.
+
+## Packages
+
+Read from the `package.json` and licence file of each package installed on Linux x64. All agree. `qrcode-generator` declares MIT but ships no licence file.
+
+| Licence | Packages | Names |
+|---|---|---|
+| MIT | 89 | `@hono/node-server`, `@julusian/midi`, `@modelcontextprotocol/sdk`, `accepts`, `ajv-formats`, `ajv`, `body-parser`, `bytes`, `call-bind-apply-helpers`, `call-bound`, `content-disposition`, `content-type`, `cookie-signature`, `cookie`, `cors`, `cross-spawn`, `debug`, `depd`, `dunder-proto`, `ee-first`, `encodeurl`, `es-define-property`, `es-errors`, `es-object-atoms`, `escape-html`, `etag`, `eventsource-parser`, `eventsource`, `express-rate-limit`, `express`, `fast-deep-equal`, `finalhandler`, `forwarded`, `fresh`, `function-bind`, `get-intrinsic`, `get-proto`, `gopd`, `has-symbols`, `hasown`, `hono`, `http-errors`, `iconv-lite`, `ip-address`, `ipaddr.js`, `is-promise`, `jose`, `json-schema-traverse`, `math-intrinsics`, `media-typer`, `merge-descriptors`, `mime-db`, `mime-types`, `ms`, `negotiator`, `node-addon-api`, `object-assign`, `object-inspect`, `on-finished`, `parseurl`, `path-key`, `path-to-regexp`, `pkce-challenge`, `pkg-prebuilds`, `proxy-addr`, `qrcode-generator`, `range-parser`, `raw-body`, `require-from-string`, `router`, `safer-buffer`, `send`, `serve-static`, `shebang-command`, `shebang-regex`, `side-channel-list`, `side-channel-map`, `side-channel-weakmap`, `side-channel`, `statuses`, `toidentifier`, `type-is`, `unpipe`, `vary`, `zod` |
+| ISC | 7 | `inherits`, `isexe`, `once`, `setprototypeof`, `which`, `wrappy`, `zod-to-json-schema` |
+| BSD-3-Clause | 2 | `fast-uri`, `qs` |
+| BSD-2-Clause | 1 | `json-schema-typed` |
+| 0BSD | 1 | `tslib` |
+
+Development: `@typescript/typescript-linux-x64`, `typescript` (Apache-2.0), `@types/node`, `undici-types` (MIT).

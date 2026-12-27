@@ -42,7 +42,7 @@ Parte en solo lectura. Para cambiar el sonido, toca **Activar cambios**. Para us
 
 Es opcional: las perillas, los presets y la biblioteca funcionan sin él. Usa el [Claude Code](https://claude.com/claude-code) instalado en tu PC, con **tu propia cuenta de Claude**. No necesita una API key, y cada mensaje gasta de los límites de tu plan. Para iniciar sesión, usa `claude auth login`.
 
-No puede mover el volumen ni escribir en los programas del ampli. Todavía no hemos confirmado con Anthropic que sus términos permitan distribuir una app que funciona así.
+No puede mover el volumen ni escribir en los programas del ampli. Mira [qué envía y cuánto cuesta](docs/es/ia.md). Todavía no hemos confirmado con Anthropic que sus términos permitan [distribuir una app que funciona así](docs/es/licencias.md#antes-de-publicar-los-términos-del-proveedor-de-ia).
 
 También puedes manejar el ampli desde Claude Code u otro cliente MCP: ver [AGENTS.md](AGENTS.md#mcp-server) (en inglés).
 
@@ -65,11 +65,12 @@ Tus tonos y copias quedan en `data/` (`data-simulador/` con el simulador). Git i
 ## Documentación
 
 - [La app y su asistente](docs/es/app.md)
+- [Cómo usa la IA](docs/es/ia.md): qué se envía, cuánto cuesta y cómo usarla sin IA
 - [Los presets y sus fuentes](docs/es/presets.md)
 - [El ampli](docs/es/ampli.md) y [su protocolo MIDI](docs/es/protocolo.md)
 - [Diseño y seguridad](docs/es/diseno.md)
 - [Ideas](docs/es/ideas.md)
-- [Fuentes y licencias](docs/es/fuentes.md)
+- [Fuentes](docs/es/fuentes.md) y [revisión de licencias](docs/es/licencias.md)
 
 ## Licencia
 

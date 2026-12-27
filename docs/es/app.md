@@ -95,7 +95,7 @@ Al cambiar el tipo de un pedal, la app envía el sonido completo con los valores
 
 ## El asistente
 
-Usa el programa **Claude Code** instalado en el PC, con la sesión que la persona ya inició en él. No usa API keys. Cada mensaje gasta del plan de esa cuenta.
+Usa el programa **Claude Code** instalado en el PC, con la sesión que la persona ya inició en él. No usa API keys. Cada mensaje gasta del plan de esa cuenta. Qué se envía y cuánto cuesta está en [cómo usa la IA la app](ia.md).
 
 ```text
 claude -p --output-format stream-json --verbose --include-partial-messages
@@ -184,4 +184,4 @@ La app y el servidor MCP comparten un candado (`src/candado.ts`), así que no pu
 
 - Letras Barlow y Barlow Semi Condensed: SIL OFL 1.1, en `web/fuentes/OFL.txt`. Código QR: `qrcode-generator`, MIT. Ver [NOTICES](../../NOTICES.md).
 - El arnés es propio. No se copió código de otro.
-- **Antes de publicar** una app que usa Claude Code con la cuenta de cada persona, hay que confirmar con Anthropic que sus términos lo permiten. Este proyecto no lo ha confirmado. Tampoco tiene licencia todavía.
+- **Antes de publicar** una app que usa Claude Code con la cuenta de cada persona, hay que confirmar con Anthropic que sus términos lo permiten. Este proyecto no lo ha confirmado: ver la [revisión de licencias](licencias.md). Tampoco tiene licencia todavía.

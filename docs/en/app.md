@@ -98,7 +98,7 @@ When a pedal type changes, the app sends the whole sound with this project's def
 
 ## The assistant
 
-It uses the **Claude Code** program installed on the PC, with the session the person already started in it. It uses no API keys. Every message counts against that account's plan. The controls work without it.
+It uses the **Claude Code** program installed on the PC, with the session the person already started in it. It uses no API keys. Every message counts against that account's plan. The controls work without it. What is sent and what it costs is in [how the app uses AI](ai.md).
 
 ```text
 claude -p --output-format stream-json --verbose --include-partial-messages
@@ -185,4 +185,4 @@ The app and the MCP server share a lock (`src/candado.ts`), so they cannot use t
 
 - Barlow and Barlow Semi Condensed typefaces: SIL OFL 1.1, in `web/fuentes/OFL.txt`. QR code: `qrcode-generator`, MIT. See [NOTICES](../../NOTICES.md).
 - The assistant's harness was written for this project. No code was copied from another.
-- **Before publishing** an app that uses Claude Code with each person's account, Anthropic must be asked whether its terms allow it. This project has not confirmed that. It has no licence yet either.
+- **Before publishing** an app that uses Claude Code with each person's account, Anthropic must be asked whether its terms allow it. This project has not confirmed that: see the [licence review](licences.md). It has no licence yet either.
