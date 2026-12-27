@@ -304,6 +304,7 @@ export class ServidorApp {
       'conversacion/aplicar': () => conversacion().aplicarSolo(siNo(b.auto)),
       'conversacion/terminar': () => conversacion().terminar(),
       'ia/enviar': () => this.asistente.enviar(texto(b.texto, 'el mensaje')),
+      'pagina/pegada': () => { const s = numero(b.ms, 'el tiempo') / 1000; if (s > 0 && s < 3600) console.log(`La página estuvo pegada ${s.toFixed(1)} s${this.conversacion?.estado() ? ', con la conversación por voz abierta' : ''}.`); },
       'ia/detener': () => this.asistente.cancelar(),
       'ia/nueva': () => this.asistente.nueva(),
       'ia/comprobar': () => this.asistente.comprobar(),

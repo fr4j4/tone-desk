@@ -274,7 +274,7 @@ body { display: grid; height: var(--alto); overflow: hidden; grid-template: "cab
 #ia-form.dictando textarea { flex-basis: 100%; }
 .voz { flex: 1; display: flex; align-items: center; gap: .5rem; height: 38px; padding-left: .85rem; }
 .voz > span:nth-child(2) { flex: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.voz-nivel { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #e2564b; transition: transform .08s linear; }
+.voz-nivel { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #e2564b; }
 .conversando { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin-bottom: .55rem; padding: .55rem .6rem .5rem .85rem; border-radius: 12px; background: var(--panel-2); }
 .conversando b { flex: 1; font: 600 1rem/1.2 var(--rotulo); }
 .conv-va { order: 1; flex-basis: 100%; margin: 0; line-height: 1.35; overflow-wrap: anywhere; max-height: 6.8em; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }

@@ -771,6 +771,7 @@
     "Con el botón de conversar, el micrófono queda abierto y no hace falta tocar nada entre frases. Se cierra al terminar, al salir de la página o tras 10 minutos sin hablar.": "With the talk button, the microphone stays open and you don't need to tap anything between phrases. It closes when you end it, when you leave the page, or after 10 minutes without speaking.",
     "El micrófono no respondió. Prueba otra vez; si sigue igual, recarga la página.": "The microphone did not respond. Try again; if it keeps happening, reload the page.",
     "Permite el micrófono en el navegador": "Allow the microphone in the browser",
+    "Dejó de llegar el sonido del micrófono y la conversación terminó. Puedes empezar otra.": "The microphone sound stopped arriving and the conversation ended. You can start another.",
     "Ir a lo último": "Go to the latest",
     "Te oigo…": "I hear you…",
     "Te escucho": "Listening",

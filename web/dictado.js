@@ -171,18 +171,50 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
       if (!r) return colgar(c);
       if (viva !== c) { callar(c); return void pedir('conversacion/terminar', {}); }
       c.id = r.id;
-      nodo.port.onmessage = ({ data }) => {
-        if (viva !== c) return;
-        c.bloques.push(data);
-        c.muestras += data.length;
-        let pico = 0;
-        for (const x of data) pico = Math.max(pico, Math.abs(x));
-        $('conv-nivel').style.transform = `scale(${(0.6 + Math.sqrt(pico / 32768) * 1.2).toFixed(2)})`;
-        if (c.muestras >= contexto.sampleRate * TROZO_S) void mandar(c);
-      };
-      c.flujo.getAudioTracks()[0].addEventListener('ended', () => { if (viva === c) terminarConversacion(); });
+      atender(c, nodo);
+      vigilar(c);
       pintarConversacion();
     } catch (e) { if (viva === c) { colgar(c); avisar(MOTIVOS[e.name]?.() ?? _('No se pudo abrir el micrófono.')); } else callar(c); } finally { clearTimeout(reloj); }
+  }
+  function atender(c, nodo) {
+    const { contexto } = c;
+    c.oido = Date.now();
+    nodo.port.onmessage = ({ data }) => {
+      if (viva !== c || c.contexto !== contexto) return;
+      c.oido = Date.now();
+      c.bloques.push(data);
+      c.muestras += data.length;
+      let pico = 0;
+      for (const x of data) pico = Math.max(pico, Math.abs(x));
+      $('conv-nivel').style.transform = `scale(${(0.6 + Math.sqrt(pico / 32768) * 1.2).toFixed(2)})`;
+      if (c.muestras >= contexto.sampleRate * TROZO_S) void mandar(c);
+    };
+    const pista = c.flujo.getAudioTracks()[0];
+    pista.addEventListener('ended', () => { if (viva === c && c.flujo.getAudioTracks()[0] === pista) terminarConversacion(); });
+  }
+  /** El sistema a veces deja de entregar sonido sin avisar. Se abre otra vez el micrófono antes de que el servidor corte. */
+  function vigilar(c) {
+    let antes = Date.now();
+    c.vigia = setInterval(async () => {
+      const ahora = Date.now(), tarde = ahora - antes > 2000;
+      antes = ahora;
+      // Si la que se atrasó fue la página, el sonido pendiente está por llegar.
+      if (tarde || c.reabriendo || ahora - c.oido < 2000) return;
+      c.reabriendo = true;
+      const { sampleRate } = c.contexto;
+      console.warn('El micrófono dejó de entregar sonido: lo abro otra vez.');
+      try {
+        callar(c);
+        c.flujo = await aTiempo(navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } }));
+        const { contexto, nodo } = await escuchar(c.flujo);
+        c.contexto = contexto;
+        if (viva !== c) return callar(c);
+        if (contexto.sampleRate !== sampleRate) throw new Error('frecuencia');
+        atender(c, nodo);
+      } catch (e) {
+        if (viva === c) { terminarConversacion(); avisar(MOTIVOS[e.name]?.() ?? _('No se pudo abrir el micrófono.')); } else callar(c);
+      } finally { c.reabriendo = false; antes = Date.now(); }
+    }, 1000);
   }
   /** Un envío a la vez y en orden. Lo que se junta mientras tanto va en el siguiente. */
   async function mandar(c) {
@@ -198,8 +230,8 @@ export function iniciarDictado({ abrir, pedir, avisar, abrirConfig, crecer, envi
     } catch (e) { if (viva === c) { colgar(c); if (e instanceof TypeError || e.name === 'TimeoutError') avisar(_('No hay conexión con la app. Revisa que siga abierta en el PC.')); } }
     c.enviando = false;
   }
-  function callar(c) { c.flujo?.getTracks().forEach((p) => p.stop()); void c.contexto?.close(); }
-  function colgar(c) { if (viva === c) viva = null; callar(c); pintarConversacion(); }
+  function callar(c) { c.flujo?.getTracks().forEach((p) => p.stop()); if (c.contexto && c.contexto.state !== 'closed') void c.contexto.close(); }
+  function colgar(c) { if (viva === c) viva = null; clearInterval(c.vigia); callar(c); pintarConversacion(); }
   function terminarConversacion() { if (!viva) return; colgar(viva); void pedir('conversacion/terminar', {}); }
   function pintarConversacion() {
     const abierta = viva !== null;

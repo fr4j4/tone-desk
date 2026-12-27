@@ -259,11 +259,27 @@ function graficar(slot, siempre = false) {
   vistos[slot] = clave;
   if (slot === 'amp') curvaAmpli($('curva'), v, '#e9dcc0'); else grafico(pedales[slot].lienzo, p[slot].type, v, on, reloj);
 }
+/** En una pantalla de 165 cuadros por segundo, dibujar en todos carga la tarjeta gráfica sin que se note. */
+const CUADRO_MS = 1000 / 30;
+let dibujado = 0;
 function animar(ms) {
+  requestAnimationFrame(animar);
+  if (ms - dibujado < CUADRO_MS - 2) return;
+  dibujado = ms;
   reloj = ms / 1000;
   if (estado?.programa) for (const s of ['pedal1', 'pedal2']) if (estado.programa[s].enabled && seMueve(estado.programa[s].type)) graficar(s, true);
-  requestAnimationFrame(animar);
 }
+
+/** Si la página se queda pegada, al volver lo deja en el registro de la app: así se puede buscar la causa. */
+let latido = performance.now();
+setInterval(() => {
+  const ahora = performance.now(), ms = Math.round(ahora - latido - 1000);
+  latido = ahora;
+  if (ms > 2000 && !oculta) void fetch('/api/pagina/pegada', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ms }) }).then((r) => r.json(), () => undefined);
+  oculta = document.hidden;
+}, 1000);
+let oculta = document.hidden;
+document.addEventListener('visibilitychange', () => { oculta = true; });
 
 function pintarEfecto(slot, e) {
   const { caja, que, elegir, pie } = pedales[slot], k = eslabones[slot], t = tipoDe(slot, e.type);

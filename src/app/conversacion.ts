@@ -51,11 +51,12 @@ export class Conversacion {
     });
     if (this.abierta) { escucha.cerrar(); throw new Aviso('Ya hay una conversación por voz abierta.'); }
     this.abierta = { id, auto, escucha, hablando: false, va: '', propuesta: null, ultima: Date.now(), reloj: this.plazo() };
+    console.log(`Conversación por voz: empezó, ${auto ? 'aplica los cambios sola' : 'pregunta antes de cambiar'}.`);
     this.estudio.conversar(auto);
     this.estudio.avisar();
     return { id };
   }
-  private plazo(): NodeJS.Timeout { return setTimeout(() => this.terminar(), this.sinAudioMs); }
+  private plazo(): NodeJS.Timeout { return setTimeout(() => this.terminar('Dejó de llegar el sonido del micrófono y la conversación terminó. Puedes empezar otra.'), this.sinAudioMs); }
 
   audio(id: string, trozo: Int16Array): void {
     const c = this.abierta;
@@ -76,6 +77,8 @@ export class Conversacion {
     if (!c) return;
     this.abierta = null;
     clearTimeout(c.reloj);
+    // Sin lo que se dijo: solo para saber por qué se cortó.
+    console.log(`Conversación por voz: terminó. ${motivo ?? 'La cerró la persona.'}`);
     this.estudio.conversar(null);
     c.escucha.cerrar();
     if (motivo) this.estudio.emit('aviso', motivo);
