@@ -865,18 +865,29 @@ function filaSonido(s) {
 }
 function pintarSonidos() {
   const caja = $('mensajes'), clave = JSON.stringify([estado.sonidosIA, estado.ia.mensajes.map((m) => [m.id, m.estado])]);
-  if (caja.dataset.sonidos === clave) return false;
+  if (caja.dataset.sonidos === clave) return;
   caja.dataset.sonidos = clave;
   caja.querySelectorAll('[data-s]').forEach((x) => x.remove());
   for (const s of estado.sonidosIA) {
     const m = estado.ia.mensajes.find((x) => x.id === s.id);
     if (m && m.estado !== 'escribiendo') (caja.querySelector(`[data-f="${s.id}"]`) ?? caja.querySelector(`[data-m="${s.id}"]`))?.after(filaSonido(s));
   }
-  return true;
 }
-const alFinal = () => { $('charla').scrollTop = $('charla').scrollHeight; };
-/** Sigue lo nuevo, salvo que la persona haya subido a leer. */
-const siguiendo = () => $('charla').scrollHeight - $('charla').scrollTop - $('charla').clientHeight < 60;
+/** El chat sigue lo último, salvo que la persona haya subido a leer. Solo ella lo suelta: que cambie el tamaño del chat no cuenta. */
+const charla = $('charla'), porVer = () => charla.scrollHeight - charla.scrollTop - charla.clientHeight;
+let siguiendo = true, estaba = 0;
+function seguir(si) { siguiendo = si; $('charla-bajar').hidden = si; if (si) $('charla-bajar').classList.remove('nuevo'); }
+const alFinal = () => { if (siguiendo) charla.scrollTop = charla.scrollHeight; };
+charla.addEventListener('scroll', () => {
+  if (!charla.clientHeight) return;
+  if (porVer() < 40) seguir(true); else if (charla.scrollTop < estaba) seguir(false);
+  estaba = charla.scrollTop;
+});
+$('charla-bajar').addEventListener('click', () => { seguir(true); alFinal(); charla.focus({ preventScroll: true }); });
+{
+  const mira = new ResizeObserver(alFinal);
+  for (const x of [charla, ...charla.children]) mira.observe(x);
+}
 /** Lo que pidió la persona, si la última respuesta falló: así no tiene que escribirlo otra vez. */
 function porReenviar() {
   const { mensajes, ocupado } = estado.ia, m = mensajes.at(-1);
@@ -885,7 +896,7 @@ function porReenviar() {
   for (let i = mensajes.length - 2; i >= 0 && mensajes[i].de === 'persona'; i--) pedido.unshift(mensajes[i].texto);
   return pedido.join('\n\n').slice(0, 2000);
 }
-const pedirIA = async (t) => { miniCerrado = null; return pedir('ia/enviar', { texto: t }); };
+const pedirIA = async (t) => { miniCerrado = null; seguir(true); alFinal(); return pedir('ia/enviar', { texto: t }); };
 
 // En el teléfono, la última respuesta aparece sobre el cuadro de texto sin salir de donde estás.
 let miniCerrado, miniTexto = '';
@@ -913,15 +924,14 @@ $('ia-mini-ver').addEventListener('click', () => ir('chat'));
 
 function pintarAsistente() {
   const { ia, propuestas } = estado;
-  const sigue = siguiendo();
   const caja = $('mensajes');
   const ids = new Set(ia.mensajes.map((m) => m.id));
   for (const p of [...caja.children]) if (!ids.has(p.dataset.m ?? p.dataset.f ?? p.dataset.s)) p.remove();
   const clave = JSON.stringify(ia.mensajes);
-  if (caja.dataset.clave !== clave) { caja.dataset.clave = clave; ia.mensajes.forEach(pintarMensaje); if (sigue) alFinal(); }
-  if (pintarSonidos() && sigue) alFinal();
+  if (caja.dataset.clave !== clave) { caja.dataset.clave = clave; ia.mensajes.forEach(pintarMensaje); if (!siguiendo) $('charla-bajar').classList.add('nuevo'); }
+  pintarSonidos();
   const falta = porReenviar();
-  if ($('ia-fallo').hidden !== !falta) { $('ia-fallo').hidden = !falta; if (sigue) alFinal(); }
+  if ($('ia-fallo').hidden !== !falta) { $('ia-fallo').hidden = !falta; }
   $('ia-inicio').hidden = ia.mensajes.length > 0;
   for (const x of $('sugerencias').children) x.disabled = !ia.disponible;
   $('ia-problema').hidden = ia.disponible;
@@ -939,7 +949,6 @@ function pintarAsistente() {
   if ($('investigando').dataset.clave !== ci) {
     $('investigando').dataset.clave = ci;
     $('investigando').replaceChildren(...ia.investigando.map((h) => { const li = el('li', {}, el('b', { textContent: h.titulo }), el('span', { textContent: tr(h.haciendo) })); if (h.nivel > 1) li.className = 'sub'; return li; }));
-    if (sigue) alFinal();
   }
   $('aviso-propuesta').hidden = !propuestas.length;
   pintarMini();
@@ -954,7 +963,7 @@ function pintarAsistente() {
       el('p', { textContent: p.motivos.length ? _('Puede sonar más fuerte. El volumen no cambia; ten a mano Power Level.') : _('El volumen no cambia.') }), ...(p.motivos.length ? [el('label', { className: 'casilla' }, directo, _('No volver a mostrar: aplicar directamente'))] : []),
       el('div', { className: 'dialogo-botones' }, botonProbar(p.id, () => { if (directo.checked) noMostrar('ia'); }), no));
   }));
-  if (propuestas.length) alFinal();
+  if (propuestas.length && !siguiendo) $('charla-bajar').classList.add('nuevo');
 }
 $('sugerencias').append(...[_('Dame más brillo'), _('Algo limpio y suave'), _('¿Cómo sonaba Malmsteen?')].map((t) => {
   const b = el('button', { type: 'button', className: 'boton chico', textContent: t });
@@ -1232,9 +1241,7 @@ function conectar() {
     if (!p) return;
     p.dataset.crudo = (p.dataset.crudo ?? '') + t;
     p.classList.remove('haciendo');
-    const sigue = siguiendo();
     p.textContent = limpio(p.dataset.crudo).trim();
-    if (sigue) alFinal();
     if ($('ia-mini').dataset.clave === id) texto($('ia-mini-ver').firstChild, p.textContent);
   });
   s.addEventListener('aviso', (e) => avisar(tr(JSON.parse(e.data).mensaje)));
