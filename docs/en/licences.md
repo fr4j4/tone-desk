@@ -28,11 +28,13 @@ This project is under the [MIT licence](../../LICENSE). This page records the re
 
 ## Not solved by any code licence
 
-- **VOX, Valvetronix and KORG** are other companies' trademarks. Saying "works with" describes compatibility. The project is now named `tone-desk`, without them. Its code, folders and MCP server still use the internal name `vox-ai`: consider changing it before publishing.
+- **VOX, Valvetronix and KORG** are other companies' trademarks. Saying "works with" describes compatibility. The project is now named `tone-desk`, without them. Its code, folders and MCP server still use the internal name `vox-ai`.
 - **Marshall, Fender, Mesa Boogie and other gear brands** appear on screen to describe the models. VOX's own documents use other names, such as BRIT 1959.
 - **Artist and song names** in the presets describe what a sound resembles. A notice says there is no affiliation, but a notice does not remove every risk.
 
-## Before publishing: the AI provider's terms
+## The AI provider's terms
+
+You use your own account or API key, under that provider's terms. What follows is our reading, and the providers have not confirmed it.
 
 What [Anthropic's page](https://code.claude.com/docs/en/legal-and-compliance) said on 27 December 2026:
 
@@ -40,7 +42,7 @@ What [Anthropic's page](https://code.claude.com/docs/en/legal-and-compliance) sa
 - It does not allow third-party developers to offer Claude.ai login in their own applications, or to route requests through users' plan credentials on their behalf. Developers building products should use API keys.
 - A product that runs Claude Code must not remove or restrict any of its sign-in methods, API key included. By default the app leaves out API keys, so nobody is charged by surprise, and offers a setting that allows them.
 
-**Not confirmed:** whether this app falls on the allowed side. Ask Anthropic before publishing it with the assistant on. The rest of the app does not depend on the answer.
+**Not confirmed:** whether using this app's assistant with a Claude subscription falls on the allowed side. If in doubt, use an API key, or use the app without the assistant: the rest does not depend on it. Google's terms have not been reviewed.
 
 ## Copy checks
 

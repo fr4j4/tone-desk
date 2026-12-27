@@ -47,7 +47,5 @@ La frase de confirmación protege contra errores, pero quien llama a la herramie
 
 ## Decisiones pendientes
 
-- **Licencia del proyecto**, si se publica. Hoy no tiene ninguna.
-- Nombre público, y si usar o no la marca VOX en él.
 - Si se admite importar y exportar archivos `.vtxprog` de Tone Room.
 - Si se guardan datos personalizados (USER A, B, C) desde aquí.

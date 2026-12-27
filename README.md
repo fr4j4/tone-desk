@@ -116,7 +116,7 @@ Optional: the knobs, presets and library work without it. You choose which AI it
 
 A subscription counts against your plan's limits; an API key is billed at the service's prices. See [how to set each one up, what it sends and what it costs](docs/en/ai.md#choosing-the-ai).
 
-Whatever you choose, it cannot move the volume or write to the amp's programs. Before this app is published, provider terms still need checking: Anthropic's are [not confirmed](docs/en/licences.md#before-publishing-the-ai-providers-terms) and Google's have not been reviewed.
+Whatever you choose, it cannot move the volume or write to the amp's programs. You use your own account or key, under that provider's terms. Our [reading of Anthropic's terms](docs/en/licences.md#the-ai-providers-terms) has not been confirmed by Anthropic, and Google's terms have not been reviewed.
 
 You can also use the amp from an MCP client, such as Claude Code: see [AGENTS.md](AGENTS.md#mcp-server).
 

@@ -189,8 +189,8 @@ Each notice has "Don't show again": enabling changes, unsaved adjustments, singl
 
 The app and the MCP server share a lock (`src/candado.ts`), so they cannot use the amp at the same time. Other editors do not know about it: close them first. `vox-ai` versions from before the lock do not respect it either. If the app finds one of those servers running it does not start, and if one appears later it goes back to read-only.
 
-## Licences and publishing
+## Licences and terms
 
 - Barlow and Barlow Semi Condensed typefaces: SIL OFL 1.1, in `web/fuentes/OFL.txt`. QR code: `qrcode-generator`, MIT. See [NOTICES](../../NOTICES.md).
 - The assistant's harness was written for this project. No code was copied from another.
-- **Before publishing** an app that uses Claude Code with each person's account, Anthropic must be asked whether its terms allow it. This project has not confirmed that: see the [licence review](licences.md). It has no licence yet either.
+- The project is under the [MIT licence](../../LICENSE). You use the assistant with your own account or key, under that provider's terms; the providers have not confirmed our reading of them: see the [licence review](licences.md#the-ai-providers-terms).

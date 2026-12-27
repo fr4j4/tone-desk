@@ -49,7 +49,5 @@ The confirmation phrase protects against mistakes, but whoever calls the tool ca
 
 ## Open decisions
 
-- **The project's licence**, if it is published. It has none today.
-- A public name, and whether to use the VOX trademark in it.
 - Whether to import and export Tone Room `.vtxprog` files.
 - Whether to save customised data (USER A, B, C) from here.

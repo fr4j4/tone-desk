@@ -28,11 +28,13 @@ Este proyecto tiene [licencia MIT](../../LICENSE). Esta página registra la revi
 
 ## Lo que ninguna licencia de código resuelve
 
-- **VOX, Valvetronix y KORG** son marcas de otras empresas. Decir «funciona con» describe compatibilidad. El proyecto ahora se llama `tone-desk`, sin ellas. Su código, carpetas y servidor MCP todavía usan el nombre interno `vox-ai`: conviene cambiarlo antes de publicar.
+- **VOX, Valvetronix y KORG** son marcas de otras empresas. Decir «funciona con» describe compatibilidad. El proyecto ahora se llama `tone-desk`, sin ellas. Su código, carpetas y servidor MCP todavía usan el nombre interno `vox-ai`.
 - **Marshall, Fender, Mesa Boogie y otras marcas de equipos** aparecen en la pantalla para describir los modelos. Los documentos de VOX usan otros nombres, como BRIT 1959.
 - **Los nombres de artistas y canciones** en los presets describen a qué se parece un sonido. Un aviso dice que no hay relación, pero un aviso no elimina todo riesgo.
 
-## Antes de publicar: los términos del proveedor de IA
+## Los términos del proveedor de IA
+
+Usas tu propia cuenta o API key, bajo los términos de ese proveedor. Lo que sigue es nuestra lectura, y los proveedores no la han confirmado.
 
 Lo que decía [la página de Anthropic](https://code.claude.com/docs/en/legal-and-compliance) el 27 de diciembre de 2026:
 
@@ -40,7 +42,7 @@ Lo que decía [la página de Anthropic](https://code.claude.com/docs/en/legal-an
 - No permite que otros desarrolladores ofrezcan el inicio de sesión de Claude.ai en sus aplicaciones, ni que envíen pedidos con las credenciales del plan de sus usuarios en nombre de ellos. Quien desarrolla un producto debería usar API keys.
 - Un producto que ejecuta Claude Code no debe quitar ni limitar ninguna de sus formas de iniciar sesión, incluida la API key. De entrada la app deja fuera las API keys, para que nadie reciba un cobro inesperado, y ofrece una opción que las permite.
 
-**Sin confirmar:** si esta app queda del lado permitido. Hay que preguntarle a Anthropic antes de publicarla con el asistente. El resto de la app no depende de esa respuesta.
+**Sin confirmar:** si usar el asistente de esta app con una suscripción de Claude queda del lado permitido. Ante la duda, usa una API key, o la app sin el asistente: el resto no depende de él. Los términos de Google no se han revisado.
 
 ## Búsqueda de copias
 

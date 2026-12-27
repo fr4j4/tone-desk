@@ -188,8 +188,8 @@ Cada aviso tiene «No volver a mostrar»: activar cambios, controles sueltos que
 
 La app y el servidor MCP comparten un candado (`src/candado.ts`), así que no pueden usar el ampli al mismo tiempo. Otros editores no lo conocen: ciérralos antes. Las versiones de `vox-ai` anteriores al candado tampoco lo respetan. Si la app encuentra uno de esos servidores abierto, no arranca, y si aparece después, vuelve a solo lectura.
 
-## Licencias y publicación
+## Licencias y términos
 
 - Letras Barlow y Barlow Semi Condensed: SIL OFL 1.1, en `web/fuentes/OFL.txt`. Código QR: `qrcode-generator`, MIT. Ver [NOTICES](../../NOTICES.md).
 - El arnés es propio. No se copió código de otro.
-- **Antes de publicar** una app que usa Claude Code con la cuenta de cada persona, hay que confirmar con Anthropic que sus términos lo permiten. Este proyecto no lo ha confirmado: ver la [revisión de licencias](licencias.md). Tampoco tiene licencia todavía.
+- El proyecto tiene [licencia MIT](../../LICENSE). El asistente lo usas con tu propia cuenta o key, bajo los términos de ese proveedor; los proveedores no han confirmado nuestra lectura: ver la [revisión de licencias](licencias.md#los-términos-del-proveedor-de-ia).

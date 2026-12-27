@@ -116,7 +116,7 @@ Es opcional: las perillas, los presets y la biblioteca funcionan sin él. Eliges
 
 Una suscripción gasta de los límites de tu plan; una API key se cobra a los precios del servicio. Mira [cómo preparar cada una, qué envía y cuánto cuesta](docs/es/ia.md#elegir-la-ia).
 
-Elijas la que elijas, no puede mover el volumen ni escribir en los programas del ampli. Antes de publicar esta app falta revisar los términos de los proveedores: los de Anthropic [no están confirmados](docs/es/licencias.md#antes-de-publicar-los-términos-del-proveedor-de-ia) y los de Google no se han revisado.
+Elijas la que elijas, no puede mover el volumen ni escribir en los programas del ampli. Usas tu propia cuenta o key, bajo los términos de ese proveedor. Nuestra [lectura de los términos de Anthropic](docs/es/licencias.md#los-términos-del-proveedor-de-ia) no está confirmada por Anthropic, y los de Google no se han revisado.
 
 También puedes manejar el ampli desde un cliente MCP, como Claude Code: ver [AGENTS.es.md](AGENTS.es.md#servidor-mcp).
 
